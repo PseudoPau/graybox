@@ -10,3 +10,12 @@ runtime-work/
 data/
 output/
 *.log
+
+# Local research archives, earlier prototypes and publication mirror
+/publication/
+/research/
+/being-study/
+/graybox-app/
+/stack-experiment/
+/texts/graybox/editorial/
+/texts/graybox/versions/

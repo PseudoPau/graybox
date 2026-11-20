@@ -1,0 +1,100 @@
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1112-737-0_26.1112.737.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const BASE=process.env.GRAYBOX_EXHIBITION_URL||'http://127.0.0.1:4320/exhibition/index.html';
+const OUTPUT=path.resolve(__dirname,'../output');
+const EXECUTABLE=process.env.BROWSER_EXECUTABLE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+fs.mkdirSync(OUTPUT,{recursive:true});
+
+(async()=>{
+  const browser=await chromium.launch({headless:true,executablePath:EXECUTABLE});
+  const checks=[],errors=[],resourceErrors=[];
+  const context=await browser.newContext({viewport:{width:1440,height:960},reducedMotion:'no-preference'});
+  const page=await context.newPage();page.setDefaultTimeout(20000);
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('response',response=>{if(response.status()>=400)resourceErrors.push(response.status()+' '+response.url());});
+  page.on('requestfailed',request=>resourceErrors.push(request.url()+' '+request.failure()?.errorText));
+  const shot=async name=>page.screenshot({path:path.join(OUTPUT,'exhibition-'+name+'.png'),fullPage:true});
+  const ready=async()=>{await page.waitForFunction(()=>!!window.__grayboxExhibition?.getScene()&&document.getElementById('loading').hidden);await page.waitForLoadState('networkidle');};
+  try {
+    await page.goto(BASE);await ready();
+    const collection=await page.evaluate(()=>window.__grayboxExhibition.getCollection());
+    assert.equal(collection.sources.length,14);assert.equal(collection.exhibits.length,8);
+    await page.locator('#sources-toggle').click();
+    assert.equal(await page.locator('.source-card').count(),14);
+    await shot('sources');
+    await page.locator('[data-source-kind="reading"]').click();
+    assert.equal(await page.locator('.source-card').count(),collection.sources.filter(s=>s.kind==='reading').length);
+    await page.locator('#source-search').fill('Bratton');
+    assert.equal(await page.locator('.source-card').count(),1);
+    assert.equal(await page.locator('.source-card').getAttribute('data-source'),'bratton-black-stack');
+    checks.push('All 14 sources load; type and author filters return the matching source');
+
+    await page.locator('#source-search').fill('');await page.locator('[data-source-kind="reference"]').click();
+    await page.locator('[data-source="chamberworks"]').click();
+    await page.waitForFunction(()=>document.getElementById('source-image').complete&&document.getElementById('source-image').naturalWidth>0);
+    assert.match(await page.locator('#source-provenance').textContent(),/0420/);
+    const raw=await page.locator('#source-image').getAttribute('src');
+    await page.locator('#source-image-toggle').click();
+    await page.waitForFunction(()=>document.getElementById('source-image').complete&&document.getElementById('source-image').naturalWidth>0);
+    const marked=await page.locator('#source-image').getAttribute('src');
+    assert.notEqual(raw,marked);assert.match(marked,/annotated/);
+    assert.equal(await page.locator('#source-image-toggle').getAttribute('aria-pressed'),'true');
+    await shot('source-detail');checks.push('Reference image and annotated version load with provenance and related chapters');
+
+    await page.locator('#source-focus').click();
+    assert(!(await page.locator('#source-library').isVisible()));
+    await page.waitForFunction(()=>window.__grayboxExhibition.getScene().getState().sourceId==='chamberworks');
+    await page.waitForTimeout(1250);
+    const point=await page.evaluate(()=>window.__grayboxExhibition.getScene().getSourceScreenPosition('chamberworks'));
+    assert(point,'Source must be raycast-visible after focus');
+    assert.equal(await page.evaluate(p=>document.elementFromPoint(p.x,p.y)?.id,point),'scene');
+    await page.mouse.click(point.x,point.y);
+    assert(await page.locator('#source-detail').isVisible());
+    assert.match(await page.locator('#source-title').textContent(),/Chamberworks/);
+    checks.push('Wall focus finishes and an actual canvas click opens the correct source');
+
+    await page.keyboard.press('Escape');
+    await page.evaluate(()=>window.__grayboxExhibition.selectChapter(3));
+    await page.waitForFunction(()=>{const level=window.__grayboxExhibition.getScene().getState().motionLevels[3];return level>0&&level<1;});
+    await page.waitForFunction(()=>window.__grayboxExhibition.getScene().getState().motionLevels[3]===1);
+    await page.locator('#work-sources').click();
+    const expected=collection.sources.filter(s=>s.chapters?.includes(3)||collection.exhibits[3].sourceIds?.includes(s.id)).length;
+    assert.equal(await page.locator('.source-card').count(),expected);
+    assert(await page.locator('#source-chapter-filter').isVisible());
+    await page.locator('[data-source="event-map"]').click();
+    await page.locator('#source-focus').click();
+    assert.equal(await page.evaluate(()=>window.__grayboxExhibition.getScene().getState().selectedIndex),3);
+    await page.evaluate(()=>window.__grayboxExhibition.returnHome());
+    await page.waitForFunction(()=>window.__grayboxExhibition.getScene().getState().motionLevels.every(v=>v===0));
+    checks.push('Chapter unfolds through intermediate states, filters related sources, retains context at a wall, and retracts at home');
+
+    await page.evaluate(()=>window.__grayboxExhibition.openSource('tarkovsky-sculpting-time'));
+    assert(!(await page.locator('#source-focus').isVisible()));
+    await page.locator('#read-collection').click();
+    assert(!(await page.locator('#source-library').isVisible()));assert(await page.locator('#reader').isVisible());
+    await page.keyboard.press('Escape');
+    checks.push('Library-only source has no wall-focus action; full reading closes source drawer');
+
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#sources-toggle').click();
+    await page.waitForTimeout(350);
+    const fits=await page.evaluate(()=>{const box=document.getElementById('source-library').getBoundingClientRect();const nav=document.querySelector('.top-nav').getBoundingClientRect();return {box:{left:box.left,right:box.right,bottom:box.bottom,top:box.top},navRight:nav.right,width:innerWidth,height:innerHeight,scroll:document.documentElement.scrollWidth};});
+    await shot('source-mobile');
+    assert(fits.box.left>=0&&fits.box.right<=fits.width&&fits.box.bottom<=fits.height,JSON.stringify(fits));
+    assert(fits.navRight<=fits.width&&fits.scroll<=fits.width);
+    await shot('source-mobile');
+    await page.locator('[data-source="malevich"]').click();
+    await page.waitForFunction(()=>document.getElementById('source-image').complete&&document.getElementById('source-image').naturalWidth>0);
+    await shot('source-mobile-detail');
+    await page.keyboard.press('Escape');assert(!(await page.locator('#source-library').isVisible()));
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'sources-toggle');
+    checks.push('Mobile source library and header fit; image detail works; Escape returns focus');
+    assert.deepEqual(errors,[]);assert.deepEqual(resourceErrors,[]);
+    checks.push('No runtime errors or failed resources');
+    const result={passed:checks.length,checks,errors,resourceErrors};
+    fs.writeFileSync(path.join(OUTPUT,'exhibition-sources-test-result.json'),JSON.stringify(result,null,2));
+    console.log(JSON.stringify(result,null,2));
+  } finally {await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1;});
