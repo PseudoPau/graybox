@@ -1,10 +1,10 @@
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1112-737-0_26.1112.737.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
+const {chromium}=require('./browser.cjs').requirePlaywright();const {resolveBrowser}=require('./browser.cjs');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const BASE=process.env.GRAYBOX_EXHIBITION_URL||'http://127.0.0.1:4320/exhibition/index.html';
 const OUTPUT=path.resolve(__dirname,'../output');
-const EXECUTABLE=process.env.BROWSER_EXECUTABLE||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const EXECUTABLE=resolveBrowser();
 fs.mkdirSync(OUTPUT,{recursive:true});
 
 (async()=>{

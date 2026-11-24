@@ -45,14 +45,14 @@ export function createContentAdmin({root,workspace=path.dirname(root),build}={})
       if(snapshot().revision!==current.revision)throw fail(409,'原稿刚刚发生变化，本次未覆盖；请重新载入。');
       try{
         atomic(preface,nextDirectory);atomic(chapterPath,nextMarkdown);
-        if(build)build();else{const result=spawnSync(process.env.GRAYBOX_PYTHON||'python',[script],{cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});if(result.error||result.status!==0)throw new Error('build failed');}
+        if(build)build();else{const python=process.env.GRAYBOX_PYTHON||(process.platform==='win32'?'python':'python3');const result=spawnSync(python,[script],{cwd:root,encoding:'utf8',windowsHide:true,timeout:30000});if(result.error){const error=new Error(result.error.code==='ENOENT'?'未找到 Python 3':'build failed');error.code=result.error.code==='ENOENT'?'PYTHON_MISSING':'BUILD_FAILED';throw error;}if(result.status!==0)throw new Error('build failed');}
         const generated=JSON.parse(read(output));const index=entries.findIndex(c=>c.id===chapter.id);if(generated.chapters?.[index]?.title!==title)throw new Error('output mismatch');
       }catch(error){
         // Restore only our writes; never overwrite a file changed externally during build.
         if(read(preface)===nextDirectory)atomic(preface,originalDirectory);
         if(read(chapterPath)===nextMarkdown)atomic(chapterPath,originalArticle);
         if(oldOutput)atomic(output,oldOutput);else if(fs.existsSync(output))fs.unlinkSync(output);
-        throw fail(422,'展示内容生成失败，已恢复保存前的原稿。你的输入保留，尝试稿也已备份。请检查正文中的链接或图片格式。');
+        throw fail(422,error?.code==='PYTHON_MISSING'?'未能运行正文构建脚本：需要 Python 3，或用 GRAYBOX_PYTHON 指定解释器。已恢复保存前的原稿。':'展示内容生成失败，已恢复保存前的原稿。你的输入保留，尝试稿也已备份。请检查正文中的链接或图片格式。');
       }
       return {...publicSnapshot(),savedId:chapter.id,message:'原稿与展厅正文已同步保存。'};
     }finally{saving=false;}

@@ -19,3 +19,6 @@ output/
 /stack-experiment/
 /texts/graybox/editorial/
 /texts/graybox/versions/
+
+# Superseded working probes, kept locally
+drafts/archive/
