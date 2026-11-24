@@ -377,7 +377,6 @@
     {
       "id": "chapter-01",
       "index": 0,
-      "title": "创作者也在被创造",
       "position": [
         -6.8,
         5.3
@@ -392,7 +391,6 @@
     {
       "id": "chapter-02",
       "index": 1,
-      "title": "被安排的观看",
       "position": [
         -7,
         -1.9
@@ -406,7 +404,6 @@
     {
       "id": "chapter-03",
       "index": 2,
-      "title": "无法切除的替身",
       "position": [
         -5.9,
         -8
@@ -419,7 +416,6 @@
     {
       "id": "chapter-04",
       "index": 3,
-      "title": "投影与位置",
       "position": [
         6.2,
         -7.3
@@ -436,7 +432,6 @@
     {
       "id": "chapter-05",
       "index": 4,
-      "title": "建筑、绘图与造世界",
       "position": [
         0.1,
         -4
@@ -454,7 +449,6 @@
     {
       "id": "chapter-06",
       "index": 5,
-      "title": "时间与未完成",
       "position": [
         6.9,
         5.2
@@ -467,7 +461,6 @@
     {
       "id": "chapter-07",
       "index": 6,
-      "title": "发表自己的世界",
       "position": [
         7,
         -0.5
@@ -482,7 +475,6 @@
     {
       "id": "chapter-08",
       "index": 7,
-      "title": "还没有说尽的句子",
       "position": [
         -0.3,
         5.4
