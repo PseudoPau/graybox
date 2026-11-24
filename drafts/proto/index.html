@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graybox · 航线 0</title>
+<style>
+  :root{--ink:#d8d4c8;--dim:#8a8578;--line:#5f5c52;--red:#9e523a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0b0b0a;overflow:hidden;font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+  canvas{display:block;position:absolute;inset:0}
+
+  /* frame */
+  .scrim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 30%,rgba(0,0,0,.5) 78%,rgba(0,0,0,.78) 100%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 22%)}
+.frame{position:absolute;inset:34px;border:1px solid rgba(160,155,140,.32);pointer-events:none}
+  .frame .tick{position:absolute;background:rgba(160,155,140,.32)}
+  .tick.top,.tick.bottom{left:0;right:0;height:8px;background-image:repeating-linear-gradient(90deg,transparent 0 39px,rgba(160,155,140,.32) 39px 40px);background-size:40px 8px;background-repeat:repeat-x}
+  .tick.top{top:0}.tick.bottom{bottom:0}
+  .tick.left,.tick.right{top:0;bottom:0;width:8px;background-image:repeating-linear-gradient(0deg,transparent 0 39px,rgba(160,155,140,.32) 39px 40px);background-size:8px 40px;background-repeat:repeat-y}
+  .tick.left{left:0}.tick.right{right:0}
+
+  /* readouts */
+  .ro{position:absolute;pointer-events:none;font-family:ui-monospace,Menlo,monospace}
+  .k{font-size:9px;letter-spacing:.22em;color:var(--dim);margin-bottom:7px}
+  .v{font-size:26px;color:#e6e1d4;letter-spacing:.02em}
+  .sub{font-size:10px;color:var(--dim);margin-top:6px;letter-spacing:.06em}
+  .tl{left:64px;top:62px}
+  .tr{right:64px;top:62px;text-align:right}
+  .bl{left:64px;bottom:96px;max-width:430px}
+  .br{right:64px;bottom:96px;text-align:right}
+  .q{font-family:"Songti SC",Georgia,serif;font-size:27px;line-height:1.5;color:#e6e1d4;margin:6px 0 0}
+  .bar{height:1px;background:#8a8578;margin-top:10px}
+  .barwrap{width:150px;margin-left:auto}
+  .center{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none}
+  .center:before,.center:after{content:"";position:absolute;background:rgba(216,212,200,.55)}
+  .center:before{left:13px;top:0;width:1px;height:8px}
+  .center:after{top:13px;left:0;height:1px;width:8px}
+
+  /* controls */
+  .ctrl{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}
+  .ctrl button{background:none;border:1px solid rgba(160,155,140,.4);color:#c9c4b6;font-size:11px;letter-spacing:.08em;padding:9px 14px;cursor:pointer;transition:.15s}
+  .ctrl button:hover{border-color:#c9c4b6;color:#e6e1d4}
+  .ctrl button.on{background:rgba(158,82,58,.18);border-color:var(--red);color:#e6e1d4}
+
+  /* card */
+  .card{position:absolute;right:64px;top:50%;width:340px;transform:translate(60px,-50%);opacity:0;transition:opacity .5s ease,transform .6s ease;pointer-events:none;border-left:1px solid rgba(160,155,140,.5);padding:20px 22px;background:rgba(10,10,9,.82);backdrop-filter:blur(6px)}
+  .card.in{opacity:1;transform:translate(0,-50%)}
+  .card .no{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.2em;color:var(--red);margin-bottom:10px}
+  .card h2{font-family:"Songti SC",Georgia,serif;font-weight:400;font-size:22px;margin:0 0 12px;color:#e6e1d4}
+  .card p{font-size:12px;line-height:1.9;color:#b9b4a5;margin:0 0 10px}
+  .card .more{font-size:11px;line-height:1.9;color:#8a8578;max-height:0;overflow:hidden;transition:max-height .6s ease}
+  .card.open .more{max-height:220px}
+
+  /* grain when inside the material */
+  .grain{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
+    mix-blend-mode:overlay}
+  .tip{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:10px;letter-spacing:.1em;color:#6f6b5f}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="scrim"></div>
+<div class="frame">
+  <div class="tick top"></div><div class="tick bottom"></div><div class="tick left"></div><div class="tick right"></div>
+</div>
+
+<div class="ro tl"><div class="k">视野</div><div class="v" id="scale">120 m</div><div class="sub" id="speed">静止</div></div>
+<div class="ro tr"><div class="k">朝向</div><div class="v" id="target">04</div><div class="sub" id="where">与世界 · 你定</div></div>
+<div class="ro bl"><div class="k">问题</div><div class="q" id="q">谁决定远近？</div></div>
+<div class="ro br"><div class="k">航行时间</div><div class="v" id="time">00:00</div><div class="sub" id="dwell">此处 00:00</div><div class="barwrap"><div class="bar" id="bar"></div></div></div>
+
+<div class="center"></div>
+
+<div class="card" id="card">
+  <div class="no">04 · 与世界 · 你定</div>
+  <h2>谁决定远近？</h2>
+  <p>一张图的力量，来自它作出的选择。</p>
+  <div class="more">家、航班、毕业与公共历史，被放进同一张事件坐标图。日期、方向和距离都能建立秩序，却会让不同的关系变得突出。图里可以保留相同的事件，读到的世界仍会因排列而改变。</div>
+</div>
+
+<div class="grain" id="grain"></div>
+
+<div class="ctrl">
+  <button data-k="accel">加速</button>
+  <button data-k="brake">减速</button>
+  <button data-k="back">倒退</button>
+  <button data-k="left">左转</button>
+  <button data-k="right">右转</button>
+</div>
+<div class="tip">W/S 或按钮 · A/D 转向 · 向前接近，穿过去就是它的材料</div>
+
+<script type="module">
+import * as THREE from '../../graybox-mvp/public/exhibition/vendor/three.module.js';
+
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.05;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#0b0b0a');
+scene.fog=new THREE.Fog('#0b0b0a',120,420);
+
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.05,900);
+camera.position.set(0,0,0);
+
+/* target: the coordinate map */
+const tex=new THREE.TextureLoader().load('../../graybox-mvp/public/exhibition/assets/event-coordinate-map.png');
+tex.colorSpace=THREE.SRGBColorSpace;
+const target=new THREE.Group();target.position.set(0,0,-100);scene.add(target);
+const plane=new THREE.Mesh(new THREE.PlaneGeometry(56,40),new THREE.MeshBasicMaterial({map:tex}));
+target.add(plane);
+const frameLine=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(57.2,41.2)),new THREE.LineBasicMaterial({color:0x8a8578,transparent:true,opacity:.5}));
+target.add(frameLine);
+
+/* the material you fly into: the same image, much closer */
+const materTex=tex.clone();materTex.needsUpdate=true;materTex.wrapS=materTex.wrapT=THREE.RepeatWrapping;materTex.repeat.set(3,3);materTex.offset.set(.5,.5);
+const materialPlane=new THREE.Mesh(new THREE.PlaneGeometry(60,44),new THREE.MeshBasicMaterial({map:materTex,transparent:true,opacity:0,color:0x4c4941}));
+materialPlane.position.set(0,0,-96);scene.add(materialPlane);
+
+/* floor grid + dust for motion */
+const grid=new THREE.GridHelper(600,60,0x2a2a26,0x1a1a17);
+grid.position.y=-22;scene.add(grid);
+const dustGeo=new THREE.BufferGeometry();
+const N=700,pos=new Float32Array(N*3);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*160;pos[i*3+1]=(Math.random()-.5)*80;pos[i*3+2]=-Math.random()*400;}
+dustGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xd8d4c8,size:.35,transparent:true,opacity:.5,sizeAttenuation:true}));
+scene.add(dust);
+
+/* state */
+const DIST_TARGET=100;
+let yaw=0,speed=0,elapsed=0,dwell=0,started=performance.now(),last=started;
+const keys={};
+const hold={accel:false,brake:false,back:false,left:false,right:false};
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(['w','arrowup'].includes(k))hold.accel=true;
+  if(['s','arrowdown'].includes(k))hold.brake=true;
+  if(k==='x')hold.back=true;
+  if(['a','arrowleft'].includes(k))hold.left=true;
+  if(['d','arrowright'].includes(k))hold.right=true;
+});
+addEventListener('keyup',e=>{
+  const k=e.key.toLowerCase();
+  if(['w','arrowup'].includes(k))hold.accel=false;
+  if(['s','arrowdown'].includes(k))hold.brake=false;
+  if(k==='x')hold.back=false;
+  if(['a','arrowleft'].includes(k))hold.left=false;
+  if(['d','arrowright'].includes(k))hold.right=false;
+});
+for(const b of document.querySelectorAll('.ctrl button')){
+  const k=b.dataset.k;
+  const on=e=>{e.preventDefault();hold[k]=true;b.classList.add('on');};
+  const off=()=>{hold[k]=false;b.classList.remove('on');};
+  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);
+}
+
+/* hud */
+const $=id=>document.getElementById(id);
+const fmtTime=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function fmtScale(m){
+  if(m>=1000)return (m/1000).toFixed(m>=10000?0:1)+' km';
+  if(m>=1)return (m>=100?m.toFixed(0):m.toFixed(1))+' m';
+  if(m>=.01)return (m*100).toFixed(0)+' cm';
+  return (m*1000).toFixed(0)+' mm';
+}
+function updateHud(dist){
+  const shown=camera.position.z<-100?0.4*Math.exp(-Math.abs(camera.position.z+100)/8):dist;
+  $('scale').textContent=fmtScale(Math.max(.002,shown));
+  $('speed').textContent=Math.abs(speed)<.5?'静止':(speed>0?`接近 ${speed.toFixed(0)}`:`退远 ${Math.abs(speed).toFixed(0)}`);
+  $('time').textContent=fmtTime(elapsed);
+  $('dwell').textContent='此处 '+fmtTime(dwell);
+  $('bar').style.width=Math.min(150,Math.max(0,(DIST_TARGET-dist)/DIST_TARGET*150))+'px';
+}
+/* card */
+let cardIn=false,cardOpen=false;
+function updateCard(dist){
+  const inside=camera.position.z<-100;
+  const near=!inside&&dist<55&&dist>2, closer=!inside&&dist<22&&dist>2;
+  if(near!==cardIn){cardIn=near;$('card').classList.toggle('in',near);}
+  if(closer!==cardOpen){cardOpen=closer;$('card').classList.toggle('open',closer);}
+}
+/* grain */
+function updateGrain(){const d=camera.position.z;const depth=d<-100?Math.min(1,(-100-d)/26):0;$('grain').style.opacity=Math.min(.62,depth*.75);}
+
+/* loop */
+function frame(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;elapsed=(t-started)/1000;
+  if(hold.accel)speed=Math.min(60,speed+40*dt);
+  if(hold.brake)speed=Math.max(-40,speed-70*dt);
+  if(hold.back)speed=Math.max(-40,speed-45*dt);
+  if(!hold.accel&&!hold.brake&&!hold.back)speed*=Math.pow(.35,dt);
+  if(hold.left)yaw=Math.min(.7,yaw+1.1*dt);
+  if(hold.right)yaw=Math.max(-.7,yaw-1.1*dt);
+  if(!hold.left&&!hold.right)yaw*=Math.pow(.8,dt);
+
+  camera.position.x+=Math.sin(yaw)*speed*dt;
+  camera.position.z-=Math.cos(yaw)*speed*dt;
+  camera.position.x=Math.max(-30,Math.min(30,camera.position.x));
+  camera.rotation.y=yaw;
+
+  const dx=camera.position.x,dz=camera.position.z+100;
+  const dist=Math.sqrt(dx*dx+dz*dz);
+  if(dist<34&&camera.position.z>-100)dwell+=dt;
+
+  // pass through: fade map, show material, drift the plane away
+  const inside=camera.position.z<-100;
+  plane.material.opacity=inside?Math.max(0,1-(Math.abs(camera.position.z+100)/20)):1;
+  plane.material.transparent=true;
+  materialPlane.material.opacity=inside?Math.min(1,Math.abs(camera.position.z+100)/14):0;
+  if(inside){materialPlane.position.z=camera.position.z-6;}
+  else {materialPlane.position.z=-96;}
+
+  // dust drift
+  const p=dustGeo.attributes.position.array;
+  for(let i=2;i<p.length;i+=3){p[i]+=speed*dt*1.2;if(p[i]>40)p[i]-=440;}
+  dustGeo.attributes.position.needsUpdate=true;
+  grid.position.z=((camera.position.z*1)%10);
+
+  updateHud(Math.abs(dz)>0.001?Math.abs(dz):dist);
+  updateCard(dist);
+  updateGrain();
+
+  renderer.render(scene,camera);
+  requestAnimationFrame(frame);
+}
+addEventListener('resize',()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+requestAnimationFrame(frame);
+window.__proto={
+  setZ(z){camera.position.x=0;camera.position.z=z;speed=0;yaw=0;},
+  state(){return {z:camera.position.z,scale:document.getElementById('scale').textContent,card:document.getElementById('card').className};}
+};
+</script>
+</body>
+</html>
