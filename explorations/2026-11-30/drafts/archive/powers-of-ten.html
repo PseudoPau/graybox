@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graybox · 四个倍率</title>
+<style>
+  :root{--ink:#282b26;--sec:#63665e;--paper:#f3f1eb;--line:#b9bdb0;--red:#9e523a;--sage:#536548}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"PingFang SC","Helvetica Neue",Arial,sans-serif;overflow:hidden}
+  #stage{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+  #stage.dragging{cursor:grabbing}
+  svg *{vector-effect:non-scaling-stroke}
+  .lvl{transition:none}
+  /* overlay */
+  .hud{position:absolute;inset:0;pointer-events:none}
+  .title{position:absolute;left:44px;top:38px;pointer-events:none}
+  .title h1{font-family:"Songti SC",Georgia,serif;font-weight:400;font-size:26px;margin:0 0 8px;letter-spacing:.02em}
+  .title p{font-size:12px;color:var(--sec);margin:0;line-height:1.7;max-width:420px}
+  .facts{position:absolute;left:44px;bottom:38px;max-width:430px;pointer-events:none}
+  .facts .k{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.14em;color:var(--sec);margin-bottom:8px}
+  .facts h2{font-family:"Songti SC",Georgia,serif;font-weight:400;font-size:21px;margin:0 0 8px}
+  .facts p{font-size:12px;line-height:1.8;color:#4a4f45;margin:0}
+  .facts .sub{color:var(--sec);margin-top:6px}
+  .bar{position:absolute;right:44px;bottom:38px;text-align:right;pointer-events:none}
+  .bar .len{font-size:11px;color:var(--sec);margin-bottom:6px}
+  .bar .line{height:1px;background:var(--ink);margin-left:auto}
+  .bar .ticks{display:flex;justify-content:space-between;margin-top:3px;font-family:ui-monospace,Menlo,monospace;font-size:9px;color:#8a8f82}
+  .levels{position:absolute;right:44px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:16px;pointer-events:auto}
+  .levels button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;cursor:pointer;color:#8a8f82;font-size:11px;letter-spacing:.06em;transition:color .2s}
+  .levels button .dot{width:7px;height:7px;border-radius:50%;border:1px solid #a7ac9e;transition:.25s}
+  .levels button.on{color:var(--ink)}
+  .levels button.on .dot{background:var(--ink);border-color:var(--ink)}
+  .hint{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);font-size:10px;letter-spacing:.08em;color:#8a8f82;pointer-events:none;white-space:nowrap}
+  .label{position:absolute;transform:translate(-50%,-50%);font-size:10px;color:var(--sec);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s}
+  .label b{font-weight:500;color:var(--ink)}
+  .label.red{color:var(--red)}
+  .label.line:after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:#b9bdb0}
+</style>
+</head>
+<body>
+<svg id="stage">
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#d3d1c4" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbfaf3" stop-opacity="1"/>
+      <stop offset="1" stop-color="#f3f1eb" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="cam">
+    <!-- ============ 1 km · 总平面 ============ -->
+    <g id="lvl-map" class="lvl">
+      <rect x="-760" y="-560" width="1520" height="1120" fill="#eceadf"/>
+      <g fill="#ddd9cb">
+        <rect x="-760" y="-128" width="1520" height="16"/>
+        <rect x="-760" y="112" width="1520" height="16"/>
+        <rect x="-268" y="-560" width="16" height="1120"/>
+        <rect x="252" y="-560" width="16" height="1120"/>
+      </g>
+      <g fill="#e3e1d4" stroke="#c3c6b9" stroke-width=".8">
+        <rect x="-210" y="-90" width="160" height="160"/>
+        <rect x="-20" y="-90" width="160" height="160"/>
+        <rect x="300" y="-90" width="160" height="160"/>
+        <rect x="-210" y="150" width="160" height="160"/>
+        <rect x="-20" y="150" width="160" height="160"/>
+        <rect x="300" y="150" width="160" height="160" fill="none" stroke="#8a8f82" stroke-dasharray="7 6"/>
+        <rect x="-560" y="-90" width="160" height="160"/>
+        <rect x="-560" y="150" width="160" height="160"/>
+        <rect x="-210" y="-400" width="160" height="160"/>
+        <rect x="-20" y="-400" width="160" height="160"/>
+        <rect x="300" y="-400" width="160" height="160"/>
+        <rect x="-210" y="400" width="160" height="160"/>
+        <rect x="-20" y="400" width="160" height="160"/>
+      </g>
+      <g fill="none" stroke="#b9bdb0" stroke-width="1">
+        <rect x="-170" y="-50" width="70" height="80"/>
+        <rect x="-560" y="-50" width="60" height="80"/>
+        <rect x="-20" y="190" width="70" height="80"/>
+        <rect x="340" y="-50" width="60" height="80"/>
+      </g>
+      <g stroke="#8a8f82" stroke-width="1" stroke-dasharray="6 5" opacity=".8">
+        <line x1="140" y1="-10" x2="300" y2="-10"/>
+        <line x1="-20" y1="-10" x2="-130" y2="-10"/>
+        <line x1="60" y1="-90" x2="60" y2="-240"/>
+        <line x1="60" y1="70" x2="60" y2="320"/>
+      </g>
+      <rect x="-20" y="-90" width="160" height="160" fill="#f7f5ec" stroke="#282b26" stroke-width="1.4"/>
+      <rect x="40" y="-40" width="40" height="60" fill="none" stroke="#282b26" stroke-width="1"/>
+      <path d="M60 20 L60 120 L320 120 L380 120" fill="none" stroke="#9e523a" stroke-width="2"/>
+      <circle cx="380" cy="120" r="4" fill="#9e523a"/>
+    </g>
+
+    <!-- ============ 100 m · 一层平面 ============ -->
+    <g id="lvl-building" class="lvl">
+      <rect x="-40" y="-30" width="80" height="60" fill="#f7f5ec" stroke="#282b26" stroke-width="1.4"/>
+      <rect x="-40" y="-5" width="80" height="10" fill="#e9e6d9"/>
+      <line x1="-40" y1="-5" x2="40" y2="-5" stroke="#b9bdb0" stroke-width=".8"/>
+      <line x1="-40" y1="5" x2="40" y2="5" stroke="#b9bdb0" stroke-width=".8"/>
+      <g fill="#f0ede2" stroke="#b9bdb0" stroke-width=".8">
+        <rect x="-36" y="-27" width="14" height="20"/><rect x="-20" y="-27" width="14" height="20"/>
+        <rect x="-4" y="-27" width="14" height="20"/><rect x="12" y="-27" width="14" height="20"/>
+        <rect x="-36" y="7" width="14" height="20"/><rect x="-20" y="7" width="14" height="20"/>
+        <rect x="-4" y="7" width="14" height="20"/><rect x="12" y="7" width="14" height="20"/>
+      </g>
+      <rect x="-4" y="-27" width="14" height="20" fill="#f7f5ec" stroke="#282b26" stroke-width="1.2"/>
+      <g fill="#fdfcf6" stroke="#8a8f82" stroke-width=".5">
+        <rect x="-35" y="-25" width="1.1" height="1.6"/><rect x="-19" y="-25" width="1.1" height="1.6"/>
+        <rect x="-3" y="-25" width="1.1" height="1.6"/><rect x="13" y="-25" width="1.1" height="1.6"/>
+        <rect x="-35" y="9" width="1.1" height="1.6"/><rect x="-19" y="9" width="1.1" height="1.6"/>
+        <rect x="-3" y="9" width="1.1" height="1.6"/><rect x="13" y="9" width="1.1" height="1.6"/>
+      </g>
+      <path d="M-36 0 L3 0 L3 -25" fill="none" stroke="#9e523a" stroke-width="1.8"/>
+      <circle cx="3" cy="-25" r=".5" fill="#9e523a"/>
+    </g>
+
+    <!-- ============ 10 m · 剖面 ============ -->
+    <g id="lvl-room" class="lvl">
+      <rect x="-4" y="0" width="8" height=".2" fill="#e9e6d9"/>
+      <line x1="-4" y1="0" x2="4" y2="0" stroke="#282b26" stroke-width="1.4"/>
+      <line x1="-4" y1="0" x2="-4" y2="-4" stroke="#282b26" stroke-width="1.4"/>
+      <line x1="-4" y1="-4" x2="4" y2="-4" stroke="#282b26" stroke-width="1.4"/>
+      <line x1="4" y1="-4" x2="4" y2="-1.4" stroke="#282b26" stroke-width="1.4"/>
+      <line x1="4" y1="-1.4" x2="4" y2="0" stroke="#b9bdb0" stroke-width="1" stroke-dasharray="4 3"/>
+      <path d="M-4 -4 L-4 0 L1.4 0 Z" fill="url(#light)"/>
+      <rect x="-3.95" y="-2.4" width=".8" height="1.2" fill="#fdfcf6" stroke="#282b26" stroke-width="1"/>
+      <g stroke="#8a8f82" stroke-width=".9">
+        <line x1="-3.86" y1="-2.22" x2="-3.42" y2="-2.22"/>
+        <line x1="-3.86" y1="-2.06" x2="-3.28" y2="-2.06"/>
+        <line x1="-3.86" y1="-1.9" x2="-3.38" y2="-1.9"/>
+        <line x1="-3.86" y1="-1.74" x2="-3.32" y2="-1.74"/>
+      </g>
+      <line x1="-3.86" y1="-1.5" x2="-3.3" y2="-1.5" stroke="#9e523a" stroke-width="1.6"/>
+      <rect x="-.8" y="-1.1" width=".6" height="1.1" fill="#e6e3d6" stroke="#282b26" stroke-width="1"/>
+      <rect x="-.7" y="-1.7" width=".4" height=".6" fill="#fdfcf6" stroke="#282b26" stroke-width="1"/>
+      <rect x="-.62" y="-1.6" width=".24" height=".4" fill="none" stroke="#b9bdb0" stroke-width=".8"/>
+      <g fill="#282b26">
+        <circle cx="2.2" cy="-1.57" r=".1"/>
+        <path d="M2.06 -1.44 L2.34 -1.44 L2.31 -.96 L2.24 -.96 L2.22 -.02 L2.16 -.02 L2.14 -.96 L2.07 -.96 Z"/>
+      </g>
+      <line x1="2.02" y1="-1.5" x2="-.62" y2="-1.36" stroke="#63665e" stroke-width=".9" stroke-dasharray="4 3"/>
+      <line x1="-3.6" y1="-.02" x2="2.6" y2="-.02" stroke="#9e523a" stroke-width="2.2"/>
+    </g>
+
+    <!-- ============ 1 m · 大样 ============ -->
+    <g id="lvl-paper" class="lvl">
+      <rect x="-3.95" y="-2.4" width=".8" height="1.2" fill="#fdfcf6" stroke="#282b26" stroke-width="1.2"/>
+      <circle cx="-3.89" cy="-2.34" r=".01" fill="#9e523a"/>
+      <circle cx="-3.21" cy="-2.34" r=".01" fill="#9e523a"/>
+      <g stroke="#8a8f82" stroke-width="1">
+        <line x1="-3.88" y1="-2.18" x2="-3.5" y2="-2.18"/>
+        <line x1="-3.88" y1="-2.04" x2="-3.32" y2="-2.04"/>
+        <line x1="-3.88" y1="-1.9" x2="-3.42" y2="-1.9"/>
+        <line x1="-3.88" y1="-1.76" x2="-3.36" y2="-1.76"/>
+      </g>
+      <line x1="-3.88" y1="-1.56" x2="-3.34" y2="-1.56" stroke="#9e523a" stroke-width="2"/>
+      <text x="-3.88" y="-1.4" font-family="PingFang SC,sans-serif" font-size=".028" fill="#a8ada0">什么情况下不成立</text>
+    </g>
+  </g>
+</svg>
+
+<div class="hud">
+  <div class="title">
+    <h1>四个倍率</h1>
+    <p>同一件东西，从一张纸看到一份总平面。图种随倍率改变，红线不变。</p>
+  </div>
+  <div class="levels" id="levels"></div>
+  <div class="facts" id="facts">
+    <div class="k" id="f-k">FIELD · 10 m</div>
+    <h2 id="f-h">一间房</h2>
+    <p id="f-p">一个人、一个条件、一次动作、一个后果。</p>
+    <p class="sub" id="f-s">剖面 1:50</p>
+  </div>
+  <div class="bar">
+    <div class="len" id="b-len">2 m</div>
+    <div class="line" id="b-line" style="width:140px"></div>
+    <div class="ticks"><span>0</span><span id="b-end">2 m</span></div>
+  </div>
+  <div class="hint">滚轮缩放 · 拖动平移 · 点右侧倍率跳转</div>
+  <div id="labels"></div>
+</div>
+
+<script>
+const SVG_NS='http://www.w3.org/2000/svg';
+const stage=document.getElementById('stage');
+const camEl=document.getElementById('cam');
+let W=stage.clientWidth||1600,H=stage.clientHeight||1000;
+const LEVELS=[
+  {id:'paper',   name:'1 m',    cx:-3.55, cy:-1.8, scale:660, k:'FIELD · 1 m',    h:'一张纸',   p:'红线：这一轮唯一被改变的变量。', s:'大样 1:1'},
+  {id:'room',    name:'10 m',   cx:0,     cy:-2,   scale:92,  k:'FIELD · 10 m',   h:'一间房',   p:'一个人、一个条件、一次动作、一个后果。', s:'剖面 1:50'},
+  {id:'building',name:'100 m',  cx:0,     cy:0,    scale:11,  k:'FIELD · 100 m',  h:'一层楼',   p:'同一张纸贴在每个房间；重复就是方法。', s:'平面 1:200'},
+  {id:'map',     name:'1 km',   cx:0,     cy:0,    scale:.78, k:'FIELD · 1 km',   h:'一份总平面', p:'哪些房间已经建好，哪些还只是虚线。', s:'总平面 1:2000'}
+];
+const LABELS=[
+  {lvl:'paper', x:-3.55,y:-1.64,t:'红线上的一句话',cls:'red'},
+  {lvl:'room', x:-3.55,y:-2.55,t:'<b>纸</b> · 程序',cls:'line'},
+  {lvl:'room', x:2.2,y:.28,t:'<b>你</b>',cls:''},
+  {lvl:'room', x:-.5,y:-2.1,t:'<b>一件物</b>',cls:'line'},
+  {lvl:'room', x:1.2,y:.28,t:'红线 · 唯一能改的变量',cls:'red'},
+  {lvl:'building', x:3,y:-22,t:'<b>同一个房间</b>',cls:'line'},
+  {lvl:'building', x:-30,y:-18,t:'每间房贴同一张纸',cls:'line'},
+  {lvl:'map', x:60,y:-60,t:'<b>同一栋楼</b>',cls:'line'},
+  {lvl:'map', x:380,y:330,t:'虚线：还没有的房间',cls:''}
+];
+const cam={cx:0,cy:-2,scale:92};
+let anim=null, dragging=false, last=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const log10=Math.log10||(v=>Math.log(v)/Math.LN10);
+
+function apply(){
+  camEl.setAttribute('transform',`translate(${W/2} ${H/2}) scale(${cam.scale}) translate(${-cam.cx} ${-cam.cy})`);
+  updateLevels(); updateLabels(); updateBar(); updateFacts();
+}
+function sstep(t){t=clamp(t,0,1);return t*t*(3-2*t);}
+function opacityFor(level){
+  const centers={paper:log10(660),room:log10(92),building:log10(11),map:log10(.78)};
+  const d=Math.abs(log10(cam.scale)-centers[level]);
+  return sstep(1-d/.9);
+}
+function updateLevels(){
+  let best=null,bv=-1;
+  for(const l of LEVELS){const o=opacityFor(l.id);document.getElementById('lvl-'+l.id).style.opacity=o;if(o>bv){bv=o;best=l;}}
+  document.querySelectorAll('#levels button').forEach(b=>b.classList.toggle('on',b.dataset.id===best.id));
+  current=best;
+}
+let current=LEVELS[1];
+function project(x,y){return {x:W/2+(x-cam.cx)*cam.scale, y:H/2+(y-cam.cy)*cam.scale};}
+function updateLabels(){
+  const host=document.getElementById('labels');
+  host.querySelectorAll('.label').forEach(el=>{
+    const l=LABELS[Number(el.dataset.i)];
+    const o=opacityFor(l.lvl);
+    const p=project(l.x,l.y);
+    el.style.opacity=o>.55?(o>.9?1:.7):0;
+    el.style.left=p.x+'px'; el.style.top=p.y+'px';
+    el.style.display=(p.x<-200||p.x>W+200||p.y<-100||p.y>H+100)?'none':'block';
+  });
+}
+function nice(m){const p=Math.pow(10,Math.floor(log10(m)));const n=m/p;const s=n<1.5?1:n<3.5?2:n<7.5?5:10;return s*p;}
+function updateBar(){
+  const target=140/cam.scale;
+  const len=nice(target);
+  const px=len*cam.scale;
+  document.getElementById('b-line').style.width=px+'px';
+  document.getElementById('b-len').textContent=len>=1000?(len/1000)+' km':(len<1?(len*100).toFixed(0)+' cm':len+' m');
+  document.getElementById('b-end').textContent=len>=1000?(len/1000)+' km':(len<1?(len*100).toFixed(0)+' cm':len+' m');
+}
+function updateFacts(){
+  const f=current||LEVELS[1];
+  document.getElementById('f-k').textContent=f.k;
+  document.getElementById('f-h').textContent=f.h;
+  document.getElementById('f-p').textContent=f.p;
+  document.getElementById('f-s').textContent=f.s;
+}
+function jumpTo(i,instant=false){
+  const l=LEVELS[i]; if(!l)return;
+  if(instant){cam.cx=l.cx;cam.cy=l.cy;cam.scale=l.scale;apply();return;}
+  const from={...cam},t0=performance.now(),dur=820;
+  if(anim)cancelAnimationFrame(anim);
+  (function step(t){
+    const k=clamp((t-t0)/dur,0,1),e=ease(k);
+    cam.cx=lerp(from.cx,l.cx,e);cam.cy=lerp(from.cy,l.cy,e);
+    cam.scale=Math.exp(lerp(Math.log(from.scale),Math.log(l.scale),e));
+    apply();
+    if(k<1)anim=requestAnimationFrame(step);
+  })(t0);
+}
+function zoomAt(factor,mx,my){
+  const wx=cam.cx+(mx-W/2)/cam.scale, wy=cam.cy+(my-H/2)/cam.scale;
+  cam.scale=clamp(cam.scale*factor,.35,1400);
+  cam.cx=wx-(mx-W/2)/cam.scale; cam.cy=wy-(my-H/2)/cam.scale;
+  apply();
+}
+/* build level buttons + labels */
+const host=document.getElementById('levels');
+LEVELS.slice().reverse().forEach((l)=>{
+  const b=document.createElement('button');
+  b.dataset.id=l.id;b.innerHTML=`<span class="dot"></span>${l.name} · ${l.h}`;
+  b.onclick=()=>jumpTo(LEVELS.indexOf(l));
+  host.append(b);
+});
+const lh=document.getElementById('labels');
+LABELS.forEach((l,i)=>{
+  const d=document.createElement('div');
+  d.className='label '+l.cls;d.dataset.i=i;d.innerHTML=l.t;
+  lh.append(d);
+});
+/* interaction */
+stage.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.pow(1.0016,-e.deltaY),e.clientX,e.clientY);},{passive:false});
+stage.addEventListener('pointerdown',e=>{dragging=true;last={x:e.clientX,y:e.clientY};stage.classList.add('dragging');stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{
+  if(!dragging)return;
+  cam.cx-=(e.clientX-last.x)/cam.scale;cam.cy-=(e.clientY-last.y)/cam.scale;
+  last={x:e.clientX,y:e.clientY};apply();
+});
+stage.addEventListener('pointerup',()=>{dragging=false;stage.classList.remove('dragging');});
+stage.addEventListener('pointercancel',()=>{dragging=false;stage.classList.remove('dragging');});
+stage.addEventListener('dblclick',e=>{
+  const i=LEVELS.indexOf(current);
+  const next=log10(cam.scale)>log10(LEVELS[i].scale)?i+1:i-1;
+  if(LEVELS[next])jumpTo(next);
+});
+window.addEventListener('keydown',e=>{
+  if(e.key==='+'||e.key==='=')zoomAt(1.25,W/2,H/2);
+  if(e.key==='-')zoomAt(.8,W/2,H/2);
+  if(e.key==='ArrowLeft'){cam.cx-=40/cam.scale;apply();}
+  if(e.key==='ArrowRight'){cam.cx+=40/cam.scale;apply();}
+  if(e.key==='ArrowUp'){cam.cy-=40/cam.scale;apply();}
+  if(e.key==='ArrowDown'){cam.cy+=40/cam.scale;apply();}
+});
+window.addEventListener('resize',()=>{W=stage.clientWidth;H=stage.clientHeight;apply();});
+const q=new URLSearchParams(location.search).get('level');
+const start=LEVELS.findIndex(l=>l.id===q);
+cam.cx=LEVELS[1].cx;cam.cy=LEVELS[1].cy;cam.scale=LEVELS[1].scale;
+if(start>=0)jumpTo(start,true);else apply();
+</script>
+</body>
+</html>
