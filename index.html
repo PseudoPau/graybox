@@ -125,5 +125,14 @@
   </section>
   <div id="toast" class="toast" role="status" hidden></div>
   <script type="module" src="app.js"></script>
+  <a class="atlas-return" href="#" aria-label="回到 Atlas">← 回到 Atlas</a>
+  <script>
+    (function () {
+      var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+      var atlas = local ? 'http://127.0.0.1:4173/' : 'https://pseudopau.github.io/Atlas/';
+      var link = document.querySelector('.atlas-return');
+      if (link) link.href = atlas + '#return-graybox';
+    })();
+  </script>
 </body>
 </html>
