@@ -1,0 +1,11 @@
+{
+  "type":"object",
+  "additionalProperties":false,
+  "properties":{
+    "artifact":{"type":"object","additionalProperties":false,"properties":{"title":{"type":"string"},"statement":{"type":"string"},"interactionHtml":{"type":"string"}},"required":["title","statement","interactionHtml"]},
+    "assumption":{"type":"string"},
+    "usedMaterialIds":{"type":"array","items":{"type":"string"}},
+    "message":{"type":"string"}
+  },
+  "required":["artifact","assumption","usedMaterialIds","message"]
+}

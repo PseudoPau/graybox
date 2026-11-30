@@ -1,0 +1,11 @@
+{
+  "name": "graybox-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "围绕单个对象做有边界的修改：材料、条件、范围、候选、采用或放下。",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/backend.mjs tests/spark-material.mjs"
+  }
+}
