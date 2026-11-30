@@ -19,3 +19,6 @@
 
 
 .is-navigating #context-rail{opacity:0!important;pointer-events:none!important;transform:translateY(8px)!important}
+
+.atlas-return{position:fixed;right:24px;bottom:55px;z-index:50;background:#f5f3eacc;color:#43473f;padding:10px 15px;border:1px solid #b8bcaf;font:12px sans-serif;text-decoration:none;backdrop-filter:blur(8px)}
+@media(max-width:600px){.atlas-return{right:12px;bottom:16px}}
