@@ -1,55 +1,30 @@
-# Graybox · 展厅与正文编辑器
+# Graybox · 已有展厅与尺度试航
 
-Graybox 的作品部分：可进入的三维展厅、八个切片的完整文本，以及维护正文的本机编辑器。不调用模型，不保存访客数据。
-
-试作台已切出为独立项目 `dev/graybox-studio`，不在此目录。
-
-## 启动
+本目录保留三维展厅、八切片阅读和连续尺度交互探索。无模型调用，不保存访客数据。新职责见上级 [ARCHITECTURE.md](../ARCHITECTURE.md)。
 
 ```sh
 node server.mjs
 ```
 
-打开 http://127.0.0.1:4320/ ，自动进入展厅 `/exhibition/index.html`。Node 无额外 npm 依赖。
+展厅：`http://127.0.0.1:4320/exhibition/index.html`；尺度试航：`http://127.0.0.1:4320/scale-probe/index.html`。端口可用 `GRAYBOX_PORT` 指定。
 
-端口可用 `GRAYBOX_PORT` 指定。正文构建需要 Python 3（非 Windows 默认 `python3`，Windows 默认 `python`），可用 `GRAYBOX_PYTHON` 指定解释器。
+## 正文来源
 
-## 展厅
+文章已迁至 [Spark](https://github.com/PseudoPau/Spark/tree/main/writings/graybox)。Spark 编辑器默认在本机 4340 端口。原 `editor/index.html` 保留迁移说明，`/api/content-admin` 返回 410。
 
-四面研究参照墙、八个主题对象、相机总览与靠近、深读正文，以及第二处对象的取景／绕看实验。观者可以沿四站观看路线，也可以自由进入对象和资料；路线不是章节顺序，也不强制完成。展厅没有模型请求，也不写入任何项目数据。
-
-正文由分篇稿生成，更新文章后运行：
+展厅的 `content.json` 由上级固定快照生成；需要更新版本时，从仓库根目录运行：
 
 ```sh
-python3 scripts/build-exhibition-content.py
+python3 scripts/sync-spark.py --source ../spark/exports/graybox
 ```
 
-`public/exhibition/content.json` 与原图由该脚本生成。三维运行库复用本地 Three.js 文件，许可证位于 `public/exhibition/vendor/LICENSE`，预览不依赖外部 CDN。
+目录内旧命令 `python3 scripts/build-exhibition-content.py` 仍可用，但只重建已经固定的快照，不会隐式读取同级 Spark 或请求网络。
 
-## 正文编辑器
+## 仍由 Graybox 维护的内容
 
-`http://127.0.0.1:4320/editor/index.html` 直接维护 `texts/graybox/` 中的 Markdown 原稿，保存时调用构建脚本更新展厅内容。原稿是唯一来源；保存前自动备份到 `data/text-backups/`，构建失败或检测到外部变化会回滚。
+- `content/reader-references.json`：策展研究问题与章节关联。
+- `public/exhibition/exhibits.json`：展品、资料档案、来源和操作说明。
+- `public/exhibition/`：已有空间、阅读与交互；Three.js 许可证位于 `vendor/LICENSE`。
+- `public/scale-probe/`：几何尺度探针，无模型调用，不代表完整孵化系统。
 
-## 内容与来源
-
-- `public/exhibition/exhibits.json`：材料档案、墙面陈列与对象操作说明（策展数据，不由正文编辑器维护）。
-- `public/exhibition/content.json`：由分篇稿生成的展厅正文，不直接编辑。
-- 对象标题统一来自正文，`exhibits.json` 不重复保存标题。
-
-书目卡不代表已提供对应全文；策展关联不代表已验证历史影响。
-
-## 检查
-
-```sh
-node tests/exhibition.cjs
-node tests/exhibition-sources.cjs
-node tests/communication.cjs
-```
-
-需要 Playwright 与本机 Chrome／Edge：脚本会按平台自动查找，也可用 `PLAYWRIGHT_MODULE`、`BROWSER_EXECUTABLE` 指定。截图与结果写入 `output/`，不调用模型。
-
-## 原型边界
-
-- 八处对象中只有第二处（取景／绕看）有可验证的操作与后果，其余为构造动画与“当前转译假设”标注。
-- 入口四问、平面／轴测／剖面的语义与可读性仍在设计，未通过评审。
-- 展厅可静态发布；发布脚本尚未固化。
+原正文编辑器、备份和回滚检查已迁至 Spark。已有展厅浏览器检查仍在 `tests/`，运行需要 Playwright 与本机 Chrome/Edge；用 `PLAYWRIGHT_MODULE` 和 `BROWSER_EXECUTABLE` 指定非默认位置。

@@ -1,0 +1,75 @@
+html,body{margin:0;min-height:100%;background:#0c0d0b}
+#graybox-scale-probe{--gp-ink:#e2ded2;--gp-muted:#b1ad9f;--gp-line:#625f54;--gp-accent:#d1a571;--gp-bg:#10120f;box-sizing:border-box;color:var(--gp-ink);background:var(--gp-bg);font:14px/1.6 "PingFang SC","Helvetica Neue",sans-serif;color-scheme:dark;overflow:hidden}
+#graybox-scale-probe *{box-sizing:border-box}
+#graybox-scale-probe button{font:inherit;color:inherit;background:transparent;border:1px solid var(--gp-line);border-radius:2px;padding:7px 12px;touch-action:manipulation}
+#graybox-scale-probe button:hover,#graybox-scale-probe button.is-held{background:#27291f;border-color:var(--gp-accent)}
+#graybox-scale-probe button:focus-visible,#graybox-scale-probe input:focus-visible{outline:2px solid var(--gp-accent);outline-offset:3px}
+#graybox-scale-probe button:disabled{opacity:.4}
+#graybox-scale-probe [hidden]{display:none!important}
+#graybox-scale-probe .gp-header{padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #34372c}
+#graybox-scale-probe .gp-name{letter-spacing:.14em;font-size:16px}
+#graybox-scale-probe .gp-name span{font-size:12px;letter-spacing:.04em;color:var(--gp-muted);margin-left:14px}
+#graybox-scale-probe .gp-actions{display:flex;gap:8px;flex-wrap:wrap}
+#graybox-scale-probe .gp-actions button:first-child{color:var(--gp-accent)}
+#graybox-scale-probe .gp-body{position:relative}
+#graybox-scale-probe .gp-scene{position:relative;width:100%;min-width:0;min-height:530px;aspect-ratio:16/9}
+#graybox-scale-probe canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+#graybox-scale-probe .gp-frame{position:absolute;inset:22px;border:1px solid #69685a70;pointer-events:none}
+#graybox-scale-probe .gp-frame:before{content:"";position:absolute;left:15%;right:15%;height:7px;top:0;background:repeating-linear-gradient(90deg,transparent 0 19px,#69685a 19px 20px)}
+#graybox-scale-probe .gp-readout,#graybox-scale-probe .gp-question,#graybox-scale-probe .gp-clock{position:absolute;pointer-events:none}
+#graybox-scale-probe .gp-label{display:block;color:var(--gp-muted);font-size:11px;letter-spacing:.13em;margin-bottom:5px}
+#graybox-scale-probe .gp-scale{left:42px;top:42px}
+#graybox-scale-probe [data-scale]{font:26px/1.4 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+#graybox-scale-probe [data-scale] sup{font-size:15px}
+#graybox-scale-probe [data-motion],#graybox-scale-probe [data-depth]{color:var(--gp-muted);font-size:12px}
+#graybox-scale-probe .gp-location{right:42px;top:42px;text-align:right}
+#graybox-scale-probe [data-location]{font-size:18px}
+#graybox-scale-probe .gp-question{left:42px;bottom:39px;width:55%}
+#graybox-scale-probe [data-question]{font:22px/1.5 "Songti SC",Georgia,serif}
+#graybox-scale-probe .gp-clock{right:42px;bottom:42px;text-align:right}
+#graybox-scale-probe [data-clock]{font:22px/1.4 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+#graybox-scale-probe .gp-card{position:absolute;right:42px;top:49%;width:260px;padding:22px;border-left:1px solid #8a8578;background:#191c15;transform:translateY(-50%)}
+#graybox-scale-probe .gp-card .gp-label{color:var(--gp-accent)}
+#graybox-scale-probe h2{font:400 23px/1.5 "Songti SC",Georgia,serif;margin:8px 0 14px}
+#graybox-scale-probe .gp-card p{color:#c0bdaf;line-height:1.9;margin:0 0 18px}
+#graybox-scale-probe .gp-card button{font-size:12px}
+#graybox-scale-probe .gp-console{border-top:1px solid #34372c;padding:15px 26px 16px}
+#graybox-scale-probe .gp-flight{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+#graybox-scale-probe .gp-flight button{min-width:70px;user-select:none;touch-action:none}
+#graybox-scale-probe .gp-axis-labels{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--gp-muted)}
+#graybox-scale-probe .gp-axis-labels label{text-align:center}
+#graybox-scale-probe output{color:var(--gp-ink);font-variant-numeric:tabular-nums;margin-left:6px}
+#graybox-scale-probe input[type=range]{display:block;accent-color:var(--gp-accent);width:100%;margin:10px 0 14px;min-height:25px}
+#graybox-scale-probe .gp-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--gp-muted);font-size:11px}
+#graybox-scale-probe [data-status]{color:var(--gp-accent)}
+#graybox-scale-probe .gp-reader{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:30px;background:#0b0d0bf2}
+#graybox-scale-probe .gp-paper{width:min(680px,100%);padding:30px 38px;background:#ebe6d9;color:#33382e}
+#graybox-scale-probe .gp-paper header{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:#606658}
+#graybox-scale-probe .gp-paper button{border-color:#9b9f8e;font-size:12px}
+#graybox-scale-probe .gp-paper h2{font-size:27px;margin:24px 0 16px}
+#graybox-scale-probe .gp-paper p{font:16px/1.9 "Songti SC",Georgia,serif;margin:0 0 18px}
+#graybox-scale-probe .gp-paper footer{border-top:1px solid #bfc2b1;margin-top:24px;padding-top:14px;font-size:12px;color:#656a5b}
+@media(max-width:760px){
+ #graybox-scale-probe .gp-header{padding:16px 18px}
+ #graybox-scale-probe .gp-name span{margin-left:8px}
+ #graybox-scale-probe .gp-scene{min-height:430px;aspect-ratio:4/3}
+ #graybox-scale-probe .gp-frame{inset:16px}
+ #graybox-scale-probe .gp-scale{left:30px;top:30px}
+ #graybox-scale-probe .gp-location{right:30px;top:30px}
+ #graybox-scale-probe .gp-question{left:30px;bottom:30px;width:62%}
+ #graybox-scale-probe [data-question]{font-size:18px}
+ #graybox-scale-probe .gp-clock{right:30px;bottom:32px}
+ #graybox-scale-probe [data-clock]{font-size:18px}
+ #graybox-scale-probe .gp-card{position:static;transform:none;width:auto;margin:0 18px 18px;padding:15px 20px}
+ #graybox-scale-probe .gp-card h2{font-size:21px;margin:4px 0 8px}
+ #graybox-scale-probe .gp-card p{margin-bottom:12px}
+ #graybox-scale-probe .gp-console{padding:16px 18px}
+ #graybox-scale-probe .gp-flight{gap:6px;justify-content:space-between}
+ #graybox-scale-probe .gp-flight button{min-width:0;flex:1;padding:9px 3px;font-size:12px}
+ #graybox-scale-probe .gp-reader{padding:18px;align-items:flex-start}
+ #graybox-scale-probe .gp-paper{padding:22px}
+ #graybox-scale-probe .gp-paper header{align-items:flex-start}
+ #graybox-scale-probe .gp-paper h2{font-size:23px}
+ #graybox-scale-probe .gp-paper p{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){#graybox-scale-probe *{scroll-behavior:auto}}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Graybox · 一间房，一张纸，一张地图</title>
+<style>html,body{margin:0;background:#f3f1eb}svg{display:block}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6" fill="none" stroke="#63665e" stroke-width="1"/>
+    </marker>
+    <pattern id="ground" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#d8d6ca" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbfaf3" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#f3f1eb" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1800" height="1000" fill="#f3f1eb"/>
+
+  <text x="100" y="88" font-family="Songti SC, STSong, Georgia, serif" font-size="36" fill="#282b26">一间房，一张纸，一张地图</text>
+  <text x="102" y="122" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#63665e">三个倍率不是三层楼。你在房间里，纸在墙上，地图在你脚下。</text>
+
+  <!-- ground / map -->
+  <g>
+    <rect x="100" y="770" width="1600" height="70" fill="#eceadf" stroke="#282b26" stroke-width="1.2"/>
+    <g fill="#e2e0d3" stroke="#b9bdb0" stroke-width="0.8">
+      <rect x="130" y="788" width="44" height="34"/><rect x="196" y="788" width="44" height="34"/>
+      <rect x="262" y="788" width="44" height="34"/><rect x="328" y="788" width="44" height="34"/>
+      <rect x="394" y="788" width="44" height="34"/><rect x="460" y="788" width="44" height="34"/>
+      <rect x="526" y="788" width="44" height="34"/><rect x="592" y="788" width="44" height="34"/>
+      <rect x="658" y="788" width="44" height="34"/><rect x="724" y="788" width="44" height="34"/>
+      <rect x="790" y="788" width="44" height="34"/><rect x="856" y="788" width="44" height="34"/>
+      <rect x="922" y="788" width="44" height="34"/><rect x="988" y="788" width="44" height="34"/>
+      <rect x="1054" y="788" width="44" height="34"/><rect x="1120" y="788" width="44" height="34"/>
+      <rect x="1186" y="788" width="44" height="34"/><rect x="1252" y="788" width="44" height="34"/>
+      <rect x="1318" y="788" width="44" height="34"/><rect x="1384" y="788" width="44" height="34"/>
+      <rect x="1450" y="788" width="44" height="34"/><rect x="1516" y="788" width="44" height="34"/>
+    </g>
+    <g stroke="#8a8f82" stroke-width="0.8" opacity="0.9">
+      <line x1="174" y1="805" x2="196" y2="805"/><line x1="306" y1="805" x2="328" y2="805"/>
+      <line x1="504" y1="805" x2="526" y2="805"/><line x1="636" y1="805" x2="658" y2="805"/>
+      <line x1="768" y1="805" x2="790" y2="805"/><line x1="900" y1="805" x2="922" y2="805"/>
+      <line x1="1032" y1="805" x2="1054" y2="805"/><line x1="1164" y1="805" x2="1186" y2="805"/>
+      <line x1="1296" y1="805" x2="1318" y2="805"/><line x1="1428" y1="805" x2="1450" y2="805"/>
+    </g>
+    <!-- the same room, standing on it -->
+    <rect x="1032" y="788" width="56" height="34" fill="none" stroke="#9e523a" stroke-width="1.5"/>
+    <line x1="1060" y1="788" x2="1060" y2="772" stroke="#9e523a" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="1104" y="778" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#9e523a">同一个房间</text>
+  </g>
+
+  <!-- room in section -->
+  <g>
+    <path d="M380 770 L380 300 L1180 300 L1180 560" fill="none" stroke="#282b26" stroke-width="2"/>
+    <path d="M366 770 L366 286 L1194 286 L1194 560" fill="none" stroke="#282b26" stroke-width="1" opacity="0.35"/>
+    <line x1="366" y1="770" x2="380" y2="770" stroke="#282b26" stroke-width="2"/>
+    <line x1="1180" y1="560" x2="1180" y2="770" stroke="#b9bdb0" stroke-width="1" stroke-dasharray="5 5"/>
+
+    <!-- light from the left -->
+    <path d="M380 300 L380 770 L760 770 Z" fill="url(#light)" opacity="0.85"/>
+  </g>
+
+  <!-- the sheet on the wall -->
+  <g>
+    <rect x="418" y="368" width="196" height="224" fill="#fbfaf3" stroke="#282b26" stroke-width="1.1"/>
+    <circle cx="432" cy="382" r="2.6" fill="#9e523a"/><circle cx="600" cy="382" r="2.6" fill="#9e523a"/>
+    <g stroke="#8a8f82" stroke-width="1">
+      <line x1="440" y1="410" x2="560" y2="410"/>
+      <line x1="440" y1="442" x2="592" y2="442"/>
+      <line x1="440" y1="474" x2="540" y2="474"/>
+      <line x1="440" y1="506" x2="580" y2="506"/>
+    </g>
+    <line x1="440" y1="544" x2="586" y2="544" stroke="#9e523a" stroke-width="1.4"/>
+    <text x="440" y="574" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" font-size="9" fill="#9e523a">什么情况下不成立</text>
+  </g>
+
+  <!-- object -->
+  <g>
+    <rect x="640" y="700" width="84" height="70" fill="#e6e3d6" stroke="#282b26" stroke-width="1.2"/>
+    <rect x="658" y="636" width="48" height="64" fill="#fbfaf3" stroke="#282b26" stroke-width="1.2"/>
+    <rect x="668" y="648" width="28" height="40" fill="none" stroke="#b9bdb0"/>
+  </g>
+
+  <!-- person (scale figure) -->
+  <g stroke="#282b26" fill="#282b26" stroke-linecap="round">
+    <circle cx="1060" cy="566" r="15" stroke="none"/>
+    <path d="M1060 585 L1060 668" stroke-width="26"/>
+    <path d="M1052 668 L1046 770 M1068 668 L1074 770" stroke-width="10"/>
+    <path d="M1048 598 L1034 660 M1072 598 L1086 660" stroke-width="9" fill="none"/>
+  </g>
+  <ellipse cx="1060" cy="772" rx="34" ry="4" fill="#282b26" opacity="0.12"/>
+
+  <!-- sight line -->
+  <path d="M1044 592 L712 664" stroke="#63665e" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#a)"/>
+
+  <!-- labels -->
+  <text x="380" y="262" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#63665e">L1 · 1:1　一次经历</text>
+  <text x="418" y="636" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#63665e">L2 · 1:100　纸上的程序：材料 → 条件 → 动作 → 后果 → 主张</text>
+  <text x="100" y="884" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#63665e">L3 · 1:1000　脚下的地图：出现第二个房间，关系开始连接</text>
+
+  <text x="100" y="946" font-family="Songti SC, STSong, Georgia, serif" font-size="19" fill="#282b26">地图不是背景，它决定你能走到哪里；纸上那条红线，是你唯一能改的变量。</text>
+
+  <text x="1700" y="972" text-anchor="end" font-family="PingFang SC, Helvetica Neue, Arial, sans-serif" font-size="10" fill="#8a8f82">Graybox · 立项草案 · 2026-11</text>
+</svg>
+</body>
+</html>

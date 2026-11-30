@@ -1,0 +1,34 @@
+{
+  "schema": "spark-export-v1",
+  "collection": "graybox",
+  "repository": "https://github.com/PseudoPau/Spark",
+  "sourceFiles": {
+    "writings/graybox/00-preface.md": "60a746d9855319d328bb67f80c11be1e7b031aac219849b96ba85ae54502a684",
+    "writings/graybox/01-discipline-and-agency.md": "bea5de01b6b73d60a38e49392faf386349ce601babbad6ff9d1cea482cde1d81",
+    "writings/graybox/02-screen-and-cloud.md": "70945813e83616cd7e4f10cd51a19675d9094b27a9893a9d0160e8f5907612ad",
+    "writings/graybox/03-doubles-and-territories.md": "631db6f760279e737a5cdbe1036b6fc3ff8fbd361e58a4312457fa9ae1442ae9",
+    "writings/graybox/04-representation-and-situated-worlds.md": "668cd6aa20edba6d96fcf5d7909b71a567780686ffb6734c5f44c9e01eb47d90",
+    "writings/graybox/05-architecture-drawing-and-worldmaking.md": "bee26e88f8abfae82d80674d670ffd8dfca828a45feedd86842f0cc21d790f4c",
+    "writings/graybox/06-time-and-unfinished.md": "08478b831601a480557e55313300545b5a46653e08f9b91d323344abfda82b7a",
+    "writings/graybox/07-strangeness-and-address.md": "59835d7c5724cc93a68dbf6708ed111299dec9313f7766956ddc2c8b2513ef5d",
+    "writings/graybox/08-fragments-and-open-claims.md": "c0a034e933a317c20d8179b74cf5c32f775dd6658f3e79ba6dca36a6d18a4740",
+    "assets/event-coordinate-map.png": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f",
+    "scripts/build.py": "3f022722d2c2c15efa375e6a607176a8b64d06d400ee5ab6c84db5311315c93c",
+    "collections.json": "aae81e50e88a1252fb36702d86eff79038791f8a37478f4ca3f2f138247d2ff8"
+  },
+  "sourceDigest": "7094ce8c983a3d2e6febe1cafb291dde45b5efaff27d60087ed941ec1e47cd2b",
+  "files": {
+    "content.json": "cdf02425990d9400f108b8b3488b7b992c7a14d2f85fd2f224f7040d90cbb68d",
+    "GRAYBOX.md": "fbaabaf887ac55c1cf772873d70e9cfcb33a428a677e9682f353cb988e824142",
+    "assets/event-coordinate-map.png": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f",
+    "writings/00-preface.md": "60a746d9855319d328bb67f80c11be1e7b031aac219849b96ba85ae54502a684",
+    "writings/01-discipline-and-agency.md": "bea5de01b6b73d60a38e49392faf386349ce601babbad6ff9d1cea482cde1d81",
+    "writings/02-screen-and-cloud.md": "70945813e83616cd7e4f10cd51a19675d9094b27a9893a9d0160e8f5907612ad",
+    "writings/03-doubles-and-territories.md": "631db6f760279e737a5cdbe1036b6fc3ff8fbd361e58a4312457fa9ae1442ae9",
+    "writings/04-representation-and-situated-worlds.md": "668cd6aa20edba6d96fcf5d7909b71a567780686ffb6734c5f44c9e01eb47d90",
+    "writings/05-architecture-drawing-and-worldmaking.md": "bee26e88f8abfae82d80674d670ffd8dfca828a45feedd86842f0cc21d790f4c",
+    "writings/06-time-and-unfinished.md": "08478b831601a480557e55313300545b5a46653e08f9b91d323344abfda82b7a",
+    "writings/07-strangeness-and-address.md": "59835d7c5724cc93a68dbf6708ed111299dec9313f7766956ddc2c8b2513ef5d",
+    "writings/08-fragments-and-open-claims.md": "c0a034e933a317c20d8179b74cf5c32f775dd6658f3e79ba6dca36a6d18a4740"
+  }
+}

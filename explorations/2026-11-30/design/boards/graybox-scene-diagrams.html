@@ -1,0 +1,203 @@
+<div id="graybox-scene-diagrams">
+  <div class="viz-controls" aria-label="分镜查看方式">
+    <button type="button" class="btn" data-view="overview" aria-pressed="true">全部分镜</button>
+    <button type="button" class="btn" data-view="detail" aria-pressed="false">逐帧放大</button>
+    <span class="text-small text-muted">几何示意 · 尺度位置待原型校准</span>
+  </div>
+  <div class="gd-route text-small" aria-label="可双向航行的尺度关系">
+    <span>向内 … 0.01 ← 0.1</span><strong>1</strong><span>10 → 100 … 向外</span>
+  </div>
+  <div class="text-small text-muted gd-legend">箭头：航行方向 · 虚线：退出视野或待定义部分</div>
+  <div class="gd-grid" data-overview></div>
+  <div data-detail hidden>
+    <div class="viz-controls">
+      <button type="button" class="btn" data-step="-1">上一帧</button>
+      <span data-current class="text-small" aria-live="polite"></span>
+      <button type="button" class="btn" data-step="1">下一帧</button>
+    </div>
+    <figure class="gd-detail-figure">
+      <figcaption data-detail-title></figcaption>
+      <canvas data-detail-canvas role="img"></canvas>
+      <div data-detail-note class="text-small"></div>
+    </figure>
+  </div>
+</div>
+<style>
+#graybox-scene-diagrams { color:var(--foreground); }
+#graybox-scene-diagrams .gd-route { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:20px; margin:18px 0 22px; color:var(--muted-foreground); }
+#graybox-scene-diagrams .gd-route strong { color:var(--foreground); font-weight:500; }
+#graybox-scene-diagrams .gd-legend { margin-bottom:16px; }
+#graybox-scene-diagrams .gd-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px 24px; }
+#graybox-scene-diagrams figure { margin:0; min-width:0; }
+#graybox-scene-diagrams figcaption { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; font-weight:500; }
+#graybox-scene-diagrams figcaption .text-muted { font-weight:400; }
+#graybox-scene-diagrams canvas { display:block; width:100%; height:280px; }
+#graybox-scene-diagrams .gd-note { margin-top:7px; color:var(--muted-foreground); }
+#graybox-scene-diagrams .gd-detail-figure { margin-top:18px; }
+#graybox-scene-diagrams .gd-detail-figure canvas { height:440px; }
+#graybox-scene-diagrams .gd-detail-figure [data-detail-note] { margin-top:10px; }
+#graybox-scene-diagrams .gd-reading { grid-column:1 / -1; }
+#graybox-scene-diagrams .gd-reading canvas { height:250px; }
+#graybox-scene-diagrams [hidden] { display:none !important; }
+@media(max-width:700px) {
+  #graybox-scene-diagrams .gd-grid { grid-template-columns:minmax(0,1fr); gap:24px; }
+  #graybox-scene-diagrams canvas { height:270px; }
+  #graybox-scene-diagrams .gd-detail-figure canvas { height:360px; }
+  #graybox-scene-diagrams .gd-route { gap:12px; justify-content:flex-start; }
+}
+</style>
+<script>
+(() => {
+ const root=document.getElementById('graybox-scene-diagrams');
+ const scenes=[
+  {name:'遇见',scale:'1 · 基准',q:'谁决定远近？',note:'对象 A 有完整轮廓；内部有一个值得接近的记号。'},
+  {name:'抵近',scale:'0.1 · 示意',q:'局部怎样改变整体的理解？',note:'同一记号逐渐占据视野，整件对象的边界退出。'},
+  {name:'穿过',scale:'更小尺度',q:'一个记号由什么构成？',note:'组成单元从原位置显现，单元之间成为新的通路。'},
+  {name:'继续向内',scale:'趋向 0 · 提案',q:'更细，是否意味着更理解？',note:'原物不再可辨；更内层的具体对象仍需补充。'},
+  {name:'原路返回',scale:'回到 1',q:'再次看整体，注意到了什么？',note:'小单元 → 记号 → 整体；回程逐级恢复同一位置。'},
+  {name:'退远',scale:'10 · 示意',q:'什么让这些东西放在一起？',note:'A 保留位置；B、C 进入视野，可以转向另一对象。'},
+  {name:'展开关系',scale:'更大尺度',q:'作品怎样在别处继续发生作用？',note:'作品 A 与它的版本、记录相连；每份记录也能接近。'},
+  {name:'继续向外',scale:'趋向 ∞ · 提案',q:'离开中心以后，又看见什么？',note:'原来的对象群成为一个位置；更外层对象与关系待补。'},
+  {name:'停下来阅读',scale:'任意尺度',q:'阅读结束，回到同一位置',note:'阅读面保持固定大小；航行暂停，关闭后保留对象与尺度。'}
+ ];
+ const colors=()=>{
+  const probe=document.createElement('span');probe.style.display='none';root.append(probe);
+  const value=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color;};
+  const palette={ink:value('--foreground'),muted:value('--muted-foreground'),paper:value('--background'),accent:value('--viz-series-1')};
+  probe.style.color='color-mix(in srgb, var(--foreground) 32%, var(--background))';palette.line=getComputedStyle(probe).color;
+  probe.remove();return palette;
+ };
+ let chosen=0,mode='overview';
+ const grid=root.querySelector('[data-overview]');
+ scenes.forEach((scene,i)=>{
+  const f=document.createElement('figure');
+  if(i===8)f.className='gd-reading';
+  f.innerHTML=`<figcaption><span>${i<8?String(i).padStart(2,'0'):'＋'} · ${scene.name} <span class="text-small text-muted">${scene.scale}</span></span><button type="button" class="btn btn-ghost" data-zoom="${i}">放大</button></figcaption><canvas role="img" aria-label="${scene.name}：${scene.note}"></canvas><div class="text-small gd-note">${scene.note}</div>`;
+  f.querySelector('canvas').dataset.scene=String(i);grid.append(f);
+ });
+ const detailCanvas=root.querySelector('[data-detail-canvas]');
+ function draw(canvas,index) {
+  if(!canvas.clientWidth)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const c=canvas.getContext('2d');c.scale(dpr,dpr);
+  const C=colors(),font=Math.max(12,Math.min(14,w/36));
+  c.font=`${font}px system-ui, sans-serif`;c.lineWidth=1.2;c.lineCap='round';c.lineJoin='round';
+  const line=(x1,y1,x2,y2,color=C.line,dash=[])=>{c.strokeStyle=color;c.setLineDash(dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);};
+  const rect=(x,y,a,b,color=C.ink,dash=[],fill=false)=>{c.setLineDash(dash);c.strokeStyle=color;if(fill){c.fillStyle=C.paper;c.fillRect(x,y,a,b);}c.strokeRect(x,y,a,b);c.setLineDash([]);};
+  const circle=(x,y,r,color=C.ink,dash=[])=>{c.strokeStyle=color;c.setLineDash(dash);c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.stroke();c.setLineDash([]);};
+  const text=(s,x,y,color=C.ink,align='left')=>{c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y);};
+  const label=(s,x,y,color=C.ink,align='left')=>{const m=c.measureText(s);c.fillStyle=C.paper;c.fillRect(x-(align==='center'?m.width/2:align==='right'?m.width:0)-4,y-font, m.width+8,font+7);text(s,x,y,color,align);};
+  const arrow=(x1,y1,x2,y2,color=C.accent,dash=[])=>{line(x1,y1,x2,y2,color,dash);const a=Math.atan2(y2-y1,x2-x1),l=7;line(x2,y2,x2-l*Math.cos(a-.45),y2-l*Math.sin(a-.45),color);line(x2,y2,x2-l*Math.cos(a+.45),y2-l*Math.sin(a+.45),color);};
+  const poly=(points,color=C.ink,fill=false)=>{c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.strokeStyle=color;if(fill){c.fillStyle=C.paper;c.fill();}c.stroke();};
+  const cube=(x,y,s,color=C.ink)=>{rect(x,y,s,s,color,[],true);line(x,y,x+s*.32,y-s*.28,color);line(x+s,y,x+s*1.32,y-s*.28,color);line(x+s,y+s,x+s*1.32,y+s*.72,color);line(x+s*.32,y-s*.28,x+s*1.32,y-s*.28,color);line(x+s*1.32,y-s*.28,x+s*1.32,y+s*.72,color);};
+  const plane=(x,y,s,id='A',mark=true)=>{rect(x,y,s,s*.68,C.ink,[],true);line(x+s*.16,y+s*.57,x+s*.78,y+s*.15,C.line);line(x+s*.13,y+s*.22,x+s*.84,y+s*.5,C.line);if(mark){rect(x+s*.49,y+s*.31,s*.11,s*.11,C.accent);circle(x+s*.545,y+s*.365,s*.18,C.line);}label(id,x+7,y+font+5);};
+  const viewer=(x,y)=>{cube(x,y,10,C.muted);};
+  const unit=(x,y,s)=>{cube(x,y,s,C.accent);};
+  const top=35,bottom=h-42,mid=(top+bottom)/2;
+  // The rectangle depicts the fixed viewing frame, not a world boundary.
+  rect(1,1,w-2,h-2,C.line);
+  line(1,h-34,w-1,h-34,C.line);text(scenes[index].q,12,h-12,C.ink);
+  c.save();c.beginPath();c.rect(10,24,w-20,h-66);c.clip();
+  if(index===0){
+   const s=Math.min(w*.46,(bottom-top)*1.08),x=w*.25,y=mid-s*.34;
+   plane(x,y,s);viewer(w*.12,bottom-12);arrow(w*.17,bottom-9,x+s*.54,y+s*.38);
+   label('访客',w*.07,bottom-26,C.muted);label('整体 A',x+s*.5,y-10,C.ink,'center');
+   label('内部记号',Math.min(w-20,x+s+40),y+s*.5,C.accent,'right');
+   line(x+s*.61,y+s*.39,Math.min(w-30,x+s+24),y+s*.46,C.accent);
+  }else if(index===1){
+   const x=w*.12,y=top-27,s=w*.85;rect(x,y,s,s*.68,C.line,[5,5]);
+   const q=Math.min(w*.29,94),cx=w*.48,cy=mid-6;
+   rect(cx-q/2,cy-q/2,q,q,C.accent);line(x,cy,cx-q/2,cy,C.ink);line(cx+q/2,cy,w,cy,C.ink);
+   circle(cx,cy,q*.7,C.line);rect(cx-q*.11,cy-q*.11,q*.22,q*.22,C.accent);
+   label('同一记号',cx,cy+q*.75+16,C.accent,'center');label('A 的边界退出视野',w*.5,top+4,C.muted,'center');
+   viewer(w*.12,bottom-14);arrow(w*.18,bottom-8,cx-q*.1,cy+q*.28);
+  }else if(index===2){
+   const gap=Math.min(w*.11,45),s=Math.min(w*.08,30),cx=w*.47,cy=mid;
+   rect(w*.15,top+11,w*.62,bottom-top-24,C.line,[5,5]);
+   for(let row=0;row<3;row++)for(let col=0;col<4;col++){
+    if((row===1&&col===1)||(row===2&&col===1))continue;
+    unit(cx+(col-1.5)*gap,cy+(row-1)*gap,s);
+   }
+   arrow(w*.34,bottom-9,cx-gap*.49,cy-gap*.3);
+   label('原记号边界',w*.17,top+5,C.muted);label('组成单元',w*.78,bottom-4,C.accent,'right');
+   line(w*.72,mid+gap*.7,w*.79,bottom-23,C.accent);
+  }else if(index===3){
+   const cx=w*.48,cy=mid,s0=Math.min(w*.58,(bottom-top)*1.08);
+   [1,.66,.38].forEach((k,i)=>{const s=s0*k;rect(cx-s/2,cy-s*.35,s,s*.7,i===0?C.line:C.ink,i===2?[4,4]:[]);});
+   unit(cx-s0*.37,cy+s0*.21,Math.min(28,w*.065));arrow(w*.15,bottom-10,cx,cy+8);
+   label('组成成为环境',w*.5,top+4,C.ink,'center');
+   label('后续对象待定义',w*.5,bottom-3,C.muted,'center');
+  }else if(index===4){
+   const s=Math.min(w*.31,130),x=w*.12,y=mid-s*.34;
+   plane(x,y,s);const ux=w*.73,uy=mid-12;unit(ux,uy,18);unit(ux+31,uy-21,11);unit(ux+34,uy+22,11);
+   arrow(ux-18,uy+10,x+s*.62,y+s*.36);
+   label('组成',w*.8,top+7,C.muted,'center');label('同一个 A',x+s*.5,y+s*.68+27,C.ink,'center');
+   label('逐级恢复原位置',w*.64,bottom-5,C.accent,'center');
+  }else if(index===5){
+   const s=Math.min(w*.29,117),x=w*.18,y=mid-s*.25;
+   plane(x,y,s);const bx=w*.71,by=top+50,r=Math.min(30,w*.07);
+   circle(bx,by,r);circle(bx,by,r*.45,C.line);label('B',bx,by-r-13,C.ink,'center');
+   const px=w*.7,py=bottom-28;poly([[px-25,py+16],[px,py-30],[px+25,py+16]]);label('C',px+38,py+10);
+   line(x+s*.6,y+10,bx-r,by,C.line);line(x+s*.8,y+s*.6,px-25,py,C.line);
+   viewer(w*.48,bottom-17);arrow(w*.52,bottom-13,bx-r*.3,by+r+10);
+   label('A 仍在原位',w*.13,top+3,C.muted);label('可转向新对象',w*.72,mid+12,C.accent,'center');
+  }else if(index===6){
+   const s=Math.min(w*.23,92),x=w*.13,y=mid-s*.34;plane(x,y,s);
+   const rx=w*.61,rw=Math.min(w*.19,76),rh=45;
+   rect(rx,top+22,rw,rh,C.ink,[],true);text('A₁',rx+8,top+43);label('版本',rx+rw*.5,top+11,C.muted,'center');
+   rect(rx+15,bottom-68,rw,rh,C.ink,[],true);text('A₂',rx+23,bottom-47);label('记录',rx+rw+24,bottom-35,C.muted,'right');
+   line(x+s,y+s*.25,rx,top+45,C.accent);line(x+s,y+s*.55,rx+15,bottom-46,C.accent);
+   line(rx+rw*.5,top+22+rh,rx+15+rw*.5,bottom-68,C.line,[3,4]);
+   label('作品',x+s*.5,y+s*.68+24,C.ink,'center');
+  }else if(index===7){
+   const x=w*.17,y=mid-22;plane(x,y,48);circle(x+24,y+16,48,C.line);
+   circle(w*.7,top+47,22,C.ink);rect(w*.62,bottom-45,44,31,C.ink);
+   line(x+68,y+8,w*.7-22,top+47,C.line);line(x+57,y+42,w*.62,bottom-30,C.line);
+   rect(w*.09,top+9,w*.76,bottom-top-12,C.line,[5,5]);
+   arrow(w*.85,mid,w*.96,mid,C.accent,[4,4]);
+   label('原对象群',w*.22,bottom-3,C.muted,'center');
+   label('更外层关系待补',w*.5,top+2,C.muted,'center');
+  }else{
+   const x=w*.13,y=top+19,s=Math.min(w*.28,126);plane(x,y,s);
+   const px=w*.39,py=top+8,pw=Math.min(w*.44,330),ph=bottom-top-14;
+   rect(px,py,pw,ph,C.ink,[],true);
+   label('固定阅读面',px+pw*.5,py+23,C.ink,'center');
+   [0,1,2,3].forEach(i=>line(px+18,py+43+i*18,px+pw-20-(i===3?pw*.18:0),py+43+i*18,C.line));
+   label('关闭后回到原位',px+pw*.5,py+ph-13,C.muted,'center');
+   label('世界停在原尺度',w*.13,bottom-5,C.muted);
+  }
+  c.restore();
+ }
+ function render(){
+  root.querySelector('[data-overview]').hidden=mode!=='overview';root.querySelector('[data-detail]').hidden=mode!=='detail';
+  root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+  if(mode==='overview')root.querySelectorAll('canvas[data-scene]').forEach(cv=>draw(cv,Number(cv.dataset.scene)));
+  else{
+   const s=scenes[chosen];root.querySelector('[data-current]').textContent=`${chosen+1} / ${scenes.length}`;
+   root.querySelector('[data-detail-title]').textContent=`${s.name} · ${s.scale}`;
+   root.querySelector('[data-detail-note]').textContent=s.note;
+   detailCanvas.setAttribute('aria-label',s.name+'：'+s.note);draw(detailCanvas,chosen);
+   root.querySelector('[data-step="-1"]').disabled=chosen===0;root.querySelector('[data-step="1"]').disabled=chosen===scenes.length-1;
+  }
+ }
+ const save=()=>{if(window.openai?.setWidgetState)window.openai.setWidgetState({modelContent:{scene:scenes[chosen].name,view:mode,review:'连续尺度 diagram 草图'},privateContent:{sceneIndex:chosen}}).catch(()=>{});};
+ root.addEventListener('click',event=>{
+  const b=event.target.closest('button');if(!b)return;
+  if(b.dataset.view){mode=b.dataset.view;render();save();}
+  if(b.dataset.zoom!==undefined){chosen=Number(b.dataset.zoom);mode='detail';render();save();}
+  if(b.dataset.step){chosen=Math.max(0,Math.min(scenes.length-1,chosen+Number(b.dataset.step)));render();save();}
+ });
+ function restore(state){
+  if(!state)return;
+  const i=state.privateContent?.sceneIndex;if(Number.isInteger(i)&&i>=0&&i<scenes.length)chosen=i;
+  if(['overview','detail'].includes(state.modelContent?.view))mode=state.modelContent.view;
+ }
+ restore(window.openai?.widgetState);
+ window.addEventListener('openai:set_globals',e=>{restore(e.detail?.globals?.widgetState);render();});
+ new ResizeObserver(render).observe(root);
+ new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+ root.diagramState=()=>({scene:chosen,mode,count:scenes.length});
+ render();
+})();
+</script>

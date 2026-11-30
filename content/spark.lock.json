@@ -1,0 +1,7 @@
+{
+  "schema": "graybox-spark-lock-v1",
+  "repository": "https://github.com/PseudoPau/Spark",
+  "collection": "graybox",
+  "manifestSha256": "a95cca0c542212c86fd2a5b35f98e6862729ce33932d6197ecfeeb4dad460c99",
+  "sourceDigest": "7094ce8c983a3d2e6febe1cafb291dde45b5efaff27d60087ed941ec1e47cd2b"
+}

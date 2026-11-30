@@ -1,41 +1,51 @@
 # Graybox
 
-**在线展览：<https://pseudopau.github.io/graybox/>**
+Graybox 是一个容纳并催化未完成创作的母巢：让灵感、材料、组合、试作、失败和半成品留下来，有机会继续长成新的东西。它也把这些过程与产物组织成可以进入、体验和追溯的作品。
 
-一件关于观看、替身、表征与造世界的作者作品。八个切片是主体，一个可以进入的尺度空间是入口。
+新架构见 **[ARCHITECTURE.md](ARCHITECTURE.md)**；各阶段的方案、代码分支和运行方式见 **[探索索引](explorations/README.md)**。
 
-从 Atlas 的门或水潭进入；展厅右下角的「← 回到 Atlas」回到出发点。这个仓库是作品的唯一来源，Atlas 只保留入口，不存副本。
+## 当前能运行什么
 
-## 是什么
+- `graybox-mvp/public/exhibition/`：已有三维展厅、八切片阅读、原作与资料档案。
+- `graybox-mvp/public/scale-probe/`：连续尺度几何试航，支持接近、穿越、反向返回、远离和固定阅读；没有模型调用。
+- `explorations/`：既有设计、页面、场景、尺度与概念的保存版本。
 
-- 八个切片，每个一个问题，合起来是一条从“我被造”到“我交出”的线。
-- 一个可以飞进去的尺度场：从方块出发，向外到时代，向内到材料。
-- 一台记录你停留多久的飞行器：比例尺、朝向、时钟。
-
-不是产品，不是工具，不是平台。
-
-## 现在能跑什么
-
-飞行器形态还在计划里，尚未实现。仓库现在可运行的是上一版展厅：
-
-- 展厅 `http://127.0.0.1:4320/`：可进入的三维空间、八个对象、资料库与八个切片的文本。
-- 正文编辑 `http://127.0.0.1:4320/editor/index.html`：改原稿、自动备份、构建、回滚。
-- 文集 [GRAYBOX.md](GRAYBOX.md)：八个切片连续阅读。
-
-展厅是上一版形态，保留作参考，不再扩展。
-
-## 怎么用
+母巢是接下来的架构方向；周期生成、自动验收与新孵化界面尚未实现。已有展厅继续可用。
 
 ```sh
-cd graybox-mvp
-node server.mjs
+node graybox-mvp/server.mjs
 ```
 
-打开 http://127.0.0.1:4320/ 。需要 Node 与 Python 3（构建正文用），无其他依赖。
+打开 `http://127.0.0.1:4320/` 进入展厅，或 `/scale-probe/index.html` 查看尺度试航。需要 Node，无额外 npm 依赖；内容构建需要 Python 3。当前线上展览：[pseudopau.github.io/graybox](https://pseudopau.github.io/graybox/)。本轮推送源码，不更换线上展览。
 
-改文章：编辑 `texts/graybox/` 下的分篇，然后
+## 与 Spark、Studio 的关系
+
+| 部分 | 维护什么 |
+|---|---|
+| [Spark](https://github.com/PseudoPau/Spark) | 写作原稿、作者配图、目录、修订与内容导出 |
+| [Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio) | 选材料、设条件、模型生成、修改、候选比较、版本与导出 |
+| Graybox | 孵化规则、试作、失败、分支关系、作品体验和策展内容 |
+
+Spark 是正文唯一来源。Graybox 使用经过校验、随仓库提交的内容快照；启动时不需要 Spark 或 Studio 服务。Studio 目前保存为本仓库的独立探索分支，本地工程仍独立。
+
+## 修改写作并同步
+
+在同级 `spark/` 中修改 `writings/graybox/`，也可运行 `node server.mjs` 打开 `http://127.0.0.1:4340/` 编辑。保存会更新 Spark 导出包。随后在 Graybox 运行：
 
 ```sh
-python3 graybox-mvp/scripts/build-exhibition-content.py   # 更新展厅正文
-python3 texts/graybox/build.py                            # 更新合订本
+python3 scripts/sync-spark.py --source ../spark/exports/graybox
+python3 scripts/sync-spark.py --check
 ```
+
+`content/spark/graybox/` 是固定快照；`GRAYBOX.md`、根目录原作坐标图与展厅 `content.json` 是生成输出，不直接编辑。展厅资料分组和说明继续在 `graybox-mvp/content/` 与 `exhibits.json` 维护。
+
+单独克隆本仓库后，`python3 scripts/sync-spark.py` 可以离线重建。旧的两个正文构建脚本保留兼容入口，读取固定快照。原正文编辑 URL 显示迁移说明，不再修改文章。
+
+## 验证
+
+```sh
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 scripts/sync-spark.py --check
+```
+
+已有浏览器检查保留在 `graybox-mvp/tests/`，需要本机浏览器和 Playwright。历史方案保留在探索分支，原始文集仍可在历史提交找到。
