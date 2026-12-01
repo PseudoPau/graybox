@@ -1,14 +1,22 @@
 # Graybox Studio
 
-Studio 是人与模型共同制作和修改对象的工作台。围绕一个当前对象，选择材料、提出条件、限定修改范围、生成候选，体验后采用、放下或继续。
+Studio 是这套创作系统的工厂／加工台：人与模型在这里选择原料、组合、生成、修改、试错、采用、放下和继续。Spark 提供原材料，Graybox 作为市场／展厅，让人在航行中发现这些产物。
 
 ## 与 Spark、Graybox 的关系
 
 - [Spark](https://github.com/PseudoPau/Spark) 维护写作原稿；Studio 只选取带版本来源的材料，不反向编辑文章。
-- [Graybox](https://github.com/PseudoPau/graybox) 维护试作、孵化规则与谱系；Studio 提供通用生成和版本能力，也可以独立处理其他创作任务。
+- [Graybox](https://github.com/PseudoPau/graybox) 维护产物场、发现与体验；Studio 负责生产规则、执行和周期调度，并提供产物、状态与生长关系。Studio 也可以独立处理其他创作任务。
 - [总架构](https://github.com/PseudoPau/graybox/blob/main/ARCHITECTURE.md) 记录数据归属与依赖。当前没有周期孵化调度，也没有自动向 Graybox 发布产物。
 
 本轮将此独立工程保存为 Graybox 仓库中的 `codex/explore-studio` 分支。分支根目录就是 Studio，不与主分支的展厅混放。本地目录保持独立；以后若需要独立远端，可直接迁移该分支。
+
+## 已确认的视觉与产物流向
+
+目标界面是即时的 ASCII／terminal console：等宽文字、字符框线、短操作，直接呈现输入、条件、真实运行状态、输出和错误。按钮和键盘均可操作。Console 是加工台的外壳，产物预览保留自身的图形与互动。
+
+这条流程中的各种产物默认进入 Graybox，包括失败、半成品、未采用与被放下的版本。“采用”只选择当前继续加工的版本，不作为进入产物场的门槛。没有产物的失败留下尝试记录和状态摘要，产物可以从 Graybox 带回继续加工。
+
+这是最新实现目标；当前仍是原有图形工作台，ASCII console、全状态自动归档和周期生产尚未编码。后续任务见 [ROADMAP.md](https://github.com/PseudoPau/graybox/blob/main/ROADMAP.md)。
 
 ## 运行
 
