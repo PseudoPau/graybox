@@ -4,6 +4,8 @@ Graybox 是一个容纳并催化未完成创作的母巢：让灵感、材料、
 
 新架构见 **[ARCHITECTURE.md](ARCHITECTURE.md)**；各阶段的方案、代码分支和运行方式见 **[探索索引](explorations/README.md)**。
 
+当前完成情况、待办与执行顺序见 **[ROADMAP.md](ROADMAP.md)**。
+
 ## 当前能运行什么
 
 - `graybox-mvp/public/exhibition/`：已有三维展厅、八切片阅读、原作与资料档案。
