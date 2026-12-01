@@ -1,6 +1,8 @@
 # Graybox
 
-Graybox 是一个容纳并催化未完成创作的母巢：让灵感、材料、组合、试作、失败和半成品留下来，有机会继续长成新的东西。它也把这些过程与产物组织成可以进入、体验和追溯的作品。
+Graybox 是一个可以航行的市场／展厅：在航行中发现 Studio 产生的成功品、失败品、半成品和被放下的版本，接近它们、体验、追溯，并把一些东西带回加工。
+
+当前分工：**Spark 是原材料，Studio 是工厂／加工台，Graybox 是市场／展厅。** Studio 使用即时的 ASCII／terminal console 表达，Graybox 保留航行器体验。
 
 新架构见 **[ARCHITECTURE.md](ARCHITECTURE.md)**；各阶段的方案、代码分支和运行方式见 **[探索索引](explorations/README.md)**。
 
@@ -12,7 +14,7 @@ Graybox 是一个容纳并催化未完成创作的母巢：让灵感、材料、
 - `graybox-mvp/public/scale-probe/`：连续尺度几何试航，支持接近、穿越、反向返回、远离和固定阅读；没有模型调用。
 - `explorations/`：既有设计、页面、场景、尺度与概念的保存版本。
 
-母巢是接下来的架构方向；周期生成、自动验收与新孵化界面尚未实现。已有展厅继续可用。
+全状态产物自动更新、航行中发现真实产物、Studio console 与周期生产尚未实现。已有展厅继续可用。
 
 ```sh
 node graybox-mvp/server.mjs
@@ -26,7 +28,7 @@ node graybox-mvp/server.mjs
 |---|---|
 | [Spark](https://github.com/PseudoPau/Spark) | 写作原稿、作者配图、目录、修订与内容导出 |
 | [Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio) | 选材料、设条件、模型生成、修改、候选比较、版本与导出 |
-| Graybox | 孵化规则、试作、失败、分支关系、作品体验和策展内容 |
+| Graybox | 产物与尝试索引、分支关系、航行发现、作品体验和策展内容 |
 
 Spark 是正文唯一来源。Graybox 使用经过校验、随仓库提交的内容快照；启动时不需要 Spark 或 Studio 服务。Studio 目前保存为本仓库的独立探索分支，本地工程仍独立。
 
