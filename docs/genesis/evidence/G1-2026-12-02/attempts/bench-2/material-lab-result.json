@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "a: 120 stable cells; observer/world separation; immediate ordered event; eight direct nodes; actual close camera"
+  ],
+  "passed": 1,
+  "measurements": [],
+  "errors": [],
+  "failures": [],
+  "browser": "158.0.8127.89",
+  "at": "2026-12-02T13:49:25.641Z",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    camera: [\n      5.6039200000000005,\n      3.57148,\n      7.510120000000001\n    ],\n    target: [\n+     1.5163200000000008,\n-     1.5163200000000006,\n      1.1372400000000005,\n      2.20644\n    ]\n  }\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/material-lab.cjs:45:50"
+}

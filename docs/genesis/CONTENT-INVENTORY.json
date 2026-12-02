@@ -1,0 +1,320 @@
+{
+  "schema": "graybox-g1-content-inventory-v1",
+  "at": "2026-12-02",
+  "sourceDigest": "7094ce8c983a3d2e6febe1cafb291dde45b5efaff27d60087ed941ec1e47cd2b",
+  "articles": [
+    {
+      "id": "chapter-01",
+      "title": "创作者也在被创造",
+      "path": "content/spark/graybox/writings/01-discipline-and-agency.md",
+      "sha256": "bea5de01b6b73d60a38e49392faf386349ce601babbad6ff9d1cea482cde1d81",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2351,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    },
+    {
+      "id": "chapter-02",
+      "title": "屏幕、云与被安排的观看",
+      "path": "content/spark/graybox/writings/02-screen-and-cloud.md",
+      "sha256": "70945813e83616cd7e4f10cd51a19675d9094b27a9893a9d0160e8f5907612ad",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2311,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    },
+    {
+      "id": "chapter-03",
+      "title": "无法切除的替身",
+      "path": "content/spark/graybox/writings/03-doubles-and-territories.md",
+      "sha256": "631db6f760279e737a5cdbe1036b6fc3ff8fbd361e58a4312457fa9ae1442ae9",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2282,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    },
+    {
+      "id": "chapter-04",
+      "title": "投影与位置",
+      "path": "content/spark/graybox/writings/04-representation-and-situated-worlds.md",
+      "sha256": "668cd6aa20edba6d96fcf5d7909b71a567780686ffb6734c5f44c9e01eb47d90",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2528,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    },
+    {
+      "id": "chapter-05",
+      "title": "建筑、绘图与造世界",
+      "path": "content/spark/graybox/writings/05-architecture-drawing-and-worldmaking.md",
+      "sha256": "bee26e88f8abfae82d80674d670ffd8dfca828a45feedd86842f0cc21d790f4c",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2492,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    },
+    {
+      "id": "chapter-06",
+      "title": "时间与未完成",
+      "path": "content/spark/graybox/writings/06-time-and-unfinished.md",
+      "sha256": "08478b831601a480557e55313300545b5a46653e08f9b91d323344abfda82b7a",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2342,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    },
+    {
+      "id": "chapter-07",
+      "title": "困惑、玩心与发表自己的世界",
+      "path": "content/spark/graybox/writings/07-strangeness-and-address.md",
+      "sha256": "59835d7c5724cc93a68dbf6708ed111299dec9313f7766956ddc2c8b2513ef5d",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2361,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    },
+    {
+      "id": "chapter-08",
+      "title": "还没有说尽的句子",
+      "path": "content/spark/graybox/writings/08-fragments-and-open-claims.md",
+      "sha256": "c0a034e933a317c20d8179b74cf5c32f775dd6658f3e79ba6dca36a6d18a4740",
+      "verifiedAgainstPinnedManifest": true,
+      "plainTextChars": 2376,
+      "sections": 5,
+      "sourceClass": "pinned author-text snapshot",
+      "existingUse": "existing exhibition full text; G1 workbench reads chapter-01 without editing",
+      "newWorldUse": "unassigned; require a specific phenomenon/context, not a permanent unrelated reading button",
+      "publicPermission": "No new rights grant inferred from repository visibility; existing snapshot preserved."
+    }
+  ],
+  "references": [
+    {
+      "id": "witt-grayboxing",
+      "title": "Grayboxing",
+      "kind": "reading",
+      "creator": "Andrew Witt",
+      "provenance": "660（WIP）/0_Reading/Witt_Grayboxing.pdf；已核对标题与出版页。",
+      "priorVerification": "已核验书目",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "bratton-black-stack",
+      "title": "The Black Stack",
+      "kind": "reading",
+      "creator": "Benjamin H. Bratton",
+      "provenance": "660（WIP）/0_Reading/Bratton-The-Black-Stack.pdf；标题、作者及末页版权已核对。",
+      "priorVerification": "已核验书目",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "armitage-vision-machine",
+      "title": "Accelerated Aesthetics: Paul Virilio’s The Vision Machine",
+      "kind": "reading",
+      "creator": "John Armitage",
+      "provenance": "660（WIP）/0_Reading/Accelerated aesthetics Paul Virilio s the vision machine.pdf；题名、作者、年份已核。",
+      "priorVerification": "已核验书目",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "world-modelling",
+      "title": "World Modelling",
+      "kind": "reading",
+      "creator": "Mark Morris / Mike Aling（客座编辑）",
+      "provenance": "660（WIP）/0_Reading/WorldModelling_ArchitecturalDesign_May2021.pdf；封面与目录已核。",
+      "priorVerification": "已核验书目",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "radical-drawing",
+      "title": "Radical Architectural Drawing",
+      "kind": "reading",
+      "creator": "Neil Spiller（编辑）",
+      "provenance": "660（WIP）/0_Reading/Radical Architectural Drawing_AD_2022.pdf；封面与目录已核。",
+      "priorVerification": "已核验书目",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "tarkovsky-sculpting-time",
+      "title": "Sculpting in Time",
+      "kind": "reading",
+      "creator": "Andrey Tarkovsky",
+      "provenance": "660（WIP）/0_Reading/andrey-tarkovsky-sculpting-in-time.pdf；标题与目录已核，版本年份待核。",
+      "priorVerification": "标题已核验，版本待核",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "are-we-human",
+      "title": "Are We Human?",
+      "kind": "reading",
+      "creator": "Beatriz Colomina / Mark Wigley",
+      "provenance": "660（WIP）/0_Reading/Are_We_Human_.pdf；原书作者与 2016 年由本地书目核对，PDF具体版本待核。",
+      "priorVerification": "部分核验",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "chamberworks",
+      "title": "Chamberworks · 图像参照",
+      "kind": "reference",
+      "creator": "文件名标注为 Libeskind",
+      "provenance": "Graybox/0420/chamberworks-Liberskind.jpeg 与 chamberworks-Liberskind_Org.png；图像已核看，作品目录信息待核。",
+      "priorVerification": "图像及项目文件名已核验，作品目录待核",
+      "assets": [
+        {
+          "path": "graybox-mvp/public/exhibition/assets/reference-chamberworks.jpg",
+          "exists": true,
+          "sha256": "336fcdf7887428500a0bb378425ccb13b890f9ceab7fe6efd5a6475ee97fd0b2"
+        },
+        {
+          "path": "graybox-mvp/public/exhibition/assets/reference-chamberworks-annotated.png",
+          "exists": true,
+          "sha256": "a373df1605a677c6c4c19fb05618ee24f9701709c0082028e36b221bb8fd2a68"
+        }
+      ],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "malevich",
+      "title": "Malevich · 图像参照",
+      "kind": "reference",
+      "creator": "文件名标注为 Malevich",
+      "provenance": "Graybox/0420/Supremus_55_(Malevich,_1916)_Org.jpeg 及同名 PNG；图像已核看，作品目录信息待核。",
+      "priorVerification": "图像及项目文件名已核验，作品目录待核",
+      "assets": [
+        {
+          "path": "graybox-mvp/public/exhibition/assets/reference-malevich.jpg",
+          "exists": true,
+          "sha256": "54dbc47d24f8668b74bcf19b26af3071e2114d736198e7f13da6612410e2a870"
+        },
+        {
+          "path": "graybox-mvp/public/exhibition/assets/reference-malevich-annotated.png",
+          "exists": true,
+          "sha256": "60a38b6ec193c787c251840f44b8aa818400f2a38a390968e0cef23499ed15ea"
+        }
+      ],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "event-map",
+      "title": "事件坐标图",
+      "kind": "original",
+      "creator": "Graybox 项目材料",
+      "provenance": "Graybox 原作事件坐标图；当前文集第四篇使用的同一图像。",
+      "priorVerification": "项目原图已核验",
+      "assets": [
+        {
+          "path": "graybox-mvp/public/exhibition/assets/event-coordinate-map.png",
+          "exists": true,
+          "sha256": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f"
+        }
+      ],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "original-poster",
+      "title": "Graybox · 原作图稿",
+      "kind": "original",
+      "creator": "Graybox 项目材料",
+      "provenance": "本工作区 research/graybox/later/poster.jpg。",
+      "priorVerification": "项目原图已核验",
+      "assets": [
+        {
+          "path": "graybox-mvp/public/exhibition/assets/original-poster.jpg",
+          "exists": true,
+          "sha256": "5b3a0acd54967a70662c9ba84e2694e5e979a2cc05945e2b91ee89efc1a8a92e"
+        }
+      ],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "manual-page-9",
+      "title": "Operational Manual · 第 9 页",
+      "kind": "original",
+      "creator": "Graybox 项目材料",
+      "provenance": "本工作区 research/graybox/writing/manual-page-9.png。",
+      "priorVerification": "项目原图已核验",
+      "assets": [
+        {
+          "path": "graybox-mvp/public/exhibition/assets/manual-page-9.png",
+          "exists": true,
+          "sha256": "4215e6f2c6830ff57e198ad6c69f3fb986803b6068e1a2a2ecf82e05995c4d65"
+        }
+      ],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "wei-ludic-array",
+      "title": "LUDIC ARRAY · 20221104",
+      "kind": "original",
+      "creator": "Wei Zhang",
+      "provenance": "660（WIP）/3_ARRAY/20221104_LUDIC_ARRAY_Wei Zhang.pdf；首页作者、标题与日期已核。",
+      "priorVerification": "作者、标题、日期已核验；内容待展开",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    },
+    {
+      "id": "latour-response",
+      "title": "Latour · 摘录与阅读回应",
+      "kind": "original",
+      "creator": "Graybox 原研究目录",
+      "provenance": "660（WIP）/0_Thesis Release/Reader_Latour_We_2018.pdf；已核看首页、摘录及逐段回应。",
+      "priorVerification": "阅读笔记文件已核验",
+      "assets": [],
+      "newWorldUse": "not used in current material/reaction studies",
+      "publicPermission": "not established for new distribution; bibliographic verification is separate from rights"
+    }
+  ],
+  "proceduralStudy": {
+    "fixture": "graybox-mvp/public/genesis-lab/fixture.json",
+    "source": "new procedural data and geometry authored by execution agent; not author writing, imported third-party art, or established world lore",
+    "sourceAssets": "no external raster/material assets",
+    "limits": "candidate appearance and finite reaction rules; no claim of realistic chemistry or AI-generated behavior"
+  },
+  "missing": [
+    "original earliest manuscripts not fully obtained",
+    "final internal Genesis question",
+    "specific first-node author text/phenomenon binding",
+    "new-distribution permissions for third-party images and extracts",
+    "sound/art direction approval"
+  ]
+}

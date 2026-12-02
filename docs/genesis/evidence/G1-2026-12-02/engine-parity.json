@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "engine": "4.7.2-stable (official)",
+  "cells": 120,
+  "events": 5,
+  "maxCoordinateError": 4.884981308350689e-15,
+  "scope": "Original deterministic 120-cell parameter fixture only; new reaction ecology has NOT been ported to Godot."
+}

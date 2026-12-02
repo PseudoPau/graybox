@@ -1,0 +1,67 @@
+{
+  "baseline": "bea266fcb1be4dbc00db06a81740602f5ed3b1ed",
+  "taskBranch": "codex/genesis-g1-review-pack",
+  "at": "2026-12-02T22:46:28.121565+08:00",
+  "timezone": "Asia/Shanghai",
+  "platform": "macOS 15.8.3 Intel x86_64",
+  "node": "24.15.0",
+  "python": "3.10.1",
+  "playwright": "1.65.1",
+  "browser": "Chrome 158.0.8127.89 headless",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "baseURL": "http://127.0.0.1:4322",
+  "godot": {
+    "version": "4.7.2-stable",
+    "officialRelease": "https://github.com/godotengine/godot/releases/tag/4.7.2-stable",
+    "downloadURL": "https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_macos.universal.zip",
+    "bytes": 170622178,
+    "officialDigest": "sha256:c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e",
+    "actualSha256": "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e",
+    "template": "single-thread Web release, partial ZIP record CRC32 checked; entire 1.28GB template package not SHA verified"
+  },
+  "commands": [
+    "node --test graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "node graybox-mvp/tests/reaction-study.cjs",
+    "node graybox-mvp/tests/material-lab.cjs",
+    "node graybox-mvp/tests/genesis-runtime.cjs",
+    "node graybox-mvp/tests/exhibition.cjs",
+    "node graybox-mvp/tests/exhibition-sources.cjs",
+    "python3 -m unittest discover -s tests -v",
+    "python3 scripts/sync-spark.py --check",
+    "python3 scripts/build-genesis-engine.py --godot /private/tmp/graybox-godot-4.7.2/Godot.app/Contents/MacOS/Godot --template /private/tmp/graybox-godot-4.7.2/web_nothreads_release.zip",
+    "node graybox-mvp/tests/engine-parity.mjs",
+    "node graybox-mvp/tests/record-studies.cjs"
+  ],
+  "browserEnvironment": {
+    "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+    "BROWSER_EXECUTABLE": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "PLAYWRIGHT_BROWSERS_PATH_for_recording": "/private/tmp/graybox-playwright"
+  },
+  "sourceHashes": {
+    "graybox-mvp/public/genesis-lab/app.js": "b62b47de1e3a482420c88997798cd16e850663d6b8e943d8ac2455cb47fa1781",
+    "graybox-mvp/public/genesis-lab/ecology.js": "648df1939042b933cf7b485a294cba07b7b23008864c603119b4cc0aee286193",
+    "graybox-mvp/public/genesis-lab/model.js": "025c6911d8588bc285c837da2050b7a787baa1cae7f81cb9399877115ae7b3ad",
+    "graybox-mvp/public/genesis-lab/play.js": "5f972d7c266d10a5ce18c6a51050a812d1540adb9d0d689d5e78e26dbbe0f11f",
+    "graybox-mvp/public/genesis-lab/scene.js": "a446e8a0c2141899618eaa6054b1e0ec7a586f4e446cedde6b292bf7b35e6fe3",
+    "graybox-mvp/public/genesis-lab/workbench.js": "1155668e9a36f09a7083e9a80adbb557ead6ba9521d734ef7dbfb506984c3f82",
+    "graybox-mvp/public/genesis-lab/fixture.json": "13b459335ce853335cfdeb689555a647670f618fbd035ff960b367873fd0b7ba",
+    "experiments/godot-material-lab/main.gd": "aa571b78ff8aae343f7053cef9ceee1a10b317a7af56edcbc2fd136efa418df6"
+  },
+  "limitations": [
+    "No independent QA or author creative approval",
+    "No physical touch-device/Safari/Firefox qualification",
+    "No audio/native GPU or production performance benchmark",
+    "Godot state parity only covers original parameter fixture; new reaction ecology and full material fidelity not ported",
+    "No deployment, AI, shared world or offline server simulation",
+    "No credentials extracted"
+  ]
+}

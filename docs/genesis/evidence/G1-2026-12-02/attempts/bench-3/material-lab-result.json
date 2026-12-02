@@ -1,0 +1,13 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "a: 120 stable cells; observer/world separation; immediate ordered event; eight direct nodes; actual close camera"
+  ],
+  "passed": 1,
+  "measurements": [],
+  "errors": [],
+  "failures": [],
+  "browser": "158.0.8127.89",
+  "at": "2026-12-02T13:54:49.797Z",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await page.locator('#reader').isVisible())\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/material-lab.cjs:43:43"
+}

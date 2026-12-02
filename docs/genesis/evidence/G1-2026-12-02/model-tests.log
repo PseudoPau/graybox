@@ -1,0 +1,15 @@
+✔ Seed and interventions reproduce all material consequences (305.038133ms)
+✔ Contact removes material; wetness diffuses; seeding has provenance (3.29567ms)
+✔ Simulation persists at a bounded size and never invents lost events (203.129224ms)
+✔ Observer and navigation preserve matter; world and time change it (10.223452ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (1.21742ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (1.09648ms)
+✔ Event retention preserves absolute sequence while capping the local log (7.929877ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 670.130164
