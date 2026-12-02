@@ -1,0 +1,24 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "browser": "158.0.8127.89",
+  "checks": [
+    "Scale: all six geometric stages reached through the slider (not eight Genesis scenes)",
+    "Scale: reading pauses flight, disables navigation and Escape preserves the exact position",
+    "Scale: real keyboard approach and pointer-held reverse change scale; pause stops velocity",
+    "Scale: home returns to 1; full tour pauses, resumes and finishes at the original scale",
+    "Scale: mobile scene and reader fit 390×844",
+    "Observer: threshold changes visible set without moving matter; world parameter changes matter independently"
+  ],
+  "status": "FAIL",
+  "passed": 6,
+  "errors": [],
+  "requests": [],
+  "httpErrors": [],
+  "apiRequests": [],
+  "at": "2026-12-02T13:06:03.335Z",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    1,\n    2,\n    3,\n    4,\n...\n    12,\n+   13,\n+   14\n  ]\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/genesis-runtime.cjs:121:12"
+}

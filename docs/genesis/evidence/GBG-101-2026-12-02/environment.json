@@ -1,0 +1,149 @@
+{
+  "recordedAt": "2026-12-02T21:13:19.218637+08:00",
+  "timezone": "Asia/Shanghai",
+  "baseline": "864acb1733ae8bc7450cda32332089b06ec8f0ac",
+  "main": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+  "archive": "864acb1733ae8bc7450cda32332089b06ec8f0ac",
+  "taskBranch": "codex/gbg-101-runtime-acceptance",
+  "origin": "https://github.com/PseudoPau/graybox.git",
+  "os": "macOS 15.8.3 (24H241), Intel x86_64",
+  "node": "24.15.0",
+  "python": "3.10.1",
+  "playwright": "1.65.1",
+  "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+  "BROWSER_EXECUTABLE": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "browser": "Chrome 158.0.8127.89, headless, fresh isolated contexts",
+  "threeRevision": "180",
+  "server": "GRAYBOX_PORT=4321 node graybox-mvp/server.mjs",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s tests -v",
+      "exitCode": 0,
+      "result": "5 tests passed"
+    },
+    {
+      "command": "python3 scripts/sync-spark.py --check",
+      "exitCode": 0,
+      "result": "pinned release matches"
+    },
+    {
+      "command": "GRAYBOX_EXHIBITION_URL=http://127.0.0.1:4321/exhibition/index.html node graybox-mvp/tests/exhibition.cjs",
+      "exitCode": 0,
+      "resultFile": "exhibition-test-result.json"
+    },
+    {
+      "command": "GRAYBOX_EXHIBITION_URL=http://127.0.0.1:4321/exhibition/index.html node graybox-mvp/tests/exhibition-sources.cjs",
+      "exitCode": 0,
+      "resultFile": "exhibition-sources-test-result.json"
+    },
+    {
+      "command": "GRAYBOX_EXHIBITION_URL=http://127.0.0.1:4321/exhibition/index.html node graybox-mvp/tests/communication.cjs",
+      "exitCode": 0,
+      "resultFile": "communication-test-result.json"
+    },
+    {
+      "command": "GRAYBOX_BASE_URL=http://127.0.0.1:4321 GRAYBOX_EVIDENCE_DIR=docs/genesis/evidence/GBG-101-2026-12-02 node graybox-mvp/tests/genesis-runtime.cjs",
+      "exitCode": 0,
+      "resultFile": "genesis-runtime-result.json"
+    }
+  ],
+  "syntax": [
+    {
+      "command": [
+        "node",
+        "--check",
+        "graybox-mvp/tests/genesis-runtime.cjs"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "graybox-mvp/public/exhibition/app.js"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "graybox-mvp/public/exhibition/scene.js"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "graybox-mvp/public/scale-probe/experience.js"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "graybox-mvp/server.mjs"
+      ],
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "initialAttempts": [
+    {
+      "operation": "server inside sandbox",
+      "result": "FAIL EPERM"
+    },
+    {
+      "operation": "Chrome inside sandbox",
+      "result": "FAIL SIGABRT"
+    },
+    {
+      "operation": "server port 4320 outside sandbox",
+      "result": "FAIL EADDRINUSE; existing process left running"
+    },
+    {
+      "operation": "server/browser outside sandbox port 4321",
+      "result": "PASS"
+    },
+    {
+      "operation": "new probe test first run",
+      "result": "FAIL test fixture duplicated change; preserved in attempt-1/"
+    },
+    {
+      "operation": "new probe test corrected rerun",
+      "result": "PASS 9 groups"
+    }
+  ],
+  "officialDocumentation": [
+    {
+      "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html",
+      "retrievedOn": "2026-12-02",
+      "sha256": "15a4eb4d5bcd8de3d4a1b9cd6c2942970ebca63233f179092329131ea6c9edd5",
+      "bytes": 1392222
+    },
+    {
+      "url": "https://threejs.org/docs/pages/WebGLRenderer.html",
+      "retrievedOn": "2026-12-02",
+      "sha256": "5c09eb5393a10bdfccf2b90d90201899aa17f1f2a9aaed734ff30e7e43c14de1",
+      "bytes": 72893
+    }
+  ],
+  "screenshotCount": 26,
+  "scope": "No business code, content snapshot, main or archive changes; no deployment; observer event UI lag remains 104-F01."
+}
