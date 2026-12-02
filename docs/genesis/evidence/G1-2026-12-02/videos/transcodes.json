@@ -1,0 +1,26 @@
+[
+  {
+    "file": "study-a-36s.webm",
+    "encoding": "VP9 960x640, review copy of original actual Playwright capture; no synthesized frames",
+    "bytes": 1201926,
+    "sha256": "9b91257d974cd544a4094f9c992f6155181305df6315d0a2377ea2e07625a2e4",
+    "originalBytes": 14242757,
+    "originalSha256": "2881eb53857090ece972ee61bbbb58dff1894322b50f67fff3b40978d4db977e"
+  },
+  {
+    "file": "study-b-36s.webm",
+    "encoding": "VP9 960x640, review copy of original actual Playwright capture; no synthesized frames",
+    "bytes": 1330762,
+    "sha256": "13a534af599c0396f5d304215356b9812f57f38bbefceb6da4df59cab6a5afa4",
+    "originalBytes": 14130430,
+    "originalSha256": "5cf6f79452220e55a9a952c439e59f98f158cb05238b92df51834c2da1ef3a50"
+  },
+  {
+    "file": "exploration-gestures.webm",
+    "encoding": "VP9 960x640, review copy of original actual Playwright capture; no synthesized frames",
+    "bytes": 189127,
+    "sha256": "e13180a0906af734ee5a9ee25e2806bc0853a4c55223cf02dfde4f996c9fb518",
+    "originalBytes": 5508116,
+    "originalSha256": "ee3e0fece5b8f072a9fdc736e813be55f52ff136adac0bdf3a310a495ed73227"
+  }
+]

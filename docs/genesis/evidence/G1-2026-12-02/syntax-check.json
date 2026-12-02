@@ -1,0 +1,32 @@
+[
+  {
+    "file": "graybox-mvp/public/genesis-lab/app.js",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "graybox-mvp/public/genesis-lab/ecology.js",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "graybox-mvp/public/genesis-lab/model.js",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "graybox-mvp/public/genesis-lab/play.js",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "graybox-mvp/public/genesis-lab/scene.js",
+    "exitCode": 0,
+    "output": ""
+  },
+  {
+    "file": "graybox-mvp/public/genesis-lab/workbench.js",
+    "exitCode": 0,
+    "output": ""
+  }
+]

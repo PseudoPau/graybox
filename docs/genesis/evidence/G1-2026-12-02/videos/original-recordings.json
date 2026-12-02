@@ -1,0 +1,280 @@
+[
+  {
+    "variant": "a",
+    "file": "study-a-36s.webm",
+    "bytes": 14242757,
+    "state": {
+      "version": 1,
+      "world": 75,
+      "eye": 65,
+      "t": 1,
+      "node": 5,
+      "progress": 0,
+      "seq": 4,
+      "events": [
+        {
+          "id": 1,
+          "tick": 0,
+          "type": "eye",
+          "value": 65
+        },
+        {
+          "id": 2,
+          "tick": 0,
+          "type": "world",
+          "value": 75
+        },
+        {
+          "id": 3,
+          "tick": 1,
+          "type": "tick",
+          "value": 1
+        },
+        {
+          "id": 4,
+          "tick": 1,
+          "type": "travel",
+          "value": 0
+        }
+      ]
+    }
+  },
+  {
+    "variant": "b",
+    "file": "study-b-36s.webm",
+    "bytes": 14130430,
+    "state": {
+      "version": 1,
+      "world": 75,
+      "eye": 65,
+      "t": 1,
+      "node": 5,
+      "progress": 0,
+      "seq": 4,
+      "events": [
+        {
+          "id": 1,
+          "tick": 0,
+          "type": "eye",
+          "value": 65
+        },
+        {
+          "id": 2,
+          "tick": 0,
+          "type": "world",
+          "value": 75
+        },
+        {
+          "id": 3,
+          "tick": 1,
+          "type": "tick",
+          "value": 1
+        },
+        {
+          "id": 4,
+          "tick": 1,
+          "type": "travel",
+          "value": 0
+        }
+      ]
+    }
+  },
+  {
+    "variant": "exploration",
+    "file": "exploration-gestures.webm",
+    "bytes": 5508116,
+    "ticks": 221,
+    "actions": 27,
+    "events": [
+      {
+        "seq": 1,
+        "tick": 8,
+        "kind": "touch",
+        "id": "m119",
+        "from": null
+      },
+      {
+        "seq": 2,
+        "tick": 8,
+        "kind": "touch",
+        "id": "m119",
+        "from": null
+      },
+      {
+        "seq": 3,
+        "tick": 9,
+        "kind": "touch",
+        "id": "m119",
+        "from": null
+      },
+      {
+        "seq": 4,
+        "tick": 11,
+        "kind": "touch",
+        "id": "m119",
+        "from": null
+      },
+      {
+        "seq": 5,
+        "tick": 11,
+        "kind": "touch",
+        "id": "m119",
+        "from": null
+      },
+      {
+        "seq": 6,
+        "tick": 13,
+        "kind": "touch",
+        "id": "m114",
+        "from": null
+      },
+      {
+        "seq": 7,
+        "tick": 14,
+        "kind": "touch",
+        "id": "m114",
+        "from": null
+      },
+      {
+        "seq": 8,
+        "tick": 16,
+        "kind": "touch",
+        "id": "m114",
+        "from": null
+      },
+      {
+        "seq": 9,
+        "tick": 17,
+        "kind": "touch",
+        "id": "m114",
+        "from": null
+      },
+      {
+        "seq": 10,
+        "tick": 18,
+        "kind": "touch",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 11,
+        "tick": 19,
+        "kind": "touch",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 12,
+        "tick": 20,
+        "kind": "touch",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 13,
+        "tick": 21,
+        "kind": "touch",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 14,
+        "tick": 23,
+        "kind": "touch",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 15,
+        "tick": 24,
+        "kind": "touch",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 16,
+        "tick": 78,
+        "kind": "wet",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 17,
+        "tick": 80,
+        "kind": "wet",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 18,
+        "tick": 81,
+        "kind": "wet",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 19,
+        "tick": 82,
+        "kind": "wet",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 20,
+        "tick": 83,
+        "kind": "wet",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 21,
+        "tick": 84,
+        "kind": "wet",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 22,
+        "tick": 138,
+        "kind": "seed",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 23,
+        "tick": 139,
+        "kind": "seed",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 24,
+        "tick": 140,
+        "kind": "seed",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 25,
+        "tick": 141,
+        "kind": "seed",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 26,
+        "tick": 142,
+        "kind": "seed",
+        "id": "m093",
+        "from": null
+      },
+      {
+        "seq": 27,
+        "tick": 144,
+        "kind": "seed",
+        "id": "m093",
+        "from": null
+      }
+    ]
+  }
+]

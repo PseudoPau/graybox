@@ -1,0 +1,21 @@
+{
+  "passed": 9,
+  "checks": [
+    "WebGL context active; eight chapter entrances; no scene fallback",
+    "A visible artwork can be selected by an actual canvas click",
+    "All eight complete chapters open and close; original image loads; observation position preserved",
+    "Framed and side observations change the actual scene state",
+    "Plan, axonometric and section views remain available through UI",
+    "Chapter, observation, camera and reading position restore from local browser storage",
+    "Direct chapter hash opens its complete article and closes back to the gallery",
+    "Mobile scene, directory and complete reader fit the viewport; Escape returns to the scene",
+    "No generation/project API calls, runtime errors or failed asset requests"
+  ],
+  "graphics": {
+    "width": 1440,
+    "height": 960,
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "lost": false
+  },
+  "at": "2026-12-02T14:28:33.050Z"
+}

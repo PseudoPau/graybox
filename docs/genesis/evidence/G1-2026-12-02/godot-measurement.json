@@ -1,0 +1,45 @@
+{
+  "engine": "Godot 4.7.2, Compatibility, single-thread Web",
+  "mode": "headless Chrome",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "samples": 1750,
+  "p50Ms": 16.7,
+  "p95Ms": 32.1,
+  "localReadyMs": 12036,
+  "scope": "Warm frame-interval observation under current desktop load; not GPU timing or a cross-engine quality/performance ranking.",
+  "resources": [
+    {
+      "name": "/genesis-engine/index.png",
+      "bytes": 21443,
+      "duration": 16.400000005960464
+    },
+    {
+      "name": "/genesis-engine/bridge.js",
+      "bytes": 2661,
+      "duration": 16.600000008940697
+    },
+    {
+      "name": "/genesis-engine/index.js",
+      "bytes": 279815,
+      "duration": 18.30000001192093
+    },
+    {
+      "name": "/genesis-engine/index.wasm",
+      "bytes": 39514754,
+      "duration": 304.8999999910593
+    },
+    {
+      "name": "/genesis-engine/index.pck",
+      "bytes": 28092,
+      "duration": 2.3999999910593033
+    },
+    {
+      "name": "/genesis-engine/index.icon.png",
+      "bytes": 5700,
+      "duration": 2.2000000029802322
+    }
+  ]
+}

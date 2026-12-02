@@ -1,0 +1,14 @@
+{
+  "passed": 7,
+  "checks": [
+    "All 14 sources load; type and author filters return the matching source",
+    "Reference image and annotated version load with provenance and related chapters",
+    "Wall focus finishes and an actual canvas click opens the correct source",
+    "Chapter unfolds through intermediate states, filters related sources, retains context at a wall, and retracts at home",
+    "Library-only source has no wall-focus action; full reading closes source drawer",
+    "Mobile source library and header fit; image detail works; Escape returns focus",
+    "No runtime errors or failed resources"
+  ],
+  "errors": [],
+  "resourceErrors": []
+}

@@ -11,6 +11,12 @@ data/
 output/
 *.log
 
+# Reproducible local G1 engine exports and generated Godot inputs/cache
+/graybox-mvp/public/genesis-engine/
+/experiments/godot-material-lab/.godot/
+/experiments/godot-material-lab/fixture.json
+/experiments/godot-material-lab/export_presets.cfg
+
 # Local research archives, earlier prototypes and publication mirror
 /publication/
 /research/

@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "passed": 6,
+  "checks": [
+    "Default surface: 3 actions and pause; no sliders, slogans, placeholder nodes or unrelated author-text entry",
+    "Real held contact erodes matter; simulation continues without parameter controls",
+    "Real wetting and seeding leave material state, provenance and delayed consequences",
+    "Pause freezes simulation; actual localStorage reload retains seed and interventions (visible time resumes)",
+    "Wheel changes approach without a navigation slider",
+    "Narrow viewport fits with the same four controls; no runtime/resource errors"
+  ],
+  "errors": [],
+  "at": "2026-12-02T14:28:28.127Z",
+  "failure": null
+}

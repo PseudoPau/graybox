@@ -13,7 +13,9 @@
 - [REPOSITORY_BASELINE](REPOSITORY_BASELINE.md)：既有代码与体系的接续策略。
 - [REVIEW_TEMPLATE](REVIEW_TEMPLATE.md)：评审、测试及交接记录格式。
 - [GBG-101 运行验收](GBG-101-RUNTIME-REVIEW.md)：本地真实测试结果、失败项及交付记录；[截图与日志](evidence/GBG-101-2026-12-02/README.md)。
-- [下一阶段实验建议](NEXT-EXPERIMENTS.md)：GBG-103 视觉样片与 GBG-104 同场景技术对照（提案，未实施）。
+- [下一阶段实验建议](NEXT-EXPERIMENTS.md)：GBG-103/104 的早期提案；最新实施与作者纠正见下方 G1 实物评审包。
+- [G1 实物评审包](G1-REVIEW-PACK.md)：上述提案的实际接续、作者最新纠正、新探索入口、WIP A/B、Godot 与验收；当前接手以此及 STATUS 为准。
+- [内容审计](CONTENT-AUDIT.md) / [引擎实测](ENGINE-COMPARISON.md)：来源与公开边界、实际构建/状态对照及未完成项。
 
 每次接手先读 STATUS → BACKLOG → DECISIONS → GENESIS 中相关章节。禁止把设计稿视为已实现；禁止替作者确认创作方向；禁止自动合并 main、发布、使用付费模型或提交密钥。
 
