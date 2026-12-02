@@ -1,0 +1,123 @@
+{
+  "base": "http://127.0.0.1:4321",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "browser": "158.0.8127.89",
+  "checks": [
+    "Scale: all six geometric stages reached through the slider (not eight Genesis scenes)",
+    "Scale: reading pauses flight, disables navigation and Escape preserves the exact position",
+    "Scale: real keyboard approach and pointer-held reverse change scale; pause stops velocity",
+    "Scale: home returns to 1; full tour pauses, resumes and finishes at the original scale",
+    "Scale: mobile scene and reader fit 390×844",
+    "Observer: threshold changes visible set without moving matter; world parameter changes matter independently",
+    "Observer: lens preserves matter; all eight placeholder nodes freely selectable; time step moves matter; 12 ordered events and state survive real localStorage reload",
+    "Observer: mobile fits; event retention is capped at 80 (not an archival ledger); local reset persists",
+    "Both probes: no runtime errors, failed resources, HTTP errors or /api/ calls"
+  ],
+  "observations": {
+    "threshold": {
+      "visible": 42,
+      "storedEvents": [
+        {
+          "id": 1,
+          "t": 0,
+          "kind": "eye",
+          "value": 65
+        }
+      ],
+      "displayedHistory": ""
+    },
+    "beforeReload": {
+      "node": 7,
+      "eye": 65,
+      "lens": true,
+      "world": 75,
+      "t": 1,
+      "seq": 12,
+      "events": [
+        {
+          "id": 1,
+          "t": 0,
+          "kind": "eye",
+          "value": 65
+        },
+        {
+          "id": 2,
+          "t": 0,
+          "kind": "world",
+          "value": 75
+        },
+        {
+          "id": 3,
+          "t": 0,
+          "kind": "lens",
+          "value": true
+        },
+        {
+          "id": 4,
+          "t": 0,
+          "kind": "jump",
+          "value": "时代"
+        },
+        {
+          "id": 5,
+          "t": 0,
+          "kind": "jump",
+          "value": "制度"
+        },
+        {
+          "id": 6,
+          "t": 0,
+          "kind": "jump",
+          "value": "城市"
+        },
+        {
+          "id": 7,
+          "t": 0,
+          "kind": "jump",
+          "value": "建筑"
+        },
+        {
+          "id": 8,
+          "t": 0,
+          "kind": "jump",
+          "value": "房间"
+        },
+        {
+          "id": 9,
+          "t": 0,
+          "kind": "jump",
+          "value": "方块"
+        },
+        {
+          "id": 10,
+          "t": 0,
+          "kind": "jump",
+          "value": "表面"
+        },
+        {
+          "id": 11,
+          "t": 0,
+          "kind": "jump",
+          "value": "材料"
+        },
+        {
+          "id": 12,
+          "t": 1,
+          "kind": "tick",
+          "value": 1
+        }
+      ]
+    }
+  },
+  "status": "PASS",
+  "passed": 9,
+  "errors": [],
+  "requests": [],
+  "httpErrors": [],
+  "apiRequests": [],
+  "at": "2026-12-02T13:08:19.894Z",
+  "failure": null
+}

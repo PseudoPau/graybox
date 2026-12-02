@@ -1,0 +1,17 @@
+test_changed_chapter_identity_needs_explicit_mapping_review (test_spark_sync.SparkSyncTest) ... ok
+test_corrupt_package_cannot_replace_current_reader (test_spark_sync.SparkSyncTest) ... ok
+test_explicit_import_then_offline_rebuild_without_spark (test_spark_sync.SparkSyncTest) ... ok
+test_new_release_preserves_graybox_curation_and_pins_new_hash (test_spark_sync.SparkSyncTest) ... ok
+test_path_escape_is_rejected (test_spark_sync.SparkSyncTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.414s
+
+OK
+Synced 8 Spark chapters; source digest 7094ce8c983a. No network/model calls.
+Graybox reader and lock match the pinned Spark release.
+Synced 8 Spark chapters; source digest 7094ce8c983a. No network/model calls.
+Synced 8 Spark chapters; source digest 7094ce8c983a. No network/model calls.
+Graybox reader and lock match the pinned Spark release.
+Synced 8 Spark chapters; source digest 7094ce8c983a. No network/model calls.
+Synced 8 Spark chapters; source digest 7094ce8c983a. No network/model calls.

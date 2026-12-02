@@ -1,0 +1,36 @@
+{
+  "testedAt": "2026-12-02T13:05:20.589Z",
+  "criteria": [
+    "第一眼看到核心问题，而不是先学习三维导航",
+    "主线能说明四个 Mission 的关系",
+    "材料档案能说明来源、角色、转译和缺口",
+    "每条路径可以在少量点击后抵达正文或材料"
+  ],
+  "paths": {
+    "questionFirst": {
+      "visibleQuestionCards": 4,
+      "sceneOpacity": "0.55",
+      "clicksToFullText": 1,
+      "reachedText": "屏幕、云与被安排的观看"
+    },
+    "mainline": {
+      "missionNodes": 4,
+      "visibleIntro": true,
+      "clicksToMissionObject": 1,
+      "reachedObject": "投影与位置"
+    },
+    "archive": {
+      "indexedSources": 14,
+      "clicksToRecord": 1,
+      "recordFields": 6,
+      "reachedRecord": "Chamberworks · 图像参照"
+    }
+  },
+  "errors": [],
+  "assessment": {
+    "recommendedDefault": "question-first",
+    "routeRole": "secondary guided route",
+    "archiveRole": "secondary deep research layer",
+    "conclusion": "问题入口最适合首屏传达立场；主线和档案适合在用户已有兴趣后承担结构与深度。"
+  }
+}

@@ -1,0 +1,10 @@
+node --check graybox-mvp/tests/genesis-runtime.cjs
+exitCode=0
+node --check graybox-mvp/public/exhibition/app.js
+exitCode=0
+node --check graybox-mvp/public/exhibition/scene.js
+exitCode=0
+node --check graybox-mvp/public/scale-probe/experience.js
+exitCode=0
+node --check graybox-mvp/server.mjs
+exitCode=0

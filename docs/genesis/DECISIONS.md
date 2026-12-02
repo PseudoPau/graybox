@@ -20,5 +20,7 @@
 | O002 | Open | Day 000 第一节点、问题和首批作者素材 | 体验分镜后决策 |
 | O003 | Open | 视觉、声音与感知的具体表达 | 样片后决策 |
 | O004 | Open | 世界状态持久化、真实时间和共享边界；权限/隐私/预算 | Slice/Alpha 分阶段验证 |
+| P004 | Producer assumption | GBG-101 用当前 checkout 的回环服务与真实 Chrome 验收；窄视口不代替实体手机；只增测试/证据，不改业务代码 | 2026-12-02，[运行验收](GBG-101-RUNTIME-REVIEW.md)；可逆，关联 GBG-101/104 |
+| P005 | Producer proposal | 下一轮先做 Web/Three.js 可丢弃视觉 A/B，再用相同场景与状态序列对照 Godot；不锁定媒介、配色或节点 | 2026-12-02，[执行建议](NEXT-EXPERIMENTS.md)；可逆，关联 GBG-103/104；O001/O002/O003 保持 Open |
 
 新增记录格式：ID、日期、问题、可选方案、作者原话或制作决定、依据、影响、是否可逆、关联任务/提交。作者未答不得记 Confirmed。被推翻的记录标记 Superseded，并链接新决定，不删历史。

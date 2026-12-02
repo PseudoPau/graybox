@@ -13,4 +13,8 @@ Git blob c170490bd187f1439e5bfbadd9204e7465db229c；本地 SHA256 b560e88caa444e
 - Chromium / file 和本地 HTTP：BLOCKED（ERR_BLOCKED_BY_ADMINISTRATOR）。没有实际页面截图。测试只说明脚本逻辑可执行，不能替代浏览器验证。
 - 用 git hash-object 核对上传前文件与远端 blob，一致。
 
-下一步：在能够运行完整仓库的环境复测真实浏览器；对照相同场景的 Three.js 与游戏引擎，比较材料表现、过渡、状态、部署与迭代成本。
+以上为最初容器环境的记录。2026-12-02 本地接续：真实 Chrome 浏览器验收已完成，参数隔离、8 个占位节点直达、手动步进、事件序号、localStorage 重载/重置与 80 条事件上限均通过。参见 [GBG-101 运行验收](GBG-101-RUNTIME-REVIEW.md) 和 [实际截图/日志](evidence/GBG-101-2026-12-02/README.md)。
+
+已知缺陷 `104-F01`：滑杆 onchange 保存事件，但未 refresh 事件栏，下一次交互/重载才显示；本轮仅登记，不改实验源码。引擎对比、真实材料和自主演化仍未实现，GBG-104 保持 IN_PROGRESS。
+
+下一步：修复事件栏即时反馈；按 [同场景对照建议](NEXT-EXPERIMENTS.md) 比较 Three.js 与游戏引擎的材料、过渡、状态、构建和维护成本。
