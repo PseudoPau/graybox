@@ -1,0 +1,18 @@
+# Graybox / Production HQ
+
+2026-12-02 · dev/genesis · 初始化
+
+本分支作为新版 Graybox 的独立制作工作区。main 与既有原型、Spark/Studio 架构及部署保持不变。当前为前期制作，不代表已批准游戏引擎、正式范围或上线日期。
+
+## 工作入口
+- [GENESIS](GENESIS.md)：冻结的创世文档，原文保留，C/D/E/O 不混用。
+- [PRODUCTION](PRODUCTION.md)：角色、流程、阶段门、评审与交付。
+- [BACKLOG](BACKLOG.md)：唯一工作队列、依赖与可验收输出。
+- [DECISIONS](DECISIONS.md)：作者决策与制作假设分开；只在此维护生效状态。
+- [STATUS](STATUS.md)：当前真实进展、阻塞、下一工作包。
+- [REPOSITORY_BASELINE](REPOSITORY_BASELINE.md)：既有代码与体系的接续策略。
+- [REVIEW_TEMPLATE](REVIEW_TEMPLATE.md)：评审、测试及交接记录格式。
+
+每次接手先读 STATUS → BACKLOG → DECISIONS → GENESIS 中相关章节。禁止把设计稿视为已实现；禁止替作者确认创作方向；禁止自动合并 main、发布、使用付费模型或提交密钥。
+
+GitHub Issues 用于跨会话跟踪阶段工作包；文件中的任务编号是稳定关联键。分支内文档为细粒度状态依据。分歧记录，不覆盖旧方案。
