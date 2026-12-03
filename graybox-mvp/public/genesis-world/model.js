@@ -7,9 +7,10 @@ export const NODES=[
  {name:'房间',object:'一个局部的邻接关系',limit:'选中处与直接相邻物质，不是实体房间定稿'},
  {name:'方块',object:'同一块物质的整体',limit:'沿用现有有限材料规则，不精修外观'},
  {name:'表面',object:'暴露与遮挡',limit:'只显示活着且与空处接触的物质'},
- {name:'材料',object:'穿过表面，进入同一物质的构成',limit:'内部构成是单一来源的表现草模，尚无独立微观生态或无限递归'}
+ {name:'材料',object:'构成与性质',limit:'接近同一物质看性质，不搬到另一张分类图'}
 ];
 export const MATERIALS=['浅色材料','金属材料','透光材料','新的生长'];
+export const positionOf=cell=>cell.position??cell.home.map(v=>v*1.12);
 export function createWorld(fixture,seed,prior=null){
  const eco=upgradeEcology(prior,fixture)||createEcology(fixture,seed);
  return {schema:2,eco,climate:{epoch:eco.tick,period:512},seq:0,ecoSeq:eco.seq,events:[],notes:[]};
@@ -42,9 +43,9 @@ export function observe(current,type,value,fixture){
  else if(type==='mode'){if(!['observe','act','leave'].includes(value))throw Error('Invalid mode');o.mode=value;}
  else if(type==='tool'){if(!['touch','wet','seed'].includes(value))throw Error('Invalid tool');o.tool=value;}
  else if(type==='enter'){
-  if(o.scope.length)return current;
-  o.scope.push(o.focus);o.travel=7;o.camera=null;
- }else if(type==='exit'){o.scope.pop();o.travel=5;o.camera=null;}
+  if(o.scope.length>=8||o.scope.at(-1)===o.focus)return current;
+  o.scope.push(o.focus);o.travel=4;o.camera=null;
+ }else if(type==='exit'){o.scope.pop();o.camera=null;}
  else if(type==='back'){const previous=o.trail.pop();if(previous)Object.assign(o,previous);}
  else if(type==='camera'){if(![value?.position,value?.target].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)))throw Error('Invalid camera');o.camera=structuredClone(value);}
  else throw Error('Unknown observation');
@@ -86,7 +87,7 @@ export function weather(world){
  return {phase,daylight,rain,raining:rain>.025,night:phase>=.5,label:rain>.025?'正在下雨':phase<.25?'天色渐亮':phase<.5?'天色渐暗':phase<.9?'夜晚':'将明'};
 }
 export function rainExposed(world,fixture){
- return fixture.cells.flatMap((p,i)=>world.eco.cells[i].alive&&!fixture.cells.some((q,j)=>world.eco.cells[j].alive&&q.home[0]===p.home[0]&&q.home[2]===p.home[2]&&q.home[1]>p.home[1])?[i]:[]);
+ return fixture.cells.flatMap((p,i)=>{const a=positionOf(p);return world.eco.cells[i].alive&&!fixture.cells.some((q,j)=>{const b=positionOf(q);return world.eco.cells[j].alive&&b[1]>a[1]&&Math.abs(b[0]-a[0])<.4&&Math.abs(b[2]-a[2])<.4;})?[i]:[];});
 }
 export function inscribe(world,fixture,index,text){
  if(!validIndex(index,fixture)||typeof text!=='string'||!text.trim()||text.trim().length>500)throw Error('请输入 1–500 字');
@@ -103,7 +104,7 @@ export function layout(world,fixture,observer,node=Math.round(observer.travel)){
  const scope=new Set(membership(fixture,observer)),near=new Set([observer.focus,...neighbors(fixture,observer.focus)]);
  return fixture.cells.map((p,i)=>{
   const c=world.eco.cells[i],visible=scope.has(i)&&c.alive;
-  return {index:i,position:p.home.map(v=>v*1.12),scale:.85*(.5+.5*Math.sqrt(c.health)),visible,context:c.alive&&!scope.has(i),local:near.has(i),surface:exposed(world,fixture,i),layer:node};
+  return {index:i,position:positionOf(p),scale:.85*(.5+.5*Math.sqrt(c.health)),visible,context:c.alive&&!scope.has(i),local:near.has(i),surface:exposed(world,fixture,i),layer:node};
  });
 }
 export function traces(world,index=null){return world.events.filter(e=>index===null||e.target===index||e.from===world.eco.cells[index]?.id).slice().reverse();}

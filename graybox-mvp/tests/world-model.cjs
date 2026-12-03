@@ -54,13 +54,12 @@ test('Migration adds a shared climate while preserving old text, clock and sourc
  const m=await api(),old=m.createWorld(fixture,11);m.inscribe(old,fixture,57,'已有的字条');old.schema=1;delete old.climate;
  const before=JSON.stringify(old),next=m.restoreWorld(old,fixture);assert.equal(JSON.stringify(old),before);assert.equal(next.schema,2);assert.deepEqual(next.notes,old.notes);assert.equal(next.climate.epoch,old.eco.tick);
 });
-test('Crossing a source boundary preserves one world and one material identity; no fake recursive entry',async()=>{
- const m=await api(),p=await import('../public/genesis-world/passage.js'),w=m.createWorld(fixture,101),before=JSON.stringify(w);
- let o=m.createObserver();o=m.observe(o,'focus',58,fixture);o=m.observe(o,'enter',null,fixture);
- assert.equal(o.travel,7);assert.deepEqual(o.scope,[58]);const d=p.interior(w,fixture,o.focus);
- assert(d.nodes.length>0);assert(d.nodes.every(n=>n.source===w.eco.cells[58].id&&n.owner===58));assert(d.edges.every(e=>e.every(i=>d.nodes[i])));
- for(const n of d.nodes)assert(n.position.every((v,k)=>Math.abs(v-d.center[k])<d.size/2));
- assert.equal(m.observe(o,'enter',null,fixture),o);assert.equal(JSON.stringify(w),before);
- m.act(w,fixture,d.nodes[0].owner,'touch');assert(w.eco.cells[58].health<JSON.parse(before).eco.cells[58].health);assert.equal(w.events.at(-1).target,58);
- o=m.observe(o,'exit',null,fixture);assert.equal(o.travel,5);assert.deepEqual(o.scope,[]);assert.equal(o.focus,58);
+test('Sparse field retains source identity, short local bonds and one stable spatial embedding across recognition views',async()=>{
+ const m=await api(),{neighbors}=await import('../public/genesis-lab/ecology.js'),f=JSON.parse(fs.readFileSync(path.join(__dirname,'../public/genesis-world/field.json'))),w=m.createWorld(f,20261203),o=m.createObserver();
+ assert.deepEqual(f.cells.map(c=>c.id),fixture.cells.map(c=>c.id));assert(f.cells.some(c=>c.shape.some(v=>v!==1)));assert(Math.max(...f.cells.map(c=>c.position[2]))-Math.min(...f.cells.map(c=>c.position[2]))>30);
+ const positions=m.layout(w,f,o,0).map(p=>p.position);for(let n=1;n<8;n++)assert.deepEqual(m.layout(w,f,o,n).map(p=>p.position),positions);
+ for(let i=0;i<f.cells.length;i++)for(const j of neighbors(f,i)){assert.equal(f.cells[i].group,f.cells[j].group);assert(Math.hypot(...f.cells[i].position.map((v,k)=>v-f.cells[j].position[k]))<1.9);}
+ const exposed=m.rainExposed(w,f),sheltered=f.cells.findIndex((c,i)=>w.eco.cells[i].alive&&!exposed.includes(i));assert(sheltered>=0);
+ for(let i=0;i<160;i++)m.advance(w,f);assert(exposed.some(i=>w.eco.cells[i].rainTick!==undefined&&w.eco.cells[i].wet>.1));assert.equal(w.eco.cells[sheltered].rainTick,undefined);
+ const note=m.inscribe(w,f,57,'来源保留');const copy=m.restoreWorld(w,fixture);assert.equal(copy.notes[0].source,note.source);assert.equal(copy.eco.tick,w.eco.tick);
 });

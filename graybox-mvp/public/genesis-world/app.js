@@ -1,11 +1,11 @@
-import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,weather} from './model.js';
+import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,membership,weather} from './model.js';
 import {makeScene} from './scene.js';
-const $=id=>document.getElementById(id),KEY='graybox-genesis-framework-v2',params=new URLSearchParams(location.search),review=params.has('seed');
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),grid=params.get('field')==='grid',KEY=grid?'graybox-genesis-framework-v2':'graybox-genesis-spatial-v3',review=params.has('seed');
 const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
-const fixture=await fetch('../genesis-lab/fixture.json').then(r=>{if(!r.ok)throw Error('物质数据无法载入');return r.json();});
-const stored=review?null:read(KEY)??read('graybox-genesis-framework-v1');
+const fixture=await fetch(grid?'../genesis-lab/fixture.json':'field.json').then(r=>{if(!r.ok)throw Error('物质数据无法载入');return r.json();});
+const current=review?null:read(KEY),stored=review?null:current??read('graybox-genesis-framework-v2')??read('graybox-genesis-framework-v1');
 let world=restoreWorld(stored?.world,fixture)||createWorld(fixture,review?Number(params.get('seed'))>>>0:crypto.getRandomValues(new Uint32Array(1))[0],review?null:read('graybox-g1-reaction-study-v2'));
-let observer=restoreObserver(stored?.observer,fixture);if(observer.tool==='wet')observer.tool='touch';
+let observer=!grid&&!current?createObserver():restoreObserver(stored?.observer,fixture);if(observer.tool==='wet')observer.tool='touch';
 let paused=stored?.paused===true,scene;
 try{scene=makeScene($('world-view'),fixture);}catch(error){$('failure').hidden=false;$('failure').textContent='无法启动三维草模：'+error.message;throw error;}
 scene.update(world,observer);if(observer.camera)scene.restore(observer.camera);
@@ -18,15 +18,14 @@ function save(){
 }
 function say(text){$('notice').textContent=text;noticeUntil=performance.now()+4000;}
 function updateObserver(type,value){observer=observe(observer,type,value,fixture);scene.setMode(observer.mode);renderUI();save();}
-function release(){held=false;direction=0;pointers.clear();}
+function release(){held=false;direction=0;pointers.clear();scene.stopFlight();}
 function jump(node,focus=observer.focus,resetScope=false){
- if(node>5&&!selected){const hit=scene.pick(innerWidth/2,innerHeight/2);if(hit)focus=hit.index;}
- scene.beginTraversal(focus,node);
  release();observer=observe(observer,'camera',scene.pose(),fixture);observer=observe(observer,'jump',node,fixture);
  observer=observe(observer,'focus',focus,fixture);if(resetScope)observer.scope=[];
+ scene.beginNavigation(node,focus);
  poseReturn=null;transition={from:displayTravel,to:node,start:performance.now(),duration:Math.max(1200,Math.abs(displayTravel-node)*550)};renderUI();save();
 }
-function back(){release();const from=scene.pose();observer=observe(observer,'back',null,fixture);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};poseReturn=observer.camera?{from,to:observer.camera,start:performance.now()}:null;renderUI();save();}
+function back(){release();scene.cancelNavigation();const from=scene.pose();observer=observe(observer,'back',null,fixture);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};poseReturn=observer.camera?{from,to:observer.camera,start:performance.now()}:null;renderUI();save();}
 function close(id){$(id).close();release();save();}
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>close(b.dataset.close);
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('cancel',()=>{release();save();});
@@ -34,15 +33,14 @@ function open(id){release();$(id).showModal();}
 function renderUI(){
  const node=NODES[Math.round(displayTravel)],c=world.eco.cells[observer.focus],w=weather(world);
  $('where').textContent=node.name+' ⌄';$('node-name').textContent=node.name;$('node-object').textContent=node.object;$('node-limit').textContent=node.limit;
- const passage=scene.stats().passage;
- $('scope').textContent=passage?.state==='interior'?'物质场 / '+passage.source+' / 内部':passage?.state==='threshold'?'物质场 / '+passage.source+' / 穿过表面':'同一物质场';
+ $('scope').textContent=observer.scope.length?'物质场 / 局部 '+observer.scope.length+' · '+membership(fixture,observer).length+' 个基底位置':'同一物质场';
  $('back').hidden=!observer.trail.length;$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',paused?'继续世界':'暂停世界');
  $('time').textContent=(paused?'时间已暂停':'世界在演化')+' · '+Math.floor(world.eco.tick/8)+' 秒';
  $('weather').textContent=w.label+(w.raining?' · 雨水正在浸润暴露处':'');
  $('traces').textContent='痕迹'+(world.seq?' · '+world.seq:'');
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===observer.mode));
  $('material').textContent=selected?MATERIALS[c.kind]+' · '+(!c.alive?'已松脱':c.wet>.12?'湿润':'干燥')+(c.seeded?' · 种子附着':c.growth>0?' · 有生长':''):'';
- $('selection').hidden=!selected&&displayTravel<6.5;$('exit').hidden=displayTravel<5.1&&!observer.scope.length;$('enter').disabled=!!observer.scope.length||!c.alive||displayTravel>6.5;
+ $('selection').hidden=!selected;$('exit').hidden=!observer.scope.length;$('enter').disabled=observer.scope.length>=8||observer.scope.at(-1)===observer.focus;
  const hints={observe:'观察这个世界如何变化，再选择是否介入',act:({touch:'按住一处磨蚀',wet:'按住一处浸润',seed:'点一下留下种子，观察这一轮天气的后果'})[observer.tool],leave:'点选一处，把字条留在世界中'};
  $('hint').textContent=hints[observer.mode];
  const nextChoiceKey=choiceOpen+':'+observer.mode;
@@ -60,8 +58,8 @@ NODES.forEach((node,index)=>{const b=document.createElement('button');b.dataset.
 $('where').onclick=()=>{renderUI();open('atlas');};$('back').onclick=back;
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{release();choiceOpen=observer.mode===b.dataset.mode?!choiceOpen:true;updateObserver('mode',b.dataset.mode);};
 $('pause').onclick=()=>{paused=!paused;release();accumulator=0;renderUI();save();};
-$('enter').onclick=()=>{scene.beginTraversal(observer.focus,7);observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');poseReturn=null;transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:3000};save();};
-$('exit').onclick=()=>{scene.beginTraversal(observer.focus,5);updateObserver('exit');poseReturn=null;transition={from:displayTravel,to:5,start:performance.now(),duration:3000};save();};
+$('enter').onclick=()=>{observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');scene.beginNavigation(observer.travel,observer.focus);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};save();};
+$('exit').onclick=()=>{updateObserver('exit');save();};
 function showHistory(index=null){
  $('history-scope').textContent=index===null?'整个物质场 · 只含已发生的事件':MATERIALS[world.eco.cells[index].kind]+' · 此处的事件与来源';
  $('events').replaceChildren();const events=traces(world,index).slice(0,30);
@@ -113,12 +111,13 @@ canvas.addEventListener('pointerup',e=>{
 });
 canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',()=>{held=false;});
 canvas.addEventListener('pointerleave',()=>scene.select(null));
-function startCruise(d){if(direction===d)return;if(d>0&&displayTravel<=5&&!selected){const hit=scene.pick(innerWidth/2,innerHeight/2);if(hit)observer=observe(observer,'focus',hit.index,fixture);}scene.beginTraversal(observer.focus,d>0?7:0);direction=d;transition=null;poseReturn=null;held=false;}
-for(const [id,d] of [['outward',-1],['inward',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);startCruise(d);});b.addEventListener('pointerup',()=>{direction=0;save();});b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',()=>{direction=0;});}
+function startCruise(d){direction=d;transition=null;scene.cancelNavigation();poseReturn=null;held=false;}
+for(const [id,d] of [['outward',-1],['inward',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();$('atlas').close();startCruise(d);});}
+addEventListener('pointerup',()=>{if(direction){direction=0;save();}});addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{
  if(e.target.matches('textarea,input')||e.metaKey||e.ctrlKey||e.altKey)return;
  if(document.querySelector('dialog[open]')&&!$('atlas').open)return;
- if(['w','s'].includes(e.key.toLowerCase())){e.preventDefault();startCruise(e.key.toLowerCase()==='w'?1:-1);}
+ if(['w','s'].includes(e.key.toLowerCase())){e.preventDefault();if($('atlas').open)$('atlas').close();startCruise(e.key.toLowerCase()==='w'?1:-1);}
 });
 addEventListener('keyup',e=>{if(['w','s'].includes(e.key.toLowerCase())){direction=0;save();}});
 addEventListener('blur',()=>{release();save();});document.addEventListener('visibilitychange',()=>{release();save();last=performance.now();accumulator=0;});addEventListener('pagehide',save);
@@ -126,8 +125,7 @@ renderUI();scene.setMode(observer.mode);
 function frame(now){
  const dt=Math.min((now-last)/1000,.15);last=now;
  if(!document.hidden){
-  if(direction){observer=observe(observer,'travel',observer.travel+direction*dt*.8,fixture);displayTravel=observer.travel;renderUI();}
-  else if(transition){const p=Math.min(1,(now-transition.start)/transition.duration),ease=p*p*(3-2*p);displayTravel=transition.from+(transition.to-transition.from)*ease;renderUI();if(p===1)transition=null;}
+  if(transition){const p=Math.min(1,(now-transition.start)/transition.duration),ease=p*p*(3-2*p);displayTravel=transition.from+(transition.to-transition.from)*ease;scene.navigate(ease);renderUI();if(p===1)transition=null;}
   if(!paused){
    accumulator+=dt;if(held&&pointers.size===1&&now-lastAction>130)apply(now);
    while(accumulator>=.125){advance(world,fixture);accumulator-=.125;}
@@ -136,6 +134,7 @@ function frame(now){
    if(events.some(e=>e.kind==='fracture'))held=false;lastSeq=world.seq;
   }
   scene.update(world,{...observer,travel:displayTravel});
+  if(!transition&&!poseReturn)scene.cruise(dt,direction);
   if(poseReturn){const p=Math.min(1,(now-poseReturn.start)/1200),ease=p*p*(3-2*p);scene.restore({position:poseReturn.from.position.map((v,k)=>v+(poseReturn.to.position[k]-v)*ease),target:poseReturn.from.target.map((v,k)=>v+(poseReturn.to.target[k]-v)*ease)});if(p===1)poseReturn=null;}
   scene.render();
   $('rule-labels').hidden=Math.abs(displayTravel-1)>.05;
