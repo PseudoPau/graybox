@@ -20,3 +20,16 @@ export const CHANNELS=[[0,1,8],[1,2,11],[1,3,17],[2,4,13],[3,4,19],[4,5,9]];
 export function emit(studies,node,tick){if(!Number.isInteger(node)||node<0||node>=JUNCTIONS.length)return false;studies.objects.boundary.pulses.push({node,tick});studies.objects.boundary.pulses=studies.objects.boundary.pulses.slice(-8);record(studies,'boundary','signal',tick,{node});return true;}
 export function arrivals(node){const times=Array(6).fill(Infinity);times[node]=0;for(let n=0;n<6;n++)for(const [a,b,delay] of CHANNELS){times[b]=Math.min(times[b],times[a]+delay);times[a]=Math.min(times[a],times[b]+delay);}return times;}
 export function signalAt(studies,node,tick){return studies.objects.boundary.pulses.reduce((sum,p)=>{const age=tick-p.tick-arrivals(p.node)[node];return Math.max(sum,age>=0?Math.max(0,1-age/18):0);},0);}
+export function cut(studies,x,y,tick,radius=.85,method='cut'){
+ const holes=studies.objects.aperture.holes;if(![x,y,radius].every(Number.isFinite)||radius<.35||radius>1.1||Math.abs(x)+radius>=4.5||Math.abs(y)+radius>=3.5||holes.length>=5||holes.some(h=>Math.hypot(h.x-x,h.y-y)<h.radius+radius+.1))return false;
+ holes.push({x,y,radius});record(studies,'aperture',method,tick,{point:[x,y,0],radius});return true;
+}
+export function apertureClear(studies,x,y){return Math.abs(x)>4.7||Math.abs(y)>3.7||studies.objects.aperture.holes.some(h=>Math.hypot(x-h.x,y-h.y)<h.radius-.18);}
+export function apertureMotion(studies,from,to,tick,impactSpeed=0){
+ if(from[2]===to[2])return {position:to,blocked:false};
+ const planes=from[2]>to[2]?[.2,-1.1]:[-1.1,.2];
+ for(const z of planes){const t=(z-from[2])/(to[2]-from[2]);if(t<0||t>1)continue;const x=from[0]+(to[0]-from[0])*t,y=from[1]+(to[1]-from[1])*t;if(apertureClear(studies,x,y))continue;
+  if(impactSpeed>=7&&cut(studies,x,y,tick,1.0,'impact-opening')&&apertureClear(studies,x,y))continue;
+  return {position:[to[0],to[1],z+(from[2]>to[2]?.01:-.01)],blocked:true};
+ }return {position:to,blocked:false};
+}
