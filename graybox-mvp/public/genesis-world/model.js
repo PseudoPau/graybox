@@ -1,5 +1,6 @@
 import {createEcology,upgradeEcology,intervene,evolve,neighbors} from '../genesis-lab/ecology.js';
 import {validPath} from './detail-path.js';
+import {validPlace,kindOf} from './passages.js';
 export const NODES=[
  {name:'时代',object:'同一世界的时间与环境节律',limit:'先观察贯穿所有位置的昼夜与降雨，不编造文明历史'},
  {name:'制度',object:'固定规则及其作用对象',limit:'反应规则关系草模，不是社会制度的完成场景'},
@@ -19,6 +20,8 @@ export function createWorld(fixture,seed,prior=null){
 export function createObserver(){return {travel:5,focus:57,scope:[],lens:'form',mode:'observe',tool:'touch',trail:[],camera:null};}
 export function restoreWorld(value,fixture){
  if(![1,2].includes(value?.schema)||!Number.isInteger(value.seq)||value.seq<0||!Number.isInteger(value.ecoSeq)||!Array.isArray(value.events)||value.events.length>200||!Array.isArray(value.notes)||value.notes.length>32)return null;
+ if(value.passageSeq!==undefined&&(!Number.isInteger(value.passageSeq)||value.passageSeq<0))return null;
+ if(![...value.notes,...value.events].every(e=>e.place===undefined||validPlace(e.place)&&kindOf(e.target)===e.place.kind))return null;
  const eco=upgradeEcology(value.eco,fixture);if(!eco||value.ecoSeq!==eco.seq)return null;
  if(!value.notes.every(n=>typeof n.id==='string'&&typeof n.text==='string'&&n.text.length>0&&n.text.length<=500&&validIndex(n.target,fixture)&&Number.isInteger(n.tick)&&n.tick>=0&&(n.path===undefined||validPath(n.path))))return null;
  if(!value.events.every(e=>Number.isInteger(e.id)&&e.id>0&&e.id<=value.seq&&Number.isInteger(e.tick)&&e.tick>=0&&typeof e.kind==='string'&&(e.path===undefined||validPath(e.path))&&(validIndex(e.target,fixture)||(e.target===null&&['sunrise','sunset','rain-start','rain-end'].includes(e.kind)))))return null;
