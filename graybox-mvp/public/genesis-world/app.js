@@ -145,7 +145,7 @@ function frame(now){
    if(events.some(e=>e.kind==='fracture'))held=false;lastSeq=world.seq;
   }
   if(!transition&&!poseReturn)scene.cruise(dt,direction);
-  if(poseReturn){poseReturn.elapsed=(poseReturn.elapsed??0)+Math.min(dt,.05)*1000;const p=Math.min(1,poseReturn.elapsed/1200),ease=p*p*(3-2*p);scene.restore({position:poseReturn.from.position.map((v,k)=>v+(poseReturn.to.position[k]-v)*ease),target:poseReturn.from.target.map((v,k)=>v+(poseReturn.to.target[k]-v)*ease)});if(p===1)poseReturn=null;}
+  if(poseReturn){poseReturn.elapsed=(poseReturn.elapsed??0)+Math.min(dt,.05)*1000;const p=Math.min(1,poseReturn.elapsed/1200),ease=p*p*(3-2*p);scene.restore({position:poseReturn.from.position.map((v,k)=>v+(poseReturn.to.position[k]-v)*ease),target:poseReturn.from.target.map((v,k)=>v+(poseReturn.to.target[k]-v)*ease),frame:poseReturn.to.frame});if(p===1)poseReturn=null;}
   scene.update(world,{...observer,travel:displayTravel});
   const view=scene.detail(),viewKey=view.root+':'+view.depth;if(viewKey!==lastScaleView){lastScaleView=viewKey;renderUI();}
   scene.render();
