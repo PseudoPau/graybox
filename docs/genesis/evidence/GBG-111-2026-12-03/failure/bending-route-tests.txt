@@ -1,0 +1,24 @@
+{
+  "status": "FAIL",
+  "passed": 1,
+  "checks": [
+    "Real W journey approaches a fixed identifiable fragment to within two world units, passes it and leaves it behind, without moving world objects or changing recognition level"
+  ],
+  "errors": [],
+  "frames": 1151,
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(optical.reduce((a,b)=>a+b,0)/optical.length>1.5)\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-flight.cjs:16:315\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:472:9)"
+}
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(optical.reduce((a,b)=>a+b,0)/optical.length>1.5)
+
+    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-flight.cjs:16:315
+    at runNextTicks (node:internal/process/task_queues:65:5)
+    at process.processImmediate (node:internal/timers:472:9) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

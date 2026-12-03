@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "passed": 4,
+  "checks": [
+    "A long journey moves the camera continuously; every sampled material coordinate stays exactly fixed",
+    "With zero visitor interventions, visible rain changes actual exposed material moisture",
+    "Returning to the block continues the same global weather phase; navigation never resets the environment",
+    "Real visible-time recording crosses rain, drying, sunset, night and the next dawn; shared environmental events are recorded without invented object sources"
+  ],
+  "errors": [],
+  "milestones": [
+    {
+      "tick": 4,
+      "weather": {
+        "phase": 0.0078125,
+        "daylight": 0.12514226038122458,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 36,
+      "weather": {
+        "phase": 0.0703125,
+        "daylight": 0.47335068595585955,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 0
+    },
+    {
+      "tick": 96,
+      "weather": {
+        "phase": 0.1875,
+        "daylight": 0.9299691699103838,
+        "rain": 0.5429489822014785,
+        "raining": true,
+        "night": false,
+        "label": "正在下雨"
+      },
+      "travel": 0
+    },
+    {
+      "tick": 123,
+      "weather": {
+        "phase": 0.240234375,
+        "daylight": 0.9982686638681373,
+        "rain": 0.9360167203824568,
+        "raining": true,
+        "night": false,
+        "label": "正在下雨"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 260,
+      "weather": {
+        "phase": 0.5078125,
+        "daylight": 0.08,
+        "rain": 0,
+        "raining": false,
+        "night": true,
+        "label": "夜晚"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 512,
+      "weather": {
+        "phase": 0,
+        "daylight": 0.08,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 5
+    }
+  ],
+  "cameraFrames": 60,
+  "failure": null
+}

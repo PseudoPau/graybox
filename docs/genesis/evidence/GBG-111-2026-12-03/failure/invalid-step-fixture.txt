@@ -1,0 +1,3 @@
+Error: Invalid step count
+    at Module.advance (file:///Users/zhwei/Documents/dev/graybox/graybox-mvp/public/genesis-world/model.js:69:55)
+    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-flight.cjs:5:194

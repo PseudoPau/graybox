@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "passed": 5,
+  "checks": [
+    "Real W journey approaches a fixed identifiable fragment to within three world units, passes it and leaves it behind, without moving world objects or changing recognition level",
+    "Actual projected movement shows stronger foreground motion than distant motion along the straight passage; depth comes from real parallax",
+    "Per-frame camera displacement is continuous; acceleration and release braking stop without a scene reset",
+    "Real S reverses the same route and preserves the world clock, moisture and actual history",
+    "Reload restores the travelled viewpoint and the unchanged paused world"
+  ],
+  "errors": [],
+  "metrics": {
+    "closestSourceDistance": 2.1899139664062117,
+    "foregroundToDistantMotion": 59.26893975536439,
+    "opticalSamples": 29,
+    "maxCameraStep": 0.2797201359660076
+  },
+  "frames": 1154,
+  "failure": null
+}

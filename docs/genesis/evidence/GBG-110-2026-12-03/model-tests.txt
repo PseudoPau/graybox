@@ -1,0 +1,28 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (73.007291ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (1.633029ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (7.197534ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (5.129174ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (52.522758ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (1.863236ms)
+✔ Observer and navigation preserve matter; world and time change it (10.292804ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (1.39651ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (1.276783ms)
+✔ Event retention preserves absolute sequence while capping the local log (11.1497ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (10.649677ms)
+✔ All recognition layers preserve world coordinates, identity and real surface/adjacency data (10.517524ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (0.52235ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (7.611219ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (5.04577ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (4.74869ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (14.542147ms)
+✔ One shared clock drives daylight, rain exposure and world events without visitor actions (75.998047ms)
+✔ Migration adds a shared climate while preserving old text, clock and sources (2.086659ms)
+✔ Crossing a source boundary preserves one world and one material identity; no fake recursive entry (3.774895ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 299.721053

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-03",
+  "base": "128a0c3b857743b5d0397e7aa740be61e96cc784",
+  "historical_108a": "37d74f9",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
+  "node": "v24.15.0",
+  "browser": "Chrome 158.0.8127.89 / Playwright 1.65.1",
+  "mode": "headless desktop 1440x960 / viewport 390x844 / CDP two-touch",
+  "playwright_module": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+  "ffmpeg": "/private/tmp/graybox-playwright/ffmpeg-1013/ffmpeg-mac",
+  "url": "http://127.0.0.1:4322/genesis-world/index.html",
+  "sources": {
+    "graybox-mvp/public/genesis-world/index.html": "813038486a9167a9074d211262c1fc7f025f9b4baaf0df0433098a42084e1539",
+    "graybox-mvp/public/genesis-world/scene.js": "9e1e91181b6d6c72d3b1b55d59c1c008a5b31ccc2631c6bc8db5d4718ec0cc9f",
+    "graybox-mvp/public/genesis-world/world.css": "8afcf245f88bcb951a988e20c24e7d36b58fedd4a1928df9372d66ec1d27f79d",
+    "graybox-mvp/public/genesis-world/model.js": "ee8b71539e8f68e7f785340069ecf7f7f7dfa5fd4cdacfcc5bdfdf520c47dbbb",
+    "graybox-mvp/public/genesis-world/app.js": "a832156df64ba5e4b2a51cb103dcad2d0f9e12f0eb17d5a43bb78cb180ece12f",
+    "graybox-mvp/tests/world-model.cjs": "f0a000ebdf2e75150bc34810f4f0158af5c141f5356523826c3d8ca6a0b42da7",
+    "graybox-mvp/tests/world-framework.cjs": "218e04524b9306e6660ed08c9d4c90b28a07cf7e3ba5140bc69ba1831bc3509d",
+    "graybox-mvp/tests/world-continuity.cjs": "c4f3e01dfb65e2a3722fd4f6b22cbccd20e008b9f2aec3fe0bbfc1503a3263d6",
+    "graybox-mvp/tests/world-input.cjs": "fa354d98555b40f4626b574f837cecd97a1c386c4b7068fc01c3c1867ca6fa67",
+    "graybox-mvp/public/genesis-lab/ecology.js": "eec5c1e2be179f3d882a13be2f0467eb38a14efa28244c64fb93711735884ab0",
+    "scripts/preview-genesis.mjs": "02dc40af61ee9d13725752530cb3c5b6c72845587242ef34e11f4a7ac1261061"
+  },
+  "limitations": [
+    "visible-page local clock only",
+    "provisional 64 logical-second climate cycle",
+    "eight recognition scaffolds, not finished scenes",
+    "no author content/semantic text behavior/AI/shared server",
+    "no physical touch/Safari/audio/independent comprehension test",
+    "no deployment or final engine decision"
+  ]
+}

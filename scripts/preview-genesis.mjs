@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const port=Number(process.env.GRAYBOX_PORT||4322);
 if(!Number.isInteger(port)||port<1||port>65535)throw Error('GRAYBOX_PORT 必须为有效端口');
-const url=`http://127.0.0.1:${port}/genesis-lab/index.html`;
+const url=`http://127.0.0.1:${port}/genesis-world/index.html`;
 function openPreview(){
   console.log(`\nGraybox 本地试玩：${url}\n只在这台电脑可访问。\n`);
   const command=process.platform==='darwin'?'open':process.platform==='win32'?'explorer.exe':'xdg-open';

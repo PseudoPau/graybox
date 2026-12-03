@@ -1,0 +1,27 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (68.335022ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (1.79885ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (9.660531ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (7.060266ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (42.927831ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (2.138875ms)
+✔ Observer and navigation preserve matter; world and time change it (8.686255ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (1.324078ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (1.291462ms)
+✔ Event retention preserves absolute sequence while capping the local log (9.828383ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (10.225404ms)
+✔ All recognition layers preserve world coordinates, identity and real surface/adjacency data (9.601334ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (0.671071ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (6.220882ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (4.698173ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (3.461818ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (14.708324ms)
+✔ One shared clock drives daylight, rain exposure and world events without visitor actions (70.761097ms)
+✔ Migration adds a shared climate while preserving old text, clock and sources (1.67196ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.811324

@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "base": "128a0c3b857743b5d0397e7aa740be61e96cc784",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
+  "node": "v24.15.0",
+  "browser": "Google Chrome 158.0.8127.89 / Playwright 1.65.1",
+  "mode": "headless; viewport 1440x960 and 390x844; CDP two-touch input",
+  "playwright_module": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+  "ffmpeg": "/private/tmp/graybox-playwright/ffmpeg-1013/ffmpeg-mac",
+  "url": "http://127.0.0.1:4322/genesis-world/index.html",
+  "preview": "node scripts/preview-genesis.mjs actually reused existing local service and opened new framework URL",
+  "sources": {
+    "graybox-mvp/public/genesis-world/index.html": "3afa120396f6eaf6dbd8c298c46fbd7b347583d8f4d2f54c940f3be579fc2970",
+    "graybox-mvp/public/genesis-world/scene.js": "c6223284eb0feecc770bea97f9ae33eb574fcb1445b3d7cc42aa226808e408c9",
+    "graybox-mvp/public/genesis-world/world.css": "8afcf245f88bcb951a988e20c24e7d36b58fedd4a1928df9372d66ec1d27f79d",
+    "graybox-mvp/public/genesis-world/model.js": "579cf581dcc88006789ef0e876a8cdcf4ccc44fbf79c2ddc15b76d114faeccf7",
+    "graybox-mvp/public/genesis-world/app.js": "14f82e66bb72e48e1b5dc179a39f8df57995b10ecbb19cd19cafbe761cc50019",
+    "graybox-mvp/tests/world-model.cjs": "5e2fef98a5885e832ea5e01510a0fd45a1a2dbda3d3b162ef92a4df54b78f87e",
+    "graybox-mvp/tests/world-framework.cjs": "ec56e7ec69eef98ed0c1be588600f2973d4a7caa0318ed4740cb6a630e208603",
+    "graybox-mvp/tests/world-input.cjs": "7cbf481af553e977b6835f3b8f32fb1de1f57333c37c8ed943eecef2829c8c87",
+    "graybox-mvp/public/genesis-lab/ecology.js": "eec5c1e2be179f3d882a13be2f0467eb38a14efa28244c64fb93711735884ab0",
+    "graybox-mvp/public/genesis-lab/fixture.json": "13b459335ce853335cfdeb689555a647670f618fbd035ff960b367873fd0b7ba",
+    "scripts/preview-genesis.mjs": "02dc40af61ee9d13725752530cb3c5b6c72845587242ef34e11f4a7ac1261061"
+  },
+  "not_run": [
+    "physical mobile/Safari/Firefox",
+    "audio",
+    "independent visitor comprehension",
+    "Godot framework migration",
+    "offline/shared world",
+    "AI/model execution",
+    "deployment"
+  ],
+  "status": "Historical 108A; author found missing global rhythm and discontinuous travel; superseded by GBG-109"
+}
