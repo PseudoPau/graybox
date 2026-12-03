@@ -7,7 +7,7 @@ export const NODES=[
  {name:'房间',object:'一个局部的邻接关系',limit:'选中处与直接相邻物质，不是实体房间定稿'},
  {name:'方块',object:'同一块物质的整体',limit:'沿用现有有限材料规则，不精修外观'},
  {name:'表面',object:'暴露与遮挡',limit:'只显示活着且与空处接触的物质'},
- {name:'材料',object:'构成与性质',limit:'接近同一物质看性质，不搬到另一张分类图'}
+ {name:'材料',object:'穿过表面，进入同一物质的构成',limit:'内部构成是单一来源的表现草模，尚无独立微观生态或无限递归'}
 ];
 export const MATERIALS=['浅色材料','金属材料','透光材料','新的生长'];
 export function createWorld(fixture,seed,prior=null){
@@ -42,9 +42,9 @@ export function observe(current,type,value,fixture){
  else if(type==='mode'){if(!['observe','act','leave'].includes(value))throw Error('Invalid mode');o.mode=value;}
  else if(type==='tool'){if(!['touch','wet','seed'].includes(value))throw Error('Invalid tool');o.tool=value;}
  else if(type==='enter'){
-  if(o.scope.length>=8||o.scope.at(-1)===o.focus)return current;
-  o.scope.push(o.focus);o.travel=4;o.camera=null;
- }else if(type==='exit'){o.scope.pop();o.camera=null;}
+  if(o.scope.length)return current;
+  o.scope.push(o.focus);o.travel=7;o.camera=null;
+ }else if(type==='exit'){o.scope.pop();o.travel=5;o.camera=null;}
  else if(type==='back'){const previous=o.trail.pop();if(previous)Object.assign(o,previous);}
  else if(type==='camera'){if(![value?.position,value?.target].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)))throw Error('Invalid camera');o.camera=structuredClone(value);}
  else throw Error('Unknown observation');

@@ -1,4 +1,4 @@
-import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,membership,weather} from './model.js';
+import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,weather} from './model.js';
 import {makeScene} from './scene.js';
 const $=id=>document.getElementById(id),KEY='graybox-genesis-framework-v2',params=new URLSearchParams(location.search),review=params.has('seed');
 const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
@@ -13,13 +13,15 @@ let displayTravel=observer.travel,transition=null,poseReturn=null,choiceOpen=fal
 function save(){
  if(review)return;
  observer=observe(observer,'camera',scene.pose(),fixture);
- try{localStorage.setItem(KEY,JSON.stringify({world,observer,paused}));storageError=false;}
+ try{localStorage.setItem(KEY,JSON.stringify({world,observer:{...observer,travel:displayTravel},paused}));storageError=false;}
  catch{storageError=true;say('本机存储不可用，当前变化尚未保存');}
 }
 function say(text){$('notice').textContent=text;noticeUntil=performance.now()+4000;}
 function updateObserver(type,value){observer=observe(observer,type,value,fixture);scene.setMode(observer.mode);renderUI();save();}
 function release(){held=false;direction=0;pointers.clear();}
 function jump(node,focus=observer.focus,resetScope=false){
+ if(node>5&&!selected){const hit=scene.pick(innerWidth/2,innerHeight/2);if(hit)focus=hit.index;}
+ scene.beginTraversal(focus,node);
  release();observer=observe(observer,'camera',scene.pose(),fixture);observer=observe(observer,'jump',node,fixture);
  observer=observe(observer,'focus',focus,fixture);if(resetScope)observer.scope=[];
  poseReturn=null;transition={from:displayTravel,to:node,start:performance.now(),duration:Math.max(1200,Math.abs(displayTravel-node)*550)};renderUI();save();
@@ -32,14 +34,15 @@ function open(id){release();$(id).showModal();}
 function renderUI(){
  const node=NODES[Math.round(displayTravel)],c=world.eco.cells[observer.focus],w=weather(world);
  $('where').textContent=node.name+' ⌄';$('node-name').textContent=node.name;$('node-object').textContent=node.object;$('node-limit').textContent=node.limit;
- $('scope').textContent=observer.scope.length?'物质场 / 局部 '+observer.scope.length+' · '+membership(fixture,observer).length+' 个基底位置':'同一物质场';
+ const passage=scene.stats().passage;
+ $('scope').textContent=passage?.state==='interior'?'物质场 / '+passage.source+' / 内部':passage?.state==='threshold'?'物质场 / '+passage.source+' / 穿过表面':'同一物质场';
  $('back').hidden=!observer.trail.length;$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',paused?'继续世界':'暂停世界');
  $('time').textContent=(paused?'时间已暂停':'世界在演化')+' · '+Math.floor(world.eco.tick/8)+' 秒';
  $('weather').textContent=w.label+(w.raining?' · 雨水正在浸润暴露处':'');
  $('traces').textContent='痕迹'+(world.seq?' · '+world.seq:'');
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===observer.mode));
  $('material').textContent=selected?MATERIALS[c.kind]+' · '+(!c.alive?'已松脱':c.wet>.12?'湿润':'干燥')+(c.seeded?' · 种子附着':c.growth>0?' · 有生长':''):'';
- $('selection').hidden=!selected;$('exit').hidden=!observer.scope.length;$('enter').disabled=observer.scope.length>=8||observer.scope.at(-1)===observer.focus;
+ $('selection').hidden=!selected&&displayTravel<6.5;$('exit').hidden=displayTravel<5.1&&!observer.scope.length;$('enter').disabled=!!observer.scope.length||!c.alive||displayTravel>6.5;
  const hints={observe:'观察这个世界如何变化，再选择是否介入',act:({touch:'按住一处磨蚀',wet:'按住一处浸润',seed:'点一下留下种子，观察这一轮天气的后果'})[observer.tool],leave:'点选一处，把字条留在世界中'};
  $('hint').textContent=hints[observer.mode];
  const nextChoiceKey=choiceOpen+':'+observer.mode;
@@ -57,8 +60,8 @@ NODES.forEach((node,index)=>{const b=document.createElement('button');b.dataset.
 $('where').onclick=()=>{renderUI();open('atlas');};$('back').onclick=back;
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{release();choiceOpen=observer.mode===b.dataset.mode?!choiceOpen:true;updateObserver('mode',b.dataset.mode);};
 $('pause').onclick=()=>{paused=!paused;release();accumulator=0;renderUI();save();};
-$('enter').onclick=()=>{observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};save();};
-$('exit').onclick=()=>{updateObserver('exit');save();};
+$('enter').onclick=()=>{scene.beginTraversal(observer.focus,7);observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');poseReturn=null;transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:3000};save();};
+$('exit').onclick=()=>{scene.beginTraversal(observer.focus,5);updateObserver('exit');poseReturn=null;transition={from:displayTravel,to:5,start:performance.now(),duration:3000};save();};
 function showHistory(index=null){
  $('history-scope').textContent=index===null?'整个物质场 · 只含已发生的事件':MATERIALS[world.eco.cells[index].kind]+' · 此处的事件与来源';
  $('events').replaceChildren();const events=traces(world,index).slice(0,30);
@@ -110,7 +113,7 @@ canvas.addEventListener('pointerup',e=>{
 });
 canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',()=>{held=false;});
 canvas.addEventListener('pointerleave',()=>scene.select(null));
-function startCruise(d){direction=d;transition=null;poseReturn=null;held=false;}
+function startCruise(d){if(direction===d)return;if(d>0&&displayTravel<=5&&!selected){const hit=scene.pick(innerWidth/2,innerHeight/2);if(hit)observer=observe(observer,'focus',hit.index,fixture);}scene.beginTraversal(observer.focus,d>0?7:0);direction=d;transition=null;poseReturn=null;held=false;}
 for(const [id,d] of [['outward',-1],['inward',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);startCruise(d);});b.addEventListener('pointerup',()=>{direction=0;save();});b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',()=>{direction=0;});}
 addEventListener('keydown',e=>{
  if(e.target.matches('textarea,input')||e.metaKey||e.ctrlKey||e.altKey)return;

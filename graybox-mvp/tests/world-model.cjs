@@ -54,3 +54,13 @@ test('Migration adds a shared climate while preserving old text, clock and sourc
  const m=await api(),old=m.createWorld(fixture,11);m.inscribe(old,fixture,57,'已有的字条');old.schema=1;delete old.climate;
  const before=JSON.stringify(old),next=m.restoreWorld(old,fixture);assert.equal(JSON.stringify(old),before);assert.equal(next.schema,2);assert.deepEqual(next.notes,old.notes);assert.equal(next.climate.epoch,old.eco.tick);
 });
+test('Crossing a source boundary preserves one world and one material identity; no fake recursive entry',async()=>{
+ const m=await api(),p=await import('../public/genesis-world/passage.js'),w=m.createWorld(fixture,101),before=JSON.stringify(w);
+ let o=m.createObserver();o=m.observe(o,'focus',58,fixture);o=m.observe(o,'enter',null,fixture);
+ assert.equal(o.travel,7);assert.deepEqual(o.scope,[58]);const d=p.interior(w,fixture,o.focus);
+ assert(d.nodes.length>0);assert(d.nodes.every(n=>n.source===w.eco.cells[58].id&&n.owner===58));assert(d.edges.every(e=>e.every(i=>d.nodes[i])));
+ for(const n of d.nodes)assert(n.position.every((v,k)=>Math.abs(v-d.center[k])<d.size/2));
+ assert.equal(m.observe(o,'enter',null,fixture),o);assert.equal(JSON.stringify(w),before);
+ m.act(w,fixture,d.nodes[0].owner,'touch');assert(w.eco.cells[58].health<JSON.parse(before).eco.cells[58].health);assert.equal(w.events.at(-1).target,58);
+ o=m.observe(o,'exit',null,fixture);assert.equal(o.travel,5);assert.deepEqual(o.scope,[]);assert.equal(o.focus,58);
+});
