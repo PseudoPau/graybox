@@ -10,7 +10,7 @@ export function restoreStudies(raw,tick){
  if(!Array.isArray(a.holes)||a.holes.length>5||!a.holes.every(h=>Number.isFinite(h.x)&&Number.isFinite(h.y)&&Number.isFinite(h.radius)&&h.radius>=.35&&h.radius<=1.1&&Math.abs(h.x)+h.radius<4.5&&Math.abs(h.y)+h.radius<3.5))return null;
  if(a.holes.some((h,i)=>a.holes.slice(i+1).some(q=>Math.hypot(h.x-q.x,h.y-q.y)<h.radius+q.radius+.1)))return null;
  if(typeof f.broken!=='boolean'||!Array.isArray(f.pieces)||f.pieces.length!==(f.broken?20:0)||!f.pieces.every((p,i)=>p.id===i&&finiteVector(p.position)&&Math.hypot(...p.position)<=12.001&&finiteVector(p.velocity)&&Math.hypot(...p.velocity)<50)||!Array.isArray(f.bonds)||f.bonds.length>30||!f.bonds.every(b=>Number.isInteger(b.a)&&Number.isInteger(b.b)&&b.a>=0&&b.b<20&&b.a<b.b&&Number.isFinite(b.rest)&&b.rest>0))return null;
- if(new Set(f.bonds.map(b=>b.a+':'+b.b)).size!==f.bonds.length)return null;
+ if(new Set(f.bonds.map(b=>b.a+':'+b.b)).size!==f.bonds.length||f.bonds.some(b=>b.rest>6)||!f.broken&&f.bonds.length)return null;
  return structuredClone(raw);
 }
 export function record(studies,study,kind,tick,detail={}){const event={id:++studies.seq,tick,study,source:STUDIES[study].source,kind,...detail};studies.events.push(event);studies.events=studies.events.slice(-200);return event;}
@@ -35,19 +35,21 @@ export function apertureMotion(studies,from,to,tick,impactSpeed=0){
   return {position:[to[0],to[1],z+(from[2]>to[2]?.01:-.01)],blocked:true};
  }return {position:to,blocked:false};
 }
-const phi=(1+Math.sqrt(5))/2,rawVertices=[[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]],vertices=rawVertices.map(v=>v.map(x=>x/Math.hypot(...v)*3));
+const phi=(1+Math.sqrt(5))/2,rawVertices=[[-1,phi,0],[1,phi,0],[-1,-phi,0],[1,-phi,0],[0,-1,phi],[0,1,phi],[0,-1,-phi],[0,1,-phi],[phi,0,-1],[phi,0,1],[-phi,0,-1],[-phi,0,1]],vertices=rawVertices.map((v,i)=>v.map((x,k)=>x/Math.hypot(...v)*(2.3+(Math.sin(i*2.71)+1)*.45)*[1,.83,1.06][k]));
 const faces=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
-export const FRAGMENTS=faces.map((face,id)=>{const points=[[0,0,0],...face.map(i=>vertices[i])],center=[0,1,2].map(k=>points.reduce((sum,p)=>sum+p[k],0)/4);return {id,center,points:points.map(p=>p.map((v,k)=>v-center[k])),mass:1/20};});
-export function breakObject(studies,tick,impulse){const f=studies.objects.fracture;if(f.broken||!finiteVector(impulse))return false;f.broken=true;f.pieces=FRAGMENTS.map(p=>({id:p.id,position:[...p.center],velocity:p.center.map((v,k)=>v/Math.hypot(...p.center)*(1.5+(p.id%3)*.35)+impulse[k]*.25)}));record(studies,'fracture','fracture-impact',tick,{fragments:20,impulse:[...impulse]});return true;}
+export const FRAGMENTS=faces.map((face,id)=>{const points=[[0,0,0],...face.map(i=>vertices[i])],center=[0,1,2].map(k=>points.reduce((sum,p)=>sum+p[k],0)/4),[a,b,c]=points.slice(1),volume=Math.abs(a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;return {id,center,points:points.map(p=>p.map((v,k)=>v-center[k])),volume,mass:volume};});
+const totalVolume=FRAGMENTS.reduce((sum,p)=>sum+p.volume,0);for(const p of FRAGMENTS)p.mass/=totalVolume;
+export const FRACTURE_RADIUS=Math.max(...vertices.map(v=>Math.hypot(...v)))+.18;
+export function breakObject(studies,tick,impulse){const f=studies.objects.fracture;if(f.broken||!finiteVector(impulse))return false;f.broken=true;f.pieces=FRAGMENTS.map(p=>({id:p.id,position:[...p.center],velocity:p.center.map((v,k)=>v/Math.hypot(...p.center)*(1.1+(Math.sin(p.id*3.1)+1)*.65)+impulse[k]*(.12+(p.id%5)*.065))}));record(studies,'fracture','fracture-impact',tick,{fragments:20,impulse:[...impulse]});return true;}
 export function fractureMotion(studies,from,to,tick,impactSpeed=0){
- if(studies.objects.fracture.broken)return {position:to,blocked:false};const d=to.map((v,k)=>v-from[k]),a=d.reduce((s,v)=>s+v*v,0);if(a<1e-12)return {position:to,blocked:false};const b=2*from.reduce((s,v,k)=>s+v*d[k],0),c=from.reduce((s,v)=>s+v*v,0)-3.18**2,disc=b*b-4*a*c;if(disc<0)return {position:to,blocked:false};const t=(-b-Math.sqrt(disc))/(2*a);if(t<0||t>1)return {position:to,blocked:false};
+ if(studies.objects.fracture.broken)return {position:to,blocked:false};const d=to.map((v,k)=>v-from[k]),a=d.reduce((s,v)=>s+v*v,0);if(a<1e-12)return {position:to,blocked:false};const b=2*from.reduce((s,v,k)=>s+v*d[k],0),c=from.reduce((s,v)=>s+v*v,0)-FRACTURE_RADIUS**2,disc=b*b-4*a*c;if(disc<0)return {position:to,blocked:false};const t=(-b-Math.sqrt(disc))/(2*a);if(t<0||t>1)return {position:to,blocked:false};
  if(impactSpeed>=7&&breakObject(studies,tick,d.map(v=>v/Math.sqrt(a)*impactSpeed)))return {position:to,blocked:false};return {position:from.map((v,k)=>v+d[k]*Math.max(0,t-.002)),blocked:true};
 }
 export function connect(studies,a,b,tick){const f=studies.objects.fracture;if(!f.broken||![a,b].every(i=>Number.isInteger(i)&&i>=0&&i<20)||a===b||f.bonds.length>=30)return false;[a,b]=[a,b].sort((a,b)=>a-b);if(f.bonds.some(p=>p.a===a&&p.b===b))return false;const rest=Math.hypot(...FRAGMENTS[a].center.map((v,k)=>v-FRAGMENTS[b].center[k]));f.bonds.push({a,b,rest});record(studies,'fracture','connect',tick,{a,b});return true;}
 // Bounded mass/spring study, fixed orientation; not a general rigid-body engine.
 export function evolveStudies(studies){const f=studies.objects.fracture;if(!f.broken)return;const dt=1/64;
  for(let n=0;n<8;n++){
-  for(const bond of f.bonds){const a=f.pieces[bond.a],b=f.pieces[bond.b],delta=b.position.map((v,k)=>v-a.position[k]),length=Math.hypot(...delta)||1,force=(length-bond.rest)*2.5;for(let k=0;k<3;k++){const dv=delta[k]/length*force*dt;a.velocity[k]+=dv;b.velocity[k]-=dv;}}
+  for(const bond of f.bonds){const a=f.pieces[bond.a],b=f.pieces[bond.b],delta=b.position.map((v,k)=>v-a.position[k]),length=Math.hypot(...delta)||1,force=(length-bond.rest)*.125;for(let k=0;k<3;k++){const dv=delta[k]/length*force*dt;a.velocity[k]+=dv/FRAGMENTS[bond.a].mass;b.velocity[k]-=dv/FRAGMENTS[bond.b].mass;}}
   for(const p of f.pieces){const speed=Math.hypot(...p.velocity);if(speed>20)p.velocity=p.velocity.map(v=>v*20/speed);for(let k=0;k<3;k++){p.velocity[k]*=Math.exp(-dt*.7);p.position[k]+=p.velocity[k]*dt;}const r=Math.hypot(...p.position);if(r>12){const normal=p.position.map(v=>v/r),out=p.velocity.reduce((s,v,k)=>s+v*normal[k],0);p.position=normal.map(v=>v*12);if(out>0)p.velocity=p.velocity.map((v,k)=>v-normal[k]*out*1.3);}}
  }
 }
