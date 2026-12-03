@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "source_commit": "b7386b031f27ea1986b06035adb7731d56aa3132",
+  "base_commit": "5ebbf5103135e6fb187586dffa751e6df344b7c0",
+  "task_branch": "codex/genesis-object-passages",
+  "target_branch": "dev/genesis",
+  "node": "v24.15.0",
+  "playwright": "1.65.1",
+  "browser": "Google Chrome 158.0.8127.89 headless",
+  "platform": "macOS Intel x86_64",
+  "url": "http://127.0.0.1:4322/genesis-world/index.html",
+  "wip_url": "http://127.0.0.1:4322/genesis-world/index.html?study=parts",
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "narrow": [
+      390,
+      844
+    ],
+    "recording": [
+      960,
+      640
+    ]
+  },
+  "scope": "Executor self-check; actual wheel, keyboard, pointer and CDP touch input. Not independent QA, author acceptance, physical touch/Safari, engine benchmark, authored interior, collision hole or fracture physics.",
+  "env": {
+    "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/graybox-playwright",
+    "GRAYBOX_BASE_URL": "http://127.0.0.1:4322"
+  },
+  "commands": [
+    "node --test graybox-mvp/tests/navigation.cjs graybox-mvp/tests/world-model.cjs graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg113-representation-attempt1 node graybox-mvp/tests/world-representation.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg113-flow-attempt1 node graybox-mvp/tests/world-framework.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg113-input node graybox-mvp/tests/world-input.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg113-free node graybox-mvp/tests/world-free.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg113-continuity node graybox-mvp/tests/world-continuity.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg113-parts-wip node graybox-mvp/tests/world-scale.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg113-bookmark-wip node graybox-mvp/tests/world-bookmark.cjs"
+  ],
+  "results": {
+    "model": 23,
+    "default_browser_groups": 29,
+    "historical_wip_browser_groups": 9,
+    "representation_frames": 478,
+    "historical_wip_frames": 647,
+    "failures_this_package": 0
+  },
+  "note": "All first runs passed. attempt1 in raw output paths indicates first attempt, not a failure. Code unchanged between these runs and source commit; only docs added before commit."
+}
