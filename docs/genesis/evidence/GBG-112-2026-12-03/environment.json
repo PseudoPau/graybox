@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "source_commit": "e6899e4a33868d1abecc7c77cbdf1b87c0c2e87e",
+  "base_commit": "5e3f9e0a892970ecfab89ff91fd03190c277514a",
+  "task_branch": "codex/genesis-gesture-scale-passage",
+  "target_branch": "dev/genesis",
+  "platform": "macOS Intel x86_64",
+  "node": "v24.15.0",
+  "playwright": "1.65.1",
+  "browser": "Google Chrome 158.0.8127.89 headless",
+  "url": "http://127.0.0.1:4322/genesis-world/index.html",
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "narrow": [
+      390,
+      844
+    ],
+    "recordings": [
+      960,
+      640
+    ]
+  },
+  "scope": "Executor self-check using actual browser input; CDP dispatchTouchEvent; not independent QA, physical touch/Safari/performance or author acceptance.",
+  "env": {
+    "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/graybox-playwright",
+    "GRAYBOX_BASE_URL": "http://127.0.0.1:4322"
+  },
+  "commands": [
+    "node --test graybox-mvp/tests/navigation.cjs graybox-mvp/tests/world-model.cjs graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg112-scale-complete node graybox-mvp/tests/world-scale.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg112-free-complete node graybox-mvp/tests/world-free.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg112-flow-final node graybox-mvp/tests/world-framework.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg112-input-final node graybox-mvp/tests/world-input.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg112-continuity node graybox-mvp/tests/world-continuity.cjs"
+  ],
+  "followup": {
+    "source_commit": "60bc01b889088e02310664fec3a28a7051c9de2d",
+    "change": "Back restores optional camera.frame; initial source/runtime evidence remains recorded against e6899e4. Only affected bookmark and framework checks rerun.",
+    "commands": [
+      "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg112-bookmark-final node graybox-mvp/tests/world-bookmark.cjs",
+      "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg112-flow-bookmark-fix node graybox-mvp/tests/world-framework.cjs"
+    ],
+    "before_fix": "e6899e4a33868d1abecc7c77cbdf1b87c0c2e87e with new bookmark regression test",
+    "unique_browser_groups": 32
+  }
+}

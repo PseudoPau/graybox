@@ -7,7 +7,7 @@ const BASE=process.env.GRAYBOX_BASE_URL||'http://127.0.0.1:4320',OUT=path.resolv
  try{
   await p.goto(BASE+'/genesis-world/index.html?seed=20261203');await p.waitForFunction(()=>window.__genesisWorld);await shot('01-dawn');
   const monitoring=p.evaluate(()=>new Promise(resolve=>{const s=window.__genesisWorld,start=s.travel(),positions=JSON.stringify(s.stats().positions),frames=[];let began=false;
-   function step(){const travel=s.travel();if(Math.abs(travel-start)>.0001)began=true;if(began){frames.push({travel,position:s.pose().position,positionsSame:JSON.stringify(s.stats().positions)===positions});if(Math.abs(travel)<.0001||frames.length>=600){resolve(frames);return;}}requestAnimationFrame(step);}requestAnimationFrame(step);
+   function step(time){const travel=s.travel();if(Math.abs(travel-start)>.0001)began=true;if(began){frames.push({time,travel,position:s.pose().position,positionsSame:JSON.stringify(s.stats().positions)===positions});if(Math.abs(travel)<.0001||frames.length>=600){resolve(frames);return;}}requestAnimationFrame(step);}requestAnimationFrame(step);
   }));
   await p.locator('#where').click();await p.locator('[data-node="0"]').click();journey=await monitoring;assert(journey.length>30);assert(journey.every(f=>f.positionsSame));
   const steps=journey.slice(1).map((f,i)=>Math.hypot(...f.position.map((v,k)=>v-journey[i].position[k])));assert(Math.max(...steps)<2,'Camera must not reset/teleport during travel');assert(Math.hypot(...journey.at(-1).position.map((v,k)=>v-journey[0].position[k]))>10);await shot('02-same-world-far');checks.push('A long journey moves the camera continuously; every sampled material coordinate stays exactly fixed');

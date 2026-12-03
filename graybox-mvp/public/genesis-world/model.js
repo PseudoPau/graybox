@@ -1,4 +1,5 @@
 import {createEcology,upgradeEcology,intervene,evolve,neighbors} from '../genesis-lab/ecology.js';
+import {validPath} from './detail-path.js';
 export const NODES=[
  {name:'时代',object:'同一世界的时间与环境节律',limit:'先观察贯穿所有位置的昼夜与降雨，不编造文明历史'},
  {name:'制度',object:'固定规则及其作用对象',limit:'反应规则关系草模，不是社会制度的完成场景'},
@@ -19,8 +20,8 @@ export function createObserver(){return {travel:5,focus:57,scope:[],lens:'form',
 export function restoreWorld(value,fixture){
  if(![1,2].includes(value?.schema)||!Number.isInteger(value.seq)||value.seq<0||!Number.isInteger(value.ecoSeq)||!Array.isArray(value.events)||value.events.length>200||!Array.isArray(value.notes)||value.notes.length>32)return null;
  const eco=upgradeEcology(value.eco,fixture);if(!eco||value.ecoSeq!==eco.seq)return null;
- if(!value.notes.every(n=>typeof n.id==='string'&&typeof n.text==='string'&&n.text.length>0&&n.text.length<=500&&validIndex(n.target,fixture)&&Number.isInteger(n.tick)&&n.tick>=0))return null;
- if(!value.events.every(e=>Number.isInteger(e.id)&&e.id>0&&e.id<=value.seq&&Number.isInteger(e.tick)&&e.tick>=0&&typeof e.kind==='string'&&(validIndex(e.target,fixture)||(e.target===null&&['sunrise','sunset','rain-start','rain-end'].includes(e.kind)))))return null;
+ if(!value.notes.every(n=>typeof n.id==='string'&&typeof n.text==='string'&&n.text.length>0&&n.text.length<=500&&validIndex(n.target,fixture)&&Number.isInteger(n.tick)&&n.tick>=0&&(n.path===undefined||validPath(n.path))))return null;
+ if(!value.events.every(e=>Number.isInteger(e.id)&&e.id>0&&e.id<=value.seq&&Number.isInteger(e.tick)&&e.tick>=0&&typeof e.kind==='string'&&(e.path===undefined||validPath(e.path))&&(validIndex(e.target,fixture)||(e.target===null&&['sunrise','sunset','rain-start','rain-end'].includes(e.kind)))))return null;
  const climate=value.schema===1?{epoch:eco.tick,period:512}:value.climate;
  if(!Number.isInteger(climate?.epoch)||climate.epoch<0||climate.epoch>eco.tick||climate.period!==512)return null;
  return {...structuredClone(value),schema:2,eco,climate};
@@ -62,9 +63,9 @@ function collect(world,fixture){
  }
  world.ecoSeq=world.eco.seq;
 }
-export function act(world,fixture,index,tool){
- if(!validIndex(index,fixture))throw Error('Invalid target');
- const changed=intervene(world.eco,fixture,index,tool);collect(world,fixture);return changed;
+export function act(world,fixture,index,tool,path=[]){
+ if(!validIndex(index,fixture)||!validPath(path))throw Error('Invalid target');
+ const seq=world.seq,changed=intervene(world.eco,fixture,index,tool);collect(world,fixture);if(path.length)for(const e of world.events)if(e.id>seq&&e.actor==='visitor')e.path=[...path];return changed;
 }
 export function advance(world,fixture,count=1){
  if(!Number.isInteger(count)||count<1||count>80)throw Error('Invalid step count');
@@ -89,10 +90,10 @@ export function weather(world){
 export function rainExposed(world,fixture){
  return fixture.cells.flatMap((p,i)=>{const a=positionOf(p);return world.eco.cells[i].alive&&!fixture.cells.some((q,j)=>{const b=positionOf(q);return world.eco.cells[j].alive&&b[1]>a[1]&&Math.abs(b[0]-a[0])<.4&&Math.abs(b[2]-a[2])<.4;})?[i]:[];});
 }
-export function inscribe(world,fixture,index,text){
- if(!validIndex(index,fixture)||typeof text!=='string'||!text.trim()||text.trim().length>500)throw Error('请输入 1–500 字');
+export function inscribe(world,fixture,index,text,path=[]){
+ if(!validIndex(index,fixture)||!validPath(path)||typeof text!=='string'||!text.trim()||text.trim().length>500)throw Error('请输入 1–500 字');
  if(world.notes.length>=32)throw Error('这次本机草模已保留 32 张字条，未删除旧字条');
- const note={id:'note-'+(world.seq+1),target:index,text:text.trim(),tick:world.eco.tick,actor:'visitor',source:fixture.cells[index].id};
+ const note={id:'note-'+(world.seq+1),target:index,text:text.trim(),tick:world.eco.tick,actor:'visitor',source:fixture.cells[index].id,path:[...path]};
  world.notes.push(note);record(world,'inscribe',index,null,'visitor',note.id);return note;
 }
 export function membership(fixture,observer){
