@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual W crosses outside, a thick dark boundary with spatial references, and a different interior organisation without changing FOV or resetting camera",
+    "An actual interior click emits a source-bound signal on the same world clock; reload preserves its history, state, pause and viewpoint",
+    "Actual reverse S exits through the same boundary to the same source, retaining changes and paused world time",
+    "Real history UI identifies the original source and actual shared time without author-content attribution"
+  ],
+  "errors": [],
+  "frames": [],
+  "failure": null
+}

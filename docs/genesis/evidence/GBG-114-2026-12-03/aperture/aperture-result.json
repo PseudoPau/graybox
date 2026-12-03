@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual ordinary wheel cannot pass through or silently cut the intact wall",
+    "A real action click removes wall geometry at the source, reveals the formerly occluded interior and changes ray-hit behavior",
+    "Actual W/S passes through the saved opening in both directions while retaining the same clock, source and wall state",
+    "Reload preserves the physical opening, viewpoint, original source and real history",
+    "Actual high-speed forward collision creates a source-bound impact opening, separately from ordinary wheel or tool cutting"
+  ],
+  "errors": [],
+  "failure": null
+}

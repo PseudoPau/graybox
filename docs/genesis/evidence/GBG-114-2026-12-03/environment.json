@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-03",
+  "timezone": "Asia/Shanghai",
+  "source_commit": "219a1acb7c4a6560ca4e3b21ed62170e32e069e9",
+  "base_commit": "db867abf535eccb72eb4a166c8eb7c69642607db",
+  "checkpoints": {
+    "boundary": "58a43f64f2ccc767ba2d2ea4807debad3957dea8",
+    "aperture": "659dfc1d5adb2de230818da95fe1f2b9875ad545",
+    "fracture_first": "7baf5adaee61009945e566e2c9a6942587b2a7c8"
+  },
+  "task_branch": "codex/genesis-entry-studies",
+  "target_branch": "dev/genesis",
+  "node": "v24.15.0",
+  "playwright": "1.65.1",
+  "browser": "Google Chrome 158.0.8127.89 headless",
+  "platform": "macOS Intel x86_64",
+  "study_url": "http://127.0.0.1:4322/genesis-entry/index.html",
+  "default_url": "http://127.0.0.1:4322/genesis-world/index.html",
+  "viewports": {
+    "desktop": [
+      1440,
+      960
+    ],
+    "narrow": [
+      390,
+      844
+    ],
+    "desktop_video": [
+      960,
+      640
+    ],
+    "integration_video": [
+      390,
+      844
+    ]
+  },
+  "env": {
+    "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/graybox-playwright",
+    "GRAYBOX_BASE_URL": "http://127.0.0.1:4322"
+  },
+  "commands": [
+    "node --test graybox-mvp/tests/entry-model.cjs graybox-mvp/tests/navigation.cjs graybox-mvp/tests/world-model.cjs graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg114-boundary-complete node graybox-mvp/tests/entry-boundary.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg114-aperture-complete node graybox-mvp/tests/entry-aperture.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg114-fracture-irregular node graybox-mvp/tests/entry-fracture.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg114-integration-final node graybox-mvp/tests/entry-integration.cjs",
+    "GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg114-default-regression node graybox-mvp/tests/world-framework.cjs",
+    "node scripts/preview-genesis.mjs",
+    "node scripts/preview-entry-studies.mjs"
+  ],
+  "results": {
+    "model": 31,
+    "new_studies_browser": 13,
+    "integration_browser": 6,
+    "default_browser_regression": 10,
+    "boundary_frames": 320,
+    "boundary_max_adjacent_camera_step": 0.31936,
+    "final_page_errors": 0
+  },
+  "scope": "Executor self-check, actual Chrome keyboard/wheel/pointer/CDP touch. Not independent QA or author creative acceptance. Physical touch/Safari/sound/GPU benchmark/full rigid-body dynamics not run.",
+  "source_note": "Boundary/aperture/default were captured after shared framework completion; subsequent geometry/mass/force refinement only affected fracture. Models/fracture/integration rerun after that refinement. Initial review material explicitly predates corrections."
+}
