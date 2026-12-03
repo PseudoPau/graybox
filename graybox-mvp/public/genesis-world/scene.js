@@ -5,8 +5,9 @@ import {makeNavigation} from './navigation.js';
 import {frameAt,composition,PART_COUNT,MAX_DETAIL_DEPTH} from './scale.js';
 import {validPath} from './detail-path.js';
 import {makeOverview} from './representation.js';
+import {makePassageField} from './passage-scene.js';
 const palette=['#c9c0a4','#ac775e','#80a7a5','#8dad65'];
-export function makeScene(canvas,fixture,{partsStudy=false}={}){
+export function makeScene(canvas,fixture,{partsStudy=false,passages=null}={}){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene();scene.background=new THREE.Color('#11181b');
  const camera=new THREE.PerspectiveCamera(58,1,.015,200);camera.position.set(8,5,11);
@@ -30,6 +31,7 @@ export function makeScene(canvas,fixture,{partsStudy=false}={}){
   const batch=new THREE.InstancedMesh(cells.geometry,new THREE.MeshStandardMaterial({roughness:.9,transparent:true}),PART_COUNT);batch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(batch);batches.push(batch);
   const shell=new THREE.Mesh(cells.geometry,new THREE.MeshStandardMaterial({roughness:.9,transparent:true,depthWrite:false}));shell.matrixAutoUpdate=false;scene.add(shell);shells.push(shell);
  }
+ const passageField=passages?makePassageField(scene,fixture,passages):null;
  const overview=makeOverview(fixture);let representation=overview(camera.position.toArray()),relationEdges=[];
  for(const mesh of [cells,seeds,growth])mesh.material.transparent=true;
  let current=[],world,observer,hover=null,lastTopology='',frameCount=0,navigation=null,frameHint=null,detail=null,lastFocus=null,lastZoom=null;
@@ -50,14 +52,17 @@ export function makeScene(canvas,fixture,{partsStudy=false}={}){
   navigation=null;const hit=pick(x,y),old=navigationMotion.stats().anchor,reuse=amount<0&&old&&lastZoom&&Math.hypot(x-lastZoom.x,y-lastZoom.y)<60;
   let anchor=null;if(reuse)anchor=old;else if(hit){const f=frameAt(world,fixture,hit.index,hit.path??[]);anchor={root:hit.index,path:f.path,point:f.center,radius:f.radius};frameHint={root:hit.index,path:f.path};}
   else if(detail?.depth){const f=frameAt(world,fixture,detail.root,detail.path);anchor={root:detail.root,path:f.path,point:f.center,radius:f.radius};}
-  ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);navigationMotion.zoom(amount,anchor,ray.ray.direction.toArray());lastZoom={x,y};return anchor;
+  ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);navigationMotion.zoom(amount,passageField&&(hit?.passage||passageField.active())?null:anchor,ray.ray.direction.toArray());lastZoom={x,y};return anchor;
  }
- function cruise(dt,direction){
+ function cruise(dt,direction,paused=false){
   let unit=30;for(const p of current)if(p.visible)unit=Math.min(unit,Math.hypot(...p.position.map((v,k)=>v-camera.position.getComponent(k)))*.7);
   const hit=pick(innerWidth/2,innerHeight/2);if(hit){const f=frameAt(world,fixture,hit.index,hit.path??[]);unit=Math.min(unit,Math.max(.00001,camera.position.distanceTo(new THREE.Vector3(...hit.point))*.75));if(direction>0){frameHint={root:hit.index,path:f.path};if(f.path.length===MAX_DETAIL_DEPTH)unit=Math.min(unit,Math.max(.00001,(camera.position.distanceTo(new THREE.Vector3(...f.center))-f.radius*3)*.7));}}
-  const next=navigationMotion.step(pose(),dt,direction,unit);camera.position.fromArray(next.position);target.fromArray(next.target);look();
+  unit=passageField?.unit(camera.position.toArray())??unit;
+  const before=pose(),next=navigationMotion.step(before,dt,direction,unit);
+  if(passageField){const r=passageField.constrain(before.position,next.position,world.eco.tick,dt,direction,paused);next.target=next.target.map((v,k)=>v+r.position[k]-next.position[k]);next.position=r.position;if(r.blocked)navigationMotion.stop();}
+  camera.position.fromArray(next.position);target.fromArray(next.target);look();
  }
- function beginNavigation(travel,focus,path=[]){navigationMotion.stop();if(!partsStudy)path=[];frameHint={root:focus,path};let to=navigationPose(travel,focus);if(path.length){const f=frameAt(world,fixture,focus,path),v=target.clone().sub(camera.position).normalize();to={position:f.center.map((n,k)=>n-v.getComponent(k)*f.radius*5),target:f.center};}navigation={from:pose(),to};}
+ function beginNavigation(travel,focus,path=[],place=null,visit=false){navigationMotion.stop();if(!partsStudy)path=[];frameHint={root:focus,path};let to=navigationPose(travel,focus);if(path.length){const f=frameAt(world,fixture,focus,path),v=target.clone().sub(camera.position).normalize();to={position:f.center.map((n,k)=>n-v.getComponent(k)*f.radius*5),target:f.center};}if(passageField&&(place||visit))to=passageField.destination(focus,place)??to;navigation={from:pose(),to};}
  function navigate(p){if(!navigation)return;const {from,to}=navigation;camera.position.fromArray(from.position.map((v,k)=>v+(to.position[k]-v)*p));target.fromArray(from.target.map((v,k)=>v+(to.target[k]-v)*p));look();if(p===1)navigation=null;}
  function reset(){restore({position:[11,8,16],target:[0,0,0]});}
  function update(nextWorld,nextObserver){
@@ -71,7 +76,7 @@ export function makeScene(canvas,fixture,{partsStudy=false}={}){
   context.visible=body>.001;context.material.opacity=.12*body;
   relations.material.opacity=representation.relations*.65;relations.visible=representation.relations>.001;
   ground.visible=body>.001;ground.material.transparent=true;ground.material.opacity=body;
-  camera.near=Math.max(.000001,Math.min(.015,detail.leaf.radius*.003));camera.updateProjectionMatrix();
+  const localUnit=passageField?.unit(camera.position.toArray());camera.near=Math.max(.000001,Math.min(.015,detail.leaf.radius*.003,(localUnit??7.5)/500));camera.updateProjectionMatrix();
   for(let d=0;d<MAX_DETAIL_DEPTH;d++){
    const batch=batches[d],parent=detail.frames[d],parts=detail.parts[d]??[],next=detail.frames[d+1];batch.visible=parts.length>0;
    for(let i=0;i<PART_COUNT;i++){const part=parts[i];if(part&&!(next?.mix>0&&next.path.at(-1)===i))dummy.matrix.copy(part.matrix);else dummy.matrix.makeScale(0,0,0);batch.setMatrixAt(i,dummy.matrix);
@@ -82,8 +87,8 @@ export function makeScene(canvas,fixture,{partsStudy=false}={}){
   lines.material.opacity=.22*(1-rootMix)*body;marker.visible=rootMix<.1&&body>.1;
 
   current.forEach((p,i)=>{
-   const c=world.eco.cells[i],shape=fixture.cells[i].shape??[1,1,1];dummy.position.fromArray(p.position);dummy.rotation.fromArray(fixture.cells[i].rotation??[0,0,0]);dummy.scale.fromArray(shape.map(v=>v*(p.visible&&!(i===detail.root&&rootMix>0)?p.scale:0)));dummy.updateMatrix();cells.setMatrixAt(i,dummy.matrix);
-   dummy.scale.fromArray(shape.map(v=>v*(p.context?p.scale:0)));dummy.updateMatrix();context.setMatrixAt(i,dummy.matrix);dummy.rotation.set(0,0,0);
+   const c=world.eco.cells[i],shape=fixture.cells[i].shape??[1,1,1];dummy.position.fromArray(p.position);dummy.rotation.fromArray(fixture.cells[i].rotation??[0,0,0]);dummy.scale.fromArray(shape.map(v=>v*(p.visible&&!passageField?.has(i)&&!(i===detail.root&&rootMix>0)?p.scale:0)));dummy.updateMatrix();cells.setMatrixAt(i,dummy.matrix);
+   dummy.scale.fromArray(shape.map(v=>v*(p.context&&!passageField?.has(i)?p.scale:0)));dummy.updateMatrix();context.setMatrixAt(i,dummy.matrix);dummy.rotation.set(0,0,0);
    color.set(palette[c.kind]).multiplyScalar(1-c.wet*.3);if(observer.lens==='water')color.set('#334849').lerp(new THREE.Color('#7ed6e7'),c.wet);
    if(observer.lens==='lineage')color.set(c.parent==='visitor'?'#d7d799':c.parent?'#9aca87':'#354348');
    if(i===observer.focus)color.lerp(new THREE.Color('#fff3c8'),.3);cells.setColorAt(i,color);
@@ -91,7 +96,7 @@ export function makeScene(canvas,fixture,{partsStudy=false}={}){
    dummy.scale.set(p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0,p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale*2:0,p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0);dummy.updateMatrix();growth.setMatrixAt(i,dummy.matrix);
   });
   for(const mesh of [cells,seeds,growth,context]){mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();}cells.instanceColor.needsUpdate=true;
-  const selected=current[hover??observer.focus];marker.visible=!!selected?.visible&&rootMix<.1&&body>.1;if(selected){marker.position.fromArray(selected.position);marker.scale.setScalar(selected.scale);}
+  const selected=current[hover??observer.focus];marker.visible=!!selected?.visible&&!passageField?.has(hover??observer.focus)&&rootMix<.1&&body>.1;if(selected){marker.position.fromArray(selected.position);marker.scale.setScalar(selected.scale);}
   boundary.visible=fixture.renderStyle!=='fragments'&&!observer.scope.length&&body>.001;boundary.material.opacity=Math.max(0,1-Math.abs(observer.travel-3))*.4*body;
   ruleGroup.visible=Math.abs(observer.travel-1)<.8&&body>.001;for(const m of ruleGroup.children){m.material.transparent=true;m.material.opacity=Math.max(0,1-Math.abs(observer.travel-1))*body;}
   for(const m of groups.children)m.material.opacity=fixture.renderStyle==='fragments'?0:Math.max(0,1-Math.abs(observer.travel-2))*.35*body;
@@ -108,21 +113,23 @@ export function makeScene(canvas,fixture,{partsStudy=false}={}){
    const relationVertices=[];relationEdges=[];for(const p of current)if(p.visible)for(const j of neighbors(fixture,p.index))if(j>p.index&&current[j].visible){relationVertices.push(...p.position,...current[j].position);relationEdges.push([p.index,j]);}
    relations.geometry.dispose();relations.geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(relationVertices,3));
   }
+  passageField?.update(world,camera.position.toArray(),body,observer);
   for(const note of world.notes){
    if(!noteObjects.has(note.id)){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.18),new THREE.MeshBasicMaterial({color:'#f0d488',wireframe:true}));m.userData.note=note.id;scene.add(m);noteObjects.set(note.id,m);}
-   const m=noteObjects.get(note.id),f=frameAt(world,fixture,note.target,partsStudy?note.path??[]:[]);m.position.fromArray(f.center);m.position.y+=f.radius*1.4;m.scale.setScalar(partsStudy&&note.path?.length?f.radius/.5:1);
+   const m=noteObjects.get(note.id),f=frameAt(world,fixture,note.target,partsStudy?note.path??[]:[]);const anchor=note.place&&passageField?.point(note.place);m.position.fromArray(anchor??f.center);if(!anchor)m.position.y+=f.radius*1.4;m.scale.setScalar(partsStudy&&note.path?.length?f.radius/.5:1);
    // A note remains at its source even if that substrate has fractured.
+   if(anchor)m.scale.setScalar(.08);
    m.visible=body>.1&&(!observer.scope.length||observer.scope.at(-1)===note.target||neighbors(fixture,observer.scope.at(-1)).includes(note.target));
   }
  }
  function setMode(){}
- function select(index){hover=index;const p=current[index??observer?.focus];marker.visible=!!p?.visible&&!(detail?.depth)&&representation.bodies>.1;if(p){marker.position.fromArray(p.position);marker.scale.setScalar(p.scale);}}
+ function select(index){hover=index;const p=current[index??observer?.focus];marker.visible=!!p?.visible&&!passageField?.has(index??observer?.focus)&&!(detail?.depth)&&representation.bodies>.1;if(p){marker.position.fromArray(p.position);marker.scale.setScalar(p.scale);}}
  function pick(x,y){scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);
   if(representation.bodies<.15){ray.params.Line.threshold=.25;const hit=ray.intersectObject(relations,false)[0],edge=hit&&relationEdges[Math.floor(hit.index/2)];if(!edge)return null;const index=edge.reduce((a,b)=>hit.point.distanceTo(new THREE.Vector3(...current[a].position))<hit.point.distanceTo(new THREE.Vector3(...current[b].position))?a:b);return {index,path:[],point:hit.point.toArray(),distance:hit.distance,kind:'relation'};}
-  const note=ray.intersectObjects([...noteObjects.values()].filter(m=>m.visible),false)[0];if(note)return {note:note.object.userData.note,index:world.notes.find(n=>n.id===note.object.userData.note).target,path:partsStudy?world.notes.find(n=>n.id===note.object.userData.note).path??[]:[],point:note.point.toArray()};
-  const hits=[];
+  const note=ray.intersectObjects([...noteObjects.values()].filter(m=>m.visible),false)[0];
+  const hits=[],passageHit=passageField?.pick(ray);if(passageHit)hits.push(passageHit);if(note){const n=world.notes.find(n=>n.id===note.object.userData.note);hits.push({note:n.id,index:n.target,path:partsStudy?n.path??[]:[],point:note.point.toArray(),distance:note.distance,place:n.place});}
   for(let d=0;d<batches.length;d++)if(batches[d].visible&&batches[d].material.opacity>.5){const next=detail.frames[d+1],hit=ray.intersectObject(batches[d],false).find(h=>!(next?.mix>0&&next.path.at(-1)===h.instanceId));if(hit){const f=detail.parts[d][hit.instanceId];if(f)hits.push({index:detail.root,path:f.path,point:hit.point.toArray(),distance:hit.distance});}}
-  const hit=ray.intersectObject(cells,false).find(h=>current[h.instanceId]?.visible&&!(h.instanceId===detail.root&&detail.frames[0].mix>0));if(hit)hits.push({index:hit.instanceId,path:[],point:hit.point.toArray(),distance:hit.distance});
+  const hit=ray.intersectObject(cells,false).find(h=>current[h.instanceId]?.visible&&!passageField?.has(h.instanceId)&&!(h.instanceId===detail.root&&detail.frames[0].mix>0));if(hit)hits.push({index:hit.instanceId,path:[],point:hit.point.toArray(),distance:hit.distance});
   for(let d=0;d<shells.length;d++)if(shells[d].visible&&shells[d].material.opacity>.5){const hit=ray.intersectObject(shells[d],false)[0];if(hit)hits.push({index:detail.root,path:detail.frames[d].path,point:hit.point.toArray(),distance:hit.distance});}
   return hits.sort((a,b)=>a.distance-b.distance)[0]??null;
  }
@@ -134,5 +141,5 @@ export function makeScene(canvas,fixture,{partsStudy=false}={}){
    for(let i=0;i<280;i++){const spread=fixture.renderStyle==='fragments',x=Math.sin(i*127.1+world.eco.seed)*(spread?15:7),z=Math.cos(i*71.7)*(spread?25:7)-(spread?15:0),y=8-((world.eco.tick*.16+i*.617)%14);rainPositions.set([x,y,z,x-.035,y-.38,z],i*6);}rain.geometry.attributes.position.needsUpdate=true;
   }renderer.render(scene,camera);}
  function ruleLabels(){return ruleGroup.children.map(m=>{const p=m.position.clone().project(camera);return {x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2,visible:representation.bodies>.1&&p.z>=-1&&p.z<=1};});}
- return {update,pick,project,select,setMode,pose,restore,resolvePose,reset,render,ruleLabels,cruise,dolly,rotate,detail:()=>detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path}:null,beginNavigation,navigate,cancelNavigation:()=>{navigation=null;},stopFlight:()=>navigationMotion.stop(),stats:()=>({frames:frameCount,drawCalls:renderer.info.render.calls,visible:current.filter(p=>p.visible).length,positions:current.map(p=>p.position),weather:world?weather(world):null,motion:navigationMotion.stats(),representation:{...representation,renderedBodies:cells.visible?current.filter(p=>p.visible).length:0,relationEdges:relationEdges.length},partsStudy,scale:detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path,rootRadius:detail.frames[0].radius,leafRadius:detail.leaf.radius}:null,fov:camera.fov}),dispose:()=>{renderer.dispose();}};
+ return {passage:()=>passageField?.active()??null,passageProject:(kind,name)=>{scene.updateMatrixWorld(true);return passageField?.project(kind,name,camera);},passageSelect:id=>passageField?.select(id),update,pick,project,select,setMode,pose,restore,resolvePose,reset,render,ruleLabels,cruise,dolly,rotate,detail:()=>detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path}:null,beginNavigation,navigate,cancelNavigation:()=>{navigation=null;},stopFlight:()=>navigationMotion.stop(),stats:()=>({navigating:!!navigation,frames:frameCount,drawCalls:renderer.info.render.calls,visible:current.filter(p=>p.visible).length,positions:current.map(p=>p.position),weather:world?weather(world):null,motion:navigationMotion.stats(),representation:{...representation,renderedBodies:cells.visible?current.filter(p=>p.visible).length:0,relationEdges:relationEdges.length},partsStudy,passages:passageField?.stats()??[],activePassage:passageField?.active()??null,scale:detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path,rootRadius:detail.frames[0].radius,leafRadius:detail.leaf.radius}:null,fov:camera.fov}),dispose:()=>{renderer.dispose();}};
 }

@@ -17,7 +17,9 @@
 - [G1 实物评审包](G1-REVIEW-PACK.md)：上述提案的实际接续、作者最新纠正、新探索入口、WIP A/B、Godot 与验收；当前接手以此及 STATUS 为准。
 - [内容审计](CONTENT-AUDIT.md) / [引擎实测](ENGINE-COMPARISON.md)：来源与公开边界、实际构建/状态对照及未完成项。
 
-最新接续：[GBG-114 / 依次研究三份对象](GBG-114-ENTRY-STUDIES.md)。作者要求“挨个研究”，已分别制作边界/黑暗与信号、真实开口/观看、解构/重连的完整往返样片，独立研究入口保留对照与来源，默认世界不替换。新试玩用 preview-entry-studies.command / node scripts/preview-entry-studies.mjs。G1 未通过，以此及 STATUS 为准。
+最新接续：[GBG-115 / 回到主线构造](GBG-115-MAINLINE-PASSAGES.md)。三种进入机制已接到原物质场的三个来源，同一相机/时间/痕迹/字条/保存串起接近—进入—作用—离开—找回；不是跨研究页面切换。默认 preview-genesis.command 打开新 v6 主线，旧 v5 和独立研究保留。G1 未通过，以此及 STATUS 为准。
+
+前次接续：[GBG-114 / 依次研究三份对象](GBG-114-ENTRY-STUDIES.md)。作者要求“挨个研究”，已分别制作边界/黑暗与信号、真实开口/观看、解构/重连的完整往返样片，独立研究入口保留对照与来源，默认世界不替换。新试玩用 preview-entry-studies.command / node scripts/preview-entry-studies.mjs。G1 未通过，以此及 STATUS 为准。
 
 前次接续：[GBG-113 / 逐对象穿越](GBG-113-OBJECT-PASSAGES.md)。作者否定缩放时重复列出构成，要求根据主题逐个设计；默认已撤下阵列，远处关系与原对象接近分离，旧构成保留 WIP。黑暗/开洞/破碎仍是各自候选，未代选。以此及 STATUS 为准。
 

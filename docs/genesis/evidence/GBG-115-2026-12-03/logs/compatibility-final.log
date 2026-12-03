@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "checks": [
+    "legacy retains its own key and world; actual W moves and renders, no mainline geometry or save leaks into the historical entry",
+    "parts retains its own key and world; actual W moves and renders, no mainline geometry or save leaks into the historical entry",
+    "grid retains its own key and world; actual W moves and renders, no mainline geometry or save leaks into the historical entry"
+  ],
+  "errors": [],
+  "failure": null
+}
