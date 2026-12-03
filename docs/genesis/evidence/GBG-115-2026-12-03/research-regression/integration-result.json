@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual 390px CDP spread/pinch moves in both directions without accidentally emitting a signal in action mode",
+    "Real study navigation continues the copied world clock and preserves a real source-bound opening",
+    "Fractured pieces keep evolving on the same clock while another study is viewed; histories and other object states remain present",
+    "Normal reload preserves all studies and pause; the narrow UI fits and retains access to all three objects",
+    "A full real shared rain/day/night cycle continues across studies and wets actual copied ecology while original v5 bytes remain unchanged",
+    "Explicit seeded review neither reads nor overwrites normal study or default world slots"
+  ],
+  "errors": [],
+  "milestones": [
+    {
+      "name": "01-real-pinch-navigation",
+      "tick": 64
+    },
+    {
+      "name": "02-narrow-opening",
+      "tick": 76
+    },
+    {
+      "name": "03-offscreen-state-continues",
+      "tick": 116
+    },
+    {
+      "name": "04-shared-rain",
+      "tick": 119
+    },
+    {
+      "name": "05-shared-night",
+      "tick": 256
+    },
+    {
+      "name": "06-next-dawn",
+      "tick": 512
+    }
+  ],
+  "failure": null
+}

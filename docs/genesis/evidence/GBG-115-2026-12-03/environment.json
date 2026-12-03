@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-03T13:51:26.371549+00:00",
+  "baseCommit": "8720387aad9223665a0d17872395166f599e36cf",
+  "sourceCommit": "4e86441b23de4e320553f9bb6a1e2818e912713a",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
+  "node": "v24.15.0",
+  "python": "3.10.1",
+  "browser": "Google Chrome 158.0.8127.89",
+  "playwrightModule": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+  "playwrightVersion": "1.65.1",
+  "baseURL": "http://127.0.0.1:4322",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "narrow": {
+    "width": 390,
+    "height": 844,
+    "touch": "Chrome CDP emulation; not physical hardware"
+  },
+  "recording": {
+    "width": 960,
+    "height": 640
+  },
+  "mainlineFrameMetrics": {
+    "frames": 1872,
+    "maxAdjacentCameraStep": 0.6542883032002283,
+    "fov": [
+      58
+    ],
+    "firstTick": 2,
+    "lastTick": 266
+  },
+  "protectedRefs": {
+    "main": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+    "archive/genesis-slice-001": "864acb1733ae8bc7450cda32332089b06ec8f0ac",
+    "GENESISblob": "1d8fa4fcf7cb4283b218637f6d771deebad716c1"
+  },
+  "testEnvironment": {
+    "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/graybox-playwright",
+    "GRAYBOX_BASE_URL": "http://127.0.0.1:4322",
+    "GRAYBOX_RECORD": "1"
+  },
+  "commands": [
+    "node --test graybox-mvp/tests/mainline-model.cjs graybox-mvp/tests/entry-model.cjs graybox-mvp/tests/navigation.cjs graybox-mvp/tests/world-model.cjs graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "node graybox-mvp/tests/mainline-passages.cjs",
+    "node graybox-mvp/tests/world-framework.cjs",
+    "node graybox-mvp/tests/mainline-compatibility.cjs",
+    "node graybox-mvp/tests/world-continuity.cjs",
+    "node graybox-mvp/tests/entry-integration.cjs",
+    "node scripts/preview-genesis.mjs"
+  ],
+  "scope": "Executor self-review, not independent QA or author acceptance; no deploy, main/archive/GENESIS/content changes"
+}

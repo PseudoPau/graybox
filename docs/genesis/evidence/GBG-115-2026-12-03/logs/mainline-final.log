@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "passed": 8,
+  "checks": [
+    "The actual default entry copies v5 world/notes into separate v6 storage, retains six initial controls, and does not import an unrelated independent WIP save",
+    "Real W crosses outside/dark/inside in the original source coordinate frame and emits an interior signal into the same world history and clock",
+    "Ordinary wheel movement is blocked by the actual rotated source surface; a real click cuts geometry and changes source scar, then W/S crosses the same saved opening both ways",
+    "A visitor note stores an exact interior address; from another object, actual trace UI returns into that source without replacing or rewinding the world",
+    "Actual impact breaks the original field object, real fragment clicks leave a spring and a piece-bound note; fragments keep evolving while another source is visited",
+    "Normal reload preserves the single world, holes/fragments/bonds, both visitor notes, exact observer pose and explicit pause; old v5 and independent study bytes remain unchanged",
+    "390px real CDP two-finger spread moves the same camera while paused in act mode without accidental cuts, links or world mutations; layout fits",
+    "Explicit seed review remains isolated from the normal mainline save; no page or resource errors"
+  ],
+  "errors": [],
+  "frames": 1872,
+  "failure": null,
+  "at": "2026-12-03T13:49:02.172Z"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "passed": 1,
+  "checks": [
+    "The actual default entry copies v5 world/notes into separate v6 storage, retains six initial controls, and does not import an unrelated independent WIP save"
+  ],
+  "errors": [],
+  "frames": [],
+  "failure": "TypeError: Cannot read properties of null (reading 'kind')\n    at visit (/Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/mainline-passages.cjs:13:199)\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:472:9)\n    at async /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/mainline-passages.cjs:23:3",
+  "at": "2026-12-03T13:41:20.197Z"
+}

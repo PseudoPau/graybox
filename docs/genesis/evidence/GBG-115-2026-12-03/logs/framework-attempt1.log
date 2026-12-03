@@ -1,0 +1,20 @@
+{
+  "status": "FAIL",
+  "passed": 0,
+  "checks": [],
+  "errors": [],
+  "at": "2026-12-03T13:42:43.822Z",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n'可以分开的物体' !== '表面'\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-framework.cjs:17:92"
+}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'可以分开的物体' !== '表面'
+
+    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-framework.cjs:17:92 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '可以分开的物体',
+  expected: '表面',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
