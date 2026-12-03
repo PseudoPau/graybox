@@ -1,0 +1,31 @@
+{
+  "status": "FAIL",
+  "passed": 0,
+  "checks": [],
+  "errors": [],
+  "milestones": [
+    {
+      "tick": 5,
+      "weather": {
+        "phase": 0.009765625,
+        "daylight": 0.13641507739803188,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 5
+    }
+  ],
+  "cameraFrames": 39,
+  "failure": "AssertionError [ERR_ASSERTION]: Camera must not reset/teleport during travel\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-continuity.cjs:13:107"
+}
+AssertionError [ERR_ASSERTION]: Camera must not reset/teleport during travel
+    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-continuity.cjs:13:107 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

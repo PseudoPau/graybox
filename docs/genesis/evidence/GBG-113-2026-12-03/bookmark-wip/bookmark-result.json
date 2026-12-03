@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual node jump and Back restore the same non-core local path, camera position and unchanged world"
+  ],
+  "errors": [],
+  "failure": null
+}

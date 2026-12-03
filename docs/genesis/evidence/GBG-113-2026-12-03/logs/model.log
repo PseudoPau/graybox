@@ -1,0 +1,31 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (133.668553ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (1.754483ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (20.582596ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (14.68742ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (74.647025ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (3.276527ms)
+✔ Observer and navigation preserve matter; world and time change it (25.673217ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (2.523814ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (2.918439ms)
+✔ Event retention preserves absolute sequence while capping the local log (16.615262ms)
+✔ Free movement keeps the chosen heading, brakes and reverses without a loop (29.751343ms)
+✔ Dolly and inverse dolly preserve orientation and anchor projection across orders of magnitude (1.26655ms)
+✔ Finite composition retains material identity and local provenance without creating a second simulated world (131.857531ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (30.175737ms)
+✔ All recognition layers preserve world coordinates, identity and real surface/adjacency data (22.149472ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (2.360267ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (17.003185ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (6.483536ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (5.747963ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (26.874338ms)
+✔ One shared clock drives daylight, rain exposure and world events without visitor actions (321.752049ms)
+✔ Migration adds a shared climate while preserving old text, clock and sources (3.453803ms)
+✔ Sparse field retains source identity, short local bonds and one stable spatial embedding across recognition views (56.289357ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 739.787024

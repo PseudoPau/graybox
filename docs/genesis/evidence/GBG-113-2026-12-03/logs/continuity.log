@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "passed": 4,
+  "checks": [
+    "A long journey moves the camera continuously; every sampled material coordinate stays exactly fixed",
+    "With zero visitor interventions, visible rain changes actual exposed material moisture",
+    "Returning to the block continues the same global weather phase; navigation never resets the environment",
+    "Real visible-time recording crosses rain, drying, sunset, night and the next dawn; shared environmental events are recorded without invented object sources"
+  ],
+  "errors": [],
+  "milestones": [
+    {
+      "tick": 6,
+      "weather": {
+        "phase": 0.01171875,
+        "daylight": 0.14767939851169404,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 47,
+      "weather": {
+        "phase": 0.091796875,
+        "daylight": 0.5816989893482827,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 0
+    },
+    {
+      "tick": 96,
+      "weather": {
+        "phase": 0.1875,
+        "daylight": 0.9299691699103838,
+        "rain": 0.5429489822014785,
+        "raining": true,
+        "night": false,
+        "label": "正在下雨"
+      },
+      "travel": 0
+    },
+    {
+      "tick": 124,
+      "weather": {
+        "phase": 0.2421875,
+        "daylight": 0.9988918197087586,
+        "rain": 0.9440613527073105,
+        "raining": true,
+        "night": false,
+        "label": "正在下雨"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 257,
+      "weather": {
+        "phase": 0.501953125,
+        "daylight": 0.08,
+        "rain": 0,
+        "raining": false,
+        "night": true,
+        "label": "夜晚"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 515,
+      "weather": {
+        "phase": 0.005859375,
+        "daylight": 0.11386264510605013,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 5
+    }
+  ],
+  "cameraFrames": 63,
+  "failure": null
+}

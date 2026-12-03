@@ -4,8 +4,9 @@ import {neighbors} from '../genesis-lab/ecology.js';
 import {makeNavigation} from './navigation.js';
 import {frameAt,composition,PART_COUNT,MAX_DETAIL_DEPTH} from './scale.js';
 import {validPath} from './detail-path.js';
+import {makeOverview} from './representation.js';
 const palette=['#c9c0a4','#ac775e','#80a7a5','#8dad65'];
-export function makeScene(canvas,fixture){
+export function makeScene(canvas,fixture,{partsStudy=false}={}){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene();scene.background=new THREE.Color('#11181b');
  const camera=new THREE.PerspectiveCamera(58,1,.015,200);camera.position.set(8,5,11);
@@ -17,6 +18,7 @@ export function makeScene(canvas,fixture){
  const growth=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.4,0),new THREE.MeshStandardMaterial({color:'#9abd6c',roughness:1}),fixture.cells.length);scene.add(growth);
  const marker=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.16,1.16,1.16)),new THREE.LineBasicMaterial({color:'#e6d9ac'}));scene.add(marker);
  const lines=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#91aaa0',transparent:true,opacity:.22}));scene.add(lines);
+ const relations=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#b4cac0',transparent:true,opacity:0}));scene.add(relations);
  const boundary=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(6.5,5.4,9.6)),new THREE.LineBasicMaterial({color:'#b8bc9b',transparent:true,opacity:.4}));scene.add(boundary);
  const groups=new THREE.Group();scene.add(groups);for(let j=0;j<6;j++){const m=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(5.5,4.3,1.08)),new THREE.LineBasicMaterial({color:'#98b9ad',transparent:true,opacity:0}));m.position.z=(j-2.5)*1.12;groups.add(m);}
  const ground=new THREE.GridHelper(fixture.renderStyle==='fragments'?100:40,50,'#31433e','#1e2b2b');ground.position.set(0,-6,fixture.renderStyle==='fragments'?-15:0);scene.add(ground);
@@ -28,6 +30,8 @@ export function makeScene(canvas,fixture){
   const batch=new THREE.InstancedMesh(cells.geometry,new THREE.MeshStandardMaterial({roughness:.9,transparent:true}),PART_COUNT);batch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(batch);batches.push(batch);
   const shell=new THREE.Mesh(cells.geometry,new THREE.MeshStandardMaterial({roughness:.9,transparent:true,depthWrite:false}));shell.matrixAutoUpdate=false;scene.add(shell);shells.push(shell);
  }
+ const overview=makeOverview(fixture);let representation=overview(camera.position.toArray()),relationEdges=[];
+ for(const mesh of [cells,seeds,growth])mesh.material.transparent=true;
  let current=[],world,observer,hover=null,lastTopology='',frameCount=0,navigation=null,frameHint=null,detail=null,lastFocus=null,lastZoom=null;
 
  const path=[[26,16,30],[21,12,26],[16,9,21],[13,7,17],[10,6,14],[8,5,11],[5.8,3.8,8.4],[4.2,2.7,6.8]];
@@ -35,7 +39,12 @@ export function makeScene(canvas,fixture){
   const center=fixture.cells.reduce((a,c)=>a.map((v,k)=>v+positionOf(c)[k]/fixture.cells.length),[0,0,0]),p=positionOf(fixture.cells[focus]);
   const target=center.map((v,k)=>v+(p[k]-v)*weight),position=path[lo].map((v,k)=>v+(path[hi][k]-v)*t+target[k]);return {position,target};}
  function pose(){return {position:camera.position.toArray(),target:target.toArray(),frame:detail?{root:detail.root,path:detail.path}:null};}
- function restore(value){if(!value)return;navigationMotion.stop();navigation=null;camera.position.fromArray(value.position);target.fromArray(value.target);if(value.frame&&Number.isInteger(value.frame.root)&&fixture.cells[value.frame.root]&&validPath(value.frame.path))frameHint=structuredClone(value.frame);look();}
+ function resolvePose(value){
+  if(partsStudy||!value?.frame?.path?.length||!Number.isInteger(value.frame.root)||!fixture.cells[value.frame.root])return value;
+  const f=frameAt(world,fixture,value.frame.root),direction=new THREE.Vector3(...value.position).sub(new THREE.Vector3(...f.center));if(direction.length()<1e-8)direction.set(0,0,1);direction.normalize();
+  return {...value,position:f.center.map((v,k)=>v+direction.getComponent(k)*f.radius*5),target:f.center,frame:{root:f.root,path:[]}};
+ }
+ function restore(value){if(!value)return;value=resolvePose(value);navigationMotion.stop();navigation=null;camera.position.fromArray(value.position);target.fromArray(value.target);if(value.frame&&Number.isInteger(value.frame.root)&&fixture.cells[value.frame.root]&&validPath(value.frame.path))frameHint=structuredClone(value.frame);look();}
  function rotate(dx,dy,preserveZoom=false){if(!preserveZoom)navigationMotion.stop();navigation=null;const spherical=new THREE.Spherical().setFromVector3(target.clone().sub(camera.position));spherical.theta-=dx/innerHeight*Math.PI*2;spherical.phi=THREE.MathUtils.clamp(spherical.phi-dy/innerHeight*Math.PI*2,.02,Math.PI-.02);target.copy(camera.position).add(new THREE.Vector3().setFromSpherical(spherical));look();}
  function dolly(amount,x=innerWidth/2,y=innerHeight/2){
   navigation=null;const hit=pick(x,y),old=navigationMotion.stats().anchor,reuse=amount<0&&old&&lastZoom&&Math.hypot(x-lastZoom.x,y-lastZoom.y)<60;
@@ -48,7 +57,7 @@ export function makeScene(canvas,fixture){
   const hit=pick(innerWidth/2,innerHeight/2);if(hit){const f=frameAt(world,fixture,hit.index,hit.path??[]);unit=Math.min(unit,Math.max(.00001,camera.position.distanceTo(new THREE.Vector3(...hit.point))*.75));if(direction>0){frameHint={root:hit.index,path:f.path};if(f.path.length===MAX_DETAIL_DEPTH)unit=Math.min(unit,Math.max(.00001,(camera.position.distanceTo(new THREE.Vector3(...f.center))-f.radius*3)*.7));}}
   const next=navigationMotion.step(pose(),dt,direction,unit);camera.position.fromArray(next.position);target.fromArray(next.target);look();
  }
- function beginNavigation(travel,focus,path=[]){navigationMotion.stop();frameHint={root:focus,path};let to=navigationPose(travel,focus);if(path.length){const f=frameAt(world,fixture,focus,path),v=target.clone().sub(camera.position).normalize();to={position:f.center.map((n,k)=>n-v.getComponent(k)*f.radius*5),target:f.center};}navigation={from:pose(),to};}
+ function beginNavigation(travel,focus,path=[]){navigationMotion.stop();if(!partsStudy)path=[];frameHint={root:focus,path};let to=navigationPose(travel,focus);if(path.length){const f=frameAt(world,fixture,focus,path),v=target.clone().sub(camera.position).normalize();to={position:f.center.map((n,k)=>n-v.getComponent(k)*f.radius*5),target:f.center};}navigation={from:pose(),to};}
  function navigate(p){if(!navigation)return;const {from,to}=navigation;camera.position.fromArray(from.position.map((v,k)=>v+(to.position[k]-v)*p));target.fromArray(from.target.map((v,k)=>v+(to.target[k]-v)*p));look();if(p===1)navigation=null;}
  function reset(){restore({position:[11,8,16],target:[0,0,0]});}
  function update(nextWorld,nextObserver){
@@ -56,7 +65,12 @@ export function makeScene(canvas,fixture){
   const a=layout(world,fixture,observer,lo),b=layout(world,fixture,observer,hi);
   current=a.map((p,i)=>({...p,position:p.position.map((v,k)=>v+(b[i].position[k]-v)*t),scale:p.scale+(b[i].scale-p.scale)*t,visible:t<.5?p.visible:b[i].visible}));
   if(!frameHint||lastFocus!==null&&lastFocus!==observer.focus&&frameHint.root!==observer.focus)frameHint={root:observer.focus,path:[]};lastFocus=observer.focus;
-  detail=composition(world,fixture,camera.position.toArray(),frameHint.root,frameHint.path);const rootMix=detail.frames[0]?.mix??0;
+  detail=composition(world,fixture,camera.position.toArray(),frameHint.root,frameHint.path,partsStudy);const rootMix=detail.frames[0]?.mix??0;
+  representation=overview(camera.position.toArray());const body=representation.bodies;
+  for(const mesh of [cells,seeds,growth]){mesh.visible=body>.001;mesh.material.opacity=body;mesh.material.depthWrite=body>.99;}
+  context.visible=body>.001;context.material.opacity=.12*body;
+  relations.material.opacity=representation.relations*.65;relations.visible=representation.relations>.001;
+  ground.visible=body>.001;ground.material.transparent=true;ground.material.opacity=body;
   camera.near=Math.max(.000001,Math.min(.015,detail.leaf.radius*.003));camera.updateProjectionMatrix();
   for(let d=0;d<MAX_DETAIL_DEPTH;d++){
    const batch=batches[d],parent=detail.frames[d],parts=detail.parts[d]??[],next=detail.frames[d+1];batch.visible=parts.length>0;
@@ -65,7 +79,7 @@ export function makeScene(canvas,fixture){
    }batch.instanceMatrix.needsUpdate=true;if(batch.instanceColor)batch.instanceColor.needsUpdate=true;batch.computeBoundingSphere();batch.material.opacity=parent?.mix??0;batch.material.depthWrite=(parent?.mix??0)>.99;
    const shell=shells[d];shell.visible=!!parent&&parent.mix>0&&parent.mix<1;if(parent){shell.matrix.copy(parent.matrix);shell.material.color.set(palette[world.eco.cells[detail.root].kind]).multiplyScalar(1-world.eco.cells[detail.root].wet*.3);shell.material.opacity=1-parent.mix;}
   }
-  lines.material.opacity=.22*(1-rootMix);marker.visible=rootMix<.1;
+  lines.material.opacity=.22*(1-rootMix)*body;marker.visible=rootMix<.1&&body>.1;
 
   current.forEach((p,i)=>{
    const c=world.eco.cells[i],shape=fixture.cells[i].shape??[1,1,1];dummy.position.fromArray(p.position);dummy.rotation.fromArray(fixture.cells[i].rotation??[0,0,0]);dummy.scale.fromArray(shape.map(v=>v*(p.visible&&!(i===detail.root&&rootMix>0)?p.scale:0)));dummy.updateMatrix();cells.setMatrixAt(i,dummy.matrix);
@@ -77,10 +91,10 @@ export function makeScene(canvas,fixture){
    dummy.scale.set(p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0,p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale*2:0,p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0);dummy.updateMatrix();growth.setMatrixAt(i,dummy.matrix);
   });
   for(const mesh of [cells,seeds,growth,context]){mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();}cells.instanceColor.needsUpdate=true;
-  const selected=current[hover??observer.focus];marker.visible=!!selected?.visible&&rootMix<.1;if(selected){marker.position.fromArray(selected.position);marker.scale.setScalar(selected.scale);}
-  boundary.visible=fixture.renderStyle!=='fragments'&&!observer.scope.length;boundary.material.opacity=Math.max(0,1-Math.abs(observer.travel-3))*.4;
-  ruleGroup.visible=Math.abs(observer.travel-1)<.8;for(const m of ruleGroup.children){m.material.transparent=true;m.material.opacity=Math.max(0,1-Math.abs(observer.travel-1));}
-  for(const m of groups.children)m.material.opacity=fixture.renderStyle==='fragments'?0:Math.max(0,1-Math.abs(observer.travel-2))*.35;
+  const selected=current[hover??observer.focus];marker.visible=!!selected?.visible&&rootMix<.1&&body>.1;if(selected){marker.position.fromArray(selected.position);marker.scale.setScalar(selected.scale);}
+  boundary.visible=fixture.renderStyle!=='fragments'&&!observer.scope.length&&body>.001;boundary.material.opacity=Math.max(0,1-Math.abs(observer.travel-3))*.4*body;
+  ruleGroup.visible=Math.abs(observer.travel-1)<.8&&body>.001;for(const m of ruleGroup.children){m.material.transparent=true;m.material.opacity=Math.max(0,1-Math.abs(observer.travel-1))*body;}
+  for(const m of groups.children)m.material.opacity=fixture.renderStyle==='fragments'?0:Math.max(0,1-Math.abs(observer.travel-2))*.35*body;
   const topology=Math.round(observer.travel)+':'+observer.travel.toFixed(3)+':'+observer.focus+':'+observer.scope.join()+':'+world.eco.seq+':'+observer.lens;
   if(topology!==lastTopology){
    const vertices=[],node=Math.round(observer.travel);
@@ -91,18 +105,21 @@ export function makeScene(canvas,fixture){
     else if([2,4,7].includes(node))for(const j of neighbors(fixture,p.index))if(j>p.index&&current[j].visible)vertices.push(...p.position,...current[j].position);
    }
    lines.geometry.dispose();lines.geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));lastTopology=topology;
+   const relationVertices=[];relationEdges=[];for(const p of current)if(p.visible)for(const j of neighbors(fixture,p.index))if(j>p.index&&current[j].visible){relationVertices.push(...p.position,...current[j].position);relationEdges.push([p.index,j]);}
+   relations.geometry.dispose();relations.geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(relationVertices,3));
   }
   for(const note of world.notes){
    if(!noteObjects.has(note.id)){const m=new THREE.Mesh(new THREE.OctahedronGeometry(.18),new THREE.MeshBasicMaterial({color:'#f0d488',wireframe:true}));m.userData.note=note.id;scene.add(m);noteObjects.set(note.id,m);}
-   const m=noteObjects.get(note.id),f=frameAt(world,fixture,note.target,note.path??[]);m.position.fromArray(f.center);m.position.y+=f.radius*1.4;m.scale.setScalar(note.path?.length?f.radius/.5:1);
+   const m=noteObjects.get(note.id),f=frameAt(world,fixture,note.target,partsStudy?note.path??[]:[]);m.position.fromArray(f.center);m.position.y+=f.radius*1.4;m.scale.setScalar(partsStudy&&note.path?.length?f.radius/.5:1);
    // A note remains at its source even if that substrate has fractured.
-   m.visible=!observer.scope.length||observer.scope.at(-1)===note.target||neighbors(fixture,observer.scope.at(-1)).includes(note.target);
+   m.visible=body>.1&&(!observer.scope.length||observer.scope.at(-1)===note.target||neighbors(fixture,observer.scope.at(-1)).includes(note.target));
   }
  }
  function setMode(){}
- function select(index){hover=index;const p=current[index??observer?.focus];marker.visible=!!p?.visible&&!(detail?.depth);if(p){marker.position.fromArray(p.position);marker.scale.setScalar(p.scale);}}
+ function select(index){hover=index;const p=current[index??observer?.focus];marker.visible=!!p?.visible&&!(detail?.depth)&&representation.bodies>.1;if(p){marker.position.fromArray(p.position);marker.scale.setScalar(p.scale);}}
  function pick(x,y){scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);
-  const note=ray.intersectObjects([...noteObjects.values()].filter(m=>m.visible),false)[0];if(note)return {note:note.object.userData.note,index:world.notes.find(n=>n.id===note.object.userData.note).target,path:world.notes.find(n=>n.id===note.object.userData.note).path??[],point:note.point.toArray()};
+  if(representation.bodies<.15){ray.params.Line.threshold=.25;const hit=ray.intersectObject(relations,false)[0],edge=hit&&relationEdges[Math.floor(hit.index/2)];if(!edge)return null;const index=edge.reduce((a,b)=>hit.point.distanceTo(new THREE.Vector3(...current[a].position))<hit.point.distanceTo(new THREE.Vector3(...current[b].position))?a:b);return {index,path:[],point:hit.point.toArray(),distance:hit.distance,kind:'relation'};}
+  const note=ray.intersectObjects([...noteObjects.values()].filter(m=>m.visible),false)[0];if(note)return {note:note.object.userData.note,index:world.notes.find(n=>n.id===note.object.userData.note).target,path:partsStudy?world.notes.find(n=>n.id===note.object.userData.note).path??[]:[],point:note.point.toArray()};
   const hits=[];
   for(let d=0;d<batches.length;d++)if(batches[d].visible&&batches[d].material.opacity>.5){const next=detail.frames[d+1],hit=ray.intersectObject(batches[d],false).find(h=>!(next?.mix>0&&next.path.at(-1)===h.instanceId));if(hit){const f=detail.parts[d][hit.instanceId];if(f)hits.push({index:detail.root,path:f.path,point:hit.point.toArray(),distance:hit.distance});}}
   const hit=ray.intersectObject(cells,false).find(h=>current[h.instanceId]?.visible&&!(h.instanceId===detail.root&&detail.frames[0].mix>0));if(hit)hits.push({index:hit.instanceId,path:[],point:hit.point.toArray(),distance:hit.distance});
@@ -113,9 +130,9 @@ export function makeScene(canvas,fixture){
  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}resize();addEventListener('resize',resize);
  function render(){frameCount++;
   if(world){const w=weather(world);scene.background.set('#091216').lerp(new THREE.Color('#293e42'),w.daylight);ambient.intensity=.45+w.daylight*2.5;light.intensity=.1+w.daylight*3.7;
-   const angle=w.phase*Math.PI*2;light.position.set(Math.cos(angle)*16,Math.sin(angle)*15,8);rain.material.opacity=w.rain*.65;
+   const angle=w.phase*Math.PI*2;light.position.set(Math.cos(angle)*16,Math.sin(angle)*15,8);rain.material.opacity=w.rain*.65*representation.bodies;
    for(let i=0;i<280;i++){const spread=fixture.renderStyle==='fragments',x=Math.sin(i*127.1+world.eco.seed)*(spread?15:7),z=Math.cos(i*71.7)*(spread?25:7)-(spread?15:0),y=8-((world.eco.tick*.16+i*.617)%14);rainPositions.set([x,y,z,x-.035,y-.38,z],i*6);}rain.geometry.attributes.position.needsUpdate=true;
   }renderer.render(scene,camera);}
- function ruleLabels(){return ruleGroup.children.map(m=>{const p=m.position.clone().project(camera);return {x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2,visible:p.z>=-1&&p.z<=1};});}
- return {update,pick,project,select,setMode,pose,restore,reset,render,ruleLabels,cruise,dolly,rotate,detail:()=>detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path}:null,beginNavigation,navigate,cancelNavigation:()=>{navigation=null;},stopFlight:()=>navigationMotion.stop(),stats:()=>({frames:frameCount,drawCalls:renderer.info.render.calls,visible:current.filter(p=>p.visible).length,positions:current.map(p=>p.position),weather:world?weather(world):null,motion:navigationMotion.stats(),scale:detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path,rootRadius:detail.frames[0].radius,leafRadius:detail.leaf.radius}:null,fov:camera.fov}),dispose:()=>{renderer.dispose();}};
+ function ruleLabels(){return ruleGroup.children.map(m=>{const p=m.position.clone().project(camera);return {x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2,visible:representation.bodies>.1&&p.z>=-1&&p.z<=1};});}
+ return {update,pick,project,select,setMode,pose,restore,resolvePose,reset,render,ruleLabels,cruise,dolly,rotate,detail:()=>detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path}:null,beginNavigation,navigate,cancelNavigation:()=>{navigation=null;},stopFlight:()=>navigationMotion.stop(),stats:()=>({frames:frameCount,drawCalls:renderer.info.render.calls,visible:current.filter(p=>p.visible).length,positions:current.map(p=>p.position),weather:world?weather(world):null,motion:navigationMotion.stats(),representation:{...representation,renderedBodies:cells.visible?current.filter(p=>p.visible).length:0,relationEdges:relationEdges.length},partsStudy,scale:detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path,rootRadius:detail.frames[0].radius,leafRadius:detail.leaf.radius}:null,fov:camera.fov}),dispose:()=>{renderer.dispose();}};
 }

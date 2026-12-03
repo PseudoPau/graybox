@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "passed": 6,
+  "checks": [
+    "Real two-touch release in leave mode does not become a note click or open the composer",
+    "Real two-touch gesture in action mode does not paint when the world is running",
+    "Periodic live status update preserves the chosen control and keyboard focus; provenance representation renders without errors",
+    "Actual browser migration preserves the original 108A slot and source-bound text while saving into the separate scale v4 slot",
+    "Sparse layout copies actual v2 material/history/text into v4 without modifying v2; old coordinates/bookmarks stay in the accessible grid entry",
+    "Actual v3→v4 copy retains the 111 world, source-bound text, climate and actual viewpoint while leaving v3 byte-for-byte unchanged"
+  ],
+  "errors": [],
+  "failure": null
+}

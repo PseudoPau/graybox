@@ -1,0 +1,56 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (99.122979ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (1.828354ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (14.786388ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (14.534436ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (59.907024ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (3.031168ms)
+✔ Observer and navigation preserve matter; world and time change it (14.74168ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (4.53012ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (2.585563ms)
+✔ Event retention preserves absolute sequence while capping the local log (14.836453ms)
+✖ Free movement keeps the chosen heading, brakes and reverses without a loop (24.509036ms)
+✔ Dolly and inverse dolly preserve orientation and anchor projection across orders of magnitude (1.230581ms)
+✔ Finite composition retains material identity and local provenance without creating a second simulated world (102.384169ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (24.975663ms)
+✔ All recognition layers preserve world coordinates, identity and real surface/adjacency data (13.938534ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (1.057993ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (6.585544ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (8.28263ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (6.001409ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (13.58746ms)
+✔ One shared clock drives daylight, rain exposure and world events without visitor actions (266.376287ms)
+✔ Migration adds a shared climate while preserving old text, clock and sources (1.542979ms)
+✔ Sparse field retains source identity, short local bonds and one stable spatial embedding across recognition views (46.513921ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 22
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 643.529177
+
+✖ failing tests:
+
+test at graybox-mvp/tests/navigation.cjs:2:1
+✖ Free movement keeps the chosen heading, brakes and reverses without a loop (24.509036ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      0,
+      0,
+  +   -10.000000000000298
+  -   -10
+    ]
+  
+      at TestContext.<anonymous> (/Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/navigation.cjs:7:101)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:385:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 0, 0, -10.000000000000298 ],
+    expected: [ 0, 0, -10 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
