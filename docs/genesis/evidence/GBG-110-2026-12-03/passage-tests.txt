@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "passed": 5,
+  "checks": [
+    "Real Enter travels through approach, boundary and interior with continuous camera frames, fixed root coordinates, unchanged paused world and the same source ID",
+    "A real click on an internal component acts on its actual parent source, without inventing independent micro-world entities",
+    "Exit returns to the same source block and retains its actual damage, clock and event lineage",
+    "Re-entry and bookmark return preserve state and do not replay or reset the world",
+    "Reload during a crossing restores the actual intermediate viewpoint and unchanged world, rather than saving an unvisited destination"
+  ],
+  "errors": [],
+  "frames": 178,
+  "failure": null
+}

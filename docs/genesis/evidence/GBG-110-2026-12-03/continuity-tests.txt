@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "passed": 4,
+  "checks": [
+    "A long journey moves the camera continuously; every sampled material coordinate stays exactly fixed",
+    "With zero visitor interventions, visible rain changes actual exposed material moisture",
+    "Returning to the block continues the same global weather phase; navigation never resets the environment",
+    "Real visible-time recording crosses rain, drying, sunset, night and the next dawn; shared environmental events are recorded without invented object sources"
+  ],
+  "errors": [],
+  "milestones": [
+    {
+      "tick": 0,
+      "weather": {
+        "phase": 0,
+        "daylight": 0.08,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 0,
+      "weather": {
+        "phase": 0,
+        "daylight": 0.08,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 0
+    },
+    {
+      "tick": 95,
+      "weather": {
+        "phase": 0.185546875,
+        "daylight": 0.9255847435548531,
+        "rain": 0.5229814102218324,
+        "raining": true,
+        "night": false,
+        "label": "正在下雨"
+      },
+      "travel": 0
+    },
+    {
+      "tick": 122,
+      "weather": {
+        "phase": 0.23828125,
+        "daylight": 0.997507220144395,
+        "rain": 0.9274508014379776,
+        "raining": true,
+        "night": false,
+        "label": "正在下雨"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 257,
+      "weather": {
+        "phase": 0.501953125,
+        "daylight": 0.08,
+        "rain": 0,
+        "raining": false,
+        "night": true,
+        "label": "夜晚"
+      },
+      "travel": 5
+    },
+    {
+      "tick": 512,
+      "weather": {
+        "phase": 0,
+        "daylight": 0.08,
+        "rain": 0,
+        "raining": false,
+        "night": false,
+        "label": "天色渐亮"
+      },
+      "travel": 5
+    }
+  ],
+  "cameraFrames": 139,
+  "failure": null
+}

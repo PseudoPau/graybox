@@ -1,0 +1,2 @@
+Historical source checkpoint: 2bf922ccb87c41571dd0f54bcbd1927817756305
+Stopped after author clarified intent; absent from current runtime.

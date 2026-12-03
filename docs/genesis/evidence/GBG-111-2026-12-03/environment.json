@@ -1,0 +1,19 @@
+{
+  "source_commit": "32faf83a26398b65d156345701d6f68e1ff56943",
+  "base_commit": "128a0c3b857743b5d0397e7aa740be61e96cc784",
+  "branch": "codex/genesis-interaction-framework",
+  "date": "2026-12-03",
+  "system": "macOS-15.8.3-x86_64-i386-64bit",
+  "node": "v24.15.0",
+  "browser": "Google Chrome 158.0.8127.89, headless, Playwright 1.65.1",
+  "base_url": "http://127.0.0.1:4322",
+  "recording": "Native Playwright WebM, FFmpeg 1013; desktop 1440×960 / recording 960×640; 390×844 narrow viewport and CDP two-touch checks",
+  "scope": "Executor self-check; not independent QA, real device, Safari, audio or performance benchmark",
+  "commands": [
+    "node --test graybox-mvp/tests/flight.cjs graybox-mvp/tests/world-model.cjs graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright PLAYWRIGHT_BROWSERS_PATH=/private/tmp/graybox-playwright GRAYBOX_BASE_URL=http://127.0.0.1:4322 GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg111-final-flight GRAYBOX_RECORD=1 node graybox-mvp/tests/world-flight.cjs",
+    "PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright PLAYWRIGHT_BROWSERS_PATH=/private/tmp/graybox-playwright GRAYBOX_BASE_URL=http://127.0.0.1:4322 GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg111-final-flow GRAYBOX_RECORD=1 node graybox-mvp/tests/world-framework.cjs",
+    "PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright PLAYWRIGHT_BROWSERS_PATH=/private/tmp/graybox-playwright GRAYBOX_BASE_URL=http://127.0.0.1:4322 GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg111-final-input GRAYBOX_RECORD=1 node graybox-mvp/tests/world-input.cjs",
+    "PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright PLAYWRIGHT_BROWSERS_PATH=/private/tmp/graybox-playwright GRAYBOX_BASE_URL=http://127.0.0.1:4322 GRAYBOX_EVIDENCE_DIR=graybox-mvp/output/gbg111-final-continuity GRAYBOX_RECORD=1 node graybox-mvp/tests/world-continuity.cjs"
+  ]
+}

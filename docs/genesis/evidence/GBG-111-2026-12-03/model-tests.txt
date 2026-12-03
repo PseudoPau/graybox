@@ -1,0 +1,30 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (45.696394ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (1.055261ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (6.864179ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (4.716365ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (28.141622ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (1.341773ms)
+✔ Default spatial passage approaches, passes and recedes from existing objects without crossing solid base cubes (89.679815ms)
+✔ Spatial travel starts at the actual viewpoint, brakes and reverses along the same path (2.573959ms)
+✔ Observer and navigation preserve matter; world and time change it (5.595826ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (0.87925ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (0.833949ms)
+✔ Event retention preserves absolute sequence while capping the local log (6.626941ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (6.67317ms)
+✔ All recognition layers preserve world coordinates, identity and real surface/adjacency data (8.414211ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (0.498157ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (3.969147ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (2.853939ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (3.103217ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (9.335356ms)
+✔ One shared clock drives daylight, rain exposure and world events without visitor actions (132.607366ms)
+✔ Migration adds a shared climate while preserving old text, clock and sources (1.087079ms)
+✔ Sparse field retains source identity, short local bonds and one stable spatial embedding across recognition views (23.739989ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 369.601612
