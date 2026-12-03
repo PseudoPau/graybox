@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import {BOUNDARY_AXES,JUNCTIONS,CHANNELS,boundaryPhase,signalAt,apertureMotion} from './model.js';
+import {BOUNDARY_AXES,JUNCTIONS,CHANNELS,boundaryPhase,signalAt,apertureMotion,FRAGMENTS,fractureMotion} from './model.js';
 function line(points,color,opacity=1){return new THREE.Line(new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p))),new THREE.LineBasicMaterial({color,transparent:opacity<1,opacity}));}
 export function makeObject(kind,scene){
  const group=new THREE.Group();scene.add(group);const targets=new Map();
@@ -23,6 +23,12 @@ export function makeObject(kind,scene){
    holes=studies.objects.aperture.holes;const key=JSON.stringify(holes);if(key!==lastHoles){const shape=new THREE.Shape();shape.moveTo(-4.5,-3.5);shape.lineTo(4.5,-3.5);shape.lineTo(4.5,3.5);shape.lineTo(-4.5,3.5);shape.closePath();for(const h of holes){const hole=new THREE.Path();hole.absarc(h.x,h.y,h.radius,0,Math.PI*2,true);shape.holes.push(hole);}wall.geometry.dispose();wall.geometry=new THREE.ExtrudeGeometry(shape,{depth:.9,bevelEnabled:false,curveSegments:28});wall.geometry.translate(0,0,-.9);lastHoles=key;}
    witness.rotation.z=tick*.004;hidden.children.forEach((m,i)=>{if(m!==witness)m.rotation.z=Math.sin(tick*.012+i)*.13;});
   },stats:()=>({openings:holes.length,holes:structuredClone(holes),thickness:.9}),dispose:()=>{}};
+ }
+ if(kind==='fracture'){
+  const geometry=points=>{const g=new THREE.BufferGeometry(),v=[];for(const face of [[0,2,1],[0,1,3],[0,3,2],[1,2,3]])for(const i of face)v.push(...points[i]);g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g;};
+  const pieces=FRAGMENTS.map(p=>{const m=new THREE.Mesh(geometry(p.points),new THREE.MeshStandardMaterial({color:new THREE.Color('#b68e73').multiplyScalar(.85+(p.id%4)*.08),roughness:.9,side:THREE.DoubleSide}));m.position.fromArray(p.center);m.userData={kind:'fragment',id:p.id};group.add(m);targets.set('piece:'+p.id,m);return m;});
+  const bonds=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#e0d6a6',depthTest:false,transparent:true,opacity:.85}));bonds.renderOrder=1;group.add(bonds);let state=null,selected=null;
+  return {group,targets,pickables:()=>state?.broken?pieces:[],phase:eye=>Math.hypot(...eye)>3.18?'outside':'inside',constrain:fractureMotion,select:id=>{selected=id;},update:studies=>{state=studies.objects.fracture;pieces.forEach((m,i)=>{m.position.fromArray(state.broken?state.pieces[i].position:FRAGMENTS[i].center);m.material.color.set('#b68e73').multiplyScalar(.85+(i%4)*.08);if(i===selected)m.material.color.set('#e5dfa6');});const v=[];for(const b of state.bonds)v.push(...state.pieces[b.a].position,...state.pieces[b.b].position);bonds.geometry.dispose();bonds.geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(v,3));},stats:()=>({broken:state?.broken??false,fragments:state?.pieces.length??0,bonds:state?.bonds??[],positions:state?.pieces.map(p=>p.position)??[],mass:FRAGMENTS.reduce((s,p)=>s+p.mass,0)}),dispose:()=>{}};
  }
  throw Error('Study is not implemented: '+kind);
 }
