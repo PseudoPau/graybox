@@ -1,0 +1,14 @@
+const {chromium}=require('./browser.cjs').requirePlaywright(),{resolveBrowser}=require('./browser.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const BASE=process.env.GRAYBOX_BASE_URL||'http://127.0.0.1:4320',OUT=path.resolve(process.env.GRAYBOX_EVIDENCE_DIR||'graybox-mvp/output/free-flight');fs.mkdirSync(OUT,{recursive:true});
+(async()=>{const b=await chromium.launch({headless:true,executablePath:resolveBrowser()}),p=await b.newPage({viewport:{width:1440,height:960}}),checks=[],errors=[];let failure;
+ p.on('pageerror',e=>errors.push(e.message));const pose=()=>p.evaluate(()=>window.__genesisWorld.pose()),snap=()=>p.evaluate(()=>window.__genesisWorld.snapshot()),heading=p=>{const v=p.target.map((n,k)=>n-p.position[k]),l=Math.hypot(...v);return v.map(n=>n/l);};
+ try{
+  await p.goto(BASE+'/genesis-world/index.html?seed=20261203');await p.waitForFunction(()=>window.__genesisWorld);await p.locator('#pause').click();const world=(await snap()).world,start=await pose(),h=heading(start);
+  await p.keyboard.down('w');await p.waitForTimeout(5500);await p.keyboard.up('w');await p.waitForTimeout(650);const advanced=await pose(),move=advanced.position.map((v,k)=>v-start.position[k]);assert(Math.hypot(...move)>4);assert(heading(advanced).every((v,k)=>Math.abs(v-h[k])<1e-6));assert.deepEqual((await snap()).world,world);checks.push('Actual W follows the current view without scripted turns or world mutation');
+  await p.keyboard.down('s');await p.waitForTimeout(1600);await p.keyboard.up('s');await p.waitForTimeout(650);const reversed=await pose();assert(reversed.position.map((v,k)=>v-advanced.position[k]).reduce((a,v,k)=>a+v*h[k],0)<-1);checks.push('Actual S retreats along the same view and stops after release');
+  const before=await pose();await p.mouse.move(720,450);await p.mouse.down();await p.mouse.move(930,450,{steps:12});await p.mouse.up();const turned=await pose();assert(Math.hypot(...turned.position.map((v,k)=>v-before.position[k]))<1e-8);const next=heading(turned);assert(next.reduce((a,v,k)=>a+v*h[k],0)<.8);
+  await p.keyboard.down('w');await p.waitForTimeout(1100);await p.keyboard.up('w');await p.waitForTimeout(650);const redirected=await pose();assert(redirected.position.map((v,k)=>v-turned.position[k]).reduce((a,v,k)=>a+v*next[k],0)>.1);assert.deepEqual((await snap()).world,world);checks.push('Dragging turns in place; W follows the new direction rather than returning to a rail');await p.screenshot({path:path.join(OUT,'free-direction.png')});assert.deepEqual(errors,[]);
+ }catch(e){failure=e;await p.screenshot({path:path.join(OUT,'flight-failure.png')}).catch(()=>{});}
+ finally{const result={status:failure?'FAIL':'PASS',checks,errors,failure:failure?.stack||null};fs.writeFileSync(path.join(OUT,'flight-result.json'),JSON.stringify(result,null,2)+'\n');console.log(result);await b.close();}if(failure)throw failure;
+})().catch(e=>{console.error(e);process.exitCode=1});
