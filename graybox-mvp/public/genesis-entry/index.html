@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graybox / 逐对象穿越研究</title><link rel="stylesheet" href="lab.css"><script type="importmap">{"imports":{"three":"../exhibition/vendor/three.module.js"}}</script></head><body>
+<canvas id="world-view" aria-label="单对象穿越研究"></canvas>
+<header><div>GRAYBOX<small id="study-label">逐对象研究 · WIP</small></div><nav aria-label="研究样片"><a href="?study=boundary" data-study="boundary">01 边界</a><a href="?study=aperture" data-study="aperture">02 开口</a><a href="?study=fracture" data-study="fracture">03 解构</a></nav><button id="pause" aria-label="暂停世界">Ⅱ</button></header>
+<aside><p id="source"></p><p id="where"></p><p id="weather"></p><button id="outside">回到外侧</button><button id="history">实际痕迹</button></aside>
+<footer><div id="modes"><button data-mode="observe" aria-pressed="true">观察</button><button data-mode="act" aria-pressed="false">作用</button></div><p id="hint"></p><small>拖动转向 · 滚轮 / 双指 / W-S 前进后退</small><a href="../genesis-world/index.html">返回整体草模</a></footer><output id="notice" role="status"></output>
+<dialog id="traces"><div><h2>实际痕迹</h2><button id="close-traces">回到对象</button></div><ol id="events"></ol><p>研究副本中的实际作用 · 世界按同一时钟演化</p></dialog><p id="failure" hidden role="alert"></p><script type="module" src="app.js"></script></body></html>
