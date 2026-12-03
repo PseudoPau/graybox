@@ -2,9 +2,9 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graybox / 整体交互草模</title><link rel="stylesheet" href="world.css"><script type="importmap">{"imports":{"three":"../exhibition/vendor/three.module.js","three/addons/controls/OrbitControls.js":"../exhibition/vendor/OrbitControls.js"}}</script></head>
 <body>
 <canvas id="world-view" aria-label="同一个世界的八种认知视图"></canvas>
-<div id="rule-labels" hidden aria-label="当前固定规则"><span>磨蚀</span><span>浸润</span><span>播撒</span></div>
+<div id="rule-labels" hidden aria-label="当前固定规则"><span>磨蚀</span><span>雨水与渗流</span><span>生长</span></div>
 <header><div class="brand">GRAYBOX <small>整体交互草模</small></div><button id="where" aria-haspopup="dialog">方块 ⌄</button><div class="utility"><button id="back" hidden>返回上次位置</button><button id="traces">痕迹</button><button id="pause" aria-label="暂停世界">Ⅱ</button></div></header>
-<section class="place"><p id="scope"></p><h1 id="node-name">方块</h1><p id="node-object"></p><p id="time"></p></section>
+<section class="place"><p id="scope"></p><h1 id="node-name">方块</h1><p id="node-object"></p><p id="time"></p><p id="weather"></p></section>
 <div id="selection"><output id="material"></output><div class="selection-actions"><button id="enter">进入局部</button><button id="exit" hidden>返回整体</button><button id="source">追溯此处</button></div></div>
 <footer><div id="choices"></div><div class="modes" aria-label="当前操作方式"><button data-mode="observe" aria-pressed="true">观察</button><button data-mode="act" aria-pressed="false">作用</button><button data-mode="leave" aria-pressed="false">留下</button></div><p id="hint"></p><small class="navigation">拖动转向 · 滚轮接近 · W/S 连续穿行</small></footer>
 <output id="notice" role="status"></output>

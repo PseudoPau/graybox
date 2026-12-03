@@ -1,14 +1,15 @@
-import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,membership} from './model.js';
+import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,membership,weather} from './model.js';
 import {makeScene} from './scene.js';
-const $=id=>document.getElementById(id),KEY='graybox-genesis-framework-v1',params=new URLSearchParams(location.search),review=params.has('seed');
+const $=id=>document.getElementById(id),KEY='graybox-genesis-framework-v2',params=new URLSearchParams(location.search),review=params.has('seed');
 const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
 const fixture=await fetch('../genesis-lab/fixture.json').then(r=>{if(!r.ok)throw Error('物质数据无法载入');return r.json();});
-const stored=review?null:read(KEY);
+const stored=review?null:read(KEY)??read('graybox-genesis-framework-v1');
 let world=restoreWorld(stored?.world,fixture)||createWorld(fixture,review?Number(params.get('seed'))>>>0:crypto.getRandomValues(new Uint32Array(1))[0],review?null:read('graybox-g1-reaction-study-v2'));
-let observer=restoreObserver(stored?.observer,fixture),paused=stored?.paused===true,scene;
+let observer=restoreObserver(stored?.observer,fixture);if(observer.tool==='wet')observer.tool='touch';
+let paused=stored?.paused===true,scene;
 try{scene=makeScene($('world-view'),fixture);}catch(error){$('failure').hidden=false;$('failure').textContent='无法启动三维草模：'+error.message;throw error;}
 scene.update(world,observer);if(observer.camera)scene.restore(observer.camera);
-let displayTravel=observer.travel,transition=null,choiceOpen=false,choiceKey='',selected=false,held=false,acted=false,multiGesture=false,pointers=new Map(),start=null,pointer=null,lastAction=0,direction=0,last=performance.now(),accumulator=0,lastSave=0,lastSeq=world.seq,noticeUntil=0,storageError=false,openNote=null;
+let displayTravel=observer.travel,transition=null,poseReturn=null,choiceOpen=false,choiceKey='',selected=false,held=false,acted=false,multiGesture=false,pointers=new Map(),start=null,pointer=null,lastAction=0,direction=0,last=performance.now(),accumulator=0,lastSave=0,lastSeq=world.seq,noticeUntil=0,storageError=false,openNote=null;
 function save(){
  if(review)return;
  observer=observe(observer,'camera',scene.pose(),fixture);
@@ -21,30 +22,31 @@ function release(){held=false;direction=0;pointers.clear();}
 function jump(node,focus=observer.focus,resetScope=false){
  release();observer=observe(observer,'camera',scene.pose(),fixture);observer=observe(observer,'jump',node,fixture);
  observer=observe(observer,'focus',focus,fixture);if(resetScope)observer.scope=[];
- transition={from:displayTravel,to:node,start:performance.now()};scene.reset();renderUI();save();
+ poseReturn=null;transition={from:displayTravel,to:node,start:performance.now(),duration:Math.max(1200,Math.abs(displayTravel-node)*550)};renderUI();save();
 }
-function back(){release();observer=observe(observer,'back',null,fixture);displayTravel=observer.travel;transition=null;scene.restore(observer.camera);renderUI();save();}
+function back(){release();const from=scene.pose();observer=observe(observer,'back',null,fixture);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};poseReturn=observer.camera?{from,to:observer.camera,start:performance.now()}:null;renderUI();save();}
 function close(id){$(id).close();release();save();}
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>close(b.dataset.close);
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('cancel',()=>{release();save();});
 function open(id){release();$(id).showModal();}
 function renderUI(){
- const node=NODES[Math.round(observer.travel)],c=world.eco.cells[observer.focus];
+ const node=NODES[Math.round(displayTravel)],c=world.eco.cells[observer.focus],w=weather(world);
  $('where').textContent=node.name+' ⌄';$('node-name').textContent=node.name;$('node-object').textContent=node.object;$('node-limit').textContent=node.limit;
  $('scope').textContent=observer.scope.length?'物质场 / 局部 '+observer.scope.length+' · '+membership(fixture,observer).length+' 个基底位置':'同一物质场';
  $('back').hidden=!observer.trail.length;$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',paused?'继续世界':'暂停世界');
  $('time').textContent=(paused?'时间已暂停':'世界在演化')+' · '+Math.floor(world.eco.tick/8)+' 秒';
+ $('weather').textContent=w.label+(w.raining?' · 雨水正在浸润暴露处':'');
  $('traces').textContent='痕迹'+(world.seq?' · '+world.seq:'');
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===observer.mode));
  $('material').textContent=selected?MATERIALS[c.kind]+' · '+(!c.alive?'已松脱':c.wet>.12?'湿润':'干燥')+(c.seeded?' · 种子附着':c.growth>0?' · 有生长':''):'';
  $('selection').hidden=!selected;$('exit').hidden=!observer.scope.length;$('enter').disabled=observer.scope.length>=8||observer.scope.at(-1)===observer.focus;
- const hints={observe:'点选物质观察 · 也可以改变观看方式',act:({touch:'按住选中处磨蚀',wet:'按住选中处浸润',seed:'点一下留下种子，再观察条件与时间'})[observer.tool],leave:'点选一处，把字条留在世界中'};
+ const hints={observe:'观察这个世界如何变化，再选择是否介入',act:({touch:'按住一处磨蚀',wet:'按住一处浸润',seed:'点一下留下种子，观察这一轮天气的后果'})[observer.tool],leave:'点选一处，把字条留在世界中'};
  $('hint').textContent=hints[observer.mode];
  const nextChoiceKey=choiceOpen+':'+observer.mode;
  if(choiceKey!==nextChoiceKey){
  $('choices').replaceChildren();choiceKey=nextChoiceKey;
  if(choiceOpen&&observer.mode!=='leave'){
-  const values=observer.mode==='observe'?[['form','形态'],['water','水分'],['lineage','来源']]:[['touch','磨蚀'],['wet','浸润'],['seed','播撒']];
+  const values=observer.mode==='observe'?[['form','形态'],['water','水分'],['lineage','来源']]:[['touch','磨蚀'],['seed','播撒']];
   for(const [value,label] of values){const b=document.createElement('button');b.textContent=label;b.dataset.choice=value;b.setAttribute('aria-pressed',value===(observer.mode==='observe'?observer.lens:observer.tool));b.onclick=()=>updateObserver(observer.mode==='observe'?'lens':'tool',value);$('choices').append(b);}
  }
  }
@@ -55,8 +57,8 @@ NODES.forEach((node,index)=>{const b=document.createElement('button');b.dataset.
 $('where').onclick=()=>{renderUI();open('atlas');};$('back').onclick=back;
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{release();choiceOpen=observer.mode===b.dataset.mode?!choiceOpen:true;updateObserver('mode',b.dataset.mode);};
 $('pause').onclick=()=>{paused=!paused;release();accumulator=0;renderUI();save();};
-$('enter').onclick=()=>{observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');displayTravel=observer.travel;transition=null;scene.reset();save();};
-$('exit').onclick=()=>{updateObserver('exit');scene.reset();save();};
+$('enter').onclick=()=>{observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};save();};
+$('exit').onclick=()=>{updateObserver('exit');save();};
 function showHistory(index=null){
  $('history-scope').textContent=index===null?'整个物质场 · 只含已发生的事件':MATERIALS[world.eco.cells[index].kind]+' · 此处的事件与来源';
  $('events').replaceChildren();const events=traces(world,index).slice(0,30);
@@ -64,7 +66,7 @@ function showHistory(index=null){
  for(const e of events){
   const li=document.createElement('li'),body=document.createElement('div'),p=document.createElement('p'),meta=document.createElement('small'),button=document.createElement('button');
   p.textContent=eventLabel(e);meta.textContent='t '+(e.tick/8).toFixed(1)+'s · '+(e.actor==='world'?'世界变化':'访客作用')+(e.from?' · 来源 '+e.from:'');body.append(p,meta);
-  button.textContent=e.kind==='inscribe'?'查看字条':'回到发生处';button.onclick=()=>{close('history');if(e.note)showNote(e.note);else goTo(e.target);};li.append(body,button);$('events').append(li);
+  button.textContent=e.kind==='inscribe'?'查看字条':'回到发生处';button.onclick=()=>{close('history');if(e.note)showNote(e.note);else goTo(e.target);};li.append(body);if(e.target!==null)li.append(button);$('events').append(li);
  }open('history');
 }
 function goTo(index){
@@ -108,7 +110,7 @@ canvas.addEventListener('pointerup',e=>{
 });
 canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',()=>{held=false;});
 canvas.addEventListener('pointerleave',()=>scene.select(null));
-function startCruise(d){direction=d;transition=null;held=false;}
+function startCruise(d){direction=d;transition=null;poseReturn=null;held=false;}
 for(const [id,d] of [['outward',-1],['inward',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);startCruise(d);});b.addEventListener('pointerup',()=>{direction=0;save();});b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',()=>{direction=0;});}
 addEventListener('keydown',e=>{
  if(e.target.matches('textarea,input')||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -122,7 +124,7 @@ function frame(now){
  const dt=Math.min((now-last)/1000,.15);last=now;
  if(!document.hidden){
   if(direction){observer=observe(observer,'travel',observer.travel+direction*dt*.8,fixture);displayTravel=observer.travel;renderUI();}
-  else if(transition){const p=Math.min(1,(now-transition.start)/650),ease=p*p*(3-2*p);displayTravel=transition.from+(transition.to-transition.from)*ease;if(p===1)transition=null;}
+  else if(transition){const p=Math.min(1,(now-transition.start)/transition.duration),ease=p*p*(3-2*p);displayTravel=transition.from+(transition.to-transition.from)*ease;renderUI();if(p===1)transition=null;}
   if(!paused){
    accumulator+=dt;if(held&&pointers.size===1&&now-lastAction>130)apply(now);
    while(accumulator>=.125){advance(world,fixture);accumulator-=.125;}
@@ -130,7 +132,9 @@ function frame(now){
    if(events.length)say(eventLabel(events.at(-1)));
    if(events.some(e=>e.kind==='fracture'))held=false;lastSeq=world.seq;
   }
-  scene.update(world,{...observer,travel:displayTravel});scene.render();
+  scene.update(world,{...observer,travel:displayTravel});
+  if(poseReturn){const p=Math.min(1,(now-poseReturn.start)/1200),ease=p*p*(3-2*p);scene.restore({position:poseReturn.from.position.map((v,k)=>v+(poseReturn.to.position[k]-v)*ease),target:poseReturn.from.target.map((v,k)=>v+(poseReturn.to.target[k]-v)*ease)});if(p===1)poseReturn=null;}
+  scene.render();
   $('rule-labels').hidden=Math.abs(displayTravel-1)>.05;
   if(!$('rule-labels').hidden)scene.ruleLabels().forEach((p,i)=>{const label=$('rule-labels').children[i];label.hidden=!p.visible;label.style.left=p.x+'px';label.style.top=(p.y+14)+'px';});
  }

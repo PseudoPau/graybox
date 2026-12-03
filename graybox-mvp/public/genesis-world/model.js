@@ -1,26 +1,28 @@
 import {createEcology,upgradeEcology,intervene,evolve,neighbors} from '../genesis-lab/ecology.js';
 export const NODES=[
- {name:'时代',object:'初始条件与已发生的变化',limit:'只组织这次本机试验的时间，没有编造文明历史'},
+ {name:'时代',object:'同一世界的时间与环境节律',limit:'先观察贯穿所有位置的昼夜与降雨，不编造文明历史'},
  {name:'制度',object:'固定规则及其作用对象',limit:'反应规则关系草模，不是社会制度的完成场景'},
- {name:'城市',object:'聚集与连接',limit:'按相邻材料层组成六组，不是城市设计定稿'},
+ {name:'城市',object:'聚集与连接',limit:'在原地显示相邻材料层的关系，不重排世界'},
  {name:'建筑',object:'边界与内外',limit:'显示同一批物质的包围与暴露关系'},
  {name:'房间',object:'一个局部的邻接关系',limit:'选中处与直接相邻物质，不是实体房间定稿'},
  {name:'方块',object:'同一块物质的整体',limit:'沿用现有有限材料规则，不精修外观'},
  {name:'表面',object:'暴露与遮挡',limit:'只显示活着且与空处接触的物质'},
- {name:'材料',object:'构成与性质',limit:'按当前材料类型展开，仍是相同的物质 ID'}
+ {name:'材料',object:'构成与性质',limit:'接近同一物质看性质，不搬到另一张分类图'}
 ];
 export const MATERIALS=['浅色材料','金属材料','透光材料','新的生长'];
 export function createWorld(fixture,seed,prior=null){
  const eco=upgradeEcology(prior,fixture)||createEcology(fixture,seed);
- return {schema:1,eco,seq:0,ecoSeq:eco.seq,events:[],notes:[]};
+ return {schema:2,eco,climate:{epoch:eco.tick,period:512},seq:0,ecoSeq:eco.seq,events:[],notes:[]};
 }
 export function createObserver(){return {travel:5,focus:57,scope:[],lens:'form',mode:'observe',tool:'touch',trail:[],camera:null};}
 export function restoreWorld(value,fixture){
- if(value?.schema!==1||!Number.isInteger(value.seq)||value.seq<0||!Number.isInteger(value.ecoSeq)||!Array.isArray(value.events)||value.events.length>200||!Array.isArray(value.notes)||value.notes.length>32)return null;
+ if(![1,2].includes(value?.schema)||!Number.isInteger(value.seq)||value.seq<0||!Number.isInteger(value.ecoSeq)||!Array.isArray(value.events)||value.events.length>200||!Array.isArray(value.notes)||value.notes.length>32)return null;
  const eco=upgradeEcology(value.eco,fixture);if(!eco||value.ecoSeq!==eco.seq)return null;
  if(!value.notes.every(n=>typeof n.id==='string'&&typeof n.text==='string'&&n.text.length>0&&n.text.length<=500&&validIndex(n.target,fixture)&&Number.isInteger(n.tick)&&n.tick>=0))return null;
- if(!value.events.every(e=>Number.isInteger(e.id)&&e.id>0&&e.id<=value.seq&&Number.isInteger(e.tick)&&e.tick>=0&&typeof e.kind==='string'&&validIndex(e.target,fixture)))return null;
- return {...structuredClone(value),eco};
+ if(!value.events.every(e=>Number.isInteger(e.id)&&e.id>0&&e.id<=value.seq&&Number.isInteger(e.tick)&&e.tick>=0&&typeof e.kind==='string'&&(validIndex(e.target,fixture)||(e.target===null&&['sunrise','sunset','rain-start','rain-end'].includes(e.kind)))))return null;
+ const climate=value.schema===1?{epoch:eco.tick,period:512}:value.climate;
+ if(!Number.isInteger(climate?.epoch)||climate.epoch<0||climate.epoch>eco.tick||climate.period!==512)return null;
+ return {...structuredClone(value),schema:2,eco,climate};
 }
 const validIndex=(i,f)=>Number.isInteger(i)&&i>=0&&i<f.cells.length;
 export function restoreObserver(value,fixture){
@@ -65,7 +67,26 @@ export function act(world,fixture,index,tool){
 }
 export function advance(world,fixture,count=1){
  if(!Number.isInteger(count)||count<1||count>80)throw Error('Invalid step count');
- for(let n=0;n<count;n++){evolve(world.eco,fixture);collect(world,fixture);}return world;
+ for(let n=0;n<count;n++){
+  const before=weather(world);
+  if(before.rain>0)for(const i of rainExposed(world,fixture)){
+   const cell=world.eco.cells[i];cell.wet=Math.min(1,cell.wet+before.rain*.045);cell.rainTick=world.eco.tick;
+  }
+  evolve(world.eco,fixture);collect(world,fixture);
+  const after=weather(world);
+  if(before.night!==after.night)record(world,after.night?'sunset':'sunrise',null,null,'world');
+  if(before.raining!==after.raining)record(world,after.raining?'rain-start':'rain-end',null,null,'world');
+ }return world;
+}
+// Reversible global rhythm experiment, not the author's final climate/calendar.
+export function weather(world){
+ const phase=((world.eco.tick-world.climate.epoch)%world.climate.period)/world.climate.period;
+ const daylight=.08+.92*Math.max(0,Math.sin(phase*Math.PI*2));
+ const rain=phase>.14&&phase<.40?Math.sin((phase-.14)/.26*Math.PI):0;
+ return {phase,daylight,rain,raining:rain>.025,night:phase>=.5,label:rain>.025?'正在下雨':phase<.25?'天色渐亮':phase<.5?'天色渐暗':phase<.9?'夜晚':'将明'};
+}
+export function rainExposed(world,fixture){
+ return fixture.cells.flatMap((p,i)=>world.eco.cells[i].alive&&!fixture.cells.some((q,j)=>world.eco.cells[j].alive&&q.home[0]===p.home[0]&&q.home[2]===p.home[2]&&q.home[1]>p.home[1])?[i]:[]);
 }
 export function inscribe(world,fixture,index,text){
  if(!validIndex(index,fixture)||typeof text!=='string'||!text.trim()||text.trim().length>500)throw Error('请输入 1–500 字');
@@ -80,18 +101,9 @@ export function membership(fixture,observer){
 export function exposed(world,fixture,index){return neighbors(fixture,index).length<6||neighbors(fixture,index).some(i=>!world.eco.cells[i].alive);}
 export function layout(world,fixture,observer,node=Math.round(observer.travel)){
  const scope=new Set(membership(fixture,observer)),near=new Set([observer.focus,...neighbors(fixture,observer.focus)]);
- const latest=new Map();for(const e of world.events)latest.set(e.target,e.tick);
  return fixture.cells.map((p,i)=>{
-  const c=world.eco.cells[i],[x,y,z]=p.home;let position=[x,y,z],scale=.78,visible=scope.has(i)&&c.alive;
-  if(node===0){const t=latest.get(i)??0;position=[world.eco.tick?t/world.eco.tick*15-7.5:-7.5,(c.kind-1.5)*1.6+(i%5)*.18,(Math.floor(i/5)%8-3.5)*.35];scale=.22;}
-  if(node===1){position=[(i%12-5.5)*.62,1+Math.floor(i/12)*.32,0];scale=.2;}
-  if(node===2){const group=Math.round(z+2.5);position=[(group%3-1)*5+x*.4,y*.45,(Math.floor(group/3)-.5)*6+(i%5)*.12];scale=.32;}
-  if(node===3){position=[x*1.2,y*1.2,z*1.5];scale=.7;}
-  if(node===4){position=p.home.map((v,k)=>(v-fixture.cells[observer.focus].home[k])*1.7);visible=visible&&near.has(i);scale=.8;}
-  if(node===5){position=p.home.map(v=>v*1.12);scale=.85;}
-  if(node===6){position=p.home.map(v=>v*1.3);visible=visible&&exposed(world,fixture,i);scale=.76;}
-  if(node===7){position=[(c.kind-1.5)*4+(i%5)*.32,(Math.floor(i/5)%4-1.5)*.5,(Math.floor(i/20)%6-2.5)*.42];scale=.3;}
-  return {index:i,position,scale:scale*(.5+.5*Math.sqrt(c.health)),visible};
+  const c=world.eco.cells[i],visible=scope.has(i)&&c.alive;
+  return {index:i,position:p.home.map(v=>v*1.12),scale:.85*(.5+.5*Math.sqrt(c.health)),visible,context:c.alive&&!scope.has(i),local:near.has(i),surface:exposed(world,fixture,i),layer:node};
  });
 }
 export function traces(world,index=null){return world.events.filter(e=>index===null||e.target===index||e.from===world.eco.cells[index]?.id).slice().reverse();}
@@ -99,4 +111,4 @@ export function lineageEdges(world,fixture){
  const ids=new Map(fixture.cells.map((c,i)=>[c.id,i]));
  return world.eco.cells.flatMap((cell,i)=>ids.has(cell.parent)?[[i,ids.get(cell.parent)]]:[]);
 }
-export function eventLabel(e){return ({touch:'留下磨痕',wet:'浸润',seed:'种子附着',fracture:'材料松脱',germinate:'种子发芽',sprout:'相邻空处长出后代','seed-failed':'种子因干燥未发芽',wither:'生长失水退去',inscribe:'留下字条'})[e.kind]||e.kind;}
+export function eventLabel(e){return ({touch:'留下磨痕',wet:'浸润',seed:'种子附着',fracture:'材料松脱',germinate:'种子发芽',sprout:'相邻空处长出后代','seed-failed':'种子因干燥未发芽',wither:'生长失水退去',inscribe:'留下字条',sunrise:'天色开始转亮',sunset:'日光退去', 'rain-start':'雨开始落下','rain-end':'雨停了'})[e.kind]||e.kind;}

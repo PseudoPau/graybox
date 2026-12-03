@@ -6,11 +6,11 @@ test('Navigation, camera, scope and three lenses do not mutate world or event hi
  o=m.observe(o,'enter',null,fixture);o=m.observe(o,'exit',null,fixture);o=m.observe(o,'camera',{position:[1,2,3],target:[0,0,0]},fixture);
  assert.equal(JSON.stringify(w),before);assert.equal(w.events.length,0);
 });
-test('All eight data views preserve identities; their organization is distinct and exposure is real',async()=>{
+test('All recognition layers preserve world coordinates, identity and real surface/adjacency data',async()=>{
  const m=await api(),w=m.createWorld(fixture,101),o=m.createObserver(),signatures=new Set();
- for(let n=0;n<8;n++){const view=m.layout(w,fixture,o,n);assert.equal(view.length,120);assert.deepEqual(view.map(p=>p.index),Array.from({length:120},(_,i)=>i));signatures.add(JSON.stringify(view));}
- assert.equal(signatures.size,8);const room=m.layout(w,fixture,o,4);assert(room.filter(p=>p.visible).length<=7);
- const surface=m.layout(w,fixture,o,6);for(const p of surface)if(p.visible)assert(m.exposed(w,fixture,p.index));
+ for(let n=0;n<8;n++){const view=m.layout(w,fixture,o,n);assert.equal(view.length,120);assert.deepEqual(view.map(p=>p.index),Array.from({length:120},(_,i)=>i));signatures.add(JSON.stringify(view.map(p=>p.position)));}
+ assert.equal(signatures.size,1);const room=m.layout(w,fixture,o,4);assert(room.filter(p=>p.local).length<=7);
+ const surface=m.layout(w,fixture,o,6);for(const p of surface)assert.equal(p.surface,m.exposed(w,fixture,p.index));
  w.eco.cells[58].parent=w.eco.cells[57].id;w.eco.cells[59].parent='visitor';
  assert.deepEqual(m.lineageEdges(w,fixture),[[58,57]],'Source edges must come from actual parent IDs, never adjacency or an invented visitor cell');
 });
@@ -39,4 +39,18 @@ test('Round trip resumes deterministic world; corrupt observer does not destroy 
  const m=await api(),w=m.createWorld(fixture,101);m.act(w,fixture,57,'wet');m.act(w,fixture,57,'seed');m.advance(w,fixture,40);
  const restored=m.restoreWorld(JSON.parse(JSON.stringify(w)),fixture);m.advance(w,fixture,30);m.advance(restored,fixture,30);assert.deepEqual(restored,w);
  assert.deepEqual(m.restoreObserver({travel:Infinity},fixture),m.createObserver());
+});
+
+test('One shared clock drives daylight, rain exposure and world events without visitor actions',async()=>{
+ const m=await api(),w=m.createWorld(fixture,20261203),top=m.rainExposed(w,fixture),lower=fixture.cells.findIndex((p,i)=>w.eco.cells[i].alive&&!top.includes(i));
+ const before=m.weather(w);for(let t=0;t<160;t++)m.advance(w,fixture);
+ assert(m.weather(w).raining);assert(top.some(i=>w.eco.cells[i].wet>.12));assert(top.some(i=>w.eco.cells[i].rainTick!==undefined));assert.equal(w.eco.cells[lower].rainTick,undefined);
+ assert.equal(w.eco.actions.length,0);assert(w.events.some(e=>e.kind==='rain-start'&&e.target===null));
+ for(let t=160;t<400;t++)m.advance(w,fixture);assert(m.weather(w).night);assert(m.weather(w).daylight<before.daylight+.01);
+ for(let t=400;t<513;t++)m.advance(w,fixture);assert(w.events.some(e=>e.kind==='rain-end'));assert(w.events.some(e=>e.kind==='sunset'));assert(w.events.some(e=>e.kind==='sunrise'));
+ assert(m.restoreWorld(JSON.parse(JSON.stringify(w)),fixture));
+});
+test('Migration adds a shared climate while preserving old text, clock and sources',async()=>{
+ const m=await api(),old=m.createWorld(fixture,11);m.inscribe(old,fixture,57,'已有的字条');old.schema=1;delete old.climate;
+ const before=JSON.stringify(old),next=m.restoreWorld(old,fixture);assert.equal(JSON.stringify(old),before);assert.equal(next.schema,2);assert.deepEqual(next.notes,old.notes);assert.equal(next.climate.epoch,old.eco.tick);
 });

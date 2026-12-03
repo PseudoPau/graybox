@@ -17,7 +17,9 @@
 - [G1 实物评审包](G1-REVIEW-PACK.md)：上述提案的实际接续、作者最新纠正、新探索入口、WIP A/B、Godot 与验收；当前接手以此及 STATUS 为准。
 - [内容审计](CONTENT-AUDIT.md) / [引擎实测](ENGINE-COMPARISON.md)：来源与公开边界、实际构建/状态对照及未完成项。
 
-最新接续：[GBG-108 / 整体框架](GBG-108-INTERACTION-FRAMEWORK.md)。作者要求先建立整体机制；默认预览已改为整体入口，材料试验保留，细节精修暂停。当前以此及 STATUS 为准。
+最新接续：[GBG-109 / 共同节律与连续空间](GBG-109-SHARED-RHYTHM.md)。作者否定 108A 的规则连贯性与穿行感；当前修正用共同环境进入物质，并保留同一空间坐标。以此及 STATUS 为准。
+
+历史接续：[GBG-108 / 整体框架](GBG-108-INTERACTION-FRAMEWORK.md)。作者要求先建立整体机制；默认预览已改为整体入口，材料试验保留，细节精修暂停。当前以此及 STATUS 为准。
 
 前轮接续：[GBG-107 / 作用与后果](GBG-107-READABLE-REACTIONS.md)。作者要求先继续制作再评结果；当前操作/保存行为以此与 STATUS 为准，原评审包保留。macOS 可双击仓库根 preview-genesis.command 打开本地探索。
 
