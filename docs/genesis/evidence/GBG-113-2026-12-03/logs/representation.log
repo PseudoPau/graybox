@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual forward wheel approaches the same source without generating repeated parts, changing FOV or mutating the world",
+    "Actual reverse wheel reaches a macro view showing only existing adjacency relations; bodies, growth, notes, ground and rain are hidden without removing state",
+    "A relation can anchor navigation but cannot masquerade as a material surface for abrasion or inscription",
+    "Returning along a visible relation restores original bodies continuously in fixed coordinates without a scene switch or a repeated interior",
+    "Actual v4→v5 copy retains world, climate, local note paths and old bytes; archived interior viewpoints and source returns resolve to the original object",
+    "The rejected repeated composition remains available only at an explicit WIP address in an isolated slot; default and v4 slots are not overwritten"
+  ],
+  "errors": [],
+  "frames": 478,
+  "failure": null
+}

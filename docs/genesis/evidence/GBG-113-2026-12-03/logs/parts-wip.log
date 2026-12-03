@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual wheel enters surface and material composition of one source without a scene switch, FOV trick or world mutation",
+    "A real material-scale click changes the actual source and records its local path",
+    "A local-scale note retains literal text, root provenance and its finite composition path",
+    "Inverse wheel returns through the same source into the original field, retaining damage, text and shared time",
+    "History from another recognition node returns to the actual local-scale source",
+    "Reload preserves material-scale viewpoint, source path, note, clock and pause",
+    "Actual W/S also enters and exits material scale along the chosen view while the world remains unchanged",
+    "Real spread/pinch crosses both scale directions without creating a note or modifying the world"
+  ],
+  "errors": [],
+  "frames": 647,
+  "failure": null
+}

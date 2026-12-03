@@ -1,0 +1,10 @@
+{
+  status: 'PASS',
+  checks: [
+    'Actual W follows the current view without scripted turns or world mutation',
+    'Actual S retreats along the same view and stops after release',
+    'Dragging turns in place; W follows the new direction rather than returning to a rail'
+  ],
+  errors: [],
+  failure: null
+}
