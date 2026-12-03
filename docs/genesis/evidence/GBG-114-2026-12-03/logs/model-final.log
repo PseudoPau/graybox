@@ -1,0 +1,39 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (151.563103ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (5.05337ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (21.038935ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (18.694274ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (78.818493ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (3.037465ms)
+✔ Boundary has physical thickness and an interior, independent of zoom/FOV (18.725687ms)
+✔ A source-bound signal follows unequal paths in shared ticks and survives a round trip (4.563806ms)
+✔ Invalid study save data is rejected without rewriting its input (1.27956ms)
+✔ A cut changes actual line-of-travel clearance, preserves wall thickness and source provenance (3.132685ms)
+✔ Only sufficient real impact creates an opening; ordinary navigation cannot silently cut (1.889953ms)
+✔ Fracture is an impact of the original finite geometry, retaining mass and source IDs (5.590374ms)
+✔ Fragment movement is persisted state; reconnecting exerts a real bounded spring force (48.107093ms)
+✔ Corrupt geometry and duplicate relations cannot enter a restored study (0.774591ms)
+✔ Observer and navigation preserve matter; world and time change it (21.495694ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (4.170933ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (7.225353ms)
+✔ Event retention preserves absolute sequence while capping the local log (17.296427ms)
+✔ Free movement keeps the chosen heading, brakes and reverses without a loop (22.973676ms)
+✔ Dolly and inverse dolly preserve orientation and anchor projection across orders of magnitude (1.00819ms)
+✔ Finite composition retains material identity and local provenance without creating a second simulated world (162.428459ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (22.897466ms)
+✔ All recognition layers preserve world coordinates, identity and real surface/adjacency data (26.267155ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (1.771647ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (19.10537ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (11.901486ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (8.67678ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (28.842016ms)
+✔ One shared clock drives daylight, rain exposure and world events without visitor actions (323.391352ms)
+✔ Migration adds a shared climate while preserving old text, clock and sources (1.490051ms)
+✔ Sparse field retains source identity, short local bonds and one stable spatial embedding across recognition views (34.87924ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 707.25775

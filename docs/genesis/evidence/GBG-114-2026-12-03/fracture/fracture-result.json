@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual high-speed W collision fractures the original object into moving source-bound tetrahedra, with a real event rather than a camera-triggered parts array",
+    "Two actual fragment clicks create a persisted bond whose spring force changes their relative motion and reduces separation error",
+    "Actual reverse flight returns to the same broken source without reassembling or erasing its fragments and bonds",
+    "Reload and real history UI preserve fragment positions/velocities, new relations, camera, pause and root provenance"
+  ],
+  "errors": [],
+  "failure": null
+}

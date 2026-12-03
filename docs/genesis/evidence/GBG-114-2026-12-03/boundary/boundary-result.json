@@ -1,0 +1,9933 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual W crosses outside, a thick dark boundary with spatial references, and a different interior organisation without changing FOV or resetting camera",
+    "An actual interior click emits a source-bound signal on the same world clock; reload preserves its history, state, pause and viewpoint",
+    "Actual reverse S exits through the same boundary to the same source, retaining changes and paused world time",
+    "Real history UI identifies the original source and actual shared time without author-content attribution"
+  ],
+  "errors": [],
+  "frames": [
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          14
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "stats": {
+        "frames": 46,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 0,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          14
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ]
+      },
+      "stats": {
+        "frames": 47,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 0,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.99553776
+        ],
+        "target": [
+          0,
+          0,
+          -0.0044622400000000235
+        ]
+      },
+      "stats": {
+        "frames": 48,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.06680000000000018,
+          "distance": 0.0044622400000000235,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.986693279999999
+        ],
+        "target": [
+          0,
+          0,
+          -0.013306720000000143
+        ]
+      },
+      "stats": {
+        "frames": 49,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.1332000000000007,
+          "distance": 0.013306720000000143,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.973333279999999
+        ],
+        "target": [
+          0,
+          0,
+          -0.026666719999999998
+        ]
+      },
+      "stats": {
+        "frames": 50,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.19999999999999998,
+          "distance": 0.026666719999999998,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.95564432
+        ],
+        "target": [
+          0,
+          0,
+          -0.04435567999999988
+        ]
+      },
+      "stats": {
+        "frames": 51,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.26639999999999964,
+          "distance": 0.04435567999999988,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.86236432
+        ],
+        "target": [
+          0,
+          0,
+          -0.13763567999999982
+        ]
+      },
+      "stats": {
+        "frames": 52,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.46639999999999965,
+          "distance": 0.13763567999999982,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.8269864
+        ],
+        "target": [
+          0,
+          0,
+          -0.17301360000000066
+        ]
+      },
+      "stats": {
+        "frames": 53,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.532800000000001,
+          "distance": 0.17301360000000066,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.786933119999999
+        ],
+        "target": [
+          0,
+          0,
+          -0.21306688000000024
+        ]
+      },
+      "stats": {
+        "frames": 54,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.5996000000000004,
+          "distance": 0.21306688000000024,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.7424176
+        ],
+        "target": [
+          0,
+          0,
+          -0.2575823999999997
+        ]
+      },
+      "stats": {
+        "frames": 55,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.6663999999999997,
+          "distance": 0.2575823999999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.693439839999998
+        ],
+        "target": [
+          0,
+          0,
+          -0.3065601600000006
+        ]
+      },
+      "stats": {
+        "frames": 56,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.7332000000000007,
+          "distance": 0.3065601600000006,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.57803536
+        ],
+        "target": [
+          0,
+          0,
+          -0.42196463999999956
+        ]
+      },
+      "stats": {
+        "frames": 57,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.8663999999999996,
+          "distance": 0.42196463999999956,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.515697599999998
+        ],
+        "target": [
+          0,
+          0,
+          -0.48430240000000063
+        ]
+      },
+      "stats": {
+        "frames": 58,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.9332000000000007,
+          "distance": 0.48430240000000063,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.449324159999998
+        ],
+        "target": [
+          0,
+          0,
+          -0.5506758400000002
+        ]
+      },
+      "stats": {
+        "frames": 59,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.9996000000000004,
+          "distance": 0.5506758400000002,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.37808864
+        ],
+        "target": [
+          0,
+          0,
+          -0.6219113599999995
+        ]
+      },
+      "stats": {
+        "frames": 60,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.0663999999999996,
+          "distance": 0.6219113599999995,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.302390879999999
+        ],
+        "target": [
+          0,
+          0,
+          -0.6976091200000007
+        ]
+      },
+      "stats": {
+        "frames": 61,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.1332000000000007,
+          "distance": 0.6976091200000007,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          13.22273744
+        ],
+        "target": [
+          0,
+          0,
+          -0.7772625600000004
+        ]
+      },
+      "stats": {
+        "frames": 62,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.1996000000000002,
+          "distance": 0.7772625600000004,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          12.942817439999999
+        ],
+        "target": [
+          0,
+          0,
+          -1.0571825600000004
+        ]
+      },
+      "stats": {
+        "frames": 63,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.3996000000000002,
+          "distance": 1.0571825600000004,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          12.84486192
+        ],
+        "target": [
+          0,
+          0,
+          -1.1551380799999993
+        ]
+      },
+      "stats": {
+        "frames": 64,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.4663999999999995,
+          "distance": 1.1551380799999993,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          12.743083999999998
+        ],
+        "target": [
+          0,
+          0,
+          -1.2569160000000015
+        ]
+      },
+      "stats": {
+        "frames": 65,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.5328000000000008,
+          "distance": 1.2569160000000015,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          12.636230719999999
+        ],
+        "target": [
+          0,
+          0,
+          -1.3637692800000003
+        ]
+      },
+      "stats": {
+        "frames": 66,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.5996000000000001,
+          "distance": 1.3637692800000003,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          12.52935072
+        ],
+        "target": [
+          0,
+          0,
+          -1.470649279999999
+        ]
+      },
+      "stats": {
+        "frames": 67,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 1.470649279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          12.316230719999998
+        ],
+        "target": [
+          0,
+          0,
+          -1.6837692800000004
+        ]
+      },
+      "stats": {
+        "frames": 68,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 1.6837692800000004,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          12.103110719999997
+        ],
+        "target": [
+          0,
+          0,
+          -1.8968892800000017
+        ]
+      },
+      "stats": {
+        "frames": 69,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 1.8968892800000017,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          11.88935072
+        ],
+        "target": [
+          0,
+          0,
+          -2.110649279999999
+        ]
+      },
+      "stats": {
+        "frames": 70,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 2.110649279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          11.782470719999997
+        ],
+        "target": [
+          0,
+          0,
+          -2.217529280000001
+        ]
+      },
+      "stats": {
+        "frames": 71,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 2.217529280000001,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          11.56935072
+        ],
+        "target": [
+          0,
+          0,
+          -2.430649279999999
+        ]
+      },
+      "stats": {
+        "frames": 72,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 2.430649279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          11.462470719999997
+        ],
+        "target": [
+          0,
+          0,
+          -2.5375292800000007
+        ]
+      },
+      "stats": {
+        "frames": 73,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 2.5375292800000007,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          11.249350719999999
+        ],
+        "target": [
+          0,
+          0,
+          -2.750649279999999
+        ]
+      },
+      "stats": {
+        "frames": 74,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 2.750649279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          11.036230719999997
+        ],
+        "target": [
+          0,
+          0,
+          -2.96376928
+        ]
+      },
+      "stats": {
+        "frames": 75,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 2.96376928,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          10.929350719999999
+        ],
+        "target": [
+          0,
+          0,
+          -3.070649279999999
+        ]
+      },
+      "stats": {
+        "frames": 76,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 3.070649279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          10.823110719999995
+        ],
+        "target": [
+          0,
+          0,
+          -3.1768892800000015
+        ]
+      },
+      "stats": {
+        "frames": 77,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 3.1768892800000015,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          10.609350719999998
+        ],
+        "target": [
+          0,
+          0,
+          -3.390649279999999
+        ]
+      },
+      "stats": {
+        "frames": 78,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 3.390649279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          10.502470719999996
+        ],
+        "target": [
+          0,
+          0,
+          -3.4975292800000006
+        ]
+      },
+      "stats": {
+        "frames": 79,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 3.4975292800000006,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          10.289350719999998
+        ],
+        "target": [
+          0,
+          0,
+          -3.710649279999999
+        ]
+      },
+      "stats": {
+        "frames": 80,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 3.710649279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          10.183110719999995
+        ],
+        "target": [
+          0,
+          0,
+          -3.816889280000001
+        ]
+      },
+      "stats": {
+        "frames": 81,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 3.816889280000001,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          10.076230719999996
+        ],
+        "target": [
+          0,
+          0,
+          -3.92376928
+        ]
+      },
+      "stats": {
+        "frames": 82,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 3.92376928,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          9.862470719999996
+        ],
+        "target": [
+          0,
+          0,
+          -4.137529280000001
+        ]
+      },
+      "stats": {
+        "frames": 83,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 4.137529280000001,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          9.756230719999996
+        ],
+        "target": [
+          0,
+          0,
+          -4.24376928
+        ]
+      },
+      "stats": {
+        "frames": 84,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 4.24376928,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          9.543110719999994
+        ],
+        "target": [
+          0,
+          0,
+          -4.456889280000001
+        ]
+      },
+      "stats": {
+        "frames": 85,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 4.456889280000001,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          9.436230719999996
+        ],
+        "target": [
+          0,
+          0,
+          -4.56376928
+        ]
+      },
+      "stats": {
+        "frames": 86,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 4.56376928,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          9.329350719999997
+        ],
+        "target": [
+          0,
+          0,
+          -4.670649279999998
+        ]
+      },
+      "stats": {
+        "frames": 87,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 4.670649279999998,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          9.116230719999995
+        ],
+        "target": [
+          0,
+          0,
+          -4.883769279999999
+        ]
+      },
+      "stats": {
+        "frames": 88,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 4.883769279999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          9.009350719999997
+        ],
+        "target": [
+          0,
+          0,
+          -4.990649279999998
+        ]
+      },
+      "stats": {
+        "frames": 89,
+        "fov": 58,
+        "phase": "outside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 4.990649279999998,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          8.902470719999995
+        ],
+        "target": [
+          0,
+          0,
+          -5.09752928
+        ]
+      },
+      "stats": {
+        "frames": 90,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 5.09752928,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          8.689990719999996
+        ],
+        "target": [
+          0,
+          0,
+          -5.310009279999998
+        ]
+      },
+      "stats": {
+        "frames": 91,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 5.310009279999998,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          8.587572959999994
+        ],
+        "target": [
+          0,
+          0,
+          -5.41242704
+        ]
+      },
+      "stats": {
+        "frames": 92,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.533199999999999,
+          "distance": 5.41242704,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          8.320932959999993
+        ],
+        "target": [
+          0,
+          0,
+          -5.67906704
+        ]
+      },
+      "stats": {
+        "frames": 93,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.333199999999999,
+          "distance": 5.67906704,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          8.094292959999994
+        ],
+        "target": [
+          0,
+          0,
+          -5.905707039999999
+        ]
+      },
+      "stats": {
+        "frames": 94,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.133199999999999,
+          "distance": 5.905707039999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.961092959999993
+        ],
+        "target": [
+          0,
+          0,
+          -6.03890704
+        ]
+      },
+      "stats": {
+        "frames": 95,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.9999999999999983,
+          "distance": 6.03890704,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.898755199999994
+        ],
+        "target": [
+          0,
+          0,
+          -6.101244799999999
+        ]
+      },
+      "stats": {
+        "frames": 96,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.933199999999999,
+          "distance": 6.101244799999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.792195199999994
+        ],
+        "target": [
+          0,
+          0,
+          -6.207804799999999
+        ]
+      },
+      "stats": {
+        "frames": 97,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.7999999999999983,
+          "distance": 6.207804799999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.672195199999994
+        ],
+        "target": [
+          0,
+          0,
+          -6.327804799999999
+        ]
+      },
+      "stats": {
+        "frames": 98,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.5999999999999983,
+          "distance": 6.327804799999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.636577439999995
+        ],
+        "target": [
+          0,
+          0,
+          -6.363422559999998
+        ]
+      },
+      "stats": {
+        "frames": 99,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.533199999999999,
+          "distance": 6.363422559999998,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.605421919999995
+        ],
+        "target": [
+          0,
+          0,
+          -6.394578079999998
+        ]
+      },
+      "stats": {
+        "frames": 100,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.4663999999999997,
+          "distance": 6.394578079999998,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.552141919999995
+        ],
+        "target": [
+          0,
+          0,
+          -6.447858079999998
+        ]
+      },
+      "stats": {
+        "frames": 101,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.2663999999999997,
+          "distance": 6.447858079999998,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 102,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.1332000000000008,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 103,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 104,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 105,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 106,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 107,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 108,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 109,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 110,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 111,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 112,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 113,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 114,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 115,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 116,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 117,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 118,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.5343996799999955
+        ],
+        "target": [
+          0,
+          0,
+          -6.465600319999997
+        ]
+      },
+      "stats": {
+        "frames": 119,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 6.465600319999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.516550719999996
+        ],
+        "target": [
+          0,
+          0,
+          -6.483449279999997
+        ]
+      },
+      "stats": {
+        "frames": 120,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.13359999999999855,
+          "distance": 6.483449279999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.481012959999996
+        ],
+        "target": [
+          0,
+          0,
+          -6.518987039999997
+        ]
+      },
+      "stats": {
+        "frames": 121,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.26679999999999926,
+          "distance": 6.518987039999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.427732959999996
+        ],
+        "target": [
+          0,
+          0,
+          -6.572267039999997
+        ]
+      },
+      "stats": {
+        "frames": 122,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.4,
+          "distance": 6.572267039999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.396550719999996
+        ],
+        "target": [
+          0,
+          0,
+          -6.603449279999997
+        ]
+      },
+      "stats": {
+        "frames": 123,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.4667999999999993,
+          "distance": 6.603449279999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.263537279999998
+        ],
+        "target": [
+          0,
+          0,
+          -6.736462719999995
+        ]
+      },
+      "stats": {
+        "frames": 124,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.6663999999999979,
+          "distance": 6.736462719999995,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.156657279999996
+        ],
+        "target": [
+          0,
+          0,
+          -6.843342719999997
+        ]
+      },
+      "stats": {
+        "frames": 125,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.8,
+          "distance": 6.843342719999997,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          7.031928319999997
+        ],
+        "target": [
+          0,
+          0,
+          -6.968071679999996
+        ]
+      },
+      "stats": {
+        "frames": 126,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.9335999999999987,
+          "distance": 6.968071679999996,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          6.8052083199999975
+        ],
+        "target": [
+          0,
+          0,
+          -7.194791679999995
+        ]
+      },
+      "stats": {
+        "frames": 127,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.1335999999999986,
+          "distance": 7.194791679999995,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          6.5391016
+        ],
+        "target": [
+          0,
+          0,
+          -7.4608983999999925
+        ]
+      },
+      "stats": {
+        "frames": 128,
+        "fov": 58,
+        "phase": "dark",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.333199999999997,
+          "distance": 7.4608983999999925,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          6.232461600000001
+        ],
+        "target": [
+          0,
+          0,
+          -7.767538399999992
+        ]
+      },
+      "stats": {
+        "frames": 129,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.533199999999997,
+          "distance": 7.767538399999992,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          6.018701599999997
+        ],
+        "target": [
+          0,
+          0,
+          -7.981298399999996
+        ]
+      },
+      "stats": {
+        "frames": 130,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 7.981298399999996,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          5.8055815999999965
+        ],
+        "target": [
+          0,
+          0,
+          -8.194418399999996
+        ]
+      },
+      "stats": {
+        "frames": 131,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 8.194418399999996,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          5.5918215999999985
+        ],
+        "target": [
+          0,
+          0,
+          -8.408178399999994
+        ]
+      },
+      "stats": {
+        "frames": 132,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 8.408178399999994,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          5.272461600000001
+        ],
+        "target": [
+          0,
+          0,
+          -8.727538399999991
+        ]
+      },
+      "stats": {
+        "frames": 133,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.6,
+          "distance": 8.727538399999991,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.9924616
+        ],
+        "target": [
+          0,
+          0,
+          -9.00753839999999
+        ]
+      },
+      "stats": {
+        "frames": 134,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.4000000000000001,
+          "distance": 9.00753839999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.823270559999997
+        ],
+        "target": [
+          0,
+          0,
+          -9.176729439999994
+        ]
+      },
+      "stats": {
+        "frames": 135,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.266399999999998,
+          "distance": 9.176729439999994,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.74359056
+        ],
+        "target": [
+          0,
+          0,
+          -9.256409439999992
+        ]
+      },
+      "stats": {
+        "frames": 136,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.2000000000000002,
+          "distance": 9.256409439999992,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.601119519999998
+        ],
+        "target": [
+          0,
+          0,
+          -9.398880479999994
+        ]
+      },
+      "stats": {
+        "frames": 137,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 1.066399999999998,
+          "distance": 9.398880479999994,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.534346239999999
+        ],
+        "target": [
+          0,
+          0,
+          -9.465653759999993
+        ]
+      },
+      "stats": {
+        "frames": 138,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.9995999999999987,
+          "distance": 9.465653759999993,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.4723817599999975
+        ],
+        "target": [
+          0,
+          0,
+          -9.527618239999994
+        ]
+      },
+      "stats": {
+        "frames": 139,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.9331999999999973,
+          "distance": 9.527618239999994,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.36582176
+        ],
+        "target": [
+          0,
+          0,
+          -9.634178239999992
+        ]
+      },
+      "stats": {
+        "frames": 140,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.8000000000000002,
+          "distance": 9.634178239999992,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.316843999999998
+        ],
+        "target": [
+          0,
+          0,
+          -9.683155999999993
+        ]
+      },
+      "stats": {
+        "frames": 141,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.7331999999999972,
+          "distance": 9.683155999999993,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.272328479999999
+        ],
+        "target": [
+          0,
+          0,
+          -9.727671519999992
+        ]
+      },
+      "stats": {
+        "frames": 142,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.6663999999999979,
+          "distance": 9.727671519999992,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.201306239999999
+        ],
+        "target": [
+          0,
+          0,
+          -9.798693759999992
+        ]
+      },
+      "stats": {
+        "frames": 143,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.5331999999999971,
+          "distance": 9.798693759999992,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.14791968
+        ],
+        "target": [
+          0,
+          0,
+          -9.852080319999992
+        ]
+      },
+      "stats": {
+        "frames": 144,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.39959999999999857,
+          "distance": 9.852080319999992,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.1124886400000005
+        ],
+        "target": [
+          0,
+          0,
+          -9.88751135999999
+        ]
+      },
+      "stats": {
+        "frames": 145,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.26679999999999926,
+          "distance": 9.88751135999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.0946931200000005
+        ],
+        "target": [
+          0,
+          0,
+          -9.90530687999999
+        ]
+      },
+      "stats": {
+        "frames": 146,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.13319999999999707,
+          "distance": 9.90530687999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 147,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0.0663999999999978,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 148,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 149,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 150,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 151,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 152,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 153,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 154,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 155,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 156,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 157,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 158,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 159,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 160,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 161,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 162,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 163,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 164,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 165,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 166,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 167,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 168,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 169,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 170,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 171,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 172,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 173,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 174,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 175,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 176,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 177,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 178,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 179,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 180,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 181,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 182,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 183,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 184,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 185,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 186,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 187,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 188,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 189,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 190,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 191,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 192,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 193,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 194,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 195,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 196,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 197,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 198,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 199,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 200,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 201,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 202,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 203,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 204,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 205,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 206,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 207,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 208,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 209,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 210,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 211,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 212,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 213,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 214,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 215,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 216,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 217,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 218,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 219,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 220,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 221,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 222,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 223,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 224,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 225,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 226,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 227,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 228,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 229,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 230,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 231,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 232,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 233,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 234,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 235,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 236,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 237,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 238,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 239,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 240,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 241,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 242,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 243,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 244,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 245,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 246,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 247,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 248,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 249,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 250,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 251,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 252,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 253,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 254,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 255,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 256,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 257,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 258,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 259,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 260,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 261,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 262,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 263,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 264,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 265,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 266,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 267,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 268,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 269,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 270,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 271,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 272,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 273,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 274,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 275,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 276,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 277,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 278,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 279,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 280,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 281,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 282,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 283,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 284,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 285,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 286,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 287,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 288,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 289,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 290,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 291,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 292,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 293,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 294,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 295,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 296,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 297,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 298,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 299,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 300,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 301,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 302,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 303,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 304,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 305,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 306,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 307,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 308,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 309,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 310,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 311,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 312,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 313,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 314,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 315,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 316,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 317,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 318,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 319,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 320,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 321,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 322,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 323,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 324,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 325,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 326,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 327,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 328,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 329,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 330,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 331,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 332,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 333,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 334,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 335,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 336,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 337,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 338,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 339,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 340,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 341,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 342,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 343,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 344,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 345,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 346,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 347,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 348,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 349,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 350,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 351,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 352,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 353,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 354,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 355,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 356,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 357,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 358,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 359,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 360,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 361,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 362,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 363,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 364,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    },
+    {
+      "pose": {
+        "position": [
+          0,
+          0,
+          4.090257600000001
+        ],
+        "target": [
+          0,
+          0,
+          -9.90974239999999
+        ]
+      },
+      "stats": {
+        "frames": 365,
+        "fov": 58,
+        "phase": "inside",
+        "object": {
+          "junctions": 6,
+          "channels": 6
+        },
+        "motion": {
+          "speed": 0,
+          "distance": 9.90974239999999,
+          "pending": 0,
+          "anchor": null
+        },
+        "returning": false,
+        "source": "m000"
+      }
+    }
+  ],
+  "failure": null
+}
