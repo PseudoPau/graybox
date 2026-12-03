@@ -1,0 +1,16 @@
+const {chromium}=require('./browser.cjs').requirePlaywright(),{resolveBrowser}=require('./browser.cjs');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const BASE=process.env.GRAYBOX_BASE_URL||'http://127.0.0.1:4320',OUT=path.resolve(process.env.GRAYBOX_EVIDENCE_DIR||'graybox-mvp/output/world-input');fs.mkdirSync(OUT,{recursive:true});
+(async()=>{const b=await chromium.launch({headless:true,executablePath:resolveBrowser()}),c=await b.newContext({viewport:{width:390,height:844},hasTouch:true}),p=await c.newPage(),checks=[],errors=[];let failure;
+ p.on('pageerror',e=>errors.push(e.message));
+ try{
+  await p.goto(BASE+'/genesis-world/index.html?seed=20261203');await p.waitForFunction(()=>window.__genesisWorld);await p.locator('#pause').click();
+  const client=await c.newCDPSession(p),target=await p.evaluate(()=>{const s=window.__genesisWorld;for(let i=0;i<120;i++){const q=s.project(i);if(q?.visible&&q.y>230&&q.y<530&&q.x>100&&q.x<240&&s.pick(q.x,q.y)?.index===i)return q;}return null;});assert(target);
+  async function gesture(){await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:target.x,y:target.y,id:1},{x:target.x+45,y:target.y,id:2}]});await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:target.x-12,y:target.y,id:1},{x:target.x+45,y:target.y,id:2}]});await p.waitForTimeout(180);await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+  await p.locator('[data-mode=leave]').click();await gesture();assert(!await p.locator('#composer').evaluate(el=>el.open));assert.equal((await p.evaluate(()=>window.__genesisWorld.snapshot())).world.notes.length,0);checks.push('Real two-touch release in leave mode does not become a note click or open the composer');
+  await p.locator('#pause').click();await p.locator('[data-mode=act]').click();const count=(await p.evaluate(()=>window.__genesisWorld.snapshot())).world.eco.actions.length;await gesture();assert.equal((await p.evaluate(()=>window.__genesisWorld.snapshot())).world.eco.actions.length,count);checks.push('Real two-touch gesture in action mode does not paint when the world is running');
+  await p.locator('[data-mode=observe]').click();await p.locator('[data-choice=water]').click();await p.locator('[data-choice=water]').focus();await p.waitForTimeout(1250);assert(await p.locator('[data-choice=water]').evaluate(el=>el===document.activeElement));await p.locator('[data-choice=lineage]').click();await p.waitForTimeout(150);assert.deepEqual(errors,[]);checks.push('Periodic live status update preserves the chosen control and keyboard focus; provenance representation renders without errors');await p.screenshot({path:path.join(OUT,'touch-and-focus.png')});
+ }catch(e){failure=e;await p.screenshot({path:path.join(OUT,'input-failure.png')}).catch(()=>{});}
+ finally{const result={status:failure?'FAIL':'PASS',passed:checks.length,checks,errors,failure:failure?.stack||null};fs.writeFileSync(path.join(OUT,'input-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));await b.close();}
+ if(failure)throw failure;
+})().catch(e=>{console.error(e);process.exitCode=1});

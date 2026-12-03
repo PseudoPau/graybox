@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "passed": 10,
+  "checks": [
+    "Six default controls; all eight unlocked destinations render data-specific views of one unchanged paused world, not placeholder text changes",
+    "Actual keyboard and held navigation controls continuously cross recognition levels without changing material or creating world events",
+    "Zoom preserves recognition level; Enter changes actual membership to a local adjacency scope, with a working exit; neither mutates world",
+    "Form/water/provenance lenses change representation only; exact world state remains unchanged",
+    "Actual remote material actions are recorded; after leaving the block view, visible-world time continues and the same seeded material germinates",
+    "Writing through the real UI creates a source-bound world object and event; literal HTML-like visitor text is displayed safely without author attribution or AI behavior claims",
+    "From another node the event trail reopens the same note and returns to its actual source; Back restores the prior place without rewinding world state",
+    "Normal reload restores the shared world, creation, event lineage, observer location and explicit pause state",
+    "390×844 view fits; all eight destinations remain available through the compact atlas",
+    "Explicit seed review is isolated from the normal saved world; no page or resource errors"
+  ],
+  "errors": [],
+  "at": "2026-12-03T02:25:07.740Z",
+  "failure": null
+}

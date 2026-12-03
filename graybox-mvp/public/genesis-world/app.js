@@ -1,0 +1,142 @@
+import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,membership} from './model.js';
+import {makeScene} from './scene.js';
+const $=id=>document.getElementById(id),KEY='graybox-genesis-framework-v1',params=new URLSearchParams(location.search),review=params.has('seed');
+const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
+const fixture=await fetch('../genesis-lab/fixture.json').then(r=>{if(!r.ok)throw Error('物质数据无法载入');return r.json();});
+const stored=review?null:read(KEY);
+let world=restoreWorld(stored?.world,fixture)||createWorld(fixture,review?Number(params.get('seed'))>>>0:crypto.getRandomValues(new Uint32Array(1))[0],review?null:read('graybox-g1-reaction-study-v2'));
+let observer=restoreObserver(stored?.observer,fixture),paused=stored?.paused===true,scene;
+try{scene=makeScene($('world-view'),fixture);}catch(error){$('failure').hidden=false;$('failure').textContent='无法启动三维草模：'+error.message;throw error;}
+scene.update(world,observer);if(observer.camera)scene.restore(observer.camera);
+let displayTravel=observer.travel,transition=null,choiceOpen=false,choiceKey='',selected=false,held=false,acted=false,multiGesture=false,pointers=new Map(),start=null,pointer=null,lastAction=0,direction=0,last=performance.now(),accumulator=0,lastSave=0,lastSeq=world.seq,noticeUntil=0,storageError=false,openNote=null;
+function save(){
+ if(review)return;
+ observer=observe(observer,'camera',scene.pose(),fixture);
+ try{localStorage.setItem(KEY,JSON.stringify({world,observer,paused}));storageError=false;}
+ catch{storageError=true;say('本机存储不可用，当前变化尚未保存');}
+}
+function say(text){$('notice').textContent=text;noticeUntil=performance.now()+4000;}
+function updateObserver(type,value){observer=observe(observer,type,value,fixture);scene.setMode(observer.mode);renderUI();save();}
+function release(){held=false;direction=0;pointers.clear();}
+function jump(node,focus=observer.focus,resetScope=false){
+ release();observer=observe(observer,'camera',scene.pose(),fixture);observer=observe(observer,'jump',node,fixture);
+ observer=observe(observer,'focus',focus,fixture);if(resetScope)observer.scope=[];
+ transition={from:displayTravel,to:node,start:performance.now()};scene.reset();renderUI();save();
+}
+function back(){release();observer=observe(observer,'back',null,fixture);displayTravel=observer.travel;transition=null;scene.restore(observer.camera);renderUI();save();}
+function close(id){$(id).close();release();save();}
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>close(b.dataset.close);
+for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('cancel',()=>{release();save();});
+function open(id){release();$(id).showModal();}
+function renderUI(){
+ const node=NODES[Math.round(observer.travel)],c=world.eco.cells[observer.focus];
+ $('where').textContent=node.name+' ⌄';$('node-name').textContent=node.name;$('node-object').textContent=node.object;$('node-limit').textContent=node.limit;
+ $('scope').textContent=observer.scope.length?'物质场 / 局部 '+observer.scope.length+' · '+membership(fixture,observer).length+' 个基底位置':'同一物质场';
+ $('back').hidden=!observer.trail.length;$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',paused?'继续世界':'暂停世界');
+ $('time').textContent=(paused?'时间已暂停':'世界在演化')+' · '+Math.floor(world.eco.tick/8)+' 秒';
+ $('traces').textContent='痕迹'+(world.seq?' · '+world.seq:'');
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===observer.mode));
+ $('material').textContent=selected?MATERIALS[c.kind]+' · '+(!c.alive?'已松脱':c.wet>.12?'湿润':'干燥')+(c.seeded?' · 种子附着':c.growth>0?' · 有生长':''):'';
+ $('selection').hidden=!selected;$('exit').hidden=!observer.scope.length;$('enter').disabled=observer.scope.length>=8||observer.scope.at(-1)===observer.focus;
+ const hints={observe:'点选物质观察 · 也可以改变观看方式',act:({touch:'按住选中处磨蚀',wet:'按住选中处浸润',seed:'点一下留下种子，再观察条件与时间'})[observer.tool],leave:'点选一处，把字条留在世界中'};
+ $('hint').textContent=hints[observer.mode];
+ const nextChoiceKey=choiceOpen+':'+observer.mode;
+ if(choiceKey!==nextChoiceKey){
+ $('choices').replaceChildren();choiceKey=nextChoiceKey;
+ if(choiceOpen&&observer.mode!=='leave'){
+  const values=observer.mode==='observe'?[['form','形态'],['water','水分'],['lineage','来源']]:[['touch','磨蚀'],['wet','浸润'],['seed','播撒']];
+  for(const [value,label] of values){const b=document.createElement('button');b.textContent=label;b.dataset.choice=value;b.setAttribute('aria-pressed',value===(observer.mode==='observe'?observer.lens:observer.tool));b.onclick=()=>updateObserver(observer.mode==='observe'?'lens':'tool',value);$('choices').append(b);}
+ }
+ }
+ $('choices').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.choice===(observer.mode==='observe'?observer.lens:observer.tool)));
+ document.querySelectorAll('[data-node]').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.node)===Math.round(observer.travel)));
+}
+NODES.forEach((node,index)=>{const b=document.createElement('button');b.dataset.node=index;b.textContent=node.name;const sub=document.createElement('small');sub.textContent=node.object;b.append(sub);b.onclick=()=>{jump(index);close('atlas');};$('destinations').append(b);});
+$('where').onclick=()=>{renderUI();open('atlas');};$('back').onclick=back;
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{release();choiceOpen=observer.mode===b.dataset.mode?!choiceOpen:true;updateObserver('mode',b.dataset.mode);};
+$('pause').onclick=()=>{paused=!paused;release();accumulator=0;renderUI();save();};
+$('enter').onclick=()=>{observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');displayTravel=observer.travel;transition=null;scene.reset();save();};
+$('exit').onclick=()=>{updateObserver('exit');scene.reset();save();};
+function showHistory(index=null){
+ $('history-scope').textContent=index===null?'整个物质场 · 只含已发生的事件':MATERIALS[world.eco.cells[index].kind]+' · 此处的事件与来源';
+ $('events').replaceChildren();const events=traces(world,index).slice(0,30);
+ if(!events.length){const li=document.createElement('li');li.textContent='此范围还没有记录到作用。';$('events').append(li);}
+ for(const e of events){
+  const li=document.createElement('li'),body=document.createElement('div'),p=document.createElement('p'),meta=document.createElement('small'),button=document.createElement('button');
+  p.textContent=eventLabel(e);meta.textContent='t '+(e.tick/8).toFixed(1)+'s · '+(e.actor==='world'?'世界变化':'访客作用')+(e.from?' · 来源 '+e.from:'');body.append(p,meta);
+  button.textContent=e.kind==='inscribe'?'查看字条':'回到发生处';button.onclick=()=>{close('history');if(e.note)showNote(e.note);else goTo(e.target);};li.append(body,button);$('events').append(li);
+ }open('history');
+}
+function goTo(index){
+ selected=true;jump(5,index,true);
+ say('回到发生处；时间和物质不会倒退');
+}
+$('traces').onclick=()=>showHistory();$('source').onclick=()=>showHistory(observer.focus);
+function showNote(id){
+ const note=world.notes.find(n=>n.id===id);if(!note)return;openNote=note;
+ $('note-body').textContent=note.text;$('note-provenance').textContent='访客字条 · t '+(note.tick/8).toFixed(1)+'s · 附着来源 '+note.source;open('note-reader');
+}
+$('note-origin').onclick=()=>{close('note-reader');goTo(openNote.target);};
+$('write').onsubmit=e=>{
+ e.preventDefault();try{const note=inscribe(world,fixture,observer.focus,$('note-text').value);close('composer');$('note-text').value='';lastSeq=world.seq;say('字条已留在此处，换个节点后仍可回来');scene.update(world,{...observer,travel:displayTravel});save();renderUI();showNote(note.id);}catch(error){$('write-error').textContent=error.message;}
+};
+function apply(now){
+ if(paused||!pointer||(observer.tool==='seed'&&acted))return;
+ const hit=scene.pick(pointer.x,pointer.y);if(!hit)return;acted=true;
+ observer=observe(observer,'focus',hit.index,fixture);selected=true;
+ if(act(world,fixture,hit.index,observer.tool)){lastAction=now;scene.update(world,{...observer,travel:displayTravel});renderUI();}
+}
+const canvas=$('world-view');
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0||document.querySelector('dialog[open]'))return;
+ if(!pointers.size)multiGesture=false;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});pointer={x:e.clientX,y:e.clientY};start={...pointer};acted=false;
+ if(pointers.size>1)multiGesture=true;
+ held=observer.mode==='act'&&pointers.size===1;lastAction=performance.now()-90;canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove',e=>{pointer={x:e.clientX,y:e.clientY};if(pointers.has(e.pointerId))pointers.set(e.pointerId,pointer);if(pointers.size>1)held=false;const hit=scene.pick(e.clientX,e.clientY);scene.select(hit?.index??null);});
+canvas.addEventListener('pointerup',e=>{
+ const primary=pointers.has(e.pointerId)&&pointers.size===1,click=primary&&!multiGesture&&start&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<7;
+ if(held&&!acted)apply(performance.now());
+ if(click&&observer.mode!=='act'){
+  const hit=scene.pick(e.clientX,e.clientY);if(hit){observer=observe(observer,'focus',hit.index,fixture);selected=true;
+   if(hit.note&&observer.mode==='observe')showNote(hit.note);
+   else if(observer.mode==='leave'){$('write-error').textContent='';open('composer');}
+  }
+ }
+ pointers.delete(e.pointerId);held=false;start=null;renderUI();save();
+});
+canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',()=>{held=false;});
+canvas.addEventListener('pointerleave',()=>scene.select(null));
+function startCruise(d){direction=d;transition=null;held=false;}
+for(const [id,d] of [['outward',-1],['inward',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);startCruise(d);});b.addEventListener('pointerup',()=>{direction=0;save();});b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',()=>{direction=0;});}
+addEventListener('keydown',e=>{
+ if(e.target.matches('textarea,input')||e.metaKey||e.ctrlKey||e.altKey)return;
+ if(document.querySelector('dialog[open]')&&!$('atlas').open)return;
+ if(['w','s'].includes(e.key.toLowerCase())){e.preventDefault();startCruise(e.key.toLowerCase()==='w'?1:-1);}
+});
+addEventListener('keyup',e=>{if(['w','s'].includes(e.key.toLowerCase())){direction=0;save();}});
+addEventListener('blur',()=>{release();save();});document.addEventListener('visibilitychange',()=>{release();save();last=performance.now();accumulator=0;});addEventListener('pagehide',save);
+renderUI();scene.setMode(observer.mode);
+function frame(now){
+ const dt=Math.min((now-last)/1000,.15);last=now;
+ if(!document.hidden){
+  if(direction){observer=observe(observer,'travel',observer.travel+direction*dt*.8,fixture);displayTravel=observer.travel;renderUI();}
+  else if(transition){const p=Math.min(1,(now-transition.start)/650),ease=p*p*(3-2*p);displayTravel=transition.from+(transition.to-transition.from)*ease;if(p===1)transition=null;}
+  if(!paused){
+   accumulator+=dt;if(held&&pointers.size===1&&now-lastAction>130)apply(now);
+   while(accumulator>=.125){advance(world,fixture);accumulator-=.125;}
+   const events=world.events.filter(e=>e.id>lastSeq&&!['touch','wet'].includes(e.kind));
+   if(events.length)say(eventLabel(events.at(-1)));
+   if(events.some(e=>e.kind==='fracture'))held=false;lastSeq=world.seq;
+  }
+  scene.update(world,{...observer,travel:displayTravel});scene.render();
+  $('rule-labels').hidden=Math.abs(displayTravel-1)>.05;
+  if(!$('rule-labels').hidden)scene.ruleLabels().forEach((p,i)=>{const label=$('rule-labels').children[i];label.hidden=!p.visible;label.style.left=p.x+'px';label.style.top=(p.y+14)+'px';});
+ }
+ if(now>noticeUntil&&!storageError)$('notice').textContent='';
+ if(now-lastSave>1000){save();renderUI();lastSave=now;}
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__genesisWorld={snapshot:()=>structuredClone({world,observer,paused}),project:i=>scene.project(i),pick:(x,y)=>scene.pick(x,y),pose:()=>scene.pose(),stats:()=>scene.stats(),travel:()=>displayTravel,storageKey:KEY};

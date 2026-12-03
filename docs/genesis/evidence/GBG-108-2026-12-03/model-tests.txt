@@ -1,0 +1,25 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (63.320276ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (1.416252ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (8.724565ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (6.184978ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (37.246447ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (2.179849ms)
+✔ Observer and navigation preserve matter; world and time change it (8.823542ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (1.438097ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (1.216317ms)
+✔ Event retention preserves absolute sequence while capping the local log (9.386622ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (9.755637ms)
+✔ All eight data views preserve identities; their organization is distinct and exposure is real (11.648988ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (0.753815ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (5.553608ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (3.936844ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (3.291415ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (10.881826ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.005985

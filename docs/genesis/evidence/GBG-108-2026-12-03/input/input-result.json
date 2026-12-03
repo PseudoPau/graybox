@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "passed": 3,
+  "checks": [
+    "Real two-touch release in leave mode does not become a note click or open the composer",
+    "Real two-touch gesture in action mode does not paint when the world is running",
+    "Periodic live status update preserves the chosen control and keyboard focus; provenance representation renders without errors"
+  ],
+  "errors": [],
+  "failure": null
+}

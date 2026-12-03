@@ -1,0 +1,11 @@
+{
+  "status": "FAIL",
+  "passed": 2,
+  "checks": [
+    "Six default controls; all eight unlocked destinations render data-specific views of one unchanged paused world, not placeholder text changes",
+    "Actual keyboard and held navigation controls continuously cross recognition levels without changing material or creating world events"
+  ],
+  "errors": [],
+  "at": "2026-12-03T02:18:05.776Z",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert((await p.evaluate(()=>window.__genesisWorld.stats().visible))<=7)\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/world-framework.cjs:23:240"
+}
