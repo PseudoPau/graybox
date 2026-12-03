@@ -5,7 +5,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../public/genesis-
 (async()=>{
  const m=await import('../public/genesis-world/model.js'),b=await chromium.launch({headless:true,executablePath:resolveBrowser()});
  const c=await b.newContext({viewport:{width:1440,height:960},hasTouch:true,...(process.env.GRAYBOX_RECORD?{recordVideo:{dir:OUT,size:{width:960,height:640}}}:{})}),p=await c.newPage(),checks=[],errors=[];let failure;
- await c.addInitScript(initial=>{if(!localStorage.getItem('graybox-genesis-scale-v4'))localStorage.setItem('graybox-genesis-scale-v4',JSON.stringify(initial));},{world:m.createWorld(fixture,20261203),observer:m.createObserver(),paused:false});
+ await c.addInitScript(initial=>{if(!localStorage.getItem('graybox-genesis-passage-v5'))localStorage.setItem('graybox-genesis-passage-v5',JSON.stringify(initial));},{world:m.createWorld(fixture,20261203),observer:m.createObserver(),paused:false});
  p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url())});
  const ready=()=>p.waitForFunction(()=>window.__genesisWorld),snap=()=>p.evaluate(()=>window.__genesisWorld.snapshot()),shot=n=>p.screenshot({path:path.join(OUT,n+'.png'),fullPage:true});
  const settle=()=>p.waitForFunction(()=>Math.abs(window.__genesisWorld.travel()-window.__genesisWorld.snapshot().observer.travel)<.0001);
@@ -40,7 +40,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../public/genesis-
   checks.push('Normal reload restores the shared world, creation, event lineage, observer location and explicit pause state');
   await p.setViewportSize({width:390,height:844});await p.waitForTimeout(250);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await shot('07-mobile-overall');await p.locator('#where').click();assert(await p.locator('[data-node="7"]').isVisible());assert(await p.evaluate(()=>document.querySelector('#atlas').scrollWidth<=document.querySelector('#atlas').clientWidth+1));await shot('08-mobile-atlas');await p.locator('[data-node="7"]').click();await settle();assert.equal((await snap()).observer.travel,7);
   checks.push('390×844 view fits; all eight destinations remain available through the compact atlas');
-  await p.goto(BASE+'/genesis-world/index.html?seed=45');await ready();const saved=await p.evaluate(()=>localStorage.getItem('graybox-genesis-scale-v4'));await p.waitForTimeout(1200);assert.equal((await snap()).world.eco.seed,45);assert.equal(await p.evaluate(()=>localStorage.getItem('graybox-genesis-scale-v4')),saved);assert.deepEqual(errors,[]);
+  await p.goto(BASE+'/genesis-world/index.html?seed=45');await ready();const saved=await p.evaluate(()=>localStorage.getItem('graybox-genesis-passage-v5'));await p.waitForTimeout(1200);assert.equal((await snap()).world.eco.seed,45);assert.equal(await p.evaluate(()=>localStorage.getItem('graybox-genesis-passage-v5')),saved);assert.deepEqual(errors,[]);
   checks.push('Explicit seed review is isolated from the normal saved world; no page or resource errors');
  }catch(e){failure=e;await shot('framework-failure').catch(()=>{});}
  finally{const video=p.video();await c.close();if(video)fs.renameSync(await video.path(),path.join(OUT,'interaction-framework.webm'));const result={status:failure?'FAIL':'PASS',passed:checks.length,checks,errors,at:new Date().toISOString(),failure:failure?.stack||null};fs.writeFileSync(path.join(OUT,'world-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));await b.close();}

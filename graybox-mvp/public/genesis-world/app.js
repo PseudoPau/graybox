@@ -1,13 +1,14 @@
 import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,observe,act,advance,inscribe,traces,eventLabel,membership,weather} from './model.js';
 import {makeScene} from './scene.js';
-const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),grid=params.get('field')==='grid',KEY=grid?'graybox-genesis-framework-v2':'graybox-genesis-scale-v4',review=params.has('seed');
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),grid=params.get('field')==='grid',partsStudy=!grid&&params.get('study')==='parts',KEY=grid?'graybox-genesis-framework-v2':partsStudy?'graybox-genesis-parts-wip-v1':'graybox-genesis-passage-v5',review=params.has('seed');
 const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
 const fixture=await fetch(grid?'../genesis-lab/fixture.json':'field.json').then(r=>{if(!r.ok)throw Error('物质数据无法载入');return r.json();});
-const current=review?null:read(KEY),spatial=review?null:read('graybox-genesis-spatial-v3'),stored=review?null:current??(!grid?spatial:null)??read('graybox-genesis-framework-v2')??read('graybox-genesis-framework-v1');
+const current=review?null:read(KEY),scale=review?null:read('graybox-genesis-scale-v4'),spatial=review?null:read('graybox-genesis-spatial-v3'),stored=review?null:current??(!grid?scale??spatial:null)??read('graybox-genesis-framework-v2')??read('graybox-genesis-framework-v1');
 let world=restoreWorld(stored?.world,fixture)||createWorld(fixture,review?Number(params.get('seed'))>>>0:crypto.getRandomValues(new Uint32Array(1))[0],review?null:read('graybox-g1-reaction-study-v2'));
-let observer=!grid&&!current&&!spatial?createObserver():restoreObserver(stored?.observer,fixture);if(observer.tool==='wet')observer.tool='touch';
+let observer=!grid&&!current&&!scale&&!spatial?createObserver():restoreObserver(stored?.observer,fixture);if(observer.tool==='wet')observer.tool='touch';
 let paused=stored?.paused===true,scene;
-try{scene=makeScene($('world-view'),fixture);}catch(error){$('failure').hidden=false;$('failure').textContent='无法启动三维草模：'+error.message;throw error;}
+try{scene=makeScene($('world-view'),fixture,{partsStudy});}catch(error){$('failure').hidden=false;$('failure').textContent='无法启动三维草模：'+error.message;throw error;}
+if(partsStudy)document.querySelector('.brand small').textContent='两级构成实验 · WIP';
 scene.update(world,observer);if(observer.camera)scene.restore(observer.camera);
 let displayTravel=observer.travel,transition=null,poseReturn=null,choiceOpen=false,choiceKey='',selected=false,held=false,acted=false,multiGesture=false,pointers=new Map(),start=null,pointer=null,lastAction=0,direction=0,last=performance.now(),accumulator=0,lastSave=0,lastSeq=world.seq,noticeUntil=0,storageError=false,openNote=null,selectionPath=[],gesture=null,actionReady=0,lastScaleView='';
 function save(){
@@ -25,7 +26,7 @@ function jump(node,focus=observer.focus,resetScope=false,path=[]){
  selectionPath=[...path];scene.beginNavigation(node,focus,path);
  poseReturn=null;transition={from:displayTravel,to:node,start:performance.now(),duration:Math.max(1200,Math.abs(displayTravel-node)*550)};renderUI();save();
 }
-function back(){release();scene.cancelNavigation();const from=scene.pose();observer=observe(observer,'back',null,fixture);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};poseReturn=observer.camera?{from,to:observer.camera,start:performance.now()}:null;renderUI();save();}
+function back(){release();scene.cancelNavigation();const from=scene.pose();observer=observe(observer,'back',null,fixture);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};poseReturn=observer.camera?{from,to:scene.resolvePose(observer.camera),start:performance.now()}:null;renderUI();save();}
 function close(id){$(id).close();release();save();}
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>close(b.dataset.close);
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('cancel',()=>{release();save();});
@@ -86,7 +87,7 @@ $('write').onsubmit=e=>{
 function apply(now,force=false){
  if(!force&&now<actionReady)return;
  if(paused||!pointer||(observer.tool==='seed'&&acted))return;
- const hit=scene.pick(pointer.x,pointer.y);if(!hit)return;acted=true;
+ const hit=scene.pick(pointer.x,pointer.y);if(!hit||hit.kind==='relation')return;acted=true;
  observer=observe(observer,'focus',hit.index,fixture);selectionPath=hit.path??[];selected=true;
  if(act(world,fixture,hit.index,observer.tool,selectionPath)){lastAction=now;scene.update(world,{...observer,travel:displayTravel});renderUI();}
 }
@@ -115,7 +116,7 @@ canvas.addEventListener('pointerup',e=>{
  if(click&&observer.mode!=='act'){
   const hit=scene.pick(e.clientX,e.clientY);if(hit){observer=observe(observer,'focus',hit.index,fixture);selectionPath=hit.path??[];selected=true;
    if(hit.note&&observer.mode==='observe')showNote(hit.note);
-   else if(observer.mode==='leave'){$('write-error').textContent='';open('composer');}
+    else if(observer.mode==='leave'&&hit.kind!=='relation'){$('write-error').textContent='';open('composer');}
   }
  }
  pointers.delete(e.pointerId);gesture=pair();held=false;start=null;renderUI();save();

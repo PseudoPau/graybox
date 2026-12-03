@@ -13,8 +13,9 @@ export function frameAt(world,fixture,root,path=[]){
  const center=new Vector3().setFromMatrixPosition(matrix).toArray(),scale=new Vector3().setFromMatrixScale(matrix),radius=.55*Math.max(scale.x,scale.y,scale.z);
  return {root,source:cell.id,path:[...path],matrix,center,radius,alive:cell.alive};
 }
-export function composition(world,fixture,eye,root,path=[]){
+export function composition(world,fixture,eye,root,path=[],expand=true){
  const frames=[],parts=[];let parent=frameAt(world,fixture,root),chosen=[];
+ if(!expand)return {root,source:parent.source,frames:[{...parent,mix:0}],parts,depth:0,path:[],leaf:parent};
  for(let depth=0;depth<MAX_DETAIL_DEPTH;depth++){
   const distance=Math.hypot(...eye.map((v,k)=>v-parent.center[k])),mix=parent.alive?smooth((parent.radius*8-distance)/(parent.radius*5)):0;
   frames.push({...parent,mix});if(mix<=0)break;
