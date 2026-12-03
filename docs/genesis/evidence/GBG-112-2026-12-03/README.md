@@ -1,6 +1,6 @@
 # GBG-112 · 手势与尺度穿越实测
 
-2026-12-03，源码提交 `e6899e4a33868d1abecc7c77cbdf1b87c0c2e87e`，基线 `5e3f9e0a892970ecfab89ff91fd03190c277514a`。本包是执行者在真实 Chrome 上的自查，非独立 QA、作者验收、最终视觉或性能结论。G1 / GBG-112 保持 REVIEW。
+2026-12-03，主体源码提交 `e6899e4a33868d1abecc7c77cbdf1b87c0c2e87e`，书签路径补修 `60bc01b889088e02310664fec3a28a7051c9de2d`，基线 `5e3f9e0a892970ecfab89ff91fd03190c277514a`。本包是执行者在真实 Chrome 上的自查，非独立 QA、作者验收、最终视觉或性能结论。G1 / GBG-112 保持 REVIEW。
 
 | 检查 | 真实结果 | 证据 |
 | --- | --- | --- |
@@ -10,8 +10,9 @@
 | 八节点、观察/作用/留下、跨节点回返与窄屏 | 10 组 PASS | [结果](flow/world-result.json)、[日志](logs/flow.log) |
 | 真实双指、焦点、v1/v2/v3 实际存档迁移 | 6 组 PASS；旧槽字节保留，v3 实际视点保留到 v4 | [结果](input/input-result.json)、[日志](logs/input.log) |
 | 共同环境完整周期及节点间连续移动 | 4 组 PASS；163 个行进帧，最大相邻采样位移约 0.1981 世界单位 | [结果](continuity/continuity-result.json)、[日志](logs/continuity.log) |
+| 非中心局部书签、节点离开与 Back | 1 组 PASS；`[0,9]` 路径、相机位置与世界准确恢复 | [结果](bookmark/bookmark-result.json)、[实录](bookmark/local-bookmark.webm)、[日志](logs/bookmark.log) |
 
-合计 23 项模型检查、31 组浏览器检查；所有最终结果中的错误列表为空。尺度帧采样含主动节点跳转与字条返回，不用整体位移阈值代替尺度正确性：由实际深度、来源、视点、世界不变和坐标不变分别断言。环境记录确实经过雨水浸润、干燥、日落、夜晚及次日天亮；没有手动推进世界时钟来冒充运行。
+合计 23 项模型检查、32 组不同的浏览器检查；所有最终结果中的错误列表为空。主体六套结果对应 e6899e4；补修只改变 Back 的来源帧传递，专项书签及受影响的 [整体 10 组重跑](flow-bookmark-fix/world-result.json) 对应 60bc01b，不重复计数，也不宣称未受影响的整套录屏在补修后重录。尺度帧采样含主动节点跳转与字条返回，不用整体位移阈值代替尺度正确性：由实际深度、来源、视点、世界不变和坐标不变分别断言。环境记录确实经过雨水浸润、干燥、日落、夜晚及次日天亮；没有手动推进世界时钟来冒充运行。
 
 ## 实际观看
 
@@ -26,8 +27,9 @@
 
 - [环境首轮 FAIL](failures/continuity-attempt1/continuity-result.json)、[原日志](failures/continuity-attempt1.log)、[失败截图](failures/continuity-attempt1/continuity-failure.png)、[原录屏](failures/continuity-attempt1/shared-rhythm-and-travel.webm)：39 个行进采样帧最大相邻位移约 3.1524。物质坐标未变、没有页面错误；墙钟动画在稀疏帧下追赶进度。已将节点跳转与书签返回改为每帧最多推进 50ms，再通过最终同阈值检查。高负载会延长动画，没有放宽断言或把失败文件覆盖为 PASS。
 - [模型首轮日志](failures/model-attempt1.log)：确定性移动计算出现 `-10.000000000000298`，精确数组等号误报；测试改为 `1e-8` 数值容差，产品计算未因此更改，最终 23 项 PASS。
+- [局部书签首轮 FAIL](failures/bookmark-attempt1/bookmark-result.json)、[原日志](failures/bookmark-attempt1.log)、[原录屏](failures/bookmark-attempt1/local-bookmark.webm)：真实节点离开后 Back 恢复相机坐标但漏传来源帧，局部路径从 `[0,9]` 变为 `[0,0]`。补修仅传回保存的 camera.frame；同测试原断言及整体 10 组随后通过。该失败运行在主体 e6899e4 加新检查的工作树上。
 
-首轮是修复前的工作树实测，没有伪称其对应最终源码提交。最终源码与测试摘要见 [SOURCE-SHA256SUMS](SOURCE-SHA256SUMS)，媒体与本包校验见 [SHA256SUMS](SHA256SUMS)。历史 GBG-101 至 111 证据未覆盖。
+首轮是修复前的工作树实测，没有伪称其对应最终源码提交。主体源码与测试摘要见 [SOURCE-SHA256SUMS](SOURCE-SHA256SUMS)，补修后的摘要见 [SOURCE-FOLLOWUP-SHA256SUMS](SOURCE-FOLLOWUP-SHA256SUMS)，媒体与本包校验见 [SHA256SUMS](SHA256SUMS)。历史 GBG-101 至 111 证据未覆盖。
 
 ## 复现
 
