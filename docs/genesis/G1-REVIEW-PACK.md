@@ -2,6 +2,8 @@
 
 2026-12-02 · 基线 `bea266fcb1be4dbc00db06a81740602f5ed3b1ed` · 任务线 `codex/genesis-g1-review-pack` · 目标 `dev/genesis`。G1 仍待作者评审，不进入正式 G2。
 
+> 2026-12-03 接续：作者已实际体验并反馈玩法/意图不清晰、方向有些接近，要求先继续开发再看。此前立即询问是否继续不再阻塞 G1 制作。当前规则、隔离 seed 查询、保存与预览方式见 [GBG-107](GBG-107-READABLE-REACTIONS.md)；下文作为前轮记录保留。
+
 ## 先看当前实验
 
 启动 `GRAYBOX_PORT=4322 node graybox-mvp/server.mjs`：

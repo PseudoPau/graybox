@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": [
+    "a: 120 stable cells; observer/world separation; immediate ordered event; eight direct nodes; actual close camera",
+    "a: full pinned author text; close preserves camera/state; localStorage restore; time changes matter",
+    "a: comparison preserves the exact shared experimental state",
+    "a: narrow viewport and complete reader fit; measured 30-second frame interval sample (not device qualification)",
+    "b: 120 stable cells; observer/world separation; immediate ordered event; eight direct nodes; actual close camera",
+    "b: full pinned author text; close preserves camera/state; localStorage restore; time changes matter",
+    "b: comparison preserves the exact shared experimental state",
+    "b: narrow viewport and complete reader fit; measured 30-second frame interval sample (not device qualification)",
+    "No page errors, failed resources, third-party network requests or model/project API calls"
+  ],
+  "passed": 9,
+  "measurements": [
+    {
+      "variant": "a",
+      "mode": "headless",
+      "durationMs": 30015,
+      "samples": 1800,
+      "p50Ms": 16.700000002980232,
+      "p95Ms": 17.700000002980232,
+      "drawCalls": 217,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "devicePixelRatio": 1
+    },
+    {
+      "variant": "b",
+      "mode": "headless",
+      "durationMs": 30016,
+      "samples": 1800,
+      "p50Ms": 16.69999998807907,
+      "p95Ms": 17.5,
+      "drawCalls": 217,
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "devicePixelRatio": 1
+    }
+  ],
+  "errors": [],
+  "failures": [],
+  "browser": "158.0.8127.89",
+  "at": "2026-12-03T01:55:02.216Z",
+  "failure": null
+}

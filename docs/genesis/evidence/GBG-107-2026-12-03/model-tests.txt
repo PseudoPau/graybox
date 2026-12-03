@@ -1,0 +1,18 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (61.269219ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (1.315045ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (8.621898ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (6.117408ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (37.345294ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (2.248967ms)
+✔ Observer and navigation preserve matter; world and time change it (8.506901ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (1.228967ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (1.070726ms)
+✔ Event retention preserves absolute sequence while capping the local log (8.845769ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.649756

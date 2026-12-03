@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-03",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
+  "node": "v24.15.0",
+  "browser": "Google Chrome 158.0.8127.89 / Playwright 1.65.1",
+  "mode": "headless, desktop 1440x960 and narrow viewport 390x844; CDP two-touch input",
+  "base": "19a54ebbbfaca2807c321d91ee6b57e4c1cc6917",
+  "branch": "codex/genesis-readable-reactions",
+  "url": "http://127.0.0.1:4322/genesis-lab/index.html",
+  "playwright_module": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+  "ffmpeg": "/private/tmp/graybox-playwright/ffmpeg-1013/ffmpeg-mac",
+  "preview_check": "node scripts/preview-genesis.mjs reused the existing local server and opened browser; HTTP 200",
+  "sources": {
+    "graybox-mvp/public/genesis-lab/app.js": "b62b47de1e3a482420c88997798cd16e850663d6b8e943d8ac2455cb47fa1781",
+    "graybox-mvp/public/genesis-lab/play.js": "471b91bba25b489ebb3296a70476801e7cafe0a85dcf073adc9f844aa4d2e91d",
+    "graybox-mvp/public/genesis-lab/ecology.js": "eec5c1e2be179f3d882a13be2f0467eb38a14efa28244c64fb93711735884ab0",
+    "graybox-mvp/public/genesis-lab/scene.js": "d51524d1bd6c50129f51315cfc2467169f115ce3dc7826560dfb408df15677a5",
+    "graybox-mvp/public/genesis-lab/lab.css": "770e2bcc6602b55e59b2bbea66c2cf7370b30a385188dd0fa2f25b77653682cc",
+    "graybox-mvp/public/genesis-lab/fixture.json": "13b459335ce853335cfdeb689555a647670f618fbd035ff960b367873fd0b7ba",
+    "graybox-mvp/tests/ecology.cjs": "e6369367f03378b562882739dab077fd09bf3e83e11f45f512150cab4916f360",
+    "graybox-mvp/tests/material-model.cjs": "bb80b7e5bc754e5c71a3e72f7f6900ab966b7cc49e54166ad7cccbf7dbd0b4e1",
+    "graybox-mvp/tests/reaction-study.cjs": "35683a218b9c81041f4b3359c6f897a75d64dd2d57035fbb924ea62dccefbdcc",
+    "graybox-mvp/tests/material-lab.cjs": "1bf2ced3b8a7399768c311620a07c26696195a8754dc20b37e8390798bdfb5e8",
+    "scripts/preview-genesis.mjs": "2c354c299ad3adc51ba874fc047608363c787db4b267a820393d2ec88503c49c",
+    "preview-genesis.command": "f825200ea3af98b4c0f651ac3fd8ca355a805f8b948503d8305e4cdd2b19fca0"
+  },
+  "not_run": [
+    "physical touch device",
+    "Safari/Firefox",
+    "sound",
+    "independent visitor comprehension",
+    "Godot new reaction migration",
+    "AI/multiplayer/offline evolution",
+    "deployment"
+  ]
+}

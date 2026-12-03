@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "passed": 9,
+  "checks": [
+    "Four default controls, contextual verb and real raycast target; no sliders, unrelated text or placeholder navigation",
+    "Held contact leaves visible/local scar, then recorded fracture and exposed interior; release is not required to see feedback",
+    "A real short seed click deposits once without instant material conversion or free water; dry seed visibly fails after waiting",
+    "Same failed location can be wetted and reseeded; delayed germination and growth preserve the substrate and visitor provenance",
+    "Real browser two-finger input does not deposit matter; wheel approaches without a slider",
+    "Pause freezes all simulation; reload retains intervention history, attached growth and original seed",
+    "New material archives the current experiment; swapping back restores it without deleting the earlier version",
+    "Narrow viewport keeps four controls; an explicit seed query is isolated and cannot overwrite the normal saved experiment",
+    "Real v1 loader preserves the old entry and provenance while creating v2; no page/resource errors"
+  ],
+  "errors": [],
+  "at": "2026-12-03T01:56:08.180Z",
+  "failure": null
+}
