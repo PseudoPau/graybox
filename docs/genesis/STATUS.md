@@ -64,6 +64,11 @@ GBG-116：REVIEW，[行进中的层级变迁](GBG-116-CONTINUOUS-RECOGNITION.md)
 
 GBG-117：REVIEW，[连贯视觉与直接趣味](GBG-117-CONTINUITY-PLAY.md)。D024 明确以 Powers of Ten 的连贯视觉和 Sandspiel 的简单趣味校准整段体验。Q116-01 暂缓为阻塞点，先用实物判断连贯性/可读后果，不提前要求时代/制度分类选择。独立 ?study=continuous 在原来源上固定细部几何，真实远近往返，直接浸润/播撒与原规则后果相接；旧 v7 默认保留。
 
-本轮执行：codex/genesis-continuity-play，从 a6c4075 起；运行源码 9f8356a，启动器 2c541d1。主样片 8 组（1,359 连续帧、45 个几何拾取探针、干种失败/湿润发芽、保存/隔离、窄屏双指）；46 既有模型。主线三对象回归、原认识层与四旧入口结果以 [117 证据](evidence/GBG-117-2026-12-04/README.md) 为准。源/实际截图/实录/首轮失败均归档，不累计重复 PASS；执行者自查，非作者认可或独立 QA。
+117 轮执行：codex/genesis-continuity-play，从 a6c4075 起；运行源码 9f8356a，启动器 2c541d1。主样片 8 组（1,359 连续帧、45 个几何拾取探针、干种失败/湿润发芽、保存/隔离、窄屏双指）；46 既有模型。主线三对象回归、原认识层与四旧入口结果以 [117 证据](evidence/GBG-117-2026-12-04/README.md) 为准。源/实际截图/实录/首轮失败均归档，不累计重复 PASS；执行者自查，非作者认可或独立 QA。
 
 试玩：preview-continuity.command / node scripts/preview-continuity.mjs；原 preview-genesis.command 仍打开默认主线。水滴/枝叶呈现原 wet/growth，不是新粒子物理或完整微观生态。只制作这一处有限来源，八处正式内容/作者正文绑定未完成，G1 保持 REVIEW。不锁定视觉/引擎，不改 main/archive/冻结 Genesis/原文/旧证据，未部署或新增 API，没有后台持续任务。
+
+
+GBG-118：REVIEW（文档提案），[世界与引擎框架](GBG-118-WORLD-FRAMEWORK.md)。D025 要求从头梳理“引擎”，继续想清世界框架；当前仅框架讨论，新增玩法暂停。对照冻结 Genesis 与 fcb0b92 的实现，将对象/关系/局部空间、同物质分辨率与内部组织、规则/时间/统一变化、盒子与连续观看、创造及作者内容/历史接成整体。P018 是制作人架构提案，未视为作者对各项工程契约的确认。
+
+当前工作线 codex/genesis-engine-framework → dev/genesis，仅新增框架文档并更新索引/状态/决策。原默认与连续样片、现有模型/规则/槽位不改；无新增运行、浏览器、构建或性能结果，旧结果仍链接原证据。G1 保持 REVIEW，最终材料/正文关系、创世问题/主题过渡/媒介及公共世界仍保留创作接口。未部署或引入 API，main/archive/冻结 Genesis/原文和历史证据不改。
