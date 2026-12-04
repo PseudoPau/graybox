@@ -17,7 +17,9 @@
 - [G1 实物评审包](G1-REVIEW-PACK.md)：上述提案的实际接续、作者最新纠正、新探索入口、WIP A/B、Godot 与验收；当前接手以此及 STATUS 为准。
 - [内容审计](CONTENT-AUDIT.md) / [引擎实测](ENGINE-COMPARISON.md)：来源与公开边界、实际构建/状态对照及未完成项。
 
-最新接续：[GBG-117 / 连贯视觉与直接趣味](GBG-117-CONTINUITY-PLAY.md)。作者用 Powers of Ten 的连贯与 Sandspiel 的简单趣味校准目标；独立样片同一来源的对象/表面/固定细部连续往返，直接浸润/播撒与实际后果接通。双击 preview-continuity.command；原默认主线保留对照。Q116-01 暂缓为阻塞，G1 REVIEW，不宣称观感已获认可。
+当前梳理：[GBG-118 / 世界与引擎框架提案](GBG-118-WORLD-FRAMEWORK.md)。按作者要求整理对象/关系/局部空间、材料计算、规则/时间、盒子/连续观看、创造、作者内容与历史之间的完整关系。仅文档 REVIEW；不改运行代码、不把提案记为确认世界观或新增验收。
+
+最新运行样片：[GBG-117 / 连贯视觉与直接趣味](GBG-117-CONTINUITY-PLAY.md)。作者用 Powers of Ten 的连贯与 Sandspiel 的简单趣味校准目标；独立样片同一来源的对象/表面/固定细部连续往返，直接浸润/播撒与实际后果接通。双击 preview-continuity.command；原默认主线保留对照。Q116-01 暂缓为阻塞，G1 REVIEW，不宣称观感已获认可。
 
 前次接续：[GBG-116 / 行进中的层级变迁](GBG-116-CONTINUOUS-RECOGNITION.md)。默认 v7 中，六个空间认识层随实际接近/后退连续变迁；时代/制度已做同位置的时间/规则视角。新实物、失败复跑与判断点 Q116-01 见工作包；八处正式内容未完成，G1 REVIEW。
 
