@@ -1,0 +1,33 @@
+{
+  "status": "FAIL",
+  "checks": [],
+  "errors": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected \"actual\" not to be strictly deep-equal to:\n\n{\n  frame: {\n    path: [],\n    root: 57\n  },\n  position: [\n    8,\n    5,\n    11\n  ],\n  target: [\n    0,\n    0,\n    0\n  ]\n}\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/mainline-compatibility.cjs:10:53"
+}
+AssertionError [ERR_ASSERTION]: Expected "actual" not to be strictly deep-equal to:
+
+{
+  frame: {
+    path: [],
+    root: 57
+  },
+  position: [
+    8,
+    5,
+    11
+  ],
+  target: [
+    0,
+    0,
+    0
+  ]
+}
+
+    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/mainline-compatibility.cjs:10:53 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'notDeepStrictEqual',
+  diff: 'simple'
+}

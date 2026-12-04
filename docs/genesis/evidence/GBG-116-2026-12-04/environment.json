@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-04T00:16:28.935247+00:00",
+  "baseCommit": "afe365c7a5f9866bbd5b253ba226c1cb0b71816c",
+  "sourceCommit": "ab5bb78155751c6d13433f4dfb8f4246b3f5390a",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
+  "node": "v24.15.0",
+  "python": "3.10.1",
+  "browser": "Google Chrome 158.0.8127.89",
+  "playwrightModule": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+  "playwrightVersion": "1.65.1",
+  "baseURL": "http://127.0.0.1:4322",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "narrow": {
+    "width": 390,
+    "height": 844,
+    "touch": "Chrome CDP emulation; not physical hardware"
+  },
+  "recording": {
+    "width": 960,
+    "height": 640
+  },
+  "mainlineFrameMetrics": {
+    "frames": 1647
+  },
+  "protectedRefs": {
+    "main": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+    "archive/genesis-slice-001": "864acb1733ae8bc7450cda32332089b06ec8f0ac",
+    "GENESISblob": "1d8fa4fcf7cb4283b218637f6d771deebad716c1"
+  },
+  "testEnvironment": {
+    "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/graybox-playwright",
+    "GRAYBOX_BASE_URL": "http://127.0.0.1:4322",
+    "GRAYBOX_RECORD": "1"
+  },
+  "commands": [
+    "node --test graybox-mvp/tests/recognition-model.cjs graybox-mvp/tests/mainline-model.cjs graybox-mvp/tests/entry-model.cjs graybox-mvp/tests/navigation.cjs graybox-mvp/tests/world-model.cjs graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "node graybox-mvp/tests/recognition-journey.cjs",
+    "node graybox-mvp/tests/mainline-passages.cjs",
+    "GRAYBOX_WORLD_ENTRY='/genesis-world/index.html?world=mainline-v6' node graybox-mvp/tests/world-framework.cjs",
+    "node graybox-mvp/tests/mainline-compatibility.cjs",
+    "node scripts/preview-genesis.mjs"
+  ],
+  "scope": "Executor self-review, not independent QA or author acceptance; no deploy, main/archive/GENESIS/content changes",
+  "runtimeCommit": "5309ec026ce0c3e768321f21de167ceb95dc1c79",
+  "compatibilityViewport": {
+    "width": 1200,
+    "height": 900
+  },
+  "recognitionFrameMetrics": {
+    "frames": 5285,
+    "milestones": 24
+  },
+  "recordingScope": "Primary recognition frame sampling through full real cycle; video includes later reload/off-axis/local-navigation/pinch checks. Review fixture material-review.png restores an earlier recorded pose only for visual review, not route evidence.",
+  "archivePolicy": "Full final suites and first failed journey media; other intermediate result JSON and all original stdout retained, no duplicate PASS totals."
+}

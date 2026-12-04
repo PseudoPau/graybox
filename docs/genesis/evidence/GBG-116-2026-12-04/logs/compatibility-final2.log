@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "checks": [
+    "v6 retains its own key and world; actual W moves and renders, no v7 observer or save leaks into the preserved entry",
+    "legacy retains its own key and world; actual W moves and renders, no v7 observer or save leaks into the preserved entry",
+    "parts retains its own key and world; actual W moves and renders, no v7 observer or save leaks into the preserved entry",
+    "grid retains its own key and world; actual W moves and renders, no v7 observer or save leaks into the preserved entry"
+  ],
+  "errors": [],
+  "failure": null
+}
