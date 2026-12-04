@@ -4,6 +4,8 @@
 
 > 2026-12-03 接续：作者已实际体验并反馈玩法/意图不清晰、方向有些接近，要求先继续开发再看。此前立即询问是否继续不再阻塞 G1 制作。当前规则、隔离 seed 查询、保存与预览方式见 [GBG-107](GBG-107-READABLE-REACTIONS.md)；下文作为前轮记录保留。
 
+> 2026-12-04 当前接续：[GBG-116](GBG-116-CONTINUOUS-RECOGNITION.md) 已将六个空间认识层接到真实进退，时代/制度先做同位置的共同时间/规则观察，Q116-01 需作者判断；[真实截图/实录/验收](evidence/GBG-116-2026-12-04/README.md)。默认入口为 genesis-world，可双击 preview-genesis.command；v7 保留旧槽，三对象主线闭环保留。以下内容是 102—106 历史评审，不代表当前默认入口，G1 仍 REVIEW。
+
 ## 先看当前实验
 
 启动 `GRAYBOX_PORT=4322 node graybox-mvp/server.mjs`：

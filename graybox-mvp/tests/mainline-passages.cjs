@@ -2,7 +2,7 @@ const {chromium}=require('./browser.cjs').requirePlaywright(),{resolveBrowser}=r
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),fixture=require('../public/genesis-world/field.json');
 const BASE=process.env.GRAYBOX_BASE_URL||'http://127.0.0.1:4322',OUT=path.resolve(process.env.GRAYBOX_EVIDENCE_DIR||'graybox-mvp/output/mainline-passages');fs.mkdirSync(OUT,{recursive:true});
 (async()=>{
- const model=await import('../public/genesis-world/model.js'),{PASSAGE_KEY}=await import('../public/genesis-world/passages.js'),b=await chromium.launch({headless:true,executablePath:resolveBrowser()}),c=await b.newContext({viewport:{width:1440,height:960},hasTouch:true,recordVideo:{dir:OUT,size:{width:960,height:640}}}),p=await c.newPage(),checks=[],errors=[];let failure,frames=[];
+ const model=await import('../public/genesis-world/model.js'),{RECOGNITION_KEY:PASSAGE_KEY}=await import('../public/genesis-world/recognition.js'),b=await chromium.launch({headless:true,executablePath:resolveBrowser()}),c=await b.newContext({viewport:{width:1440,height:960},hasTouch:true,recordVideo:{dir:OUT,size:{width:960,height:640}}}),p=await c.newPage(),checks=[],errors=[];let failure,frames=[];
  const initial={world:model.createWorld(fixture,20261203),observer:model.createObserver(),paused:false};
  model.inscribe(initial.world,fixture,57,'来自既有 v5 的字条');
  const prior=JSON.stringify(initial),studyBytes=JSON.stringify({kept:'independent WIP must not migrate'});
@@ -18,7 +18,7 @@ const BASE=process.env.GRAYBOX_BASE_URL||'http://127.0.0.1:4322',OUT=path.resolv
   await p.goto(BASE+'/genesis-world/index.html');await ready();
   assert.equal(await p.evaluate(()=>window.__genesisWorld.storageKey),PASSAGE_KEY);assert.equal(await p.locator('button:visible').count(),6);assert.equal(await p.locator('input[type=range]').count(),0);
   let s=await snap();assert.equal(s.world.eco.seed,initial.world.eco.seed);assert.equal(s.world.notes[0].text,initial.world.notes[0].text);assert.equal(s.passages.seq,0);assert.equal(s.passages.objects.aperture.holes.length,0);await shot('01-mainline-entry');
-  checks.push('The actual default entry copies v5 world/notes into separate v6 storage, retains six initial controls, and does not import an unrelated independent WIP save');
+  checks.push('The actual default entry copies v5 world/notes into separate v7 storage, retains six initial controls, and does not import an unrelated independent WIP save');
   await p.evaluate(()=>{window.__passageFrames=[];window.__monitor=true;function collect(){if(!window.__monitor)return;const s=window.__genesisWorld,stats=s.stats();window.__passageFrames.push({pose:s.pose(),tick:s.snapshot().world.eco.tick,fov:stats.fov,active:stats.activePassage?{kind:stats.activePassage.kind,phase:stats.activePassage.phase,local:stats.activePassage.local}:null});requestAnimationFrame(collect);}collect();});
   await visit('boundary');const tick=(await snap()).world.eco.tick,positions=(await stats()).positions;
   await shot('02-boundary-in-original-field');

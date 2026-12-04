@@ -1,0 +1,6 @@
+{
+  "status": "FAIL",
+  "checks": [],
+  "errors": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/mainline-compatibility.cjs:8:283"
+}

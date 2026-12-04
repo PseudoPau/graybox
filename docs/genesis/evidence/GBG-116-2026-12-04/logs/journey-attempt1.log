@@ -1,0 +1,48 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "Actual v6→v7 copy retains world, cut, note and real viewpoint; default starts from current spatial recognition with six controls and no range inputs",
+    "Without opening the layer menu, actual W traverses city/building/room/object/surface/material; region boundary, local edges and source texture are observed in original coordinates with no world mutation",
+    "Actual S reverses the same spatial sequence without a route loop, repeated constituents, scene replacement or rewinding material/history"
+  ],
+  "errors": [],
+  "source": 109,
+  "frames": 742,
+  "milestones": 11,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    frame: {\n      path: [],\n      root: 109\n    },\n    position: [\n+     34.58433735643809,\n+     10.924958089109808,\n+     -24.161094146534804\n-     34.58433735643814,\n-     10.92495808910982,\n-     -24.161094146534786\n    ],\n    target: [\n+     -56.61858118365276,\n+     -11.875771545912826,\n+     -37.841531927548445\n-     -56.61858118365271,\n-     -11.875771545912814,\n-     -37.84153192754843\n    ]\n  }\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/recognition-journey.cjs:29:85",
+  "at": "2026-12-03T23:52:59.695Z"
+}
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    frame: {
+      path: [],
+      root: 109
+    },
+    position: [
++     34.58433735643809,
++     10.924958089109808,
++     -24.161094146534804
+-     34.58433735643814,
+-     10.92495808910982,
+-     -24.161094146534786
+    ],
+    target: [
++     -56.61858118365276,
++     -11.875771545912826,
++     -37.841531927548445
+-     -56.61858118365271,
+-     -11.875771545912814,
+-     -37.84153192754843
+    ]
+  }
+
+    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/recognition-journey.cjs:29:85 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Object],
+  expected: [Object],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

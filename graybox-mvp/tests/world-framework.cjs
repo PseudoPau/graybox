@@ -1,6 +1,6 @@
 const {chromium}=require('./browser.cjs').requirePlaywright(),{resolveBrowser}=require('./browser.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const BASE=process.env.GRAYBOX_BASE_URL||'http://127.0.0.1:4320',OUT=path.resolve(process.env.GRAYBOX_EVIDENCE_DIR||'graybox-mvp/output/world-framework');fs.mkdirSync(OUT,{recursive:true});
+const BASE=process.env.GRAYBOX_BASE_URL||'http://127.0.0.1:4320',OUT=path.resolve(process.env.GRAYBOX_EVIDENCE_DIR||'graybox-mvp/output/world-framework');fs.mkdirSync(OUT,{recursive:true});const ENTRY=process.env.GRAYBOX_WORLD_ENTRY||'/genesis-world/index.html';
 const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../public/genesis-world/field.json')));
 (async()=>{
  const m=await import('../public/genesis-world/model.js'),b=await chromium.launch({headless:true,executablePath:resolveBrowser()});
@@ -12,7 +12,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../public/genesis-
  const jump=async n=>{await p.locator('#where').click();await p.locator('[data-node="'+n+'"]').click();await settle();};
  const target=async(rainOnly=false)=>p.evaluate(allowed=>{const s=window.__genesisWorld;for(let i=0;i<120;i++){if(allowed&&!allowed.includes(i))continue;const q=s.project(i);if(q?.visible&&q.x>300&&q.x<innerWidth-150&&q.y>220&&q.y<innerHeight-280&&s.pick(q.x,q.y)?.index===i)return {x:q.x,y:q.y,index:i};}return null;},rainOnly?m.rainExposed((await snap()).world,fixture):null);
  try{
-  await p.goto(BASE+'/genesis-world/index.html');await ready();assert.equal(await p.locator('button:visible').count(),6);assert.equal(await p.locator('input[type=range]').count(),0);await shot('01-overall-entry');
+  await p.goto(BASE+ENTRY);await ready();assert.equal(await p.locator('button:visible').count(),6);assert.equal(await p.locator('input[type=range]').count(),0);await shot('01-overall-entry');
   await p.locator('#pause').click();const initial=(await snap()).world;const views=[];
   for(let n=0;n<8;n++){await jump(n);assert.equal((await snap()).observer.travel,n);assert.equal(await p.locator('#node-name').innerText(),m.NODES[n].name);assert.deepEqual((await snap()).world,initial);await shot('node-'+n);views.push(await p.evaluate(()=>window.__genesisWorld.stats().positions));}
   for(const positions of views)assert.deepEqual(positions,views[0]);checks.push('Six default controls; all eight recognition layers preserve exactly the same world-space material coordinates and paused state');
@@ -40,7 +40,7 @@ const fixture=JSON.parse(fs.readFileSync(path.join(__dirname,'../public/genesis-
   checks.push('Normal reload restores the shared world, creation, event lineage, observer location and explicit pause state');
   await p.setViewportSize({width:390,height:844});await p.waitForTimeout(250);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await shot('07-mobile-overall');await p.locator('#where').click();assert(await p.locator('[data-node="7"]').isVisible());assert(await p.evaluate(()=>document.querySelector('#atlas').scrollWidth<=document.querySelector('#atlas').clientWidth+1));await shot('08-mobile-atlas');await p.locator('[data-node="7"]').click();await settle();assert.equal((await snap()).observer.travel,7);
   checks.push('390×844 view fits; all eight destinations remain available through the compact atlas');
-  await p.goto(BASE+'/genesis-world/index.html?seed=45');await ready();const saved=await p.evaluate(()=>localStorage.getItem('graybox-genesis-passage-v5'));await p.waitForTimeout(1200);assert.equal((await snap()).world.eco.seed,45);assert.equal(await p.evaluate(()=>localStorage.getItem('graybox-genesis-passage-v5')),saved);assert.deepEqual(errors,[]);
+  await p.goto(BASE+ENTRY+(ENTRY.includes('?')?'&':'?')+'seed=45');await ready();const saved=await p.evaluate(()=>localStorage.getItem('graybox-genesis-passage-v5'));await p.waitForTimeout(1200);assert.equal((await snap()).world.eco.seed,45);assert.equal(await p.evaluate(()=>localStorage.getItem('graybox-genesis-passage-v5')),saved);assert.deepEqual(errors,[]);
   checks.push('Explicit seed review is isolated from the normal saved world; no page or resource errors');
  }catch(e){failure=e;await shot('framework-failure').catch(()=>{});}
  finally{const video=p.video();await c.close();if(video)fs.renameSync(await video.path(),path.join(OUT,'interaction-framework.webm'));const result={status:failure?'FAIL':'PASS',passed:checks.length,checks,errors,at:new Date().toISOString(),failure:failure?.stack||null};fs.writeFileSync(path.join(OUT,'world-result.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));await b.close();}

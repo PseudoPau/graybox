@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual v6→v7 copy retains world, cut, note and real viewpoint; default starts from current spatial recognition with six controls and no range inputs",
+    "Without opening the layer menu, actual W traverses city/building/room/object/surface/material; region boundary, local edges and source texture are observed in original coordinates with no world mutation",
+    "Actual S reverses the same spatial sequence without a route loop, repeated constituents, scene replacement or rewinding material/history",
+    "Time and rules are contextual views on the exact same paused world and camera; they do not impersonate larger spatial shells or fabricate world events",
+    "Real shared-time rain changes exposed substrate moisture; rules view draws actual rain/diffusion conditions on those same sources, with no invented cross-region links or interventions",
+    "One real visible-time cycle crosses rain, sunset, night and next dawn across contextual/spatial travel; original cut and source note persist and environmental events keep null source",
+    "All sampled frames preserve FOV/root coordinates and monotone world time; normal reload preserves observer pose/pause, actual source state and v6/research byte-for-byte history",
+    "An off-center wheel approach stops at the actual source surface and cannot tunnel through ordinary matter; only the original themed passages define their own entry behavior",
+    "390px CDP pinch changes the real camera without accidental paused actions; layout and seed review remain isolated, with no page/resource/shader errors"
+  ],
+  "errors": [],
+  "source": 109,
+  "frames": 4771,
+  "milestones": 21,
+  "failure": null,
+  "at": "2026-12-04T00:00:32.541Z"
+}

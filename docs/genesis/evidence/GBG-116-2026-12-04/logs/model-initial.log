@@ -1,0 +1,73 @@
+✔ Seed and interventions reproduce material consequences; different seeds differ (118.900927ms)
+✔ Contact leaves a scar, eventually exposes a void; copper resists more (2.060321ms)
+✔ Dry seed does not convert or wet substrate; waits, fails, can be retried (16.001126ms)
+✔ Wetness travels through living adjacency; growth enters empty neighbor with real parent (20.613028ms)
+✔ State is bounded and JSON reload continues identical stochastic evolution (67.24524ms)
+✔ v1 migration preserves source, actions, empty cells and provenance; corrupt states rejected (2.567212ms)
+✔ Boundary has physical thickness and an interior, independent of zoom/FOV (15.450431ms)
+✔ A source-bound signal follows unequal paths in shared ticks and survives a round trip (4.884925ms)
+✔ Invalid study save data is rejected without rewriting its input (1.041426ms)
+✔ A cut changes actual line-of-travel clearance, preserves wall thickness and source provenance (2.266791ms)
+✔ Only sufficient real impact creates an opening; ordinary navigation cannot silently cut (0.841474ms)
+✔ Fracture is an impact of the original finite geometry, retaining mass and source IDs (1.713963ms)
+✔ Fragment movement is persisted state; reconnecting exerts a real bounded spring force (29.98772ms)
+✔ Corrupt geometry and duplicate relations cannot enter a restored study (0.916802ms)
+✔ Each source frame round-trips positions and keeps the original field coordinates (97.643183ms)
+✔ Passage changes enter the same world history once, with original source/time and bounded substrate damage (12.457158ms)
+✔ Interior signals and connections use real addressable locations rather than a generic scale path (9.119895ms)
+✔ A fragment-bound note follows its actual piece after leaving and retains the original source (16.949738ms)
+✔ Malformed and mismatched spatial addresses are rejected without mutating the saved world (2.703441ms)
+✔ Known destinations are optional navigation, never an automatic orbit or replacement world (1.289218ms)
+✔ A note on an intact face follows that same piece after a later impact (1.453618ms)
+✔ Malformed action payloads cannot crash the mainline collector on restore (0.882561ms)
+✔ Observer and navigation preserve matter; world and time change it (17.980853ms)
+✔ Fixture replay is deterministic, immutable and keeps stable ids (2.449872ms)
+✔ Invalid inputs are rejected and malformed storage resets safely (2.08313ms)
+✔ Event retention preserves absolute sequence while capping the local log (9.863432ms)
+✔ Free movement keeps the chosen heading, brakes and reverses without a loop (14.674423ms)
+✔ Dolly and inverse dolly preserve orientation and anchor projection across orders of magnitude (0.714405ms)
+✔ Finite composition retains material identity and local provenance without creating a second simulated world (127.052251ms)
+✔ Spatial recognition follows continuous monotone proximity, including reverse travel (118.305017ms)
+✖ Regions enclose actual source positions without arranging or adding matter (30.132941ms)
+✔ Spatial view weights sum to one and contain the original source/neighborhood (15.251279ms)
+✔ Observing the same state as time or rules never advances, rewrites or repositions the world (14.642309ms)
+✔ A themed interior returns to its own organization rather than repeated universal parts (10.46308ms)
+✔ Surface and material reveal the current substrate properties rather than a generated constituent list (8.611913ms)
+✔ Context view bookmarks round-trip without changing the chosen observer location (6.070699ms)
+✔ Navigation, camera, scope and three lenses do not mutate world or event history (104.171604ms)
+✔ All recognition layers preserve world coordinates, identity and real surface/adjacency data (29.259103ms)
+✔ Jump back restores prior scope, selection, lens and exact camera (1.080153ms)
+✔ Remote action changes the same material regardless of recognition node; time produces real consequences (8.102398ms)
+✔ Writing creates a persistent source-bound object; text remains literal and traceable across fracture (6.663645ms)
+✔ Invalid inputs reject, retained events bound and old notes never silently discarded (5.518785ms)
+✔ Round trip resumes deterministic world; corrupt observer does not destroy valid material (20.170244ms)
+✔ One shared clock drives daylight, rain exposure and world events without visitor actions (239.342305ms)
+✔ Migration adds a shared climate while preserving old text, clock and sources (2.23557ms)
+✔ Sparse field retains source identity, short local bonds and one stable spatial embedding across recognition views (39.889917ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 45
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 723.194753
+
+✖ failing tests:
+
+test at graybox-mvp/tests/recognition-model.cjs:3:1
+✖ Regions enclose actual source positions without arranging or adding matter (30.132941ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  11 !== 6
+  
+      at TestContext.<anonymous> (/Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/recognition-model.cjs:3:227)
+      at async Test.run (node:internal/test_runner/test:1208:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:831:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 11,
+    expected: 6,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
