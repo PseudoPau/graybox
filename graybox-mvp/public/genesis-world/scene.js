@@ -8,8 +8,9 @@ import {makeOverview} from './representation.js';
 import {makePassageField} from './passage-scene.js';
 import {createRegions,recognition,smooth} from './recognition.js';
 import {makeRecognitionScene,surfaceMaterial} from './recognition-scene.js';
+import {makeContinuityScene,CONTINUITY_SOURCE} from './continuity-scene.js';
 const palette=['#c9c0a4','#ac775e','#80a7a5','#8dad65'];
-export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural=false}={}){
+export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural=false,continuity=false,continuitySource=CONTINUITY_SOURCE}={}){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene();scene.background=new THREE.Color('#11181b');
  const camera=new THREE.PerspectiveCamera(58,1,.015,200);camera.position.set(8,5,11);
@@ -33,8 +34,9 @@ export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural
   const batch=new THREE.InstancedMesh(cells.geometry,new THREE.MeshStandardMaterial({roughness:.9,transparent:true}),PART_COUNT);batch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(batch);batches.push(batch);
   const shell=new THREE.Mesh(cells.geometry,new THREE.MeshStandardMaterial({roughness:.9,transparent:true,depthWrite:false}));shell.matrixAutoUpdate=false;scene.add(shell);shells.push(shell);
  }
+ const continuityScene=continuity?makeContinuityScene(scene,cells.geometry,continuitySource):null;
  const passageField=passages?makePassageField(scene,fixture,passages,{natural}):null;
- const regions=natural?createRegions(fixture):null,recognitionScene=natural?makeRecognitionScene(scene,fixture,regions):null;
+ const regions=natural?createRegions(fixture):null,recognitionScene=natural?makeRecognitionScene(scene,fixture,regions,{quiet:continuity}):null;
  const surfaceState=natural?surfaceMaterial(cells.material,{instanced:true}):null,surfaceArray=natural?new Float32Array(fixture.cells.length*3):null;
  if(natural)cells.geometry.setAttribute('instanceSurfaceState',new THREE.InstancedBufferAttribute(surfaceArray,3));
  const overview=makeOverview(fixture);let representation=overview(camera.position.toArray()),relationEdges=[];
@@ -63,14 +65,14 @@ export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural
   let unit=30;for(const p of current)if(p.visible)unit=Math.min(unit,Math.hypot(...p.position.map((v,k)=>v-camera.position.getComponent(k)))*.7);
   const hit=pick(innerWidth/2,innerHeight/2);if(hit){const f=frameAt(world,fixture,hit.index,hit.path??[]);unit=Math.min(unit,Math.max(.00001,camera.position.distanceTo(new THREE.Vector3(...hit.point))*.75));if(direction>0){frameHint={root:hit.index,path:f.path};if(f.path.length===MAX_DETAIL_DEPTH)unit=Math.min(unit,Math.max(.00001,(camera.position.distanceTo(new THREE.Vector3(...f.center))-f.radius*3)*.7));}}
   unit=passageField?.unit(camera.position.toArray())??unit;
-  if(natural&&hit&&!hit.passage&&hit.kind!=='relation')unit=Math.max(.003,Math.min(unit,hit.distance*.9));
+  if(natural&&hit&&!hit.passage&&hit.kind!=='relation')unit=Math.max(continuity?.00001:.003,Math.min(unit,hit.distance*.9));
   if(natural&&!passageField?.active()&&!hit)unit=Math.max(.04,unit);
   const before=pose(),next=navigationMotion.step(before,dt,direction,unit);
   if(natural){
    const move=new THREE.Vector3(...next.position).sub(new THREE.Vector3(...before.position)),length=move.length();
    if(length>1e-12){scene.updateMatrixWorld(true);motionRay.set(new THREE.Vector3(...before.position),move.clone().normalize());motionRay.far=length+.01;
-    const obstruction=motionRay.intersectObject(cells,false).find(h=>current[h.instanceId]?.visible&&!passageField?.has(h.instanceId));
-    if(obstruction){const clearance=Math.max(.001,frameAt(world,fixture,obstruction.instanceId).radius*.008),ratio=Math.min(1,Math.max(0,obstruction.distance-clearance)/length);next.position=before.position.map((v,k)=>v+move.getComponent(k)*ratio);next.target=before.target.map((v,k)=>v+move.getComponent(k)*ratio);if(ratio<1)navigationMotion.stop();}
+    const substrate=motionRay.intersectObject(cells,false).find(h=>current[h.instanceId]?.visible&&!passageField?.has(h.instanceId)),micro=continuityScene?.pick(motionRay),obstruction=micro&&(!substrate||micro.distance<substrate.distance)?{...micro,instanceId:continuitySource}:substrate;
+    if(obstruction){const clearance=continuity?Math.max(.000015,frameAt(world,fixture,obstruction.instanceId).radius*.00004):Math.max(.001,frameAt(world,fixture,obstruction.instanceId).radius*.008),ratio=Math.min(1,Math.max(0,obstruction.distance-clearance)/length);next.position=before.position.map((v,k)=>v+move.getComponent(k)*ratio);next.target=before.target.map((v,k)=>v+move.getComponent(k)*ratio);if(ratio<1)navigationMotion.stop();}
    }
   }
   if(passageField){const r=passageField.constrain(before.position,next.position,world.eco.tick,dt,direction,paused);next.target=next.target.map((v,k)=>v+r.position[k]-next.position[k]);next.position=r.position;if(r.blocked)navigationMotion.stop();}
@@ -101,8 +103,8 @@ export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural
   for(const mesh of [cells,seeds,growth]){mesh.visible=body>.001;mesh.material.opacity=body;mesh.material.depthWrite=body>.99;}
   context.visible=body>.001;context.material.opacity=.12*body;
   relations.material.opacity=natural?0:representation.relations*.65;relations.visible=representation.relations>.001;
-  ground.visible=body>.001;ground.material.transparent=true;ground.material.opacity=body;
-  const localUnit=passageField?.unit(camera.position.toArray());camera.near=Math.max(.000001,Math.min(.015,detail.leaf.radius*.003,(localUnit??7.5)/500));camera.updateProjectionMatrix();
+  ground.visible=!continuity&&body>.001;ground.material.transparent=true;ground.material.opacity=body;
+  const localUnit=passageField?.unit(camera.position.toArray());camera.near=continuity?Math.max(.000001,Math.min(.015,(readView?.ratio??1)*detail.frames[0].radius*.025)):Math.max(.000001,Math.min(.015,detail.leaf.radius*.003,(localUnit??7.5)/500));camera.updateProjectionMatrix();
   for(let d=0;d<MAX_DETAIL_DEPTH;d++){
    const batch=batches[d],parent=detail.frames[d],parts=detail.parts[d]??[],next=detail.frames[d+1];batch.visible=parts.length>0;
    for(let i=0;i<PART_COUNT;i++){const part=parts[i];if(part&&!(next?.mix>0&&next.path.at(-1)===i))dummy.matrix.copy(part.matrix);else dummy.matrix.makeScale(0,0,0);batch.setMatrixAt(i,dummy.matrix);
@@ -119,11 +121,11 @@ export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural
    if(observer.lens==='lineage')color.set(c.parent==='visitor'?'#d7d799':c.parent?'#9aca87':'#354348');
    if(i===observer.focus)color.lerp(new THREE.Color('#fff3c8'),.3);if(natural&&readView?.intent==='space'&&readView.level>3.5&&!readView.local.includes(i))color.multiplyScalar(.45+.55*(1-smooth(3.5,5.2,readView.level)));
    cells.setColorAt(i,color);if(natural)surfaceArray.set([c.scar,c.wet,c.kind],i*3);
-   dummy.position.y+=p.scale*.6;dummy.scale.setScalar(p.visible&&!(i===detail.root&&rootMix>.5)&&(c.seeded||c.failed)?(c.failed?.5:1):0);dummy.updateMatrix();seeds.setMatrixAt(i,dummy.matrix);
-   dummy.scale.set(p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0,p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale*2:0,p.visible&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0);dummy.updateMatrix();growth.setMatrixAt(i,dummy.matrix);
+   dummy.position.y+=p.scale*.6;dummy.scale.setScalar(p.visible&&!(continuity&&i===continuitySource)&&!(i===detail.root&&rootMix>.5)&&(c.seeded||c.failed)?(c.failed?.5:1):0);dummy.updateMatrix();seeds.setMatrixAt(i,dummy.matrix);
+   dummy.scale.set(p.visible&&!(continuity&&i===continuitySource)&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0,p.visible&&!(continuity&&i===continuitySource)&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale*2:0,p.visible&&!(continuity&&i===continuitySource)&&!(i===detail.root&&rootMix>.5)?Math.sqrt(c.growth)*p.scale:0);dummy.updateMatrix();growth.setMatrixAt(i,dummy.matrix);
   });
   for(const mesh of [cells,seeds,growth,context]){mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();}cells.instanceColor.needsUpdate=true;
-  const markIndex=hover??(natural?readView?.root:null)??observer.focus,selected=current[markIndex];marker.visible=!!selected?.visible&&!passageField?.has(markIndex)&&rootMix<.1&&body>.1;if(selected){marker.position.fromArray(selected.position);if(natural){marker.rotation.fromArray(fixture.cells[markIndex].rotation??[0,0,0]);marker.scale.fromArray((fixture.cells[markIndex].shape??[1,1,1]).map(v=>v*selected.scale*1.03));}else marker.scale.setScalar(selected.scale);}
+  const markIndex=hover??(natural?readView?.root:null)??observer.focus,selected=current[markIndex];marker.visible=!continuity&&!!selected?.visible&&!passageField?.has(markIndex)&&rootMix<.1&&body>.1;if(selected){marker.position.fromArray(selected.position);if(natural){marker.rotation.fromArray(fixture.cells[markIndex].rotation??[0,0,0]);marker.scale.fromArray((fixture.cells[markIndex].shape??[1,1,1]).map(v=>v*selected.scale*1.03));}else marker.scale.setScalar(selected.scale);}
   boundary.visible=!natural&&fixture.renderStyle!=='fragments'&&!observer.scope.length&&body>.001;boundary.material.opacity=Math.max(0,1-Math.abs(observer.travel-3))*.4*body;
   ruleGroup.visible=!natural&&Math.abs(observer.travel-1)<.8&&body>.001;for(const m of ruleGroup.children){m.material.transparent=true;m.material.opacity=Math.max(0,1-Math.abs(observer.travel-1))*body;}
   for(const m of groups.children)m.material.opacity=fixture.renderStyle==='fragments'?0:Math.max(0,1-Math.abs(observer.travel-2))*.35*body;
@@ -141,6 +143,7 @@ export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural
    relations.geometry.dispose();relations.geometry=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute(relationVertices,3));
   }
   passageField?.update(world,camera.position.toArray(),body,observer);
+  if(continuityScene){const p=current[continuitySource];dummy.position.fromArray(p.position);dummy.rotation.fromArray(fixture.cells[continuitySource].rotation??[0,0,0]);dummy.scale.fromArray((fixture.cells[continuitySource].shape??[1,1,1]).map(v=>v*p.scale));dummy.updateMatrix();const outward=new THREE.Vector3(...p.position).normalize();continuityScene.update(world,dummy.matrix,outward);}
   if(natural){
    const hit=lastZoom?pick(lastZoom.x,lastZoom.y):pick(innerWidth/2,innerHeight/2),root=hit?.index??frameHint.root,f=frameAt(world,fixture,root),gap=hit?.index===root&&hit.kind!=='relation'?hit.distance:Math.max(0,camera.position.distanceTo(new THREE.Vector3(...f.center))-f.radius);
    const next=recognition(fixture,regions,world,camera.position.toArray(),root,gap,f.radius,passageField?.active(),observer.intent??'space');
@@ -157,11 +160,11 @@ export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural
   }
  }
  function setMode(){}
- function select(index){hover=index;const p=current[index??observer?.focus];marker.visible=!!p?.visible&&!passageField?.has(index??observer?.focus)&&!(detail?.depth)&&representation.bodies>.1;if(p){marker.position.fromArray(p.position);if(natural){const i=index??observer.focus;marker.rotation.fromArray(fixture.cells[i].rotation??[0,0,0]);marker.scale.fromArray((fixture.cells[i].shape??[1,1,1]).map(v=>v*p.scale*1.03));}else marker.scale.setScalar(p.scale);}}
+ function select(index){hover=index;const p=current[index??observer?.focus];marker.visible=!continuity&&!!p?.visible&&!passageField?.has(index??observer?.focus)&&!(detail?.depth)&&representation.bodies>.1;if(p){marker.position.fromArray(p.position);if(natural){const i=index??observer.focus;marker.rotation.fromArray(fixture.cells[i].rotation??[0,0,0]);marker.scale.fromArray((fixture.cells[i].shape??[1,1,1]).map(v=>v*p.scale*1.03));}else marker.scale.setScalar(p.scale);}}
  function pick(x,y){scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);ray.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);
   if(representation.bodies<.15){if(natural)return recognitionScene.pick(ray);ray.params.Line.threshold=.25;const hit=ray.intersectObject(relations,false)[0],edge=hit&&relationEdges[Math.floor(hit.index/2)];if(!edge)return null;const index=edge.reduce((a,b)=>hit.point.distanceTo(new THREE.Vector3(...current[a].position))<hit.point.distanceTo(new THREE.Vector3(...current[b].position))?a:b);return {index,path:[],point:hit.point.toArray(),distance:hit.distance,kind:'relation'};}
   const note=ray.intersectObjects([...noteObjects.values()].filter(m=>m.visible),false)[0];
-  const hits=[],passageHit=passageField?.pick(ray);if(passageHit)hits.push(passageHit);if(note){const n=world.notes.find(n=>n.id===note.object.userData.note);hits.push({note:n.id,index:n.target,path:partsStudy?n.path??[]:[],point:note.point.toArray(),distance:note.distance,place:n.place});}
+  const hits=[],microHit=continuityScene?.pick(ray);if(microHit)hits.push(microHit);const passageHit=passageField?.pick(ray);if(passageHit)hits.push(passageHit);if(note){const n=world.notes.find(n=>n.id===note.object.userData.note);hits.push({note:n.id,index:n.target,path:partsStudy?n.path??[]:[],point:note.point.toArray(),distance:note.distance,place:n.place});}
   for(let d=0;d<batches.length;d++)if(batches[d].visible&&batches[d].material.opacity>.5){const next=detail.frames[d+1],hit=ray.intersectObject(batches[d],false).find(h=>!(next?.mix>0&&next.path.at(-1)===h.instanceId));if(hit){const f=detail.parts[d][hit.instanceId];if(f)hits.push({index:detail.root,path:f.path,point:hit.point.toArray(),distance:hit.distance});}}
   const hit=ray.intersectObject(cells,false).find(h=>current[h.instanceId]?.visible&&!passageField?.has(h.instanceId)&&!(h.instanceId===detail.root&&detail.frames[0].mix>0));if(hit)hits.push({index:hit.instanceId,path:[],point:hit.point.toArray(),distance:hit.distance});
   for(let d=0;d<shells.length;d++)if(shells[d].visible&&shells[d].material.opacity>.5){const hit=ray.intersectObject(shells[d],false)[0];if(hit)hits.push({index:detail.root,path:detail.frames[d].path,point:hit.point.toArray(),distance:hit.distance});}
@@ -170,10 +173,10 @@ export function makeScene(canvas,fixture,{partsStudy=false,passages=null,natural
  function project(index){const p=current[index];if(!p)return null;const v=new THREE.Vector3().fromArray(p.position).project(camera);return {x:(v.x+1)*innerWidth/2,y:(1-v.y)*innerHeight/2,visible:p.visible&&v.z>=-1&&v.z<=1};}
  function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}resize();addEventListener('resize',resize);
  function render(){frameCount++;
-  if(world){const w=weather(world);scene.background.set('#091216').lerp(new THREE.Color('#293e42'),w.daylight);ambient.intensity=.45+w.daylight*2.5;light.intensity=.1+w.daylight*3.7;
+  if(world){const w=weather(world);scene.background.set('#091216').lerp(new THREE.Color('#293e42'),w.daylight);ambient.intensity=(continuity?1.1:.45)+w.daylight*2.5;light.intensity=.1+w.daylight*3.7;
    const angle=w.phase*Math.PI*2;light.position.set(Math.cos(angle)*16,Math.sin(angle)*15,8);rain.material.opacity=w.rain*.65*representation.bodies;
    for(let i=0;i<280;i++){const spread=fixture.renderStyle==='fragments',x=Math.sin(i*127.1+world.eco.seed)*(spread?15:7),z=Math.cos(i*71.7)*(spread?25:7)-(spread?15:0),y=8-((world.eco.tick*.16+i*.617)%14);rainPositions.set([x,y,z,x-.035,y-.38,z],i*6);}rain.geometry.attributes.position.needsUpdate=true;
   }renderer.render(scene,camera);}
  function ruleLabels(){return ruleGroup.children.map(m=>{const p=m.position.clone().project(camera);return {x:(p.x+1)*innerWidth/2,y:(1-p.y)*innerHeight/2,visible:representation.bodies>.1&&p.z>=-1&&p.z<=1};});}
- return {recognition:()=>readView,passage:()=>passageField?.active()??null,passageProject:(kind,name)=>{scene.updateMatrixWorld(true);return passageField?.project(kind,name,camera);},passageSelect:id=>passageField?.select(id),update,pick,project,select,setMode,pose,restore,resolvePose,reset,render,ruleLabels,cruise,dolly,rotate,detail:()=>detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path}:null,beginNavigation,navigate,cancelNavigation:()=>{navigation=null;},stopFlight:()=>navigationMotion.stop(),stats:()=>({navigating:!!navigation,frames:frameCount,drawCalls:renderer.info.render.calls,visible:current.filter(p=>p.visible).length,positions:current.map(p=>p.position),weather:world?weather(world):null,motion:navigationMotion.stats(),representation:{...representation,renderedBodies:cells.visible?current.filter(p=>p.visible).length:0,relationEdges:relationEdges.length},natural,recognition:readView?{...readView,render:recognitionScene.stats()}:null,partsStudy,passages:passageField?.stats()??[],activePassage:passageField?.active()??null,scale:detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path,rootRadius:detail.frames[0].radius,leafRadius:detail.leaf.radius}:null,fov:camera.fov}),dispose:()=>{renderer.dispose();}};
+ return {continuityRayCheck:(x,y,far=Infinity)=>{scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);const probe=new THREE.Raycaster();probe.setFromCamera(new THREE.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),camera);probe.far=far;return continuityScene?.verify(probe);},continuityHome:d=>{navigationMotion.stop();navigation={from:pose(),to:continuityScene.startPose(d)};},continuityStart:d=>continuityScene?.startPose(d),continuityAddress:p=>continuityScene?.address(p),recognition:()=>readView,passage:()=>passageField?.active()??null,passageProject:(kind,name)=>{scene.updateMatrixWorld(true);return passageField?.project(kind,name,camera);},passageSelect:id=>passageField?.select(id),update,pick,project,select,setMode,pose,restore,resolvePose,reset,render,ruleLabels,cruise,dolly,rotate,detail:()=>detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path}:null,beginNavigation,navigate,cancelNavigation:()=>{navigation=null;},stopFlight:()=>navigationMotion.stop(),stats:()=>({navigating:!!navigation,frames:frameCount,drawCalls:renderer.info.render.calls,visible:current.filter(p=>p.visible).length,positions:current.map(p=>p.position),weather:world?weather(world):null,motion:navigationMotion.stats(),representation:{...representation,renderedBodies:cells.visible?current.filter(p=>p.visible).length:0,relationEdges:relationEdges.length},natural,continuity:continuityScene?.stats()??null,recognition:readView?{...readView,render:recognitionScene.stats()}:null,partsStudy,passages:passageField?.stats()??[],activePassage:passageField?.active()??null,scale:detail?{root:detail.root,source:detail.source,depth:detail.depth,path:detail.path,rootRadius:detail.frames[0].radius,leafRadius:detail.leaf.radius}:null,fov:camera.fov}),dispose:()=>{renderer.dispose();}};
 }
