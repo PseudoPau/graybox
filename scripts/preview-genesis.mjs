@@ -5,7 +5,7 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const port=Number(process.env.GRAYBOX_PORT||4322);
 if(!Number.isInteger(port)||port<1||port>65535)throw Error('GRAYBOX_PORT 必须为有效端口');
 const entry=process.env.GRAYBOX_PREVIEW_ENTRY||'genesis-world/index.html';
-if(!['genesis-world/index.html','genesis-entry/index.html'].includes(entry))throw Error('GRAYBOX_PREVIEW_ENTRY 不是已知本地入口');
+if(!['genesis-world/index.html','genesis-entry/index.html','genesis-world/index.html?study=continuous'].includes(entry))throw Error('GRAYBOX_PREVIEW_ENTRY 不是已知本地入口');
 const url=`http://127.0.0.1:${port}/${entry}`;
 function openPreview(){
   console.log(`\nGraybox 本地试玩：${url}\n只在这台电脑可访问。\n`);
