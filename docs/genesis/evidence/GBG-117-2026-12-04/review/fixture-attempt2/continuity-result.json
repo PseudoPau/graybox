@@ -1,0 +1,9 @@
+{
+  "status": "FAIL",
+  "checks": [],
+  "errors": [],
+  "frames": [],
+  "milestones": [],
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  {\n    climate: {\n      epoch: 0,\n      period: 512\n    },\n...\n    ],\n+   passageSeq: 0,\n    schema: 2,\n    seq: 1\n  }\n\n    at /Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/continuity-play.cjs:15:223",
+  "at": "2026-12-04T00:47:55.918Z"
+}

@@ -32,7 +32,7 @@ export function surfaceMaterial(material,{instanced=false}={}){
  material.customProgramCacheKey=()=>instanced?'matter-instances-116':'matter-source-116';
  return state;
 }
-export function makeRecognitionScene(scene,fixture,regions){
+export function makeRecognitionScene(scene,fixture,regions,{quiet=false}={}){
  const root=new THREE.Group();scene.add(root);const regional=makeLines('#b3c3b0'),local=makeLines('#cfcc9a'),rules=makeLines('#8fbdc9');root.add(regional,local,rules);
  const borders=regions.map(region=>{
   const vertices=[],edges=[],seen=new Set();
@@ -50,9 +50,9 @@ export function makeRecognitionScene(scene,fixture,regions){
    while(queue.length){const i=queue.shift();for(const j of neighbors(fixture,i))if(world.eco.cells[j].alive&&!visited.has(j)){visited.add(j);queue.push(j);macro.push(...positionOf(fixture.cells[i]),...positionOf(fixture.cells[j]));macroEdges.push([i,j]);}}
   }
   points(regional,macro);regional.material.opacity=(1-smooth(2.6,3.4,view.level))*.65;
-  for(const b of borders){const same=b.region.id===view.region,strength=view.boundary*(same?1:.15);b.shell.material.opacity=strength*.055;b.line.material.opacity=strength*.36;b.shell.visible=b.line.visible=strength>.005;}
+  for(const b of borders){const same=b.region.id===view.region,strength=quiet?0:view.boundary*(same?1:.15);b.shell.material.opacity=strength*.055;b.line.material.opacity=strength*.36;b.shell.visible=b.line.visible=strength>.005;}
   const localSet=new Set(view.local);for(const i of view.local)for(const j of neighbors(fixture,i))if(j>i&&localSet.has(j)&&world.eco.cells[i].alive&&world.eco.cells[j].alive)v.push(...positionOf(fixture.cells[i]),...positionOf(fixture.cells[j]));
-  points(local,v);local.material.opacity=view.adjacency*.7;local.visible=view.adjacency>.005;
+  points(local,v);local.material.opacity=view.adjacency*.7;local.visible=!quiet&&view.adjacency>.005;
   for(let i=0;i<fixture.cells.length;i++){
    const p=positionOf(fixture.cells[i]),c=world.eco.cells[i];if(!c.alive)continue;
    if(c.rainTick===world.eco.tick-1&&w.raining)flow.push(p[0],p[1]+1.8,p[2],...p);

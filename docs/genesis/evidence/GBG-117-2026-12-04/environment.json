@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-04T00:59:16.450697+00:00",
+  "baseCommit": "a6c4075983fe2dbacbfc486611807e0d14242b75",
+  "sourceCommit": "2c541d1f6e4f238eb37f7a0a47527398f379f204",
+  "platform": "macOS-15.8.3-x86_64-i386-64bit",
+  "node": "v24.15.0",
+  "python": "3.10.1",
+  "browser": "Google Chrome 158.0.8127.89",
+  "playwrightModule": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+  "playwrightVersion": "1.65.1",
+  "baseURL": "http://127.0.0.1:4322",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "narrow": {
+    "width": 390,
+    "height": 844,
+    "touch": "Chrome CDP emulation; not physical hardware"
+  },
+  "recording": {
+    "width": 960,
+    "height": 640
+  },
+  "mainlineFrameMetrics": {
+    "frames": 1175
+  },
+  "protectedRefs": {
+    "main": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+    "archive/genesis-slice-001": "864acb1733ae8bc7450cda32332089b06ec8f0ac",
+    "GENESISblob": "1d8fa4fcf7cb4283b218637f6d771deebad716c1"
+  },
+  "testEnvironment": {
+    "PLAYWRIGHT_MODULE": "/Users/zhwei/Documents/dev/spatial-canvas/.tools/browser-check/node_modules/playwright",
+    "PLAYWRIGHT_BROWSERS_PATH": "/private/tmp/graybox-playwright",
+    "GRAYBOX_BASE_URL": "http://127.0.0.1:4322",
+    "GRAYBOX_RECORD": "1"
+  },
+  "commands": [
+    "node --test graybox-mvp/tests/recognition-model.cjs graybox-mvp/tests/mainline-model.cjs graybox-mvp/tests/entry-model.cjs graybox-mvp/tests/navigation.cjs graybox-mvp/tests/world-model.cjs graybox-mvp/tests/ecology.cjs graybox-mvp/tests/material-model.cjs",
+    "node graybox-mvp/tests/continuity-play.cjs",
+    "node graybox-mvp/tests/mainline-passages.cjs",
+    "node graybox-mvp/tests/recognition-journey.cjs",
+    "node graybox-mvp/tests/mainline-compatibility.cjs",
+    "node scripts/preview-continuity.mjs"
+  ],
+  "scope": "Executor self-review, not independent QA or author acceptance; no deploy, main/archive/GENESIS/content changes",
+  "runtimeCommit": "9f8356a3b2a25e27f54201fc99d59e71df0db48c",
+  "compatibilityViewport": {
+    "width": 1200,
+    "height": 900
+  },
+  "recordingScope": "Study: primary continuous frame sampling is paused W/S out-and-back, followed by real-time dry failure/wet germination and reload/touch in the same video. Four grain transform samples are checked; no GPU benchmark or full microscopic simulation claim.",
+  "archivePolicy": "Full final suites and first complete/fixture failure media; raw startup and all stdout retained, repeated PASS not accumulated.",
+  "studyFrameMetrics": {
+    "frames": 1359,
+    "milestones": 16,
+    "minGap": 0.006308330205784407,
+    "maxGap": 37.23808854016456,
+    "maxAdjacentCameraStep": 1.4910563391645189,
+    "fov": [
+      58
+    ],
+    "rootCoordinatesAndParentTransformUnchanged": true,
+    "grainSampleTransformsUnchanged": true,
+    "grainSampleCount": 4
+  },
+  "defaultRecognitionFrameMetrics": {
+    "frames": 1578
+  }
+}

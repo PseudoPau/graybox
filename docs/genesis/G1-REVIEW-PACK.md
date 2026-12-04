@@ -6,6 +6,8 @@
 
 > 2026-12-04 当前接续：[GBG-116](GBG-116-CONTINUOUS-RECOGNITION.md) 已将六个空间认识层接到真实进退，时代/制度先做同位置的共同时间/规则观察，Q116-01 需作者判断；[真实截图/实录/验收](evidence/GBG-116-2026-12-04/README.md)。默认入口为 genesis-world，可双击 preview-genesis.command；v7 保留旧槽，三对象主线闭环保留。以下内容是 102—106 历史评审，不代表当前默认入口，G1 仍 REVIEW。
 
+> 2026-12-04 最新校准与实物：[GBG-117](GBG-117-CONTINUITY-PLAY.md) 接 Powers of Ten 连贯视觉、Sandspiel 简单趣味；独立 preview-continuity.command / ?study=continuous 可试玩，同一来源固定细部、真实浸润/播撒与后果。原默认保留对照，Q116-01 暂不作为阻塞。[实际证据](evidence/GBG-117-2026-12-04/README.md)。
+
 ## 先看当前实验
 
 启动 `GRAYBOX_PORT=4322 node graybox-mvp/server.mjs`：
