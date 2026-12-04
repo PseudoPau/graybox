@@ -32,11 +32,13 @@ export function restoreWorld(value,fixture){
 const validIndex=(i,f)=>Number.isInteger(i)&&i>=0&&i<f.cells.length;
 export function restoreObserver(value,fixture){
  if(!value||!Number.isFinite(value.travel)||value.travel<0||value.travel>7||!validIndex(value.focus,fixture)||!Array.isArray(value.scope)||value.scope.length>8||!value.scope.every(i=>validIndex(i,fixture))||!['form','water','lineage'].includes(value.lens)||!['observe','act','leave'].includes(value.mode)||!['touch','wet','seed'].includes(value.tool)||!Array.isArray(value.trail)||value.trail.length>24)return createObserver();
- const v=structuredClone(value);v.trail=v.trail.filter(t=>Number.isFinite(t.travel)&&t.travel>=0&&t.travel<=7&&validIndex(t.focus,fixture)&&Array.isArray(t.scope)&&t.scope.length<=8&&t.scope.every(i=>validIndex(i,fixture))&&['form','water','lineage'].includes(t.lens));
+ if(!validIntent(value.intent))return createObserver();
+ const v=structuredClone(value);v.trail=v.trail.filter(t=>Number.isFinite(t.travel)&&t.travel>=0&&t.travel<=7&&validIndex(t.focus,fixture)&&Array.isArray(t.scope)&&t.scope.length<=8&&t.scope.every(i=>validIndex(i,fixture))&&['form','water','lineage'].includes(t.lens)&&validIntent(t.intent));
  if(v.camera&&(![v.camera.position,v.camera.target].every(a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite))))v.camera=null;
  return v;
 }
-function bookmark(o){return {travel:o.travel,focus:o.focus,scope:[...o.scope],lens:o.lens,camera:structuredClone(o.camera)};}
+const validIntent=value=>value===undefined||['space','time','rules'].includes(value);
+function bookmark(o){return {travel:o.travel,focus:o.focus,scope:[...o.scope],lens:o.lens,camera:structuredClone(o.camera),...(o.intent?{intent:o.intent}:{})};}
 export function observe(current,type,value,fixture){
  const o=structuredClone(current);
  if(type==='jump'||type==='enter'){o.trail.push(bookmark(o));o.trail=o.trail.slice(-24);}

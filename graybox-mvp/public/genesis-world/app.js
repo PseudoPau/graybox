@@ -2,18 +2,20 @@ import {NODES,MATERIALS,createWorld,createObserver,restoreWorld,restoreObserver,
 import {makeScene} from './scene.js';
 import {PASSAGE_KEY,PASSAGES,kindOf,createPassages,restorePassages,coherentPassages,collectPassages,actOnPassage,passageLabel} from './passages.js';
 import {evolveStudies} from '../genesis-entry/model.js';
-const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),grid=params.get('field')==='grid',partsStudy=!grid&&params.get('study')==='parts',integrated=!grid&&!partsStudy&&params.get('world')!=='legacy',KEY=integrated?PASSAGE_KEY:grid?'graybox-genesis-framework-v2':partsStudy?'graybox-genesis-parts-wip-v1':'graybox-genesis-passage-v5',review=params.has('seed');
+import {RECOGNITION_KEY} from './recognition.js';
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),grid=params.get('field')==='grid',partsStudy=!grid&&params.get('study')==='parts',integrated=!grid&&!partsStudy&&params.get('world')!=='legacy',natural=integrated&&params.get('world')!=='mainline-v6',KEY=natural?RECOGNITION_KEY:integrated?PASSAGE_KEY:grid?'graybox-genesis-framework-v2':partsStudy?'graybox-genesis-parts-wip-v1':'graybox-genesis-passage-v5',review=params.has('seed');
 const read=key=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
 const fixture=await fetch(grid?'../genesis-lab/fixture.json':'field.json').then(r=>{if(!r.ok)throw Error('物质数据无法载入');return r.json();});
-const current=review?null:read(KEY),passage=review?null:read('graybox-genesis-passage-v5'),scale=review?null:read('graybox-genesis-scale-v4'),spatial=review?null:read('graybox-genesis-spatial-v3'),stored=review?null:current??(!grid?(partsStudy?scale??spatial:passage??scale??spatial):null)??read('graybox-genesis-framework-v2')??read('graybox-genesis-framework-v1');
+const current=review?null:read(KEY),mainline=review?null:read(PASSAGE_KEY),passage=review?null:read('graybox-genesis-passage-v5'),scale=review?null:read('graybox-genesis-scale-v4'),spatial=review?null:read('graybox-genesis-spatial-v3'),stored=review?null:current??(natural?mainline:null)??(!grid?(partsStudy?scale??spatial:passage??scale??spatial):null)??read('graybox-genesis-framework-v2')??read('graybox-genesis-framework-v1');
 let world=restoreWorld(stored?.world,fixture)||createWorld(fixture,review?Number(params.get('seed'))>>>0:crypto.getRandomValues(new Uint32Array(1))[0],review?null:read('graybox-g1-reaction-study-v2'));
-let observer=!grid&&!current&&!passage&&!scale&&!spatial?createObserver():restoreObserver(stored?.observer,fixture);if(observer.tool==='wet')observer.tool='touch';
-let passages=integrated?restorePassages(current?.passages,world.eco.tick):null;
+let observer=!grid&&!current&&!mainline&&!passage&&!scale&&!spatial?createObserver():restoreObserver(stored?.observer,fixture);if(observer.tool==='wet')observer.tool='touch';
+let passages=integrated?restorePassages(stored?.passages,world.eco.tick):null;
 if(integrated&&!coherentPassages(world,passages)){passages=createPassages();world.passageSeq=0;}
+if(natural)observer.intent??='space';
 let paused=stored?.paused===true,scene;
-try{scene=makeScene($('world-view'),fixture,{partsStudy,passages});}catch(error){$('failure').hidden=false;$('failure').textContent='无法启动三维草模：'+error.message;throw error;}
+try{scene=makeScene($('world-view'),fixture,{partsStudy,passages,natural});}catch(error){$('failure').hidden=false;$('failure').textContent='无法启动三维草模：'+error.message;throw error;}
 if(partsStudy)document.querySelector('.brand small').textContent='两级构成实验 · WIP';
-scene.update(world,observer);if(observer.camera)scene.restore(observer.camera);
+scene.update(world,observer);if(observer.camera)scene.restore(observer.camera);else if(natural)scene.restore({...scene.pose(),target:fixture.cells[observer.focus].position});
 let displayTravel=observer.travel,transition=null,poseReturn=null,choiceOpen=false,choiceKey='',selected=false,held=false,acted=false,multiGesture=false,pointers=new Map(),start=null,pointer=null,lastAction=0,direction=0,last=performance.now(),accumulator=0,lastSave=0,lastSeq=world.seq,noticeUntil=0,storageError=false,openNote=null,selectionPath=[],gesture=null,actionReady=0,lastScaleView='',selectionPlace=null,selectedFragment=null;
 function save(){
  if(review)return;
@@ -26,9 +28,9 @@ function updateObserver(type,value){observer=observe(observer,type,value,fixture
 function release(){held=false;direction=0;pointers.clear();gesture=null;scene.stopFlight();}
 function jump(node,focus=observer.focus,resetScope=false,path=[],place=null,visit=false){
  release();observer=observe(observer,'camera',scene.pose(),fixture);observer=observe(observer,'jump',node,fixture);
- observer=observe(observer,'focus',focus,fixture);if(resetScope)observer.scope=[];
+ observer=observe(observer,'focus',focus,fixture);if(natural)observer.intent=node===0?'time':node===1?'rules':'space';if(resetScope)observer.scope=[];
  selectionPath=[...path];selectionPlace=place;scene.beginNavigation(node,focus,path,place,visit);
- poseReturn=null;transition={from:displayTravel,to:node,start:performance.now(),duration:Math.max(1200,Math.abs(displayTravel-node)*550)};renderUI();save();
+ poseReturn=null;transition={from:displayTravel,to:node,start:performance.now(),duration:natural&&node<2?350:Math.max(1200,Math.abs(displayTravel-node)*550)};renderUI();save();
 }
 function back(){release();scene.cancelNavigation();const from=scene.pose();observer=observe(observer,'back',null,fixture);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};poseReturn=observer.camera?{from,to:scene.resolvePose(observer.camera),start:performance.now()}:null;renderUI();save();}
 function close(id){$(id).close();release();save();}
@@ -36,7 +38,7 @@ for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>close(b.d
 for(const dialog of document.querySelectorAll('dialog'))dialog.addEventListener('cancel',()=>{release();save();});
 function open(id){release();$(id).showModal();}
 function renderUI(){
- const active=scene.passage(),detail=scene.detail(),node=detail?.depth?{name:detail.depth===1?'表面':'材料',object:'同一来源的局部构成',limit:NODES[7].limit}:NODES[Math.round(displayTravel)],c=world.eco.cells[observer.focus],w=weather(world);
+ const rec=scene.recognition(),active=scene.passage(),detail=scene.detail(),node=natural?NODES[rec?.nodeView??Math.round(displayTravel)]:detail?.depth?{name:detail.depth===1?'表面':'材料',object:'同一来源的局部构成',limit:NODES[7].limit}:NODES[Math.round(displayTravel)],c=world.eco.cells[observer.focus],w=weather(world);
  $('where').textContent=node.name+' ⌄';$('node-name').textContent=node.name;$('node-object').textContent=node.object;$('node-limit').textContent=node.limit;
  $('scope').textContent=active?'同一物质场 / '+({outside:'外侧',dark:'边界厚度之中',inside:'内部',opening:'缺口之中'})[active.phase]:detail?.depth?'同一物质场 / '+detail.source+' / '+(detail.depth===1?'表面构成':'材料局部'):observer.scope.length?'物质场 / 局部 '+observer.scope.length+' · '+membership(fixture,observer).length+' 个基底位置':'同一物质场';
  $('back').hidden=!observer.trail.length;$('pause').textContent=paused?'▷':'Ⅱ';$('pause').setAttribute('aria-label',paused?'继续世界':'暂停世界');
@@ -53,8 +55,8 @@ function renderUI(){
   fracture:{observe:active.object.broken?'碎片仍在这里，离开后也会继续运动':'低速接近会被挡住；持续前进形成冲击',act:active.object.broken?(selectedFragment===null?'依次点两片，建立会牵动它们的连接':'再点另一片，留下连接'):'持续前进冲击对象，碎片随后可以重新连接'}
  }[active.kind]:null;
  $('hint').textContent=paused&&observer.mode==='act'?'时间已暂停；继续世界后才能作用':localHints?.[observer.mode]??hints[observer.mode];
- if(active)$('node-object').textContent=active.name;
- $('enter').textContent=integrated&&kindOf(observer.focus)?'靠近外侧':'进入局部';
+ if(active)$('node-object').textContent=active.name;if(natural&&rec?.intent==='space')$('scope').textContent=(rec.namespace==='interior'?'物质内部 / ':'同一物质场 / ')+({2:'连接与聚集',3:'正在接近区域边界',4:'局部邻接',5:'对象整体',6:'接近表面',7:'同一表面的性质'})[rec.nodeView];
+ $('enter').textContent=integrated&&kindOf(observer.focus)?'靠近外侧':natural?'靠近此处':'进入局部';
  const localAct=!!active&&observer.mode==='act',nextChoiceKey=choiceOpen+':'+observer.mode+':'+localAct;
  if(choiceKey!==nextChoiceKey){
  $('choices').replaceChildren();choiceKey=nextChoiceKey;
@@ -64,7 +66,7 @@ function renderUI(){
  }
  }
  $('choices').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.choice===(observer.mode==='observe'?observer.lens:observer.tool)));
- document.querySelectorAll('[data-node]').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.node)===Math.round(observer.travel)));
+ document.querySelectorAll('[data-node]').forEach(b=>b.setAttribute('aria-current',Number(b.dataset.node)===(rec?.nodeView??Math.round(observer.travel))));
 }
 NODES.forEach((node,index)=>{const b=document.createElement('button');b.dataset.node=index;b.textContent=node.name;const sub=document.createElement('small');sub.textContent=node.object;b.append(sub);b.onclick=()=>{jump(index);close('atlas');};$('destinations').append(b);});
 if(integrated){$('objects').hidden=false;for(const [kind,spec] of Object.entries(PASSAGES)){const b=document.createElement('button');b.dataset.object=kind;b.textContent=spec.name;b.onclick=()=>{jump(5,spec.source,true,[],null,true);close('atlas');};$('object-destinations').append(b);}}
@@ -72,7 +74,7 @@ $('where').onclick=()=>{renderUI();open('atlas');};$('back').onclick=back;
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{release();choiceOpen=observer.mode===b.dataset.mode?!choiceOpen:true;updateObserver('mode',b.dataset.mode);};
 $('pause').onclick=()=>{paused=!paused;release();accumulator=0;renderUI();save();};
 $('enter').onclick=()=>{if(integrated&&kindOf(observer.focus)){jump(5,observer.focus,true,[],null,true);return;}observer=observe(observer,'camera',scene.pose(),fixture);updateObserver('enter');scene.beginNavigation(observer.travel,observer.focus);transition={from:displayTravel,to:observer.travel,start:performance.now(),duration:1200};save();};
-$('exit').onclick=()=>{updateObserver('exit');save();};
+$('exit').onclick=()=>{updateObserver('exit');if(natural){jump(2,observer.focus,true);return;}save();};
 function showHistory(index=null){
  $('history-scope').textContent=index===null?'整个物质场 · 只含已发生的事件':MATERIALS[world.eco.cells[index].kind]+' · 此处的事件与来源';
  $('events').replaceChildren();const events=traces(world,index).slice(0,30);
@@ -111,7 +113,7 @@ function apply(now,force=false){
  if(act(world,fixture,hit.index,observer.tool,selectionPath)){lastAction=now;scene.update(world,{...observer,travel:displayTravel});renderUI();}
 }
 const canvas=$('world-view');
-function moveScale(amount,x,y){const anchor=scene.dolly(amount,x,y);if(anchor){observer=observe(observer,'focus',anchor.root,fixture);selectionPath=[...anchor.path];}}
+function moveScale(amount,x,y){if(natural)observer.intent='space';const anchor=scene.dolly(amount,x,y);if(anchor){observer=observe(observer,'focus',anchor.root,fixture);selectionPath=[...anchor.path];}}
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(document.querySelector('dialog[open]'))return;held=false;direction=0;transition=null;poseReturn=null;moveScale(Math.max(-.6,Math.min(.6,-e.deltaY*(e.deltaMode===1?.04:.003))),e.clientX,e.clientY);},{passive:false});
 const pair=()=>{const a=[...pointers.values()];return a.length<2?null:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2,span:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};};
@@ -142,7 +144,7 @@ canvas.addEventListener('pointerup',e=>{
 });
 canvas.addEventListener('pointercancel',release);canvas.addEventListener('lostpointercapture',()=>{held=false;});
 canvas.addEventListener('pointerleave',()=>scene.select(null));
-function startCruise(d){direction=d;transition=null;scene.cancelNavigation();poseReturn=null;held=false;}
+function startCruise(d){if(natural)observer.intent='space';direction=d;transition=null;scene.cancelNavigation();poseReturn=null;held=false;}
 for(const [id,d] of [['outward',-1],['inward',1]]){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();$('atlas').close();startCruise(d);});}
 addEventListener('pointerup',()=>{if(direction){direction=0;save();}});addEventListener('pointercancel',release);
 addEventListener('keydown',e=>{
@@ -156,7 +158,7 @@ renderUI();scene.setMode(observer.mode);
 function frame(now){
  const dt=Math.min((now-last)/1000,.15);last=now;
  if(!document.hidden){
-  if(transition){transition.elapsed=(transition.elapsed??0)+Math.min(dt,.05)*1000;const p=Math.min(1,transition.elapsed/transition.duration),ease=p*p*(3-2*p);displayTravel=transition.from+(transition.to-transition.from)*ease;scene.navigate(ease);renderUI();if(p===1)transition=null;}
+  if(transition){transition.elapsed=(transition.elapsed??0)+Math.min(dt,.05)*1000;const p=Math.min(1,transition.elapsed/transition.duration),ease=p*p*(3-2*p);if(!natural)displayTravel=transition.from+(transition.to-transition.from)*ease;scene.navigate(ease);renderUI();if(p===1)transition=null;}
   if(!paused){
    accumulator+=dt;if(held&&pointers.size===1&&now-lastAction>130)apply(now);
    while(accumulator>=.125){advance(world,fixture);if(passages)evolveStudies(passages);accumulator-=.125;}
@@ -168,9 +170,10 @@ function frame(now){
   if(poseReturn){poseReturn.elapsed=(poseReturn.elapsed??0)+Math.min(dt,.05)*1000;const p=Math.min(1,poseReturn.elapsed/1200),ease=p*p*(3-2*p);scene.restore({position:poseReturn.from.position.map((v,k)=>v+(poseReturn.to.position[k]-v)*ease),target:poseReturn.from.target.map((v,k)=>v+(poseReturn.to.target[k]-v)*ease),frame:poseReturn.to.frame});if(p===1)poseReturn=null;}
   if(passages){const seq=world.seq;collectPassages(world,passages);if(world.seq!==seq){say(passageLabel(world.events.at(-1)));lastSeq=world.seq;save();}}
   scene.update(world,{...observer,travel:displayTravel});
-  const view=scene.detail(),viewKey=view.root+':'+view.depth+':'+(scene.passage()?.kind??'')+':'+(scene.passage()?.phase??'');if(viewKey!==lastScaleView){lastScaleView=viewKey;renderUI();}
+  if(natural){const rec=scene.recognition();displayTravel=rec.intent==='space'?rec.level:rec.nodeView;observer.travel=displayTravel;}
+  const view=scene.detail(),viewKey=(natural?scene.recognition().nodeView+':':'')+view.root+':'+view.depth+':'+(scene.passage()?.kind??'')+':'+(scene.passage()?.phase??'');if(viewKey!==lastScaleView){lastScaleView=viewKey;renderUI();}
   scene.render();
-  $('rule-labels').hidden=Math.abs(displayTravel-1)>.05;
+  $('rule-labels').hidden=natural||Math.abs(displayTravel-1)>.05;
   if(!$('rule-labels').hidden)scene.ruleLabels().forEach((p,i)=>{const label=$('rule-labels').children[i];label.hidden=!p.visible;label.style.left=p.x+'px';label.style.top=(p.y+14)+'px';});
  }
  if(now>noticeUntil&&!storageError)$('notice').textContent='';
