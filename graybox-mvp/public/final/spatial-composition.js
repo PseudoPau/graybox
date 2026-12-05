@@ -14,10 +14,10 @@ export function createSpatialComposition(root,config,shared){
     return mesh(parent,geometry,mat,[0,0,z],[1,1,1]);
   }
   if(config.kind!=='extent'&&config.kind!=='ledger'){
-    const side=config.seed%2?-1:1;
+    const side=config.field?(config.kind==='terrain'?1:-1):config.seed%2?-1:1;
     const narrow=config.kind==='structure',inky=config.kind==='crystal'||config.kind==='traces';
     const outline=(narrow?[[-4.8,-4.5],[-3.5,-3.8],[-2.7,-2.3],[-3.4,-1.8],[-2.9,.2],[-3.6,1.1],[-4.1,4.2],[-4.8,4.2]]:[[-4.8,-4.5],[-2.7,-3.6],[-2.2,-1.7],[-2.85,-.35],[-2.42,1.1],[-3.3,3.9],[-4.8,4.2]]).map(([x,y])=>[x*side,y]);
-    const piece=cut(foreground,outline,2.7,inky?palette.dark:narrow?palette.paper:palette.stone);piece.rotation.z=range(-.1,.1);
+    const piece=cut(foreground,outline,2.7,inky?palette.dark:narrow?palette.paper:palette.stone);piece.rotation.z=config.field?.04:range(-.1,.1);
     cut(foreground,[[1.8,3.6],[3.2,2.2],[4.7,2.6],[4.7,4.5]],2.1,palette.paper);
     if(config.kind!=='structure'){
       const strand=new THREE.CatmullRomCurve3([new THREE.Vector3(-3.8,-3.2,3.3),new THREE.Vector3(-2.1,-.4,2.9),new THREE.Vector3(-2.3,2,2.4),new THREE.Vector3(-1.1,3.5,2)]);
@@ -29,7 +29,7 @@ export function createSpatialComposition(root,config,shared){
   }
   if(config.kind!=='ledger'){
     const c=document.createElement('canvas');c.width=1024;c.height=768;const ctx=c.getContext('2d');
-    const quiet=config.kind==='extent',geometric=!!config.suprematist;
+    const quiet=config.kind==='extent',geometric=!!config.field||!!config.suprematist;
     // Broken contour fields, hatching and small figurative patches coexist.
     // These marks are new trial material; their numbers are artistic indices.
     ctx.lineWidth=1.1;ctx.strokeStyle='#626d6a88';
@@ -49,9 +49,9 @@ export function createSpatialComposition(root,config,shared){
     const marks=material('#ffffff',canvasTexture(c),{transparent:true,depthWrite:false,opacity:quiet?.35:geometric?.32:.7});
     mesh(drawing,plane,marks,[.45,-.05,-4.2],[10.5,7.9,1],[.03,-.11,-.08]);
     // A foil fragment and an offset measure make the drawing occupy space.
-    if(!quiet){mesh(drawing,plane,palette.celluloid,[2.3,-.8,-2.9],[.58,1.6,1],[.04,-.38,.29]);mesh(drawing,box,palette.dark,[-2.4,.8,-3.6],[.025,2.4,.03],[0,0,-.4]);}
+    if(!quiet&&!config.field){mesh(drawing,plane,palette.celluloid,[2.3,-.8,-2.9],[.58,1.6,1],[.04,-.38,.29]);mesh(drawing,box,palette.dark,[-2.4,.8,-3.6],[.025,2.4,.03],[0,0,-.4]);}
   }
-  if(config.kind!=='ledger'&&!config.square){
+  if(config.kind!=='ledger'&&!config.square&&!config.field){
     // A coarse material witness replaces the repeated complete child scene
     // while far away. On approach it dissolves into that child's actual detail.
     const family=config.suprematist?.family;

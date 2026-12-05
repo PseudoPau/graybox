@@ -1,0 +1,11 @@
+# Iteration 07 — two-scene review evidence
+
+2026-12-05. Actual local Chrome screenshots and results. Art confirmation remains pending. The author authorized pushing this development version to GitHub, not merging main or deploying the site.
+
+- **15/15 model checks pass:** 11 existing movement/observation/depth checks plus four new field checks. Two distinct authored square proportions; square coverage through the study interval; PCG stays within existing hosts without mutating base form/layout/colour; static and differently paced scale relationships; continuous reversible physical opening.
+- [Two-scene browser report](field-result.json): **PASS**, three grouped checks using actual W/S input, both endpoints and fractional transitions, projected central square/equal sides/variable size, actual host transforms, finite observation/recentering, reading suspension and return. Two resident layers, maximum sampled 83 draw calls. Neutral square samples: approximately 286 px at entry, 217 px at the second scene, 71 px at the outer limit. These are local samples, not constant-size rules or an FPS benchmark.
+- [Preserved full World regression](world-regression-result.json): **PASS**, five groups; complete ±9 journey and return, exact boundaries, real geometry model/reconstruction, ledger reader suspension, truthful unavailable submission and resource retirement.
+- [Entry observation regression](observation-regression-result.json): **PASS**, normal/reduced motion; original registration returns below 0.001 px and observing leaves exponent unchanged.
+- Zero console/page/HTTP errors in the recorded browser suites. Syntax and diff checks pass. Map/backend/historical slice suites were not rerun in this iteration; earlier records remain intact.
+
+Reviewed [scene 01: suspended field](01-suspended-field.png), [scene 02: material cut](02-material-cut.png), [physical opening / fractional transition](transition.png) and [bounded observation](observed.png). The first whole translucent box obscured the interior with its back surface; final screenshots use open-centre edge pieces. The paired scene images are actual model frames, not composited concept mockups. No author aesthetic approval or full-axis propagation is implied.

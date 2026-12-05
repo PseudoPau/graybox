@@ -9,7 +9,7 @@ const keyMap={w:-1,arrowup:-1,s:1,arrowdown:1};
 let firstVisit=true;try{firstVisit=localStorage.getItem('graybox-final-instructions')!=='seen';}catch{}
 onboarding.hidden=!firstVisit;
 $('#ruler-max').textContent=SLICE.max===0?'10⁰':`10⁺${SLICE.max}`;
-$('#ruler-min').textContent=STUDY.fullWorld?'10⁻⁹':'10⁻³';
+$('#ruler-min').textContent=STUDY.fieldStudy?'10⁻¹':STUDY.fullWorld?'10⁻⁹':'10⁻³';
 $('#scale-material').textContent=STUDY.legend;
 $('#scene').setAttribute('aria-label',`${STUDY.title}，使用 W 深入与 S 退远`);
 if(STUDY.squareEntry)$('#entry-hint').textContent=STUDY.finiteObservation?'轻移视点，发现方块的接缝。向内接近，进入材料。':STUDY.perception?'从方块出发。轻移鼠标，观察右侧图面的遮挡与对齐。':'从方块出发。向内进入材料，向外看见悬置它的场所。';
@@ -18,6 +18,10 @@ if(STUDY.fullWorld){$('.location .eyebrow').textContent='THE WORLD / CONTINUOUS 
 else if(STUDY.finiteObservation){$('.location .eyebrow').textContent='A STUDY IN CONTINUITY · 04';$('.wordmark').href='./index.html?study=surface';}
 else if(STUDY.perception){$('.location .eyebrow').textContent='A STUDY IN CONTINUITY · 03';$('.wordmark').href='./index.html?study=perception';}
 else if(STUDY.squareEntry)$('.wordmark').href='./index.html?study=square';
+if(STUDY.fieldStudy){
+  $('.location .eyebrow').textContent='SQUARE / FIELD · TWO SCENES';$('.edition b').textContent='COMPOSITION REVIEW';$('.wordmark').href='./index.html?study=field';
+  $('#entry-hint').textContent='先看正方形与悬置场地的比例。按 W 深入材料切层，正方形随尺度改变大小；按 S 返回。';
+}
 const isEditing=target=>target instanceof Element&&!!target.closest('input,textarea,select,[contenteditable="true"]');
 function resetInputs(){held.clear();wheel=0;wheelUntil=0;pointer={x:0,y:0,until:0};stop(state);}
 function inputAxis(){let sum=0;for(const value of held)sum+=keyMap[value]??0;return clamp(sum,-1,1);}
@@ -28,8 +32,9 @@ function sync(){
   $('#exponent').textContent=Math.abs(state.exponent)<.005?'0.00':state.exponent.toFixed(2).replace('-','−');
   $('#marker').style.top=`${(SLICE.max-state.exponent)/(SLICE.max-SLICE.min)*100}%`;
   const nearest=SCENES.reduce((a,b)=>Math.abs(b.exponent-state.exponent)<Math.abs(a.exponent-state.exponent)?b:a);
-  const [title,subtitle]=(STUDY.squareEntry&&state.exponent>.28&&state.exponent<.7?'悬置的场所 / A place in suspension':nearest.title).split(' / ');$('#place').textContent=title;$('#subtitle').textContent=subtitle;
+  const [title,subtitle]=(STUDY.squareEntry&&!STUDY.fieldStudy&&state.exponent>.28&&state.exponent<.7?'悬置的场所 / A place in suspension':nearest.title).split(' / ');$('#place').textContent=title;$('#subtitle').textContent=subtitle;
   $('#boundary').textContent=STUDY.fullWorld?(state.exponent<=SLICE.min+.002?'已抵达微观边界 · 留言处　按 S / ↓ 返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?'即将离开已知世界 · 航行止于此处　按 W / ↑ 返回':''):(state.exponent<=SLICE.min+.002?'已到达样片内侧 · 10⁻³　按 S / ↓ 沿原路返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?(STUDY.squareEntry?'悬置场所的外部 · 已到样片边缘　按 W / ↑ 返回方块':'样片从 10⁰ 开始 · 按 W / ↑ 深入纸张内部'):'');
+  if(STUDY.fieldStudy)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'场景 02 / 材料切层　按 S / ↓ 返回悬置场地':state.exponent>=SLICE.max-.002&&onboarding.hidden?'场景 01 / 场地外部　按 W / ↑ 接近正方形':'';
 }
 function tick(now){
   raf=0;const dt=Math.min((now-last)/1000,.05);last=now;
@@ -77,7 +82,12 @@ document.addEventListener('visibilitychange',()=>document.hidden?suspend():resum
 window.addEventListener('resize',()=>{world?.resize();wake();});
 function paragraph(text,className){const p=document.createElement('p');p.textContent=text;if(className)p.className=className;return p;}
 function read(title,content){resetInputs();$('#reader-title').textContent=title;$('#reader-content').replaceChildren(...content);dialog.showModal();$('#close').focus();wake();}
-$('#about').addEventListener('click',()=>read('Graybox / Final Edition',[
+$('#about').addEventListener('click',()=>{if(STUDY.fieldStudy){read('Square / Field · 两场景确认版',[
+  paragraph('正方形是中心主题，尺寸随尺度和场地比例变化。两个场景共用同一条前后轴：悬置场地与材料切层。'),
+  paragraph('先确定方形、墙体、台面、切层、线与颜色，再用固定种子增加依附于形体的接缝、颗粒和材料细节。静止、较慢错移和较快分离的构件均由尺度控制，可沿原路复原。'),
+  paragraph('马列维奇作为关系语法的参照。这是两个可体验的构成提案，等待作者确认，尚未扩展替换完整 World。','notice'),
+  paragraph('W / ↑ 深入至第二场景；S / ↓ 退远和返回。轻移鼠标观察，停止后回正。'),
+]);return;}read('Graybox / Final Edition',[
   paragraph('一个在尺度之间航行的数字艺术作品。你没有实体身体，只有接近、退远与有限的观察。'),
   paragraph(`当前为 ${STUDY.fullWorld?'Stage 02 完整尺度轴开发版':'Stage 01 可体验样片'}：${STUDY.description}中间结构由固定种子生成，随同一个尺度参数分解与重组。公式与文字是本次新生成的试验材料。`),
   paragraph(STUDY.fullWorld?'黑色方块与悬置场所延续作者补充的创作起点，向外连接地貌、空间组织和人造宇宙，向内连接纸层、晶体与留言处。构图使用新生成的几何、切片和线场，仍在持续调整。':'黑色方块与悬置场所依据作者补充的创作起点进行构图研究，使用新生成的几何与材料，尚非最早原型的复原。场所外部仅增加局部观察余量，未扩展完整宏观世界。'),
@@ -86,7 +96,7 @@ $('#about').addEventListener('click',()=>read('Graybox / Final Edition',[
   paragraph(STUDY.fullWorld?'当前可穿越 10⁹ 至 10⁻⁹。留言处尚未接通公共留言服务，暂不能提交；声音与正式发布仍在开发中。':'完整尺度范围 10⁹ 至 10⁻⁹、真实公共留言板尚未完成。当前两端只是样片边界；无提交留言、声音或发布完成的宣称。','notice'),
   paragraph('W / ↑ 深入；S / ↓ 退远；向下滚动深入，向上滚动退远。松开即减速。轻移鼠标观察，停下自动回正。关闭阅读后停留在原尺度。'),
   paragraph('制作：PseudoPau。Graybox Final Edition，2026。')
-]));
+]);});
 $('#board-entry').addEventListener('click',()=>{
   if(!STUDY.fullWorld||state.exponent> -8.65)return;
   const status=paragraph('留言服务尚未开放，暂不能提交或读取公共留言。这里没有模拟的访客留言。','notice');

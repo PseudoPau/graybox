@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Two scenes and fractional transitions retain a central projected square; its size changes with exponent and authored scene proportions.",
+    "Finite observation leaves navigation fixed, then recenters.",
+    "Reading suspends travel, both study limits permit reverse, and the authored field reconstructs after return."
+  ],
+  "samples": [
+    {
+      "name": "01-suspended-field",
+      "exponent": 0,
+      "squares": [
+        {
+          "anchor": 0,
+          "width": 285.90247186151885
+        }
+      ],
+      "calls": 44,
+      "geometries": 6
+    },
+    {
+      "name": "transition--0.3",
+      "exponent": -0.31851734618786826,
+      "squares": [
+        {
+          "anchor": 0,
+          "width": 753.9571430146634
+        },
+        {
+          "anchor": -1,
+          "width": 39.08125433740952
+        }
+      ],
+      "calls": 83,
+      "geometries": 8
+    },
+    {
+      "name": "transition--0.6",
+      "exponent": -0.6230575743721197,
+      "squares": [
+        {
+          "anchor": -1,
+          "width": 81.71030029361282
+        }
+      ],
+      "calls": 51,
+      "geometries": 11
+    },
+    {
+      "name": "02-material-cut",
+      "exponent": -1,
+      "squares": [
+        {
+          "anchor": -1,
+          "width": 216.59278171327185
+        }
+      ],
+      "calls": 43,
+      "geometries": 11
+    },
+    {
+      "name": "02-recentered",
+      "exponent": -1,
+      "squares": [
+        {
+          "anchor": -1,
+          "width": 216.59278170570633
+        }
+      ],
+      "calls": 43,
+      "geometries": 11
+    },
+    {
+      "name": "01-return",
+      "exponent": 0.01841824945849949,
+      "squares": [
+        {
+          "anchor": 0,
+          "width": 271.83609101696857
+        }
+      ],
+      "calls": 44,
+      "geometries": 11
+    },
+    {
+      "name": "01-outside",
+      "exponent": 0.55,
+      "squares": [
+        {
+          "anchor": 0,
+          "width": 70.70441777122153
+        }
+      ],
+      "calls": 41,
+      "geometries": 11
+    }
+  ],
+  "errors": [],
+  "failure": null
+}

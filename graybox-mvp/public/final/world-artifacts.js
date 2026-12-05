@@ -1,15 +1,17 @@
 import * as THREE from '../exhibition/vendor/three.module.js';
 import {seeded} from './model.js';
 import {createSuprematistComposition} from './suprematist-scene.js';
+import {createSquareField} from './field-scene.js';
 
 // Finite authored families; no general-purpose generator or time-dependent state.
 export function createArtifact(root,config,shared){
   const {mesh,plane,box,grain,material,keepGeometry,canvasTexture,label,palette}=shared;
   const random=seeded(config.seed),range=(a,b)=>a+(b-a)*random();
   const slab=(mat,p,s,r=[0,0,0])=>mesh(root,box,palette[mat],p,s,r);
-  const suprematist=config.suprematist?createSuprematistComposition(root,config,shared):null;
+  const field=config.field?createSquareField(root,config,shared):null;
+  const suprematist=config.suprematist&&!field?createSuprematistComposition(root,config,shared):null;
   if(config.kind==='extent'){
-    if(!suprematist){
+    if(!suprematist&&!field){
       const count=Math.round(9*config.sparsity);
       for(let i=0;i<count;i++){
         const side=i%2?-1:1;
@@ -22,7 +24,7 @@ export function createArtifact(root,config,shared){
     label(root,config.exponent===9?'THE KNOWN EXTENT':'A WORLD IS ALSO A CONSTRUCTION',[-2.4,-2.3,-3],3.2);
   }
   if(config.kind==='structure'){
-    if(!suprematist){
+    if(!suprematist&&!field){
       for(let i=0;i<config.density;i++){
         const side=i%2?-1:1,step=Math.floor(i/2);
         const x=.65+(i%3-1)*.7+step*.12,y=Math.sin(step*.8)*1.1,z=-step*.42;
@@ -50,7 +52,7 @@ export function createArtifact(root,config,shared){
       const geometry=keepGeometry(new THREE.BufferGeometry());geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geometry.setIndex(indices);geometry.computeVertexNormals();
       mesh(root,geometry,material('#c8c3af',null,{vertexColors:true,flatShading:true}),[0,0,0],[1,1,1]);
     }
-    for(let i=0;i<config.density;i++){
+    for(let i=0;i<(field?Math.min(6,config.density):config.density);i++){
       const side=i%2?-1:1;
       slab(i%4?'stone':'dark',[side*range(1.3,3.8),range(-3,3),range(-2.5,.2)],
         [range(.3,1.4),range(.025,.1),range(.2,1.2)],[range(-.15,.15),range(-.3,.3),range(-.3,.3)]);
@@ -91,5 +93,5 @@ export function createArtifact(root,config,shared){
     slab('oxide',[-1.48,1.07,.02],[.24,.07,.025]);
     return {ledger:face};
   }
-  return {suprematist};
+  return {suprematist,field};
 }

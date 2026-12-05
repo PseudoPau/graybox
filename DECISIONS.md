@@ -83,3 +83,19 @@ Source: author: “场景最好融入马列维奇至上主义的34张素描的�
 Identify the specific 1920 UNOVIS book using MoMA’s collection record and the facsimile publisher; distinguish the thirty-four drawings from MoMA’s count of thirty-five illustrations including the cover. Original-resolution book-image browser loading timed out; source/caption consultation is not recorded as complete visual inspection of all plates.
 
 Implement new seeded Graybox compositions using authored diagonal, balance and dispersed families, unequal directional clusters, black/gray shapes and a central interval. Replace the outer structural pickets/random macro slabs with these compositions; integrate selected shapes into terrain instead of replacing every material world. Shape bounds, density and seed are configured per representation. Thickness, depth, orientation and small scale-derived unfolding create spatial relationships; reverse travel reconstructs them without stored animation state. Preserve the registered entry square and earlier study URLs. No runtime reference scans, new navigation, generic PCG engine or dependency. These are original provisional translations, not plate reconstructions or final author aesthetic acceptance. See `docs/final/ITERATION-06-SUPREMATISM.md`.
+
+## 2026-12-05 — D015 / square as centre; authored base before PCG
+
+Source: author states “正方形在这个项目是一个绝对的主题或者中心” and explains that shapes, lines, square layout and colour must precede PCG richness. Malevich is a basic reference for changing/static relationships, speed, splitting and non-splitting, not a wholesale abstraction to reproduce. Supersedes D014’s plate-like generated main composition as the intended direction. Preserve iteration 06’s actual implementation/history without calling it accepted.
+
+The centred square persists as a spatial motif; surrounding place develops the relationships. PCG attaches material/local variations to an authored configuration and cannot randomly select the primary layout. The transcription’s “PC机” is understood as PCG from the immediately surrounding explicit PCG discussion; no new mechanism is inferred.
+
+## 2026-12-05 — D016 / variable square size; review two scenes first
+
+Source: author: “但这个正方形并不是说永恒不变的这么一个大小。你给我2个场景我们先确认下”, then “先继续吧”. Fix the square’s thematic/axial centre, **not its screen size or world-space proportion across every scene**. Build only two concrete scenes for confirmation before propagating the correction to all scales.
+
+Iteration 07 is a separate `?study=field` comparison using the current runtime: suspended architectural field (0) and material cut (−1), with different authored square sides, zoom-dependent projected size, limited observation and reversible relationships. The square physically opens into edge pieces to reveal the next square/place. The first whole transparent box obscured the interior with a back surface; replaced it with bounded open-centre pieces and front-facing ink. Main World stays the preserved previous composition. This is a testable proposal awaiting art confirmation, not acceptance or a claim that all nineteen scenes now comply.
+
+## 2026-12-05 — D017 / authorize GitHub development-version upload
+
+Source: author: “这一版做完后先推到github上”. After implementation and checks, push this version to the current `codex/final-edition-slice` branch of the existing origin `PseudoPau/graybox`. This explicitly authorizes a normal development-branch upload; it does not authorize main overwrite/merge or public-site deployment. Preserve unrelated dirty files; no force push.

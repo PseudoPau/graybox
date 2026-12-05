@@ -1,3 +1,4 @@
+import {fieldFor} from './field-config.js';
 // Authored content anchors; intermediate representations belong to this one object.
 export const PAPER_SCENES = [
   {exponent:0,title:'悬置的纸 / Suspended matter',material:'paper',seed:11,architecture:true,
@@ -63,7 +64,13 @@ const worldStudy={...surfaceStudy,key:'world',fullWorld:true,title:'Graybox / Th
     {exponent:-8,title:'最后的表面 / The last surface',kind:'traces',seed:92,density:8,fragments:2},
     {exponent:-9,title:'留言处 / The visitors’ ledger',kind:'ledger',seed:91},
   ]};
-export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,world:worldStudy};
+const fieldStudy={...blackStudy,key:'field',fieldStudy:true,finiteObservation:true,title:'Square / Field · 07',min:-1,max:.55,
+  legend:'SQUARE / FIELD',description:'两个待确认的场景：悬置场地与材料切层。正方形处于共同中心，尺寸随缩放与场地比例变化；周围形体先确定，再以 PCG 丰富材料。',
+  scenes:[
+    {exponent:0,title:'悬置场地 / A suspended field',kind:'structure',seed:106,density:0,field:fieldFor({kind:'structure'})},
+    {exponent:-1,title:'材料切层 / A cut through matter',kind:'terrain',seed:103,density:6,field:fieldFor({kind:'terrain'})},
+  ]};
+export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,field:fieldStudy,world:worldStudy};
 export const STUDY=STUDIES[studyKey]??worldStudy;
 export const settingsForStudy=study=>Object.freeze({min:study.min??-3,max:study.max,speed:study.fullWorld?.7:.42,reducedSpeed:study.fullWorld?.4:.23,releaseRate:study.fullWorld?20:12,seed:6602018});
 export const SLICE=settingsForStudy(STUDY);

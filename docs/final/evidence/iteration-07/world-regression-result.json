@@ -1,0 +1,366 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "checks": [
+    "Default entry remains the black square, with a read-only +9 to -9 scale axis.",
+    "Outward travel reaches terrain, megastructure and sparse macro boundary, stops and permits reversal.",
+    "Named physical ledger stops at reading distance; reading pauses travel, exit resumes; disconnected public service is disclosed and submission is disabled.",
+    "A complete inward/outward journey reconstructs the same macro layer and PCG poses; actual mesh transforms match the seed/scale model at every sample, with at most seven resident layers.",
+    "About accurately identifies the full-axis development build and unfinished public messaging."
+  ],
+  "samples": [
+    {
+      "name": "00-entry",
+      "exponent": 0,
+      "resident": 5,
+      "geometries": 7,
+      "textures": 5,
+      "calls": 24,
+      "triangles": 746,
+      "layers": [
+        1,
+        0,
+        -1,
+        -2,
+        -3
+      ],
+      "compositions": [
+        {
+          "anchor": 1,
+          "family": "dispersed",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "outer-3",
+      "exponent": 2.992283979903187,
+      "resident": 5,
+      "geometries": 23,
+      "textures": 8,
+      "calls": 172,
+      "triangles": 1884,
+      "layers": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "compositions": [
+        {
+          "anchor": 4,
+          "family": "dispersed",
+          "count": 14
+        },
+        {
+          "anchor": 3,
+          "family": "balance",
+          "count": 10
+        },
+        {
+          "anchor": 2,
+          "family": "diagonal",
+          "count": 9
+        },
+        {
+          "anchor": 1,
+          "family": "dispersed",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "outer-6",
+      "exponent": 5.997657959806372,
+      "resident": 5,
+      "geometries": 19,
+      "textures": 9,
+      "calls": 211,
+      "triangles": 640,
+      "layers": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "compositions": [
+        {
+          "anchor": 7,
+          "family": "diagonal",
+          "count": 12
+        },
+        {
+          "anchor": 6,
+          "family": "diagonal",
+          "count": 18
+        },
+        {
+          "anchor": 5,
+          "family": "balance",
+          "count": 15
+        },
+        {
+          "anchor": 4,
+          "family": "dispersed",
+          "count": 14
+        },
+        {
+          "anchor": 3,
+          "family": "balance",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "outer-9",
+      "exponent": 9,
+      "resident": 4,
+      "geometries": 11,
+      "textures": 10,
+      "calls": 96,
+      "triangles": 348,
+      "layers": [
+        9,
+        8,
+        7,
+        6
+      ],
+      "compositions": [
+        {
+          "anchor": 9,
+          "family": "dispersed",
+          "count": 6
+        },
+        {
+          "anchor": 8,
+          "family": "balance",
+          "count": 9
+        },
+        {
+          "anchor": 7,
+          "family": "diagonal",
+          "count": 12
+        },
+        {
+          "anchor": 6,
+          "family": "diagonal",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "name": "inward-6",
+      "exponent": 6.006176020092627,
+      "resident": 6,
+      "geometries": 14,
+      "textures": 10,
+      "calls": 211,
+      "triangles": 640,
+      "layers": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "compositions": [
+        {
+          "anchor": 7,
+          "family": "diagonal",
+          "count": 12
+        },
+        {
+          "anchor": 6,
+          "family": "diagonal",
+          "count": 18
+        },
+        {
+          "anchor": 5,
+          "family": "balance",
+          "count": 15
+        },
+        {
+          "anchor": 4,
+          "family": "dispersed",
+          "count": 14
+        },
+        {
+          "anchor": 3,
+          "family": "balance",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "name": "inward-3",
+      "exponent": 3.0021530522416757,
+      "resident": 6,
+      "geometries": 20,
+      "textures": 9,
+      "calls": 172,
+      "triangles": 1884,
+      "layers": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "compositions": [
+        {
+          "anchor": 4,
+          "family": "dispersed",
+          "count": 14
+        },
+        {
+          "anchor": 3,
+          "family": "balance",
+          "count": 10
+        },
+        {
+          "anchor": 2,
+          "family": "diagonal",
+          "count": 9
+        },
+        {
+          "anchor": 1,
+          "family": "dispersed",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "inward-0",
+      "exponent": 0.004269072338484675,
+      "resident": 6,
+      "geometries": 17,
+      "textures": 7,
+      "calls": 24,
+      "triangles": 746,
+      "layers": [
+        2,
+        1,
+        0,
+        -1,
+        -2,
+        -3
+      ],
+      "compositions": [
+        {
+          "anchor": 1,
+          "family": "dispersed",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "name": "inward--3",
+      "exponent": -2.9997580955124645,
+      "resident": 6,
+      "geometries": 46,
+      "textures": 15,
+      "calls": 49,
+      "triangles": 9250,
+      "layers": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6
+      ],
+      "compositions": []
+    },
+    {
+      "name": "inward--6",
+      "exponent": -5.992742063363411,
+      "resident": 6,
+      "geometries": 17,
+      "textures": 23,
+      "calls": 44,
+      "triangles": 1994,
+      "layers": [
+        -4,
+        -5,
+        -6,
+        -7,
+        -8,
+        -9
+      ],
+      "compositions": []
+    },
+    {
+      "name": "inward--9",
+      "exponent": -9,
+      "resident": 3,
+      "geometries": 11,
+      "textures": 13,
+      "calls": 7,
+      "triangles": 272,
+      "layers": [
+        -7,
+        -8,
+        -9
+      ],
+      "compositions": []
+    },
+    {
+      "name": "ledger-reading",
+      "exponent": -9,
+      "resident": 3,
+      "geometries": 11,
+      "textures": 13,
+      "calls": 7,
+      "triangles": 272,
+      "layers": [
+        -7,
+        -8,
+        -9
+      ],
+      "compositions": []
+    },
+    {
+      "name": "outer-return",
+      "exponent": 9,
+      "resident": 4,
+      "geometries": 12,
+      "textures": 11,
+      "calls": 96,
+      "triangles": 348,
+      "layers": [
+        9,
+        8,
+        7,
+        6
+      ],
+      "compositions": [
+        {
+          "anchor": 9,
+          "family": "dispersed",
+          "count": 6
+        },
+        {
+          "anchor": 8,
+          "family": "balance",
+          "count": 9
+        },
+        {
+          "anchor": 7,
+          "family": "diagonal",
+          "count": 12
+        },
+        {
+          "anchor": 6,
+          "family": "diagonal",
+          "count": 18
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "failure": null
+}
