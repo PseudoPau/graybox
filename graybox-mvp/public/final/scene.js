@@ -1,0 +1,142 @@
+import * as THREE from '../exhibition/vendor/three.module.js';
+import {SCENES,SLICE} from './config.js';
+import {seeded,fiberRecords,layerTransform} from './model.js';
+
+export function createWorld(canvas){
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+  renderer.setClearColor('#d8d2c4');
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.24;
+  const scene=new THREE.Scene();scene.background=new THREE.Color('#d8d2c4');
+  scene.fog=new THREE.Fog('#d8d2c4',16,65);
+  const camera=new THREE.PerspectiveCamera(43,1,.035,90);camera.position.set(0,0,8.4);
+  scene.add(new THREE.HemisphereLight('#fff5df','#6c7261',2.6));
+  const key=new THREE.DirectionalLight('#fff4d8',3.2);key.position.set(-5,8,7);scene.add(key);
+  const fill=new THREE.DirectionalLight('#b7c8c4',1.2);fill.position.set(6,-3,3);scene.add(fill);
+  const geometries=new Set(),materials=new Set(),textures=new Set();
+  const keepGeometry=g=>(geometries.add(g),g);
+  const plane=keepGeometry(new THREE.PlaneGeometry(1,1));
+  const box=keepGeometry(new THREE.BoxGeometry(1,1,1));
+  const grain=keepGeometry(new THREE.IcosahedronGeometry(1,0));
+  const dummy=new THREE.Object3D();
+  function texture(kind,seed){
+    const random=seeded(seed),c=document.createElement('canvas');c.width=c.height=512;
+    const ctx=c.getContext('2d');ctx.fillStyle=kind==='stone'?'#77796b':kind==='ink'?'#3b4039':'#dfd1b3';ctx.fillRect(0,0,512,512);
+    for(let i=0;i<18000;i++){
+      const x=random()*512,y=random()*512,bright=random()>.5;
+      ctx.fillStyle=bright?'rgba(255,250,223,.10)':'rgba(34,37,28,.075)';
+      ctx.fillRect(x,y,kind==='stone'?random()*4:random()*1.5,random()*2+.3);
+    }
+    if(kind!=='stone'){
+      ctx.strokeStyle=kind==='ink'?'#a59a7955':'#857d5c33';ctx.lineWidth=.5;
+      for(let i=0;i<550;i++){const x=random()*512,y=random()*512;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+10,y-3,x+24,y+4,x+40+random()*70,y+random()*9);ctx.stroke();}
+      ctx.fillStyle=kind==='ink'?'#d1c5a0':'#746e55';ctx.font='9px monospace';
+      for(let i=0;i<9;i++)ctx.fillText(['x ↦ 10⁻ˢ · x','material / 660','surface ≠ boundary','[ a fragment ]'][i%4],20,50+i*51);
+    }
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());textures.add(t);return t;
+  }
+  const paperTex=texture('paper',SLICE.seed),stoneTex=texture('stone',81),inkTex=texture('ink',121);
+  function material(color,map=null,extra={}){const m=new THREE.MeshStandardMaterial({color,map,roughness:.95,side:THREE.DoubleSide,...extra});materials.add(m);return m;}
+  const paper=material('#f3e6c9',paperTex),edgePaper=material('#c6b690',paperTex),stone=material('#9e9e8c',stoneTex),dark=material('#495044',stoneTex),ink=material('#7e8577',inkTex),moss=material('#737a40');
+  const celluloid=material('#b48448',paperTex,{transparent:true,opacity:.58,depthWrite:false,metalness:.15,roughness:.65});
+  const fiber=material('#d7c7a5'),fiberDark=material('#7f765b');
+  function mesh(parent,geometry,mat,position,scale,rotation=[0,0,0]){const m=new THREE.Mesh(geometry,mat);m.position.set(...position);m.scale.set(...scale);m.rotation.set(...rotation);parent.add(m);return m;}
+  function label(parent,text,position,width,color='#4d5145'){
+    const c=document.createElement('canvas');c.width=1024;c.height=160;const ctx=c.getContext('2d');
+    ctx.fillStyle=color;ctx.font='32px monospace';ctx.fillText(text,10,70);ctx.fillRect(10,100,960,1);
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;textures.add(t);
+    const m=new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.DoubleSide,depthWrite:false});materials.add(m);
+    return mesh(parent,plane,m,position,[width,width*160/1024,1]);
+  }
+  function line(parent,points,color='#82785e',width=.012){
+    const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+    const geometry=keepGeometry(new THREE.TubeGeometry(curve,28,width,5,false));
+    return mesh(parent,geometry,material(color),[0,0,0],[1,1,1]);
+  }
+  const layers=[];
+  for(const config of SCENES){
+    const root=new THREE.Group();scene.add(root);const moving=[];
+    const random=seeded(config.seed);
+    // Off-axis architecture frames a central opening in the actual material.
+    // The navigation axis and every nested child retain exactly the same origin.
+    if(config.architecture){
+      mesh(root,box,stone,[-3.6,-.7,-.9],[1.5,6.6,2.1],[.04,.18,-.02]);
+      mesh(root,box,dark,[3.5,-1.4,-1.7],[.9,7,2.7],[.02,-.17,-.04]);
+      mesh(root,box,stone,[.1,-3,-.8],[8,.5,5],[.04,.08,.01]);
+      mesh(root,box,stone,[-.4,3.2,-2.3],[7.2,.24,1.4],[0,.1,-.015]);
+      mesh(root,plane,ink,[-2,.6,.6],[1.1,2.4,1],[.12,.21,-.12]);
+      mesh(root,plane,celluloid,[2.1,-.2,1.1],[1.1,2.1,1],[-.08,-.23,.16]);
+      line(root,[[-2,3.8,-.1],[-1.95,1,-.15],[-1.8,-1.4,-.1]],'#736446',.018);
+      line(root,[[2.7,3.6,-1],[2.5,.5,-.7],[2.3,-2.6,-.5]],'#786c52',.014);
+      label(root,'01 / SUSPENDED MATTER',[-2.1,-2.35,.65],3.6);
+      label(root,'GRAYBOX   —   MATERIAL STUDY',[.75,2.2,-1.6],2.6);
+    }
+    // Four finite paper laminae surround the opening; no glowing ring/teleport.
+    if(config.panels){
+      for(const [n,[x,y,w,h]] of config.panels.entries()){
+        const mat=config.inkPanels?(n%2?ink:edgePaper):n===1?edgePaper:paper;
+        const m=mesh(root,box,mat,[x,y,-.18+n*.06],[w,h,.035+random()*.04],[.025*(n-1),.04*(n-1),config.rotation*(n-2)]);
+        moving.push({mesh:m,base:m.position.clone(),offset:new THREE.Vector3(x*.32,y*.23,(n-1)*.4),rotation:m.rotation.z});
+      }
+      mesh(root,plane,ink,[-.98,.4,.015],[.52,1.5,1],[.02,.05,-.04]);
+      mesh(root,plane,celluloid,[1.34,-.38,.2],[.5,1.7,1],[.06,-.11,.18]);
+      label(root,config.caption,[-1.5,1.72,.14],3.2);
+      label(root,config.notation,[-1.2,-1.8,.3],2.7);
+    }
+    const records=fiberRecords(config.seed,config.fibers);
+    if(config.architecture)for(const r of records){r.x=Math.sign(r.x)*(.58+Math.abs(r.x)*.3);r.y*=.45;r.z*=.1;r.length*=.25;r.width*=.3;}
+    const fibers=new THREE.InstancedMesh(box,config.interior?fiber:edgePaper,records.length);root.add(fibers);
+    const chips=new THREE.InstancedMesh(grain,config.interior?fiberDark:moss,config.grains);root.add(chips);
+    const chipPositions=[];
+    for(let i=0;i<chips.count;i++){
+      const angle=random()*Math.PI*2,r=.75+random()*2.6;
+      dummy.position.set(config.architecture?(i%2?-1:1)*(1+random()*.4):Math.cos(angle)*r,Math.sin(angle)*r*(config.architecture?.5:1),config.architecture?.1:-1+random()*1.7);dummy.rotation.set(random()*3,random()*3,random()*3);const size=(.025+random()*.08)*(config.architecture?.35:1);dummy.scale.set(size,size*.6,size*.7);dummy.updateMatrix();chips.setMatrixAt(i,dummy.matrix);chipPositions.push(dummy.position.toArray());
+    }
+    const strands=[];
+    for(let i=0;i<config.strands;i++){
+      const side=i%2?-1:1,x=side*(.65+random()*2.2),z=-1+random()*2;
+      strands.push(line(root,[[x- .3,-3.3,z],[x,-1.5,z+.3],[x+side*.45,.2,z-.1],[x-.1,2.1,z+.4],[x+.5,3.4,z]],i%3?'#b5a27e':'#676b4c',config.interior?.022:.013));
+    }
+    if(config.interior){
+      label(root,'003 / THE PAPER INTERIOR',[-1.7,2.15,-.3],3.6);
+      label(root,'a constituent becomes a world',[-1.6,-2.1,.3],3.4);
+      mesh(root,plane,ink,[-2.6,.8,-1],[.8,1.9,1],[.1,.3,-.14]);
+      mesh(root,plane,celluloid,[2.6,-.8,-.2],[.7,2,1],[.05,-.2,.18]);
+      // The end of this study remains visibly material, not a fake final board.
+      mesh(root,plane,paper,[0,0,-3.5],[.8,1.2,1],[.03,-.08,.07]);
+    }
+    // Geometry/texture data are shared; small material clones allow continuous
+    // layer retirement without a visible pop or global opacity side effects.
+    const localMaterials=new Map();
+    root.traverse(object=>{if(!object.material)return;const original=object.material;
+      if(!localMaterials.has(original)){const copy=original.clone();copy.transparent=true;copy.forceSinglePass=true;materials.add(copy);localMaterials.set(original,{material:copy,opacity:original.opacity});}
+      object.material=localMaterials.get(original).material;
+    });
+    layers.push({root,config,records,fibers,moving,chipPositions,localMaterials});
+  }
+  let draws=0,lastMs=0;
+  function render(state){
+    const started=performance.now();
+    for(const layer of layers){
+      const t=layerTransform(layer.config.exponent,state.exponent);layer.root.visible=t.visible;if(!t.visible)continue;layer.root.scale.setScalar(t.scale);
+      for(const m of layer.localMaterials.values())m.material.opacity=m.opacity*t.opacity;
+      for(const m of layer.moving){m.mesh.position.copy(m.base).addScaledVector(m.offset,t.decomposition);m.mesh.rotation.z=m.rotation+t.decomposition*m.base.x*.1;}
+      // Deterministic deformation is a function of scale alone: no history/tick.
+      for(let i=0;i<layer.records.length;i++){
+        const r=layer.records[i],spread=1+t.decomposition*.23;
+        dummy.position.set(r.x*spread,r.y*spread,r.z-t.decomposition*.3);
+        dummy.rotation.set(.1*Math.sin(i),.18*Math.cos(i),r.angle+t.decomposition*.16*Math.sin(i));
+        dummy.scale.set(r.width,r.length*(1+t.decomposition*.14),r.width*.5);dummy.updateMatrix();layer.fibers.setMatrixAt(i,dummy.matrix);
+      }
+      layer.fibers.instanceMatrix.needsUpdate=true;
+      layer.fibers.computeBoundingSphere();
+    }
+    camera.rotation.set(state.pitch,state.yaw,0,'YXZ');
+    renderer.render(scene,camera);draws++;lastMs=performance.now()-started;
+  }
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  function dispose(){for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer.dispose();}
+  function snapshot(){return {draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,layers:layers.map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.fibers.instanceMatrix.array.slice(0,16)}))};}
+  resize();return {render,resize,dispose,snapshot};
+}

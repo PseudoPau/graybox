@@ -1,0 +1,63 @@
+# Graybox — Final Edition
+
+Effective 2026-12-05. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
+
+## Work and spaces
+
+An independently accessible interactive digital artwork with a traceable creation history. Open directly into **The World**, a continuous Powers-of-Ten-like scale journey. **Evidence Map** is a spatial archive of actual creation materials. No large introductory landing page. This is wrap-up, not a new positioning exercise.
+
+## The World
+
+A disembodied first-person perceiver travels along one continuous scale exponent. W/Up = inward; S/Down = outward. Wheel and trackpad feed the same axis. Releasing input decelerates naturally; reversal is responsive. Limited mouse observation returns to center when idle and never redirects travel. No free roam, collision, gravity, character, jumping, construction, collection, shooting or multiplayer.
+
+| Coordinate | Initial content frame |
+| --- | --- |
+| 10⁹ | Artificial universe, macro boundary |
+| 10⁶ | Megastructures, spatial organization |
+| 10³ | Terrain, canyons, material landscapes |
+| 10⁰ | Human scale, objects, entry |
+| 10⁻³ | Object interiors, paper, photos, material |
+| 10⁻⁶ | Grains, crystals, fibers, text fragments |
+| 10⁻⁹ | Micro boundary, public message board |
+
+Coordinates are artistic navigation, not strict physical units. These are nested worlds along one axis, not seven levels. Each scene needs foreground, middle ground, background and a visible next-scale target.
+
+**2.5D Spatial Collage**: architectural structure, human objects and digital media, organic material detail. Images/scans/drawings may be objects with depth; modest geometry provides volume, occlusion, parallax and scale reference. Inherit sand, celluloid, granite, rope and moss as material motifs without building physical simulations. Genuine author materials may be Easter eggs, not a portfolio. Avoid repetitive particle tunnels, gray cubes, sci-fi HUDs and glowing portals.
+
+Transitions: reversible **Penetration**, **Decomposition**, **Recursion** derived from continuous scale. Prioritize rhythm, depth and material continuity over physical universe simulation. No one-shot teleport animation.
+
+At the macro boundary, objects recede and thin out, movement stops, a return prompt appears, and reversal remains available. At the micro boundary, stop at reading distance from a named, spatial message board. Support public reading, signature, submission and exit; pause navigation while editing. No AI bot. Production public messages require real shared persistence, basic moderation and abuse prevention; do not mislabel local data.
+
+Light HTML overlay: Graybox, current scale/location, read-only continuous ruler, first-visit instructions, Evidence Map, About; sound toggle only when sound works. No scale jump controls. Nonessential UI may fade while idle.
+
+## Procedural content
+
+Lightweight seeded PCG, mathematical functions, recursion and parametric deformation may generate artifacts that grow, decompose and recombine across scales. Formula strings, mathematical drawings, code and media are visible materials. Generation must be reproducible, scale-reversible and bounded in cost. Do not build a generic procedural engine. Runtime evidence drives design refinement.
+
+## Author-supplied origin and reference direction — 2026-12-05
+
+The author recalls the earliest thegraybox beginning with Malevich's black square, widening to the place in which it is suspended, with that place itself a suspended/abstract spatial body. The phrase “悬浮藏” is read in context as “悬浮着” (the place itself floats); the exact wording is retained in the transcript and this reading is identified as interpretation. This is an attributed author recollection; earliest source files/date are still missing. The author proposes Suprematism, Libeskind, Morphosis and Benjamin Bratton as useful references, not a finalized list of copied forms. See [source record and research](docs/final/ORIGIN-AND-REFERENCES.md).
+
+Treat square ↔ suspended place ↔ place as abstract body as a spatial/content research motif. It informs composition and how a flat object relates to a world, without changing the frozen navigation mapping or adding mechanisms. The current paper/fiber slice remains a mechanism study; it is not the approved final entry art. Concrete visual replacement remains an author art-direction decision after experiencing the running study.
+
+## Evidence Map
+
+Real sketches, screenshots, diagrams, conversations/research, rejected directions, accessible prototypes, decisions and reflections. Manually authored spatial layout and relationships, orthographic or near-orthographic camera, orbit/pan/zoom, select, auto-focus, read originals and return to overview. No automated knowledge graph.
+
+Categories: Cognition & Representation; Scale & Transition; Observation; World Building; Being; Prototypes & Decisions. Each item should record date, type, source, original question and relationship to other material/final work. Preserve failures and forks; mark missing originals in an index. Never present inference as historical fact.
+
+## Engineering and sequencing
+
+Reuse repository runtime, media and deployment; configuration-driven scenes and archives, shared rendering/loading/material/animation/interaction where useful. Lazy-load and release assets, instance repeated geometry, optimize textures. Evaluate existing/lightweight hosting, cost, permissions, security and maintenance before choosing a message backend.
+
+00 Audit → 01 two adjacent scales → **author experience gate** → 02 full World → 03 Evidence Map → 04 persistence, About, Atlas/Spark links, deployment → 05 polish, tests, README, release record. Each stage delivers something runnable plus an honest status. Sound, bilingual UI and mobile polish follow stable P0.
+
+P0: controllable continuous navigation, limited observation, rich depth, reversible transitions, onboarding, both boundaries, genuine public board, traceable browsable archive, complete entry and independent release, performance/readability/stability. P1: richer assets, spatial audio, finer transitions, Chinese/English and mobile optimization. P1 cannot indefinitely delay release.
+
+Out of scope: open world, AI Agent/Being, building/destruction, generic world editor, automatic knowledge graph, realtime multiplayer, new gameplay.
+
+Done means a stranger can enter, learn controls, traverse scales, reach and return from both boundaries, use the board, and understand creation through Evidence Map, at a stable independent public URL with basic aesthetic completion. All P0 must pass. Publication and main merge require author approval.
+
+## Current slice choices (provisional; not artistic acceptance)
+
+10⁰ → 10⁻³: a suspended paper/material study becomes an interior of fibers and printed fragments. Seeded intermediate structures maintain a visible target. Reuse vendored Three.js and existing static service, isolated `/final/` directory; preview root enters World. Temporary endpoints mark the slice limits, not the finished cosmic boundaries. About and an archive-source preview may explain scope; the full Evidence Map and public board are later-stage work.

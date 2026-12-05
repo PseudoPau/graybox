@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "items": 7,
+  "categories": 6,
+  "checks": [
+    "Attributed author-origin transcript appears in source preview",
+    "Original word 悬浮藏 is preserved",
+    "All five original-material links return HTTP 200",
+    "Modal closes and World remains initialized"
+  ],
+  "errors": []
+}

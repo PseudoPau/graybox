@@ -1,0 +1,35 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {advance,createNavigation,look,stop,layerTransform,fiberRecords} from '../public/final/model.js';
+
+function drive(state,input,seconds,hz=60,reduced=false){for(let i=0;i<Math.round(seconds*hz);i++)advance(state,input,1/hz,reduced);return state;}
+test('one axis, exact frame-rate-independent scale motion',()=>{
+  const a=drive(createNavigation(),-1,3,30),b=drive(createNavigation(),-1,3,144);
+  assert(Math.abs(a.exponent-b.exponent)<1e-10);assert(a.exponent< -1);
+  assert.deepEqual([a.yaw,a.pitch],[0,0]);
+});
+test('release settles quickly; reversal crosses zero promptly',()=>{
+  const state=drive(createNavigation(),-1,2),before=state.exponent;
+  drive(state,0,.8);assert.equal(state.velocity,0);assert(before-state.exponent<.036);
+  drive(state,-1,.5);drive(state,1,.1);assert(state.velocity>0);
+});
+test('both slice boundaries stop and permit reverse travel',()=>{
+  const state=drive(createNavigation(),-1,12);assert.equal(state.exponent,-3);assert.equal(state.velocity,0);
+  drive(state,1,.5);assert(state.exponent> -3);drive(state,1,12);assert.equal(state.exponent,0);assert.equal(state.velocity,0);
+  drive(state,-1,.5);assert(state.exponent<0);
+});
+test('limited observation returns to center without changing exponent',()=>{
+  const state=createNavigation();for(let i=0;i<120;i++)look(state,9,-9,1/60);
+  assert(state.yaw<=.065&&state.pitch>=-.045);assert.equal(state.exponent,0);
+  for(let i=0;i<120;i++)look(state,0,0,1/60);assert(Math.abs(state.yaw)<1e-8);assert(Math.abs(state.pitch)<1e-8);
+});
+test('seeded content and scale-derived decomposition are exactly reversible',()=>{
+  assert.deepEqual(fiberRecords(11),fiberRecords(11));assert.notDeepEqual(fiberRecords(11),fiberRecords(12));
+  const original=layerTransform(-1,-1.65);for(let s=-1.65;s>=-3;s-=.01)layerTransform(-1,s);
+  assert.deepEqual(layerTransform(-1,-1.65),original);
+  for(const e of [0,-.5,-1,-1.5,-2,-2.5,-3])assert([0,-1,-2,-3].some(anchor=>layerTransform(anchor,e).visible));
+});
+test('suspension halts velocity; reduced motion lowers speed',()=>{
+  const a=drive(createNavigation(),-1,2),b=drive(createNavigation(),-1,2,60,true);assert(Math.abs(b.exponent)<Math.abs(a.exponent));
+  stop(a);const e=a.exponent;drive(a,0,1);assert.equal(a.exponent,e);assert.equal(a.velocity,0);
+});

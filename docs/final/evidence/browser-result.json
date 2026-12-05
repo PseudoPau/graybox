@@ -1,0 +1,122 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "checks": [
+    "Default root enters World; first-visit instructions; real W input enters material and release settles.",
+    "Observation is bounded, returns on idle and never changes scale.",
+    "S reverses travel; opposite input reverses velocity immediately; ArrowUp shares inward axis.",
+    "Inner boundary stops at 10^-3 and ArrowDown returns along the same axis.",
+    "Mouse wheel and repeated small trackpad-like deltas share the scale axis.",
+    "Modal reading pauses navigation; Escape resumes at the exact same scale without stuck keys.",
+    "Source preview labels its unfinished 3D state, preserves six categories and opens actual source routes.",
+    "Window blur cancels held input and momentum.",
+    "Full inward/outward journey returns to the outer slice boundary; no shortcut controls.",
+    "Rendering sleeps once movement and observation have settled.",
+    "Instruction dismissal persists on this browser; controls remain available through Help.",
+    "Narrow layout fits; on-screen hold navigation works. Mobile device optimization remains P1."
+  ],
+  "errors": [],
+  "performance": {
+    "draws": 1960,
+    "lastRenderMs": 1.300000011920929,
+    "calls": 76,
+    "triangles": 17210,
+    "geometries": 34,
+    "textures": 13,
+    "layers": [
+      {
+        "anchor": 0,
+        "visible": true,
+        "scale": 1,
+        "sample": {
+          "0": -0.003685910254716873,
+          "1": 0.009068241342902184,
+          "2": 0.0006707233842462301,
+          "3": 0,
+          "4": -0.2958149015903473,
+          "5": -0.12421942502260208,
+          "6": 0.05382929742336273,
+          "7": 0,
+          "8": 0.0008782892837189138,
+          "9": 0,
+          "10": 0.004826573189347982,
+          "11": 0,
+          "12": 0.6198344826698303,
+          "13": 0.9823277592658997,
+          "14": -0.05757607892155647,
+          "15": 1
+        }
+      },
+      {
+        "anchor": -1,
+        "visible": true,
+        "scale": 0.1,
+        "sample": {
+          "0": -0.020998699590563774,
+          "1": 0.02375684678554535,
+          "2": 0.003821123391389847,
+          "3": 0,
+          "4": -0.949898898601532,
+          "5": -0.867418646812439,
+          "6": 0.17285265028476715,
+          "7": 0,
+          "8": 0.0028587807901203632,
+          "9": 0,
+          "10": 0.015710216015577316,
+          "11": 0,
+          "12": 0.07921810448169708,
+          "13": 2.511551856994629,
+          "14": 0.11703687906265259,
+          "15": 1
+        }
+      },
+      {
+        "anchor": -2,
+        "visible": true,
+        "scale": 0.01,
+        "sample": {
+          "0": -0.006969896145164967,
+          "1": 0.015496508218348026,
+          "2": 0.0012683087261393666,
+          "3": 0,
+          "4": -0.32271018624305725,
+          "5": -0.1499522179365158,
+          "6": 0.05872341990470886,
+          "7": 0,
+          "8": 0.0015252485172823071,
+          "9": 0,
+          "10": 0.008381890133023262,
+          "11": 0,
+          "12": -0.00862042885273695,
+          "13": 3.367546319961548,
+          "14": -1.208032488822937,
+          "15": 1
+        }
+      },
+      {
+        "anchor": -3,
+        "visible": true,
+        "scale": 0.001,
+        "sample": {
+          "0": -0.012166254222393036,
+          "1": 0.01017419807612896,
+          "2": 0.0022138876374810934,
+          "3": 0,
+          "4": -0.8060499429702759,
+          "5": -0.9957870244979858,
+          "6": 0.14667652547359467,
+          "7": 0,
+          "8": 0.001433448283933103,
+          "9": -5.555811575470402e-20,
+          "10": 0.007877408526837826,
+          "11": 0,
+          "12": -0.05439719185233116,
+          "13": 1.3093639612197876,
+          "14": -1.3509689569473267,
+          "15": 1
+        }
+      }
+    ]
+  },
+  "failure": null
+}

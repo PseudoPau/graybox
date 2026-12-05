@@ -1,5 +1,34 @@
 # Graybox
 
+**Final Edition** — 在连续尺度之间穿越的数字艺术作品，由 The World 与 Evidence Map 构成。打开直接进入 The World。
+
+当前有效定义见 [DESIGN.md](DESIGN.md)，新增决策见 [DECISIONS.md](DECISIONS.md)，真实进度、测试与待验收事项见 [STATUS.md](STATUS.md)。工程协作规则见 [AGENTS.md](AGENTS.md)。旧定位文档与原型保留为历史材料。
+
+## Final Edition 本地体验
+
+```sh
+node scripts/preview-final.mjs
+```
+
+打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)，也可以双击 `preview-final.command`。Node 即可，无需安装运行依赖；保持终端开启，Control+C 停止。使用其他端口：`GRAYBOX_FINAL_PORT=4351 node scripts/preview-final.mjs`。
+
+当前是 **Stage 01 / 10⁰ ↔ 10⁻³ Vertical Slice**：W / ↑ 深入，S / ↓ 退远，滚轮／触控板映射同一尺度轴，轻移鼠标观察，停下自动回正。纸层、印迹与纤维由固定种子生成，随尺度可逆分离与重组。窄屏提供按住前后操作。Evidence Map 目前为真实来源索引；完整立体档案、七尺度世界和公共留言后端尚未完成。尚未发布，等待作者体验验收后再扩展。
+
+验证：
+
+```sh
+node --test graybox-mvp/tests/final-model.test.mjs
+node graybox-mvp/tests/final-browser.mjs
+```
+
+浏览器检查需启动预览，并使用本机 Chrome 与已有 `eyes/node_modules/playwright`；可用 `BROWSER_EXECUTABLE` 指定浏览器。截图与检查结果写入忽略的 `output/final/`，交付证据保存在 `docs/final/evidence/`。检查浏览器成本不属于网站运行依赖。
+
+审计、实施清单与阶段关卡：[docs/final/AUDIT.md](docs/final/AUDIT.md)。开发前的 EYES 源码与未提交修改已另存至本地历史快照分支 `codex/archive-pre-final-20261205`，现有目录未移动或覆盖。Final Edition 在 `codex/final-edition-slice` 开发，不改 main 或现有线上入口。
+
+## 历史架构与既有入口（保留）
+
+以下记录早期市场／展厅与 Studio 的分工，不作为 Final Edition 的当前定位。
+
 Graybox 是一个可以航行的市场／展厅：在航行中发现 Studio 产生的成功品、失败品、半成品和被放下的版本，接近它们、体验、追溯，并把一些东西带回加工。
 
 当前分工：**Spark 是原材料，Studio 是工厂／加工台，Graybox 是市场／展厅。** Studio 使用即时的 ASCII／terminal console 表达，Graybox 保留航行器体验。
@@ -10,6 +39,7 @@ Graybox 是一个可以航行的市场／展厅：在航行中发现 Studio 产�
 
 ## 当前能运行什么
 
+- `eyes/`：EYES 自然沙盘实验。双击 `preview-eyes.command`，或进入 `eyes/` 执行 `npm run build && npm run preview`，打开 `http://127.0.0.1:4330/`。支持倒水、倒沙、落石、种植和日光；原方块版在 `/voxel.html` 保留对照。
 - `graybox-mvp/public/exhibition/`：已有三维展厅、八切片阅读、原作与资料档案。
 - `graybox-mvp/public/scale-probe/`：连续尺度几何试航，支持接近、穿越、反向返回、远离和固定阅读；没有模型调用。
 - `explorations/`：既有设计、页面、场景、尺度与概念的保存版本。

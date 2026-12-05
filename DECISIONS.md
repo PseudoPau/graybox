@@ -1,0 +1,35 @@
+# Final Edition decisions
+
+Historical decisions remain in `docs/genesis/DECISIONS.md`, `eyes/DECISIONS.md` and exploration branches. Their existence is evidence, not automatic current authority.
+
+## 2026-12-05 — D001 / freeze experience structure
+
+Source: author's Final Edition brief and PCG supplement. Adopt World + Evidence Map, a single reversible scale axis, limited observation and a real persisted public board. Supersedes the active applicability of earlier market/Studio, Genesis gameplay and EYES sandbox directions; preserves their source/history. Purpose: finish and release the work without another positioning round.
+
+## 2026-12-05 — D002 / collaboration contract
+
+Source: author's formal development instruction. Root DESIGN/DECISIONS/STATUS/AGENTS become the active handoff between engineering and Creative Direction. No existing root counterparts were found. Keep older documents and clearly mark their historical role. Separate chat decisions enter the repo only when explicitly provided; no automatic cross-chat synchronization is claimed.
+
+## 2026-12-05 — D003 / minimal implementation path
+
+Engineering choice: add Final Edition in `graybox-mvp/public/final/`, reuse local vendored Three.js, extend existing server with an optional entry route, use a separate port/launcher. No new dependency, framework migration, remote asset request or paid service. Existing EYES and exhibition routes remain available. Reason: preserve history and minimize risk while testing the specified experience.
+
+## 2026-12-05 — D004 / vertical slice scope
+
+Provisional engineering/art study: 10⁰ ↔ 10⁻³, architectural paper to fiber interior, using seeded spatial collage and scale-derived decomposition/recursion. This tests two adjacent anchors and all input modes without waiting for finished assets. Generated labels are new trial material, not recovered author handwriting. Endpoint prompts explicitly say slice boundary. Author experience acceptance remains required before full-axis expansion.
+
+## 2026-12-05 — D005 / preservation
+
+Baseline HEAD `7da76e9`; starting branch `codex/eyes-playable`; main `68c69a6`. Dirty README/.gitignore and untracked EYES/launcher copied to `/private/tmp/graybox-final-preservation-20261205/` (patch + tar + file list). New branch `codex/final-edition-slice`. No history rewritten, no user modification discarded, no main or remote mutation. Temporary backup is supplementary; historical tracked files stay in Git and EYES originals stay in place.
+
+Preservation strengthened before README edits: snapshot commit `827965b` on `codex/archive-pre-final-20261205` contains original dirty README/.gitignore and EYES sources/launcher, constructed through a separate index without changing the worktree or active index. Runtime caches remain ignored. This is a local source archive, not a release.
+
+## 2026-12-05 — D006 / first runtime refinement
+
+Observed in engineering browser screenshots: floating outer fibers were excessive and repeated paper silhouettes blurred material hierarchy. Reduce outer fibers/grains, vary lamina and printed-strip proportions, retain more detail inward, and continuously fade retiring layers. Improve idle label contrast. These are reversible study adjustments from runtime evidence, not an author-approved final art direction. Core structure and two-anchor scope stay unchanged.
+
+## 2026-12-05 — D007 / recover the black-square origin
+
+Source: author's new message during implementation. Earliest thegraybox began with Malevich's black square and the abstract place suspending it; author also proposes Suprematism, Libeskind (original spelling “liberskind”), Morphosis and Bratton as references. Preserve the exact statement, including “悬浮藏”, in `docs/final/ORIGIN-AND-REFERENCES.md`; don't guess the earliest date or redefine ambiguous wording.
+
+Repo inspection found existing Malevich/Chamberworks images, Bratton metadata and a prior research note. The Malevich image's recorded filename is Supremus_55, not a confirmed Black Square original. Record a new attributed recollection in the runtime source preview; keep missing original evidence explicit. Treat square/place/abstract-body relations as a research motif for content and composition. Do not silently elevate the temporary paper/fiber prototype to final art direction, or replace it wholesale without author experience/art direction input. Navigation and scope stay frozen.

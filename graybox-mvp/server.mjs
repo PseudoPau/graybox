@@ -20,7 +20,7 @@ export function createGrayboxServer(options={}){
       let pathname;try{pathname=decodeURIComponent(url.pathname)}catch{throw new HttpError(400,'路径格式无效。');}
       if(pathname==='/api/content-admin')throw new HttpError(410,'正文编辑已迁至 Spark：本机默认 http://127.0.0.1:4340/ 。Graybox 只读取已同步内容。');
       if(!['GET','HEAD'].includes(req.method))throw new HttpError(405,'此方法不受支持。');
-      if(pathname==='/'){res.writeHead(302,{Location:'/exhibition/index.html','Cache-Control':'no-store'});res.end();return;}
+      if(pathname==='/'){res.writeHead(302,{Location:options.entryPath||'/exhibition/index.html','Cache-Control':'no-store'});res.end();return;}
       if(pathname==='/favicon.ico'){res.writeHead(204);res.end();return;}
       const file=path.resolve(publicRoot,'.'+pathname);
       if(!file.startsWith(publicRoot+path.sep))throw new HttpError(403,'路径超出范围。');
