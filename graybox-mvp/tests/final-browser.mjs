@@ -1,8 +1,9 @@
 import {chromium} from '../../eyes/node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {ARCHIVE,SLICE,STUDY} from '../public/final/config.js';
+import {ARCHIVE,STUDIES,settingsForStudy} from '../public/final/config.js';
 
+const STUDY=STUDIES.surface,SLICE=settingsForStudy(STUDY);
 const base=process.env.GRAYBOX_FINAL_URL||'http://127.0.0.1:4350';
 const out=new URL('../../output/final/',import.meta.url);await fs.mkdir(out,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
@@ -14,8 +15,8 @@ const snapshot=()=>page.evaluate(()=>window.grayboxFinal.snapshot());
 const shot=name=>page.screenshot({path:new URL(`${name}.png`,out).pathname});
 async function settle(){await page.waitForTimeout(850);}
 try{
-  await page.goto(base);await page.waitForFunction(()=>window.grayboxFinal);
-  assert(page.url().endsWith('/final/index.html'));assert(await page.locator('#onboarding').isVisible());await shot('01-entry');
+  await page.goto(`${base}/final/index.html?study=surface`);await page.waitForFunction(()=>window.grayboxFinal);
+  assert(page.url().endsWith('?study=surface'));assert(await page.locator('#onboarding').isVisible());await shot('01-entry');
   await page.locator('#begin').click();await page.mouse.move(720,480);
   assert.equal((await snapshot()).exponent,0);assert.equal((await snapshot()).study,STUDY.key);
   const aligned=(await snapshot()).performance;assert.equal(aligned.perception.panels.length,0);assert.equal(aligned.perception.media,'unused');assert.equal(aligned.surface.tiles.length,12);assert(aligned.surface.registrationErrorPx<.001);
@@ -44,13 +45,13 @@ try{
   checks.push('Mouse wheel and repeated small trackpad-like deltas share the scale axis.');
   await page.locator('#about').click();const reading=(await snapshot()).exponent;await page.keyboard.down('w');await page.mouse.wheel(0,500);await page.waitForTimeout(400);await page.keyboard.up('w');assert.equal((await snapshot()).exponent,reading);await page.keyboard.press('Escape');await settle();assert.equal((await snapshot()).exponent,reading);
   checks.push('Modal reading pauses navigation; Escape resumes at the exact same scale without stuck keys.');
-  await page.locator('#archive').click();assert.equal(await page.locator('.archive-item').count(),ARCHIVE.length);assert((await page.locator('#reader-content').innerText()).includes('Stage 03'));await shot('05-source-index');
-  for(const href of await page.locator('.archive-item a').evaluateAll(links=>links.map(a=>a.href))){const response=await context.request.get(href);assert.equal(response.status(),200);}
-  await page.locator('#close').click();checks.push('Source preview labels its unfinished 3D state, preserves six categories and opens actual source routes.');
+  await page.locator('#archive').click();await page.waitForFunction(()=>window.grayboxFinal.mapSnapshot());assert.equal(await page.locator('.archive-select').count(),ARCHIVE.length);await shot('05-source-index');
+  for(const item of ARCHIVE.filter(i=>i.href)){const response=await context.request.get(new URL(item.href,`${base}/final/index.html`).href);assert.equal(response.status(),200);}
+  await page.locator('#close').click();checks.push('Spatial Evidence Map preserves all provenance records and actual source routes, and disposes on close.');
   await page.keyboard.down('w');await page.waitForTimeout(200);await page.evaluate(()=>window.dispatchEvent(new Event('blur')));await page.keyboard.up('w');const blur=(await snapshot()).exponent;await page.waitForTimeout(350);assert.equal((await snapshot()).exponent,blur);assert.equal((await snapshot()).velocity,0);await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
   checks.push('Window blur cancels held input and momentum.');
   await page.keyboard.down('s');await page.waitForTimeout(10000);await page.keyboard.up('s');await settle();assert.equal((await snapshot()).exponent,SLICE.max);await shot('06-return');
-  assert.deepEqual((await snapshot()).performance.layers,initialLayers);
+  for(const layer of initialLayers){const returned=(await snapshot()).performance.layers.find(l=>l.anchor===layer.anchor);assert(returned);assert.deepEqual(returned,layer);}
   checks.push('Full inward/outward journey returns to the outer slice boundary; no shortcut controls.');
   await page.waitForTimeout(4700);const idle=(await snapshot()).performance.draws;await page.waitForTimeout(300);assert.equal((await snapshot()).performance.draws,idle);performance=(await snapshot()).performance;
   checks.push('Rendering sleeps once movement and observation have settled.');

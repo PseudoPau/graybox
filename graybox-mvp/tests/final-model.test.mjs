@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {advance,createNavigation,look,stop,layerTransform,fiberRecords,squareRecords,squarePose,observationPose} from '../public/final/model.js';
-import {SLICE} from '../public/final/config.js';
+import {advance,createNavigation,look,stop,layerTransform,fiberRecords,squareRecords,squarePose,observationPose,compositionWeights} from '../public/final/model.js';
+import {SLICE,SCENES,STUDY} from '../public/final/config.js';
 
 function drive(state,input,seconds,hz=60,reduced=false){for(let i=0;i<Math.round(seconds*hz);i++)advance(state,input,1/hz,reduced);return state;}
 test('one axis, exact frame-rate-independent scale motion',()=>{
@@ -11,12 +11,12 @@ test('one axis, exact frame-rate-independent scale motion',()=>{
 });
 test('release settles quickly; reversal crosses zero promptly',()=>{
   const state=drive(createNavigation(),-1,2),before=state.exponent;
-  drive(state,0,.8);assert.equal(state.velocity,0);assert(before-state.exponent<.036);
+  drive(state,0,.8);assert.equal(state.velocity,0);assert(before-state.exponent<SLICE.speed/SLICE.releaseRate+.001);
   drive(state,-1,.5);drive(state,1,.1);assert(state.velocity>0);
 });
 test('both slice boundaries stop and permit reverse travel',()=>{
-  const state=drive(createNavigation(),-1,12);assert.equal(state.exponent,-3);assert.equal(state.velocity,0);
-  drive(state,1,.5);assert(state.exponent> -3);drive(state,1,12);assert.equal(state.exponent,SLICE.max);assert.equal(state.velocity,0);
+  const state=drive(createNavigation(),-1,30);assert.equal(state.exponent,SLICE.min);assert.equal(state.velocity,0);
+  drive(state,1,.5);assert(state.exponent>SLICE.min);drive(state,1,60);assert.equal(state.exponent,SLICE.max);assert.equal(state.velocity,0);
   drive(state,-1,.5);assert(state.exponent<SLICE.max);
 });
 test('square starts closed, opens continuously and reconstructs exactly',()=>{
@@ -69,4 +69,18 @@ test('seeded content and scale-derived decomposition are exactly reversible',()=
 test('suspension halts velocity; reduced motion lowers speed',()=>{
   const a=drive(createNavigation(),-1,2),b=drive(createNavigation(),-1,2,60,true);assert(Math.abs(b.exponent)<Math.abs(a.exponent));
   stop(a);const e=a.exponent;drive(a,0,1);assert.equal(a.exponent,e);assert.equal(a.velocity,0);
+});
+
+test('full World has all seven anchors and continuous visible coverage',()=>{
+  assert.equal(STUDY.key,'world');assert.deepEqual([SLICE.min,SLICE.max],[-9,9]);
+  for(const anchor of [9,6,3,0,-3,-6,-9])assert(SCENES.some(c=>c.exponent===anchor));
+  for(let e=-9;e<=9;e+=.02)assert(SCENES.some(c=>layerTransform(c.exponent,e).opacity>.5));
+});
+
+test('depth roles change continuously without repeating complete distant scenes',()=>{
+  const distant=compositionWeights(-1.2),middle=compositionWeights(0),near=compositionWeights(1);
+  assert.equal(distant.midground,0);assert.equal(distant.foreground,0);assert.equal(distant.target,1);
+  assert.equal(middle.midground,1);assert.equal(middle.foreground,1);assert.equal(middle.target,0);
+  assert(near.foreground>near.midground);
+  for(let r=-3;r<2;r+=.001){const a=compositionWeights(r),b=compositionWeights(r+.00001);for(const key of Object.keys(a)){assert(a[key]>=0&&a[key]<=1);assert(Math.abs(a[key]-b[key])<.0001);}}
 });

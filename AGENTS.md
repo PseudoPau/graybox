@@ -36,6 +36,14 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node graybox-mvp/tests/final-browser.mjs` — browser checks (existing Playwright in eyes/node_modules; requires running preview and Chrome).
 
-`node graybox-mvp/tests/final-perception-browser.mjs` — focused physical-square registration, return and reduced-motion checks. Default World is iteration 04; `?study=square`, `?study=paper` and `?study=perception` retain earlier configurations. The third study is explicitly rejected expression, not author-approved art. Do not add a study selector or scale jump to the artwork's main navigation without a design decision.
+`node graybox-mvp/tests/final-perception-browser.mjs` — focused square registration/return/reduced-motion checks.
 
-No release approval is implied by a passing check. Stage 02 expansion requires the author's Stage 01 experience acceptance.
+`node graybox-mvp/tests/final-world-browser.mjs` — full +9…−9 journey, all anchors, boundaries, ledger reading and resource retirement.
+
+`node graybox-mvp/tests/final-map-browser.mjs` — checks the preserved first archive pass; further restructuring is deferred per the author's latest direction.
+
+`node --test graybox-mvp/tests/final-ledger.test.mjs` — isolated persistence/moderation draft; requires a temporary loopback listener. Never add test entries to the author's actual store.
+
+Default World is the full-axis development build. `?study=surface`, `square`, `paper`, `perception` retain earlier configurations; iteration 03's diagram-page expression is rejected. No study selector or scale jump in the main artwork. The latest author instruction advances Stage 02 implementation; composition acceptance is still open. Prioritize differentiated World composition and richer references, including Kulper; park Evidence Map restructuring. No passing check implies art acceptance or release approval.
+
+Backend draft is opt-in (`GRAYBOX_ENABLE_LEDGER=true`), not wired to the reader and not a completed public service. Never commit runtime data or moderator keys. Hosting/fees/permissions and release require author decisions after concrete review.

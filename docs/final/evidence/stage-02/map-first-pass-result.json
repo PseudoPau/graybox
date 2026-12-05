@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "checks": [
+    "Orthographic archive presents real media/source records; real raycast selection focuses a missing-material index without inventing a source.",
+    "Real drag, wheel and right-button drag rotate/zoom/pan the map while World stays at the same exponent.",
+    "Original event diagram opens at its actual source resolution, supports zoom/scroll reading, then returns to the same spatial selection.",
+    "Original author reference transcript is readable; rejected study includes the actual criticism and curated relationships.",
+    "Reading pauses navigation; closing restores the same World coordinate and repeated open/close disposes each map renderer.",
+    "Narrow layout fits and provides the same keyboard-accessible material directory. Real mobile-device performance remains unverified."
+  ],
+  "initial": {
+    "selected": null,
+    "draws": 5,
+    "camera": [
+      11.999999999999996,
+      20,
+      22.999999999999993
+    ],
+    "target": [
+      0,
+      0,
+      1
+    ],
+    "zoom": 1,
+    "textures": 12,
+    "reading": false,
+    "cards": [
+      {
+        "index": 0,
+        "x": 758.9403492164262,
+        "y": 497.0822956719614
+      },
+      {
+        "index": 1,
+        "x": 311.14018303671907,
+        "y": 516.8161950655265
+      },
+      {
+        "index": 2,
+        "x": 428.3292659347336,
+        "y": 389.96524456094437
+      },
+      {
+        "index": 3,
+        "x": 439.9103047152432,
+        "y": 438.8440659882492
+      },
+      {
+        "index": 4,
+        "x": 610.8684962370526,
+        "y": 461.1758893647509
+      },
+      {
+        "index": 5,
+        "x": 764.4551295880974,
+        "y": 551.9999999999998
+      },
+      {
+        "index": 6,
+        "x": 318.03365850130814,
+        "y": 571.9575617232216
+      },
+      {
+        "index": 7,
+        "x": 508.293581323967,
+        "y": 585.2654703378012
+      },
+      {
+        "index": 8,
+        "x": 630.9974445936526,
+        "y": 630.8323688067263
+      },
+      {
+        "index": 9,
+        "x": 737.1569667483246,
+        "y": 656.1578264417114
+      },
+      {
+        "index": 10,
+        "x": 586.3277235831155,
+        "y": 665.7236922331867
+      },
+      {
+        "index": 11,
+        "x": 692.4872457377872,
+        "y": 693.7503026186424
+      }
+    ]
+  },
+  "errors": [],
+  "failure": null
+}

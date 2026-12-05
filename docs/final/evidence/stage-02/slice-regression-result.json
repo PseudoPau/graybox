@@ -1,0 +1,362 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "checks": [
+    "Twelve physical black fronts register as one entry square; observation exposes depth and returns, without changing scale. No source diagram texture or side panels load in World.",
+    "Entry is the black square at 10^0; moving outward reveals its suspended spatial body.",
+    "Default root enters World; first-visit instructions; real W input enters material and release settles.",
+    "Observation is bounded, returns on idle and never changes scale.",
+    "S reverses travel; opposite input reverses velocity immediately; ArrowUp shares inward axis.",
+    "Inner boundary stops at 10^-3 and ArrowDown returns along the same axis.",
+    "Mouse wheel and repeated small trackpad-like deltas share the scale axis.",
+    "Modal reading pauses navigation; Escape resumes at the exact same scale without stuck keys.",
+    "Spatial Evidence Map preserves all provenance records and actual source routes, and disposes on close.",
+    "Window blur cancels held input and momentum.",
+    "Full inward/outward journey returns to the outer slice boundary; no shortcut controls.",
+    "Rendering sleeps once movement and observation have settled.",
+    "Instruction dismissal persists on this browser; controls remain available through Help.",
+    "Narrow layout fits; on-screen hold navigation works. Mobile device optimization remains P1.",
+    "The first paper study remains available through its original configuration and shared runtime.",
+    "The second square study retains its original observation mode without the new layered assemblage.",
+    "Rejected third-study expression remains an attributed archive comparison, separate from the default World."
+  ],
+  "errors": [],
+  "performance": {
+    "residentLayers": 4,
+    "board": {
+      "visible": false
+    },
+    "draws": 2357,
+    "lastRenderMs": 0.29999998211860657,
+    "calls": 15,
+    "triangles": 242,
+    "geometries": 31,
+    "textures": 11,
+    "perception": {
+      "enabled": false,
+      "media": "unused",
+      "textureSize": null,
+      "camera": [
+        2.575291715387431e-127,
+        1.3451300477693224e-127,
+        8.4
+      ],
+      "panels": []
+    },
+    "surface": {
+      "enabled": true,
+      "visible": true,
+      "tiles": [
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 712.3337213316319,
+              "y": 486.6041117245354
+            },
+            {
+              "x": 730.4944946184643,
+              "y": 486.6041117245354
+            },
+            {
+              "x": 730.4944946184643,
+              "y": 436.5834130526225
+            },
+            {
+              "x": 712.3337213316319,
+              "y": 436.5834130526225
+            }
+          ],
+          "errorPx": 2.5168364991818884e-7
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 741.6128939744143,
+              "y": 523.4165869473775
+            },
+            {
+              "x": 763.4165886725978,
+              "y": 523.4165869473775
+            },
+            {
+              "x": 763.4165886725978,
+              "y": 486.6041117245354
+            },
+            {
+              "x": 741.6128939744143,
+              "y": 486.6041117245354
+            }
+          ],
+          "errorPx": 0.0000017253852102380605
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 676.5834130526225,
+              "y": 454.8523127878614
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 454.8523127878614
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 436.5834147778427
+            },
+            {
+              "x": 676.5834130526225,
+              "y": 436.5834147778427
+            }
+          ],
+          "errorPx": 0.000001937980605616628
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 730.4944935402017,
+              "y": 486.604111940188
+            },
+            {
+              "x": 763.4165869473775,
+              "y": 486.604111940188
+            },
+            {
+              "x": 763.4165869473775,
+              "y": 468.6494162016553
+            },
+            {
+              "x": 730.4944935402017,
+              "y": 468.6494162016553
+            }
+          ],
+          "errorPx": 0.000001342583245028384
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 676.5834130526225,
+              "y": 523.4165852221573
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 523.4165852221573
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 501.01402520060833
+            },
+            {
+              "x": 676.5834130526225,
+              "y": 501.01402520060833
+            }
+          ],
+          "errorPx": 0.000001937980605616628
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 676.5834130526225,
+              "y": 501.0140269258285
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 501.0140269258285
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 484.38938104475903
+            },
+            {
+              "x": 676.5834130526225,
+              "y": 484.38938104475903
+            }
+          ],
+          "errorPx": 9.351386729132403e-7
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 712.3337219785893,
+              "y": 523.4165865160725
+            },
+            {
+              "x": 741.6128922491941,
+              "y": 523.4165865160725
+            },
+            {
+              "x": 741.6128922491941,
+              "y": 509.9712289679632
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 509.9712289679632
+            }
+          ],
+          "errorPx": 0.0000011205328524782666
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 712.3337219785893,
+              "y": 509.9712293992682
+            },
+            {
+              "x": 741.6128922491941,
+              "y": 509.9712293992682
+            },
+            {
+              "x": 741.6128922491941,
+              "y": 486.6041108619254
+            },
+            {
+              "x": 712.3337219785893,
+              "y": 486.6041108619254
+            }
+          ],
+          "errorPx": 0.0000012510824230865552
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 676.5834143465377,
+              "y": 484.38938104475903
+            },
+            {
+              "x": 690.978938623853,
+              "y": 484.38938104475903
+            },
+            {
+              "x": 690.978938623853,
+              "y": 454.85231106264126
+            },
+            {
+              "x": 676.5834143465377,
+              "y": 454.85231106264126
+            }
+          ],
+          "errorPx": 0.0000015581595174152018
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 690.9789373299378,
+              "y": 484.38938104475903
+            },
+            {
+              "x": 712.3337211159793,
+              "y": 484.38938104475903
+            },
+            {
+              "x": 712.3337211159793,
+              "y": 454.85231106264126
+            },
+            {
+              "x": 690.9789373299378,
+              "y": 454.85231106264126
+            }
+          ],
+          "errorPx": 3.867638482814821e-7
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 730.494495265422,
+              "y": 468.6494177112229
+            },
+            {
+              "x": 750.1760000932957,
+              "y": 468.6494177112229
+            },
+            {
+              "x": 750.1760000932957,
+              "y": 436.5834130526225
+            },
+            {
+              "x": 730.494495265422,
+              "y": 436.5834130526225
+            }
+          ],
+          "errorPx": 0.0000016390016314530864
+        },
+        {
+          "depth": -0.014000000432133675,
+          "points": [
+            {
+              "x": 750.1759987993805,
+              "y": 468.6494177112229
+            },
+            {
+              "x": 763.4165865160725,
+              "y": 468.6494177112229
+            },
+            {
+              "x": 763.4165865160725,
+              "y": 436.5834130526225
+            },
+            {
+              "x": 750.1759987993805,
+              "y": 436.5834130526225
+            }
+          ],
+          "errorPx": 0.0000016506609265075295
+        }
+      ],
+      "registrationErrorPx": 0.000001937980605616628
+    },
+    "layers": [
+      {
+        "anchor": 0,
+        "visible": true,
+        "scale": 0.19952623149688797,
+        "sample": {
+          "0": 0.6274366974830627,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1.7281655073165894,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0.02800000086426735,
+          "11": 0,
+          "12": 0.04885602742433548,
+          "13": 0.6359172463417053,
+          "14": -0.014000000432133675,
+          "15": 1
+        }
+      },
+      {
+        "anchor": -1,
+        "visible": false,
+        "scale": 0.0199526231496888,
+        "sample": null
+      },
+      {
+        "anchor": -2,
+        "visible": false,
+        "scale": 0.001995262314968879,
+        "sample": null
+      },
+      {
+        "anchor": -3,
+        "visible": false,
+        "scale": 0.00019952623149688788,
+        "sample": null
+      }
+    ]
+  },
+  "failure": null
+}

@@ -1,5 +1,10 @@
 import {createGrayboxServer} from '../graybox-mvp/server.mjs';
-const app=createGrayboxServer({port:process.env.GRAYBOX_FINAL_PORT||4350,entryPath:'/final/index.html'});
+import {createLedger} from '../graybox-mvp/ledger.mjs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const ledger=process.env.GRAYBOX_ENABLE_LEDGER==='true'?await createLedger({directory:process.env.GRAYBOX_DATA_DIR||path.join(root,'runtime-work/final-ledger'),secret:process.env.GRAYBOX_MODERATION_TOKEN}):null;
+const app=createGrayboxServer({port:process.env.GRAYBOX_FINAL_PORT||4350,entryPath:'/final/index.html',ledger,publicOrigin:process.env.GRAYBOX_PUBLIC_ORIGIN,trustProxy:process.env.GRAYBOX_TRUST_PROXY==='true'});
 app.server.on('error',error=>{console.error(`Final Edition preview: ${error.message}`);process.exitCode=1;});
-app.server.listen(app.port,'127.0.0.1',()=>console.log(`Graybox Final Edition · Vertical Slice\nhttp://127.0.0.1:${app.port}/\nW / ↑ inward · S / ↓ outward · wheel / trackpad · subtle mouse observation`));
+app.server.listen(app.port,process.env.GRAYBOX_HOST||'127.0.0.1',()=>console.log(`Graybox Final Edition · World / Evidence Map\nhttp://127.0.0.1:${app.port}/\nW / ↑ inward · S / ↓ outward · wheel / trackpad · subtle mouse observation\nLedger backend draft: ${ledger?'enabled, manual approval':'disabled; integration pending'}.`));
 for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>app.close().then(()=>process.exit(0)));

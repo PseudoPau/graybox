@@ -1,0 +1,22 @@
+[
+  {
+    "file": "graybox-mvp/public/final/archive/paper-study.png",
+    "source": "docs/final/evidence/02-surface.png",
+    "sha256": "877ba906e03fc4e1c47bdf7fe82c2931c545a455d9c44a3efbb15b4f85f956ad"
+  },
+  {
+    "file": "graybox-mvp/public/final/archive/square-study.png",
+    "source": "docs/final/evidence/iteration-02/01b-suspended-place.png",
+    "sha256": "f33d57ced55794af975be0f9cfd381f3129c57a79341b83f539c9eddeae6fff1"
+  },
+  {
+    "file": "graybox-mvp/public/final/archive/perception-study.png",
+    "source": "docs/final/evidence/iteration-03/observed.png",
+    "sha256": "495b66ef1f66896528f59f316217306e75fb78f33d93a84c0e801e7d6e02945c"
+  },
+  {
+    "file": "graybox-mvp/public/final/archive/surface-study.png",
+    "source": "docs/final/evidence/iteration-04/entry.png",
+    "sha256": "67a50180b4c04f1cb3ac6b225a2a79bcf7e097c3718ca250775f0a36275c0ccf"
+  }
+]

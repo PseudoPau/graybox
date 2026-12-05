@@ -12,15 +12,19 @@ node scripts/preview-final.mjs
 
 打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)，也可以双击 `preview-final.command`。Node 即可，无需安装运行依赖；保持终端开启，Control+C 停止。使用其他端口：`GRAYBOX_FINAL_PORT=4351 node scripts/preview-final.mjs`。
 
-当前是 **Stage 01 / A surface has a depth · 04**：从 10⁰ 的黑色方块出发，W / ↑ 深入至 10⁻³ 纸层与纤维，S / ↓ 退远观察悬置场所（局部外部余量至 +0.7）。方块由不同深度的黑色表面拼合，轻移视点会显露接缝与切边，停下后回正；接近时逐渐分离，返回入口时重组。原事件坐标 diagram 已移出默认世界，在档案中完整阅读。滚轮／触控板映射同一轴；窄屏提供按住操作。[第一轮](http://127.0.0.1:4350/final/index.html?study=paper)、[第二轮](http://127.0.0.1:4350/final/index.html?study=square)与[被否定的第三轮表达](http://127.0.0.1:4350/final/index.html?study=perception)保留对照。详见 [第四轮研究记录](docs/final/ITERATION-04.md)。
+当前默认是 **Stage 02 / 完整尺度轴开发版**：从 10⁰ 的黑色方块出发，W / ↑ 深入至 10⁻⁹ 的留言处，S / ↓ 退远至 10⁹ 的已知世界边界。滚轮／触控板映射同一轴，轻移鼠标观察，松开减速并回正。七个关键尺度通过连续材料构成连接；两端停止后均可反向返回。
 
-Evidence Map 目前为真实来源索引；完整立体档案、七尺度世界和公共留言后端尚未完成。尚未发布，等待作者体验验收后再扩展。
+正在优先调整前景／中景／远景的构图差异，并扩展 Perry Kulper 等空间参考。新构图使用截断的近景切片、主构造、远处线场及简化目标，避免多层完整场景的重复缩放。原事件 diagram 保留在档案阅读，不作为世界装饰。[空间研究记录](docs/final/SPATIAL-REFERENCES.md)。
 
+Evidence Map 已有可旋转、缩放、平移、选中聚焦和阅读原图的第一版；依作者最新指示，后续重新梳理暂缓。公共留言 UI 尚未接通真实服务，提交明确禁用。已准备并隔离测试 Node 持久化／审核草稿，默认不开启，尚未托管、发布或合并 main。
+
+[纸张 · 01](http://127.0.0.1:4350/final/index.html?study=paper)、[方块／场所 · 02](http://127.0.0.1:4350/final/index.html?study=square)、[被否定的图面表达 · 03](http://127.0.0.1:4350/final/index.html?study=perception)及[方块构造 · 04](http://127.0.0.1:4350/final/index.html?study=surface)保留对照。
 验证：
 
 ```sh
 node --test graybox-mvp/tests/final-model.test.mjs
 node graybox-mvp/tests/final-browser.mjs
+node graybox-mvp/tests/final-world-browser.mjs
 ```
 
 浏览器检查需启动预览，并使用本机 Chrome 与已有 `eyes/node_modules/playwright`；可用 `BROWSER_EXECUTABLE` 指定浏览器。截图与检查结果写入忽略的 `output/final/`，交付证据保存在 `docs/final/evidence/`。检查浏览器成本不属于网站运行依赖。

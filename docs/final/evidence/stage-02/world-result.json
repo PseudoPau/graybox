@@ -1,0 +1,206 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "checks": [
+    "Default entry remains the black square, with a read-only +9 to -9 scale axis.",
+    "Outward travel reaches terrain, megastructure and sparse macro boundary, stops and permits reversal.",
+    "Named physical ledger stops at reading distance; reading pauses travel, exit resumes; disconnected public service is disclosed and submission is disabled.",
+    "A complete inward/outward journey reconstructs the same macro layer; at most seven nearby layers remain resident.",
+    "About accurately identifies the full-axis development build and unfinished public messaging."
+  ],
+  "samples": [
+    {
+      "name": "00-entry",
+      "exponent": 0,
+      "resident": 5,
+      "geometries": 7,
+      "textures": 5,
+      "calls": 24,
+      "triangles": 746,
+      "layers": [
+        1,
+        0,
+        -1,
+        -2,
+        -3
+      ]
+    },
+    {
+      "name": "outer-3",
+      "exponent": 2.9922839799031893,
+      "resident": 5,
+      "geometries": 21,
+      "textures": 8,
+      "calls": 66,
+      "triangles": 1764,
+      "layers": [
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "outer-6",
+      "exponent": 6.008017923577218,
+      "resident": 5,
+      "geometries": 18,
+      "textures": 9,
+      "calls": 70,
+      "triangles": 944,
+      "layers": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "name": "outer-9",
+      "exponent": 9,
+      "resident": 4,
+      "geometries": 8,
+      "textures": 10,
+      "calls": 25,
+      "triangles": 212,
+      "layers": [
+        9,
+        8,
+        7,
+        6
+      ]
+    },
+    {
+      "name": "inward-6",
+      "exponent": 6.005966032144878,
+      "resident": 6,
+      "geometries": 11,
+      "textures": 10,
+      "calls": 70,
+      "triangles": 944,
+      "layers": [
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ]
+    },
+    {
+      "name": "inward-3",
+      "exponent": 3.006260351483852,
+      "resident": 6,
+      "geometries": 18,
+      "textures": 9,
+      "calls": 66,
+      "triangles": 1764,
+      "layers": [
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "name": "inward-0",
+      "exponent": 0.002216383632906788,
+      "resident": 6,
+      "geometries": 15,
+      "textures": 7,
+      "calls": 24,
+      "triangles": 746,
+      "layers": [
+        2,
+        1,
+        0,
+        -1,
+        -2,
+        -3
+      ]
+    },
+    {
+      "name": "inward--3",
+      "exponent": -2.9902075721416654,
+      "resident": 6,
+      "geometries": 46,
+      "textures": 15,
+      "calls": 49,
+      "triangles": 9250,
+      "layers": [
+        -1,
+        -2,
+        -3,
+        -4,
+        -5,
+        -6
+      ]
+    },
+    {
+      "name": "inward--6",
+      "exponent": -6.006923252794353,
+      "resident": 6,
+      "geometries": 17,
+      "textures": 23,
+      "calls": 44,
+      "triangles": 1994,
+      "layers": [
+        -4,
+        -5,
+        -6,
+        -7,
+        -8,
+        -9
+      ]
+    },
+    {
+      "name": "inward--9",
+      "exponent": -9,
+      "resident": 3,
+      "geometries": 11,
+      "textures": 13,
+      "calls": 7,
+      "triangles": 272,
+      "layers": [
+        -7,
+        -8,
+        -9
+      ]
+    },
+    {
+      "name": "ledger-reading",
+      "exponent": -9,
+      "resident": 3,
+      "geometries": 11,
+      "textures": 13,
+      "calls": 7,
+      "triangles": 272,
+      "layers": [
+        -7,
+        -8,
+        -9
+      ]
+    },
+    {
+      "name": "outer-return",
+      "exponent": 9,
+      "resident": 4,
+      "geometries": 9,
+      "textures": 11,
+      "calls": 25,
+      "triangles": 212,
+      "layers": [
+        9,
+        8,
+        7,
+        6
+      ]
+    }
+  ],
+  "errors": [],
+  "failure": null
+}

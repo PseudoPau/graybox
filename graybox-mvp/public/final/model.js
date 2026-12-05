@@ -8,7 +8,7 @@ export function advance(state,input,dt,reduced=false){
   dt=clamp(dt,0,.05);
   const speed=reduced?SLICE.reducedSpeed:SLICE.speed;
   const target=clamp(input,-1,1)*speed;
-  const rate=input?(state.velocity*target<0?18:8):12;
+  const rate=input?(state.velocity*target<0?18:8):SLICE.releaseRate;
   const decay=Math.exp(-rate*dt),previous=state.velocity;
   state.velocity=target+(previous-target)*decay;
   state.exponent+=(target*dt+(previous-target)*(1-decay)/rate);
@@ -30,6 +30,11 @@ export function layerTransform(anchor,exponent){
   const relative=anchor-exponent;
   const opacity=smooth(-3.25,-2.7,relative)*(1-smooth(1.15,1.6,relative));
   return {scale:10**relative,visible:opacity>0,opacity,decomposition:smooth(.15,1.35,relative)};
+}
+export function compositionWeights(relative){
+  const detail=smooth(-1.1,-.45,relative);
+  return {midground:detail*(1-smooth(.2,.75,relative)),
+    foreground:smooth(-.55,-.05,relative),drawing:detail*(1-smooth(.35,.9,relative)),target:1-detail};
 }
 export function fiberRecords(seed,count=180){
   const random=seeded(seed);

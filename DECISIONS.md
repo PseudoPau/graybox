@@ -59,3 +59,19 @@ Source: author feedback, verbatim: “原事件坐标图，这张图页太简陋
 Supersede D010 as the default composition. Keep the original event-coordinate diagram intact, linked at full size in the archive; keep the rejected third study at `?study=perception` and exact source commit `9acc6e5`. The default no longer loads that image texture or either side assembly. Record the failure and the author's reason alongside the study.
 
 Provisional iteration 04 transfers the perceptual relationship into the existing black square. Twelve seeded, unequal black fronts occupy distinct depths; perspective-compensated dimensions/positions form one image at entry. Finite observation reveals seams and warm cut edges; returning to the entry view restores the image. Scale-driven opening exposes the paper/ink/fiber interior and reverses exactly. Use existing geometry/materials, bounded camera offset, resource lifecycle and one navigation exponent. No new dependency, reference claim, key-scale scene or input mechanism. This is an implemented alternative for author playtesting; Stage 01 acceptance remains pending. See `docs/final/ITERATION-04.md` for runtime evidence and limitations.
+
+## 2026-12-05 — D012 / continue the original development sequence
+
+Source: author instructs “继续按照原计划开发” after iteration 04. Proceed with Stage 02 implementation and the planned archive work; do not treat this as retroactive aesthetic approval of the provisional scenes or permission to publish/merge main.
+
+The default is now a +9…−9 World at entry 0, with seven named anchors and nineteen intermediate material representations, finite boundaries and a named physical ledger/reader. Earlier configurations remain including `?study=surface`. Lazily build nearby layers and release retired resources; preserve one exponent, finite observation and reversible generation. Full-axis speed/damping is adjusted for traversing the longer range; earlier studies retain their settings. Public submission stays disabled until a real service is integrated. Details: `docs/final/STAGE-02.md`.
+
+A twelve-record orthographic Evidence Map first pass was implemented with manual layout/relations, original reading, focus and historical screenshots. It is technically checked but not accepted as the final archive design. A backend draft reusing the Node server was also prepared and tested in isolation; it is opt-in, not connected to the public UI, and does not imply public persistence/hosting completion.
+
+## 2026-12-05 — D013 / prioritize differentiated spatial composition, park map restructuring
+
+Source: author: “前景和中景的构成太接近了 / 你可以考虑一下perry kulper那样去做这个构成的设计 / 你需要更丰富的空间reference / evidence map需要重新梳理，现在不着急”. Prioritize the World. Preserve the new map first pass, but defer further layout/curation; do not claim its current design is approved or spend this pass refining it further.
+
+Add Perry Kulper as an attributed current reference direction. Consult primary statements/collection accounts for Kulper, Nat Chard, Lebbeus Woods and further spatial references; distinguish newly proposed research from the author's earlier reference archive. Record sources and limits in `docs/final/SPATIAL-REFERENCES.md`.
+
+New provisional composition separates cropped tactile foreground, primary middle construction, distant generated trace field and a coarse next-material target. Retire a whole detailed assembly before it becomes an oversized foreground duplicate; dissolve a distant witness into actual detail on approach. Vary foreground material/silhouette, make middle terrain/structure asymmetric, keep the actual entry square. Geometry, visibility and fades remain seeded and scale-derived, hence reversible. This is a runnable response to criticism, not copied Kulper artwork, a reconstruction of an original diagram, or final artistic acceptance. Full-resolution review of the entire new reference set remains incomplete. Preserve the original event diagram only for archive reading.

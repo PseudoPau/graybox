@@ -43,8 +43,30 @@ const studyKey=new URLSearchParams(globalThis.location?.search??'').get('study')
 const surfaceStudy={...blackStudy,key:'surface',finiteObservation:true,title:'A surface has a depth · 04',
   description:'方块由不同深度的黑色表面拼合。接近或轻移视点，显露接缝与内部材料；返回入口，重新形成整体。',
   scenes:[{...squareScene,registration:{cameraZ:8.4,depth:.95,thickness:.028,opening:.65,unfoldAt:.55}},...PAPER_SCENES.slice(1)]};
-export const STUDY=studyKey==='paper'?paperStudy:studyKey==='square'?blackStudy:studyKey==='perception'?perceptionStudy:surfaceStudy;
-export const SLICE=Object.freeze({min:-3,max:STUDY.max,speed:.42,reducedSpeed:.23,seed:6602018});
+const worldStudy={...surfaceStudy,key:'world',fullWorld:true,title:'Graybox / The World',min:-9,max:9,
+  legend:'WORLD / MATTER',description:'沿连续尺度轴，从悬置的方块退远至人造宇宙，或深入材料抵达微观端的留言处。',
+  scenes:[
+    {exponent:9,title:'已知世界的边界 / The known extent',kind:'extent',seed:109,sparsity:.35},
+    {exponent:8,title:'人造宇宙 / An artificial universe',kind:'extent',seed:108,sparsity:.65},
+    {exponent:7,title:'组织的外部 / Outside the order',kind:'extent',seed:107,sparsity:1},
+    {exponent:6,title:'巨构 / Megastructure',kind:'structure',seed:106,density:20},
+    {exponent:5,title:'空间的编织 / Woven space',kind:'structure',seed:105,density:16},
+    {exponent:4,title:'建筑的切面 / Architectural sections',kind:'structure',seed:104,density:12},
+    {exponent:3,title:'材料地貌 / Material terrain',kind:'terrain',seed:103,density:22},
+    {exponent:2,title:'峡谷与切层 / Canyons and strata',kind:'terrain',seed:102,density:16},
+    {exponent:1,title:'场所的外部 / Outside the suspended place',kind:'terrain',seed:101,density:8},
+    ...surfaceStudy.scenes,
+    {exponent:-4,title:'纤维的断面 / A cut through the fiber',kind:'crystal',seed:96,density:34,fragments:2},
+    {exponent:-5,title:'晶体与颗粒 / Crystals and grains',kind:'crystal',seed:95,density:45,fragments:3},
+    {exponent:-6,title:'文字的构成 / Constituents of a word',kind:'crystal',seed:94,density:52,fragments:5},
+    {exponent:-7,title:'残余的痕迹 / Residual traces',kind:'traces',seed:93,density:18,fragments:4},
+    {exponent:-8,title:'最后的表面 / The last surface',kind:'traces',seed:92,density:8,fragments:2},
+    {exponent:-9,title:'留言处 / The visitors’ ledger',kind:'ledger',seed:91},
+  ]};
+export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,world:worldStudy};
+export const STUDY=STUDIES[studyKey]??worldStudy;
+export const settingsForStudy=study=>Object.freeze({min:study.min??-3,max:study.max,speed:study.fullWorld?.7:.42,reducedSpeed:study.fullWorld?.4:.23,releaseRate:study.fullWorld?20:12,seed:6602018});
+export const SLICE=settingsForStudy(STUDY);
 export const SCENES=STUDY.scenes;
 export const ARCHIVE = [
   {category:'Observation',title:'Vision Machine 与参照融合',type:'作者补充 · 来源核查与研究',date:'2026-12-05',href:'./sources/perception.html',source:'本次开发对话；docs/final/REFERENCE-INTEGRATION.md',question:'物件、感知与形成的图像，怎样通过同一个空间过程发生联系？',relation:'Kiesler 由作者确认；与已有 Armitage/Virilio 条目分别保留。转译候选涉及分层、遮挡、局部对齐与时间节奏，尚未宣称全部实现。'},
@@ -55,8 +77,8 @@ export const ARCHIVE = [
   {category:'Observation',title:'Genesis 观察与识别试验',type:'可运行历史原型',date:'2026-12-02 至 12-04（记录范围）',href:'../genesis-world/index.html',source:'docs/genesis/evidence/；graybox-mvp/public/genesis-world/',question:'观看、接近与材料反应如何被辨认？',relation:'保留探索过程；不代表 Final Edition 已批准的机制。'},
   {category:'World Building',title:'原作展厅与资料档案',type:'历史展厅',date:'日期待核',image:'../exhibition/assets/original-poster.jpg',href:'../exhibition/index.html',source:'graybox-mvp/public/exhibition/',question:'写作、图像与材料怎样进入一个空间？',relation:'复用渲染库和资料来源；保留旧作入口。'},
   {category:'Being',title:'原始讨论待补充',type:'缺失材料索引',date:'待补充',source:'docs/final/MISSING-SOURCES.md',question:'早期 Being 方向怎样提出，又怎样被放下？',relation:'当前冻结范围排除 AI Agent；未取得原始讨论，不重构其内容。'},
-  {category:'Prototypes & Decisions',title:'Paper / Fiber · 01',type:'可体验对照研究',date:'2026-12-05',href:'./index.html?study=paper',source:'Git 26f59c6；DECISIONS.md D004–D006',question:'单一尺度轴与材料递归能否形成有纵深的穿越？',relation:'保留第一轮场景配置，使用当前共享运行时；原始源码与截图在 Git 中保留。'},
-  {category:'Prototypes & Decisions',title:'Black square / Suspended place · 02',type:'可体验对照研究',date:'2026-12-05',href:'./index.html?study=square',source:'Git 509050f；DECISIONS.md D008；docs/final/ITERATION-02.md',question:'平面、悬置场所与内部材料能否在同一可逆尺度轴上被看见？',relation:'保留第二轮场景配置与原观察方式，通过当前共享运行时体验；原始实现保存在 Git。'},
-  {category:'Prototypes & Decisions',title:'Matter / Image / Perception · 03',type:'被否定的表达试验 · 可体验对照',date:'2026-12-05',href:'./index.html?study=perception',source:'Git 9acc6e5；DECISIONS.md D010–D011；docs/final/ITERATION-03.md',question:'轻微观察能否改变前后图层间的遮挡，并在回正后重新建立对齐？',relation:'作者认可加入感知层的方向，但指出原 diagram 图页简陋、放入模型看不清，要求更换表达方法。保留失败过程，默认 World 不再使用这套图面装置。'},
-  {category:'Prototypes & Decisions',title:'A surface has a depth · 04',type:'当前可体验研究 · 待体验',date:'2026-12-05',source:'DECISIONS.md D011；docs/final/ITERATION-04.md',question:'完整的平面图像，能否通过接近与观察显露为有深度的材料构造？',relation:'将视差与遮挡转入黑色方块自身；有前后距离的黑色表面在入口拼合，轻移或深入后显露内部。原 diagram 留在档案中完整阅读。'},
+  {category:'Prototypes & Decisions',title:'Paper / Fiber · 01',image:'./archive/paper-study.png',type:'可体验对照研究',date:'2026-12-05',href:'./index.html?study=paper',source:'Git 26f59c6；DECISIONS.md D004–D006；图像 docs/final/evidence/02-surface.png',question:'单一尺度轴与材料递归能否形成有纵深的穿越？',relation:'保留第一轮场景配置，使用当前共享运行时；原始源码与截图在 Git 中保留。'},
+  {category:'Prototypes & Decisions',title:'Black square / Suspended place · 02',image:'./archive/square-study.png',type:'可体验对照研究',date:'2026-12-05',href:'./index.html?study=square',source:'Git 509050f；DECISIONS.md D008；截图 docs/final/evidence/iteration-02/01b-suspended-place.png',question:'平面、悬置场所与内部材料能否在同一可逆尺度轴上被看见？',relation:'保留第二轮场景配置与原观察方式，通过当前共享运行时体验；原始实现保存在 Git。'},
+  {category:'Prototypes & Decisions',title:'Matter / Image / Perception · 03',image:'./archive/perception-study.png',type:'被否定的表达试验 · 可体验对照',date:'2026-12-05',href:'./index.html?study=perception',source:'Git 9acc6e5；DECISIONS.md D010–D011；截图 docs/final/evidence/iteration-03/observed.png',question:'轻微观察能否改变前后图层间的遮挡，并在回正后重新建立对齐？',relation:'作者认可加入感知层的方向，但指出原 diagram 图页简陋、放入模型看不清，要求更换表达方法。保留失败过程，默认 World 不再使用这套图面装置。'},
+  {category:'Prototypes & Decisions',title:'A surface has a depth · 04',image:'./archive/surface-study.png',type:'可体验对照研究 · 待体验',date:'2026-12-05',href:'./index.html?study=surface',source:'DECISIONS.md D011；截图 docs/final/evidence/iteration-04/entry.png',question:'完整的平面图像，能否通过接近与观察显露为有深度的材料构造？',relation:'将视差与遮挡转入黑色方块自身；有前后距离的黑色表面在入口拼合，轻移或深入后显露内部。原 diagram 留在档案中完整阅读。'},
 ];

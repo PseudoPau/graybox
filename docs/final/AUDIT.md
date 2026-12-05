@@ -51,3 +51,8 @@ Stage 00/01: no new package or service, no recurring cost; engineering scope is 
 - [ ] 05 Performance/readability/stability, P0 end-to-end stranger journey, README/release record; author approval then publish/merge.
 
 Each stage updates STATUS with executable entry, observed checks and unresolved issues. Do not proceed through the Stage 01 experience gate by assuming silence is acceptance.
+
+
+## 2026-12-05 progress update / D012–D013
+
+Author explicitly directs continued planned development; Stage 02 implementation proceeds without recording final aesthetic acceptance of the slice. Full-axis route, boundaries, lazy resources and ledger shell are implemented and technically checked. The Evidence Map first pass is implemented/checked but the author subsequently asks for restructuring later; preserve and park it. Public-message integration remains incomplete; a tested isolated Node draft is disabled by default. Prioritize differentiated foreground/middle composition and richer spatial references (Kulper), with actual art acceptance still open. Original audit checkboxes above describe the initial gate plan, not newly inferred approvals.
