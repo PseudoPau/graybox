@@ -24,7 +24,7 @@ Earlier study configurations remain at `?study=paper`, `square`, `perception`, `
 
 ## GitHub archive
 
-The completed two-scene version **631be7c** and Iteration 08 **dc393ea** were uploaded to `origin/codex/final-edition-slice`. Iteration 09 is prepared on that same development branch, including actual media and failure records; normal upload/remote verification follows the review commit under D017. No main change, force push, PR or public-site deployment. Unrelated dirty files are excluded.
+The completed two-scene version **631be7c**, Iteration 08 **dc393ea**, and Iteration 09 **[649e995](https://github.com/PseudoPau/graybox/commit/649e995bf33ed75b2b2c3062a8f0f06232f8f0be)** are uploaded to `origin/codex/final-edition-slice`. Normal push succeeded; local HEAD/remote tracking matched the full 09 implementation SHA, and the GitHub connector independently returned that commit and its actual files. Actual media, working drawing and failure records are included. Main remains `68c69a6`; no force push, PR, main merge or public-site deployment. Unrelated dirty files remain excluded. This verification is recorded in a subsequent documentation-only commit.
 
 ## Actual stage progress
 
