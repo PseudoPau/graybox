@@ -1,10 +1,10 @@
-import {chromium} from '../../eyes/node_modules/playwright/index.mjs';
+import {testBrowser} from './final-browser-session.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {STUDIES} from '../public/final/config.js';
 import {fieldBodyPose,fieldDetails} from '../public/final/field-model.js';
 const out=new URL('../../output/final/field/',import.meta.url);await fs.mkdir(out,{recursive:true});
-const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const session=await testBrowser(),browser=session.browser;
 const page=await browser.newPage({viewport:{width:1440,height:960}}),errors=[],checks=[],samples=[];let failure;
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
 page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
@@ -41,4 +41,4 @@ try{
  await go(.55,'s');await shot('01-outside');assert.equal((await snap()).exponent,.55);checks.push('Reading suspends travel, both study limits permit reverse, and the authored field reconstructs after return.');
  assert.deepEqual(errors,[]);
 }catch(e){failure=e;await page.screenshot({path:new URL('failure.png',out).pathname});}
-await browser.close();const report={status:failure?'FAIL':'PASS',checks,samples,errors,failure:failure?.stack??null};await fs.writeFile(new URL('result.json',out),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(failure)process.exitCode=1;
+try{await session.close();}catch(e){failure??=e;}const report={status:failure?'FAIL':'PASS',checks,samples,errors,failure:failure?.stack??null};await fs.writeFile(new URL('result.json',out),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(failure)process.exitCode=1;

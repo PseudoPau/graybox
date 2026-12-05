@@ -12,7 +12,9 @@ node scripts/preview-final.mjs
 
 打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)，也可以双击 `preview-final.command`。Node 即可，无需安装运行依赖；保持终端开启，Control+C 停止。使用其他端口：`GRAYBOX_FINAL_PORT=4351 node scripts/preview-final.mjs`。
 
-最新待确认版：[**两个场景 · 正方形与场地**](http://127.0.0.1:4350/final/index.html?study=field)。入口是悬置场地，按 W / ↑ 深入到材料切层，S / ↓ 返回。正方形保持中心地位，尺寸随缩放及场地比例变化；先定义基本形体、线、布局和颜色，再以 PCG 丰富材料。两场景确认后再扩展这一修正。[设计与实现](docs/final/ITERATION-07-SQUARE-FIELD.md)。
+最新体验测试：[**Experience / Rhythm · 三片段与两次跃迁**](http://127.0.0.1:4350/final/index.html?study=rhythm)。持续按 W / ↑ 经过开放场地、材料夹层与印迹展开；随时松开停止或 S / ↓ 折返。压缩、光线、材质与表征错开变化峰值。[Experience Score 与验收记录](docs/final/EXPERIENCE-SCORE.md)。`&debug=1` 仅显示临时只读参数，不提供尺度跳转。
+
+保留的两场景版：[**两个场景 · 正方形与场地**](http://127.0.0.1:4350/final/index.html?study=field)。入口是悬置场地，按 W / ↑ 深入到材料切层，S / ↓ 返回。正方形保持中心地位，尺寸随缩放及场地比例变化；先定义基本形体、线、布局和颜色，再以 PCG 丰富材料。两场景确认后再扩展这一修正。[设计与实现](docs/final/ITERATION-07-SQUARE-FIELD.md)。
 
 当前默认是 **Stage 02 / 完整尺度轴开发版**：从 10⁰ 的黑色方块出发，W / ↑ 深入至 10⁻⁹ 的留言处，S / ↓ 退远至 10⁹ 的已知世界边界。滚轮／触控板映射同一轴，轻移鼠标观察，松开减速并回正。七个关键尺度通过连续材料构成连接；两端停止后均可反向返回。
 

@@ -1,0 +1,939 @@
+{
+  "status": "PASS",
+  "checks": [
+    "A continuous constant-input journey passes all five phases of two distinct events; visual rate gathers/releases while navigation stays controllable.",
+    "Both transitions can stop mid-event with a stable scored composition; the same host geometry follows the scale score on return.",
+    "Immediate reversal, finite observation, reader suspension and both interval boundaries work without a forced completion."
+  ],
+  "samples": [
+    {
+      "name": "01-open-field",
+      "exponent": 0,
+      "score": {
+        "pressure": 0,
+        "light": 1.24,
+        "fov": 46,
+        "depth": 1.25,
+        "notation": 0,
+        "skin": 1,
+        "s": 0,
+        "visualExponent": 0,
+        "visualRate": 1,
+        "event": "cruise",
+        "phase": "cruise",
+        "parallax": 1,
+        "clearX": 1,
+        "clearY": 1,
+        "backgroundMix": 0,
+        "renderedFov": 46,
+        "exposure": 1.24
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 1
+        },
+        {
+          "anchor": -0.85,
+          "visible": false,
+          "scale": 0.14125375446227545
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.00630957344480193
+        }
+      ],
+      "calls": 29,
+      "textures": 2,
+      "geometries": 3
+    },
+    {
+      "name": "03-expanded-inscription",
+      "exponent": -2.2,
+      "score": {
+        "pressure": 0,
+        "light": 1.3,
+        "fov": 47,
+        "depth": 1.5,
+        "notation": 1,
+        "skin": 0.15,
+        "s": 2.2,
+        "visualExponent": -2.2,
+        "visualRate": 1,
+        "event": "released-cruise",
+        "phase": "cruise",
+        "parallax": 1,
+        "clearX": 1,
+        "clearY": 1,
+        "backgroundMix": 1,
+        "renderedFov": 47,
+        "exposure": 1.3
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": false,
+          "scale": 158.48931924611142
+        },
+        {
+          "anchor": -0.85,
+          "visible": false,
+          "scale": 22.3872113856834
+        },
+        {
+          "anchor": -2.2,
+          "visible": true,
+          "scale": 1
+        }
+      ],
+      "calls": 30,
+      "textures": 5,
+      "geometries": 11
+    },
+    {
+      "name": "jump-02-release",
+      "exponent": -1.8325807696030572,
+      "score": {
+        "pressure": 0.08563837307485433,
+        "light": 1.4462377115614349,
+        "fov": 48.49320367263998,
+        "depth": 1.6495176449494233,
+        "notation": 0.8005756608595236,
+        "skin": 0.2383059771698822,
+        "s": 1.8325807696030572,
+        "visualExponent": -1.7805320178268897,
+        "visualRate": 1.3597731049719606,
+        "event": "inscription",
+        "phase": "release",
+        "parallax": 0.9528988948088302,
+        "clearX": 0.979446790462035,
+        "clearY": 0.9862978603080234,
+        "backgroundMix": 0.9485151973743313,
+        "renderedFov": 48.49320367263998,
+        "exposure": 1.4462377115614349
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": false,
+          "scale": 60.329818370421535
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 8.521813350849197
+        },
+        {
+          "anchor": -2.2,
+          "visible": true,
+          "scale": 0.38065541991973534
+        }
+      ],
+      "calls": 42,
+      "textures": 5,
+      "geometries": 11
+    },
+    {
+      "name": "jump-02-gather",
+      "exponent": -1.4511257917543623,
+      "score": {
+        "pressure": 0.6076721785836209,
+        "light": 1.0460618787111717,
+        "fov": 41.66606738884989,
+        "depth": 0.642887992373194,
+        "notation": 0.13565022216688616,
+        "skin": 0.9855382446309808,
+        "s": 1.4511257917543623,
+        "visualExponent": -1.354749151365703,
+        "visualRate": 0.7783671419333065,
+        "event": "inscription",
+        "phase": "gather",
+        "parallax": 0.6657803017790085,
+        "clearX": 0.854158677139931,
+        "clearY": 0.9027724514266207,
+        "backgroundMix": 0.5125970428528309,
+        "renderedFov": 41.66606738884989,
+        "exposure": 1.0460618787111717
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": false,
+          "scale": 22.63336625997892
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 3.197047960341812
+        },
+        {
+          "anchor": -2.2,
+          "visible": true,
+          "scale": 0.14280688672043898
+        }
+      ],
+      "calls": 66,
+      "textures": 5,
+      "geometries": 11
+    },
+    {
+      "name": "02-compressed-interior",
+      "exponent": -0.8107074650458979,
+      "score": {
+        "pressure": 0.005736139745140749,
+        "light": 1.110205578976208,
+        "fov": 41.994212413551324,
+        "depth": 0.7140913818823349,
+        "notation": 0,
+        "skin": 1,
+        "s": 0.8107074650458979,
+        "visualExponent": -0.8107074650458979,
+        "visualRate": 1,
+        "event": "aperture",
+        "phase": "reorient",
+        "parallax": 0.9968451231401726,
+        "clearX": 0.9986233264611662,
+        "clearY": 0.9990822176407774,
+        "backgroundMix": 0.3478254117876955,
+        "renderedFov": 41.994212413551324,
+        "exposure": 1.110205578976208
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 6.4670685591594745
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 0.9134977143462137
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.0408044440465861
+        }
+      ],
+      "calls": 54,
+      "textures": 5,
+      "geometries": 11
+    },
+    {
+      "name": "jump-01-cross",
+      "exponent": -0.4222395417158929,
+      "score": {
+        "pressure": 0.8797605007450278,
+        "light": 0.9078744324262913,
+        "fov": 38.03245833392721,
+        "depth": 0.48253164289863826,
+        "notation": 0,
+        "skin": 1,
+        "s": 0.4222395417158929,
+        "visualExponent": -0.35734689396138547,
+        "visualRate": 0.9723449621387033,
+        "event": "aperture",
+        "phase": "cross",
+        "parallax": 0.5161317245902347,
+        "clearX": 0.7888574798211934,
+        "clearY": 0.8592383198807956,
+        "backgroundMix": 0.17329503503626328,
+        "renderedFov": 38.03245833392721,
+        "exposure": 0.9078744324262913
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 2.2769153973178797
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 0.3216228484641141
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.01436636492697753
+        }
+      ],
+      "calls": 81,
+      "textures": 5,
+      "geometries": 11
+    },
+    {
+      "name": "jump-01-gather",
+      "exponent": -0.2709960455807463,
+      "score": {
+        "pressure": 0.6421948530662549,
+        "light": 1.1685252402380073,
+        "fov": 42.39798306409471,
+        "depth": 0.9629979661517507,
+        "notation": 0,
+        "skin": 1,
+        "s": 0.2709960455807463,
+        "visualExponent": -0.24326310609696344,
+        "visualRate": 0.6295794957073118,
+        "event": "aperture",
+        "phase": "gather",
+        "parallax": 0.6467928308135598,
+        "clearX": 0.8458732352640989,
+        "clearY": 0.8972488235093992,
+        "backgroundMix": 0.08404320258696318,
+        "renderedFov": 42.39798306409471,
+        "exposure": 1.1685252402380073
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 1.7509071092360098
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 0.24732220289427578
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.01104747700075044
+        }
+      ],
+      "calls": 87,
+      "textures": 5,
+      "geometries": 11
+    },
+    {
+      "name": "01-return",
+      "exponent": 0.023111759597996856,
+      "score": {
+        "pressure": 0,
+        "light": 1.24,
+        "fov": 46,
+        "depth": 1.25,
+        "notation": 0,
+        "skin": 1,
+        "s": -0.023111759597996856,
+        "visualExponent": 0.023111759597996856,
+        "visualRate": 1,
+        "event": "cruise",
+        "phase": "cruise",
+        "parallax": 1,
+        "clearX": 1,
+        "clearY": 1,
+        "backgroundMix": 0,
+        "renderedFov": 46,
+        "exposure": 1.24
+      },
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 0.9481744325023707
+        },
+        {
+          "anchor": -0.85,
+          "visible": false,
+          "scale": 0.13393319847609725
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.005982576220357095
+        }
+      ],
+      "calls": 29,
+      "textures": 5,
+      "geometries": 11
+    }
+  ],
+  "uniform": [
+    {
+      "exponent": -0.006304714572179149,
+      "velocity": -0.17367428342256694,
+      "pressure": 0.00035945597364838556,
+      "rate": 1,
+      "event": "cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.02628335134370333,
+      "velocity": -0.2933971892503736,
+      "pressure": 0.005773765736755148,
+      "rate": 1,
+      "event": "cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.04775340716625567,
+      "velocity": -0.3457487426699551,
+      "pressure": 0.017380262010365004,
+      "rate": 1,
+      "event": "cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.06569351327896003,
+      "velocity": -0.3702278937683202,
+      "pressure": 0.030237063572639777,
+      "rate": 1,
+      "event": "cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.1108918575426567,
+      "velocity": -0.4004171396587466,
+      "pressure": 0.06709716993314432,
+      "rate": 1,
+      "event": "cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.13108484798068232,
+      "velocity": -0.40687321615454153,
+      "pressure": 0.08185912316371897,
+      "rate": 1,
+      "event": "aperture",
+      "phase": "approach"
+    },
+    {
+      "exponent": -0.17218128052343384,
+      "velocity": -0.41410175581252945,
+      "pressure": 0.09945035102321156,
+      "rate": 0.9189019387840426,
+      "event": "aperture",
+      "phase": "approach"
+    },
+    {
+      "exponent": -0.19293821391440935,
+      "velocity": -0.4160462886847253,
+      "pressure": 0.11670341461713674,
+      "rate": 0.8062950267597455,
+      "event": "aperture",
+      "phase": "approach"
+    },
+    {
+      "exponent": -0.24864199490203648,
+      "velocity": -0.4186400407837084,
+      "pressure": 0.4548107324453661,
+      "rate": 0.6450103492058917,
+      "event": "aperture",
+      "phase": "gather"
+    },
+    {
+      "exponent": -0.29054838363323726,
+      "velocity": -0.419388930934102,
+      "pressure": 0.7952241161323337,
+      "rate": 0.6353166523940634,
+      "event": "aperture",
+      "phase": "gather"
+    },
+    {
+      "exponent": -0.3324643488468869,
+      "velocity": -0.4197252092249055,
+      "pressure": 0.9941988982052736,
+      "rate": 0.6975312689573301,
+      "event": "aperture",
+      "phase": "gather"
+    },
+    {
+      "exponent": -0.3674756258830327,
+      "velocity": -0.41985899293573975,
+      "pressure": 0.9850722742073191,
+      "rate": 0.7889631905217434,
+      "event": "aperture",
+      "phase": "gather"
+    },
+    {
+      "exponent": -0.4234920627800476,
+      "velocity": -0.4199514977596209,
+      "pressure": 0.8763883174658479,
+      "rate": 0.9768027348894126,
+      "event": "aperture",
+      "phase": "cross"
+    },
+    {
+      "exponent": -0.45843311605708753,
+      "velocity": -0.4199750715433006,
+      "pressure": 0.7691405785773873,
+      "rate": 1.1002829635905447,
+      "event": "aperture",
+      "phase": "cross"
+    },
+    {
+      "exponent": -0.5004733990150435,
+      "velocity": -0.4199888078796529,
+      "pressure": 0.6156141201526022,
+      "rate": 1.2342219004724697,
+      "event": "aperture",
+      "phase": "release"
+    },
+    {
+      "exponent": -0.5354587184698396,
+      "velocity": -0.41999425224128417,
+      "pressure": 0.4784583556810714,
+      "rate": 1.318740940515645,
+      "event": "aperture",
+      "phase": "release"
+    },
+    {
+      "exponent": -0.5774583228293089,
+      "velocity": -0.41999741736553026,
+      "pressure": 0.31656049196985436,
+      "rate": 1.3690494184607926,
+      "event": "aperture",
+      "phase": "release"
+    },
+    {
+      "exponent": -0.6194161451726508,
+      "velocity": -0.41999883861879556,
+      "pressure": 0.17309868952519225,
+      "rate": 1.34307539918918,
+      "event": "aperture",
+      "phase": "release"
+    },
+    {
+      "exponent": -0.6544020745540025,
+      "velocity": -0.4199994035679806,
+      "pressure": 0.07911089170497865,
+      "rate": 1.2474973353336736,
+      "event": "aperture",
+      "phase": "release"
+    },
+    {
+      "exponent": -0.6964020334992728,
+      "velocity": -0.4199997320058186,
+      "pressure": 0.011090233070895517,
+      "rate": 1.025153785780491,
+      "event": "aperture",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -0.7174020224552341,
+      "velocity": -0.419999820358128,
+      "pressure": 0.00013958568150118644,
+      "rate": 1,
+      "event": "aperture",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -0.7454160131697658,
+      "velocity": -0.4199998946418742,
+      "pressure": 0.0005033958974671819,
+      "rate": 1,
+      "event": "aperture",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -0.7874160059175572,
+      "velocity": -0.4199999526595425,
+      "pressure": 0.003301686400968935,
+      "rate": 1,
+      "event": "aperture",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -0.8084160039666572,
+      "velocity": -0.41999996826674235,
+      "pressure": 0.005472516922713224,
+      "rate": 1,
+      "event": "aperture",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -0.8294160026589299,
+      "velocity": -0.41999997872856126,
+      "pressure": 0.008064620110957167,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.850416001782334,
+      "velocity": -0.4199999857413282,
+      "pressure": 0.011008107797048063,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.8714160011947343,
+      "velocity": -0.41999999044212644,
+      "pressure": 0.014233091800658838,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.9134160005368288,
+      "velocity": -0.41999999570537055,
+      "pressure": 0.02124799601468949,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.9484020002756908,
+      "velocity": -0.41999999779447567,
+      "pressure": 0.027334530552733806,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -0.9694020001848012,
+      "velocity": -0.4199999985215928,
+      "pressure": 0.03094913993786505,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -1.025430000063566,
+      "velocity": -0.4199999994914719,
+      "pressure": 0.039842568899277536,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -1.053444000037281,
+      "velocity": -0.41999999970175345,
+      "pressure": 0.04356889715613533,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -1.0744440000249902,
+      "velocity": -0.41999999980007935,
+      "pressure": 0.04591131577945007,
+      "rate": 1,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -1.109430000012834,
+      "velocity": -0.41999999989732995,
+      "pressure": 0.048748731071856954,
+      "rate": 0.9635567054161687,
+      "event": "compressed-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -1.1514300000057667,
+      "velocity": -0.41999999995386733,
+      "pressure": 0.05003201723803564,
+      "rate": 0.827520488432252,
+      "event": "inscription",
+      "phase": "approach"
+    },
+    {
+      "exponent": -1.1794440000033821,
+      "velocity": -0.4199999999729437,
+      "pressure": 0.06280349623330625,
+      "rate": 0.7592397428128518,
+      "event": "inscription",
+      "phase": "approach"
+    },
+    {
+      "exponent": -1.214430000001737,
+      "velocity": -0.41999999998610515,
+      "pressure": 0.10670000033452062,
+      "rate": 0.6971133321933108,
+      "event": "inscription",
+      "phase": "approach"
+    },
+    {
+      "exponent": -1.2564300000007806,
+      "velocity": -0.41999999999375665,
+      "pressure": 0.18962411177748706,
+      "rate": 0.6534279013882973,
+      "event": "inscription",
+      "phase": "approach"
+    },
+    {
+      "exponent": -1.2774300000005234,
+      "velocity": -0.41999999999581494,
+      "pressure": 0.23934178027137032,
+      "rate": 0.6430578749826609,
+      "event": "inscription",
+      "phase": "approach"
+    },
+    {
+      "exponent": -1.3124580000002688,
+      "velocity": -0.4199999999978525,
+      "pressure": 0.32841443015392735,
+      "rate": 0.641044619742946,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.354458000000121,
+      "velocity": -0.41999999999903503,
+      "pressure": 0.4352832865739021,
+      "rate": 0.6609659406482591,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.375416000000081,
+      "velocity": -0.41999999999935267,
+      "pressure": 0.48453686080767056,
+      "rate": 0.6788503748696288,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.4104440000000413,
+      "velocity": -0.4199999999996678,
+      "pressure": 0.5547057958854051,
+      "rate": 0.7188150818181216,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.4314440000000277,
+      "velocity": -0.41999999999977733,
+      "pressure": 0.5866100454557981,
+      "rate": 0.7480018850478705,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.4734440000000124,
+      "velocity": -0.41999999999989995,
+      "pressure": 0.6193340284133003,
+      "rate": 0.8157918503291915,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.4944440000000083,
+      "velocity": -0.4199999999999329,
+      "pressure": 0.618204503738558,
+      "rate": 0.853392937040183,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.5154440000000056,
+      "velocity": -0.419999999999955,
+      "pressure": 0.6095243626826712,
+      "rate": 0.8927967095710073,
+      "event": "inscription",
+      "phase": "gather"
+    },
+    {
+      "exponent": -1.5504300000000029,
+      "velocity": -0.4199999999999769,
+      "pressure": 0.5808480003915137,
+      "rate": 0.9610870482389564,
+      "event": "inscription",
+      "phase": "cross"
+    },
+    {
+      "exponent": -1.5854580000000014,
+      "velocity": -0.4199999999999881,
+      "pressure": 0.5371823366983334,
+      "rate": 1.030756734843964,
+      "event": "inscription",
+      "phase": "cross"
+    },
+    {
+      "exponent": -1.6064580000000008,
+      "velocity": -0.41999999999999205,
+      "pressure": 0.5051933361735916,
+      "rate": 1.072181964517417,
+      "event": "inscription",
+      "phase": "cross"
+    },
+    {
+      "exponent": -1.648416,
+      "velocity": -0.41999999999999643,
+      "pressure": 0.4315313379891648,
+      "rate": 1.1518451710347064,
+      "event": "inscription",
+      "phase": "cross"
+    },
+    {
+      "exponent": -1.669416,
+      "velocity": -0.4199999999999976,
+      "pressure": 0.3911987058014309,
+      "rate": 1.1891619842413008,
+      "event": "inscription",
+      "phase": "cross"
+    },
+    {
+      "exponent": -1.704402,
+      "velocity": -0.41999999999999876,
+      "pressure": 0.3213154608099273,
+      "rate": 1.2458171804070792,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.7464019999999998,
+      "velocity": -0.41999999999999943,
+      "pressure": 0.23701915505880744,
+      "rate": 1.3018704024901258,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.7464019999999998,
+      "velocity": -0.41999999999999943,
+      "pressure": 0.23701915505880744,
+      "rate": 1.3018704024901258,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.7884019999999996,
+      "velocity": -0.4199999999999997,
+      "pressure": 0.15763106078463324,
+      "rate": 1.341088567979924,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.8094019999999995,
+      "velocity": -0.4199999999999998,
+      "pressure": 0.12154728350782401,
+      "rate": 1.353131910326629,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.8373739999999992,
+      "velocity": -0.4199999999999999,
+      "pressure": 0.07880934403516116,
+      "rate": 1.360216340157575,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.858373999999999,
+      "velocity": -0.41999999999999993,
+      "pressure": 0.05163876715829252,
+      "rate": 1.3581614173508854,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.879373999999999,
+      "velocity": -0.41999999999999993,
+      "pressure": 0.029469639169399375,
+      "rate": 1.3492261975378956,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.9213739999999988,
+      "velocity": -0.41999999999999993,
+      "pressure": 0.00296723474581706,
+      "rate": 1.3087107162118543,
+      "event": "inscription",
+      "phase": "release"
+    },
+    {
+      "exponent": -1.9423739999999987,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1.276128379358222,
+      "event": "inscription",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -1.9563599999999983,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1.2495305936285495,
+      "event": "inscription",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -1.9983599999999981,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1.1444878344272023,
+      "event": "inscription",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -2.026331999999998,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1.0520971308827112,
+      "event": "inscription",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -2.054345999999998,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1,
+      "event": "inscription",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -2.075345999999998,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1,
+      "event": "inscription",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -2.096345999999998,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1,
+      "event": "inscription",
+      "phase": "reorient"
+    },
+    {
+      "exponent": -2.1243599999999976,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1,
+      "event": "released-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -2.1593459999999975,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1,
+      "event": "released-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -2.1803459999999975,
+      "velocity": -0.41999999999999993,
+      "pressure": 0,
+      "rate": 1,
+      "event": "released-cruise",
+      "phase": "cruise"
+    },
+    {
+      "exponent": -2.2,
+      "velocity": 0,
+      "pressure": 0,
+      "rate": 1,
+      "event": "released-cruise",
+      "phase": "cruise"
+    }
+  ],
+  "video": {
+    "frames": 77,
+    "seconds": 6.366530895233154,
+    "source": "actual Chrome screencast frames resampled at 30 fps using original timestamps"
+  },
+  "errors": [],
+  "failure": null
+}

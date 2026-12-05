@@ -5,6 +5,7 @@ import {createPerceptionPanels} from './perception-scene.js';
 import {createArtifact} from './world-artifacts.js';
 import {createSpatialComposition} from './spatial-composition.js';
 import {squarePresence} from './field-model.js';
+import {experienceAt,scoredLayer} from './experience-score.js';
 
 export function createWorld(canvas,{invalidate=()=>{}}={}){
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
@@ -145,7 +146,7 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       mesh(root,plane,paper,[0,0,-3.5],[.8,1.2,1],[.03,-.08,.07]);
     }
     const artifact=config.kind||config.field?createArtifact(root,config,{mesh,plane,box,grain,material,keepGeometry,keepMaterial,canvasTexture,label,palette:{paper,edgePaper,stone,dark,celluloid,oxide,plaster}}):{};
-    if(STUDY.fullWorld||STUDY.fieldStudy)createSpatialComposition(root,config,{mesh,plane,box,material,keepGeometry,canvasTexture,palette:{paper,stone,dark,celluloid,oxide}});
+    if(!STUDY.rhythm&&(STUDY.fullWorld||STUDY.fieldStudy))createSpatialComposition(root,config,{mesh,plane,box,material,keepGeometry,canvasTexture,palette:{paper,stone,dark,celluloid,oxide}});
     const optical=config.opticalPanels?createPerceptionPanels(root,{...config.opticalPanels,anchor:config.exponent},{plane,mesh,material,texture:canvasTexture,sourceMap}):null;
     // Geometry/texture data are shared; small material clones allow continuous
     // layer retirement without a visible pop or global opacity side effects.
@@ -168,23 +169,28 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
     for(const kind of ['geometries','materials','textures'])for(const item of layer.resources[kind]){item.dispose();({geometries,materials,textures})[kind].delete(item);}
     layers.delete(layer.config.exponent);
   }
-  let draws=0,lastMs=0;
+  let draws=0,lastMs=0,lastExperience=null;
+  const scoreWarm=new THREE.Color(STUDY.background),scoreCool=new THREE.Color('#dbe6e2');
   function render(state){
     const started=performance.now();
+    const experience=STUDY.rhythm?experienceAt(state.exponent,reducedMotion.matches):null;lastExperience=experience;
+    if(experience){scene.background.copy(scoreWarm).lerp(scoreCool,experience.backgroundMix);scene.fog.color.copy(scene.background);renderer.toneMappingExposure=experience.light;camera.fov=experience.fov;camera.updateProjectionMatrix();key.intensity=2.4+experience.light*.65;}
     for(const config of SCENES){const relative=config.exponent-state.exponent;if(relative>=-3.25&&relative<=1.6&&!layers.has(config.exponent))buildLayer(config);}
     for(const layer of layers.values()){const relative=layer.config.exponent-state.exponent;if(relative< -3.8||relative>2.2)releaseLayer(layer);}
     for(const layer of layers.values()){
-      const t=layerTransform(layer.config.exponent,state.exponent);
+      const t=layerTransform(layer.config.exponent,experience?.visualExponent??state.exponent);
+      const layerScore=experience?scoredLayer(layer.config.exponent,experience):null;
+      if(layerScore)t.opacity=layerScore.opacity;
       // Inner material becomes legible as the square opens, rather than
       // protruding through its closed front surface at the initial viewpoint.
-      if(STUDY.squareEntry&&layer.config.exponent<0&&state.exponent>-.2)t.opacity*=Math.max(0,Math.min(1,(-state.exponent-.04)/.16));
+      if(!STUDY.rhythm&&STUDY.squareEntry&&layer.config.exponent<0&&state.exponent>-.2)t.opacity*=Math.max(0,Math.min(1,(-state.exponent-.04)/.16));
       layer.root.scale.setScalar(t.scale);layer.root.visible=t.opacity>0;if(!layer.root.visible)continue;
       const relative=layer.config.exponent-state.exponent;
-      const weights=(STUDY.fullWorld||STUDY.fieldStudy)&&layer.config.kind!=='ledger'?{...compositionWeights(relative),axisSquare:squarePresence(relative)}:null;
+      const weights=layerScore?{midground:1,axisSquare:squarePresence(layerScore.squarePhase),skin:layerScore.skin,contour:layerScore.contour,notation:layerScore.notation}:(STUDY.fullWorld||STUDY.fieldStudy)&&layer.config.kind!=='ledger'?{...compositionWeights(relative),axisSquare:squarePresence(relative)}:null;
       for(const child of layer.root.children)child.visible=(weights?.[child.userData.role||'midground']??1)>.001;
       for(const m of layer.localMaterials.values()){m.material.opacity=m.opacity*t.opacity*(weights?.[m.role]??1);m.material.depthWrite=m.depthWrite&&m.material.opacity>=.995;}
       layer.suprematist?.update(layer.config.exponent-state.exponent);
-      layer.field?.update(relative);
+      layer.field?.update(relative,experience?{...experience,...layerScore}:null);
       for(const m of layer.moving){m.mesh.position.copy(m.base).addScaledVector(m.offset,t.decomposition);m.mesh.rotation.z=m.rotation+t.decomposition*m.base.x*.1;}
       if(layer.square){
         for(let i=0;i<layer.tiles.length;i++){
@@ -203,7 +209,7 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       }
       if(layer.fibers){layer.fibers.instanceMatrix.needsUpdate=true;layer.fibers.computeBoundingSphere();}
     }
-    if(STUDY.perception||STUDY.finiteObservation){const p=observationPose(state,reducedMotion.matches);camera.position.set(p.x,p.y,p.z);camera.lookAt(0,0,0);}
+    if(STUDY.perception||STUDY.finiteObservation){const p=observationPose(state,reducedMotion.matches);camera.position.set(p.x*(experience?.parallax??1),p.y*(experience?.parallax??1),p.z);camera.lookAt(0,0,0);}
     else{camera.position.set(0,0,8.4);camera.rotation.set(state.pitch,state.yaw,0,'YXZ');}
     renderer.render(scene,camera);draws++;lastMs=performance.now()-started;
   }
@@ -230,12 +236,12 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
     });
     const ledger=[...layers.values()].find(l=>l.ledger);
     const board=ledger?.root.visible?(()=>{const points=[[-.5,-.5],[.5,.5]].map(([x,y])=>{const p=ledger.ledger.localToWorld(new THREE.Vector3(x,y,0)).project(camera);return {x:(p.x+1)*canvas.clientWidth/2,y:(1-p.y)*canvas.clientHeight/2};});return {points,visible:true};})():{visible:false};
-    return {residentLayers:layers.size,board,draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,
+    return {residentLayers:layers.size,board,draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,experience:lastExperience?{...lastExperience,renderedFov:camera.fov,exposure:renderer.toneMappingExposure}:null,
       perception:{enabled:!!STUDY.perception,media:mediaState,textureSize:sourceMap?.image?[sourceMap.image.width,sourceMap.image.height]:null,camera:camera.position.toArray(),panels},
       surface,
       layers:[...layers.values()].sort((a,b)=>b.config.exponent-a.config.exponent).map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.root.visible?(l.square??l.fibers)?.instanceMatrix.array.slice(0,16):null,
         composition:l.suprematist?{family:l.config.suprematist.family,count:l.suprematist.records.length,poses:l.suprematist.objects.slice(0,3).map(o=>({position:o.position.toArray(),rotation:o.rotation.toArray().slice(0,3)}))}:null,
-        field:l.field?{details:l.field.details.length,hosts:l.field.hosts.map(h=>h.position.toArray()),square:l.field.core?{position:l.field.core.position.toArray(),size:l.field.core.scale.toArray(),opacity:l.field.core.children[0].material[4].opacity,
+        field:l.field?{details:l.field.details.length,roles:Object.fromEntries([...l.localMaterials.values()].filter(m=>['skin','contour','notation'].includes(m.role)).map(m=>[m.role,m.material.opacity])),hosts:l.field.hosts.map(h=>h.position.toArray()),square:l.field.core?{position:l.field.core.position.toArray(),size:l.field.core.scale.toArray(),opacity:l.field.core.children[0].material[4].opacity,
           screen:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([x,y])=>{const p=l.field.core.localToWorld(new THREE.Vector3(x,y,.5)).project(camera);return [(p.x+1)*canvas.clientWidth/2,(1-p.y)*canvas.clientHeight/2];})}:null}:null}))};
   }
   resize();return {render,resize,dispose,snapshot};

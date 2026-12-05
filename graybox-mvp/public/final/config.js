@@ -1,4 +1,5 @@
 import {fieldFor} from './field-config.js';
+import {RHYTHM_FIELDS} from './rhythm-config.js';
 // Authored content anchors; intermediate representations belong to this one object.
 export const PAPER_SCENES = [
   {exponent:0,title:'悬置的纸 / Suspended matter',material:'paper',seed:11,architecture:true,
@@ -70,7 +71,14 @@ const fieldStudy={...blackStudy,key:'field',fieldStudy:true,finiteObservation:tr
     {exponent:0,title:'悬置场地 / A suspended field',kind:'structure',seed:106,density:0,field:fieldFor({kind:'structure'})},
     {exponent:-1,title:'材料切层 / A cut through matter',kind:'terrain',seed:103,density:6,field:fieldFor({kind:'terrain'})},
   ]};
-export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,field:fieldStudy,world:worldStudy};
+const rhythmStudy={...blackStudy,key:'rhythm',fieldStudy:true,rhythm:true,finiteObservation:true,title:'Experience / Rhythm · 08',min:-2.2,max:.55,
+  legend:'EXPERIENCE / SCORE',description:'三个连续片段：悬置场地、压缩的材料内部、展开的印迹。两次跃迁分别改变净空与表征，所有阶段均可停止与折返。',
+  scenes:[
+    {exponent:0,title:'悬置场地 / An open field',kind:'score',seed:106,field:RHYTHM_FIELDS.open,fibers:0,grains:0,strands:0},
+    {...PAPER_SCENES[1],exponent:-.85,title:'材料的夹层 / A compressed interior',kind:'score',seed:23,field:RHYTHM_FIELDS.compressed,panels:null,fibers:90,grains:14,strands:2,architecture:false},
+    {...PAPER_SCENES[2],exponent:-2.2,title:'印迹的展开 / An expanded inscription',kind:'score',seed:37,field:RHYTHM_FIELDS.inscription,panels:null,fibers:24,grains:0,strands:0,architecture:false},
+  ]};
+export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,field:fieldStudy,rhythm:rhythmStudy,world:worldStudy};
 export const STUDY=STUDIES[studyKey]??worldStudy;
 export const settingsForStudy=study=>Object.freeze({min:study.min??-3,max:study.max,speed:study.fullWorld?.7:.42,reducedSpeed:study.fullWorld?.4:.23,releaseRate:study.fullWorld?20:12,seed:6602018});
 export const SLICE=settingsForStudy(STUDY);

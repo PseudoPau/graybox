@@ -99,3 +99,15 @@ Iteration 07 is a separate `?study=field` comparison using the current runtime: 
 ## 2026-12-05 — D017 / authorize GitHub development-version upload
 
 Source: author: “这一版做完后先推到github上”. After implementation and checks, push this version to the current `codex/final-edition-slice` branch of the existing origin `PseudoPau/graybox`. This explicitly authorizes a normal development-branch upload; it does not authorize main overwrite/merge or public-site deployment. Preserve unrelated dirty files; no force push.
+
+## 2026-12-05 — D018 / Experience & Rhythm Pass
+
+Source: author’s complete “Graybox / Experience & Rhythm Pass”. Repeated fragment experiences and weak order/atmosphere/rhythm are the current problem. Pause horizontal expansion, keep core navigation and scope, author a global Experience Score and locally pulsed, reversible transitions. Distinguish cruise, landmark and event; allow unequal lengths/intensities/responsibilities, finite overlap and asynchronous peaks. No forced completion, input locking, general editor/engine or unnecessary global refactor.
+
+The immediate scope supersedes the two-scene-only production gate in D016: select three adjacent existing representations and make two distinct transitions for author playtesting before full-corridor propagation. Retain the two-scene proposal; this authorization is not its aesthetic acceptance.
+
+Provisional implementation selects the existing suspended architecture, paper interior and ink/fiber representations. At anchors 0, −0.85 and −2.2 they respectively provide open architectural field, compressed material enclosure and released graphic/inscription field. The first transition combines a physical square aperture, compression and delayed dimming; the second preserves material enclosure longer, reveals same-host geometric outlines as skins recede, then releases into notation/depth. Reuse the seeded fiber/detail functions, materials, label renderer and field components with different budgets. A small monotone **visual coordinate** displacement pulses apparent movement; it does not change navigation state or queue input. All channels are scale-derived. Details, costs, evidence and limits: `docs/final/EXPERIENCE-SCORE.md`.
+
+## 2026-12-05 — D019 / GitHub upload verified for the two-scene snapshot
+
+The normal HTTPS push initially reset its connection. Retried with command-local HTTP/1.1 and buffered transfer; no repository-wide network settings changed. Push succeeded to `origin/codex/final-edition-slice`, and local remote tracking matched code commit `631be7c25fb734643d2e3add67e6b155498321d1`. GitHub connector independently returned that development branch. Main remained `68c69a6`. No force push, PR, main merge or public deployment. This preserves the completed two-scene version while the author’s subsequent rhythm pass proceeds on the same development branch.

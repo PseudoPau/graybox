@@ -16,7 +16,7 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 - Final Edition lives in `graybox-mvp/public/final/`. Reuse the existing vendored Three.js and static server. Keep old routes working.
 - Use one scale exponent for World movement. Observation never changes navigation axis. No free roam, gameplay, shortcuts or generalized generation engine.
-- The square is the compositional/axial centre; its size varies with scale and field. Author primary forms, lines, layout and colours before PCG. Seeded detail enriches existing hosts; it cannot choose a new primary composition or displace the centre. Latest scope is two scenes for author review before full-axis propagation.
+- The square is the compositional/axial centre; its size varies with scale and field. Author primary forms, lines, layout and colours before PCG. Seeded detail enriches existing hosts; it cannot choose a new primary composition or displace the centre. Latest scope is the Experience & Rhythm Pass: three adjacent reused fragments, two distinct reversible events, an authored scale-based score, no horizontal/core expansion, then author review before full-axis propagation.
 - Put scene/artifact data in configuration. PCG is seeded and derived from scale, with reversible state. Share geometry/materials; bound GPU work and texture sizes; release resources.
 - Do not add dependencies/services without checking existing capabilities. Public messages require real shared persistence, server validation/moderation and abuse controls; a local fixture is not a public backend.
 - Test meaningful movement invariants and browser interactions; inspect screenshots at endpoints and intermediate positions. Do not claim aesthetic acceptance from automated tests.
@@ -35,6 +35,10 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node --test graybox-mvp/tests/final-model.test.mjs` — navigation and deterministic generation checks.
 
+`node --test graybox-mvp/tests/final-score.test.mjs` — score continuity/bounds, monotone visual travel, asynchronous peaks and phase coverage.
+
+`node graybox-mvp/tests/final-rhythm-browser.mjs` — actual uniform-input journey/video, stopping inside events, reverse, host/representation transforms and boundaries.
+
 `node --test graybox-mvp/tests/final-field.test.mjs` — two-scene authored base, variable square size, subordinate PCG and reversible opening.
 
 `node graybox-mvp/tests/final-field-browser.mjs` — actual two-scene projections, fractional transitions, bounds, observation, reading and return.
@@ -51,7 +55,7 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node --test graybox-mvp/tests/final-ledger.test.mjs` — isolated persistence/moderation draft; requires a temporary loopback listener. Never add test entries to the author's actual store.
 
-Default World is the full-axis development build. `?study=surface`, `square`, `paper`, `perception` retain earlier configurations; iteration 03's diagram-page expression is rejected. No study selector or scale jump in the main artwork. The latest author instruction advances Stage 02 implementation; composition acceptance is still open. Prioritize the author’s square-centred, authored-base-first correction; `?study=field` contains two scenes awaiting confirmation. The default full World retains iteration 06 for now. Kulper and Malevich remain references, with a less purely abstract intended expression; PCG enriches the authored scene; park Evidence Map restructuring. No passing check implies art acceptance or release approval.
+Default World is the full-axis development build. `?study=surface`, `square`, `paper`, `perception` retain earlier configurations; iteration 03's diagram-page expression is rejected. No study selector or scale jump in the main artwork. The latest author instruction advances Stage 02 implementation; composition acceptance is still open. Prioritize the author’s square-centred, authored-base-first correction; `?study=rhythm` is the current three-fragment / two-event test; `?study=field` preserves the earlier two scenes. Both await author art acceptance. The default full World retains iteration 06 for now. Kulper and Malevich remain references, with a less purely abstract intended expression; PCG enriches the authored scene; park Evidence Map restructuring. No passing check implies art acceptance or release approval.
 
 Backend draft is opt-in (`GRAYBOX_ENABLE_LEDGER=true`), not wired to the reader and not a completed public service. Never commit runtime data or moderator keys. Hosting/fees/permissions and release require author decisions after concrete review.
 

@@ -1,5 +1,6 @@
 import {SLICE,SCENES,ARCHIVE,STUDY} from './config.js';
 import {advance,clamp,createNavigation,look,stop} from './model.js';
+import {experienceAt} from './experience-score.js';
 
 const $=s=>document.querySelector(s),state=createNavigation();
 const canvas=$('#scene'),dialog=$('#reader'),onboarding=$('#onboarding');
@@ -9,7 +10,7 @@ const keyMap={w:-1,arrowup:-1,s:1,arrowdown:1};
 let firstVisit=true;try{firstVisit=localStorage.getItem('graybox-final-instructions')!=='seen';}catch{}
 onboarding.hidden=!firstVisit;
 $('#ruler-max').textContent=SLICE.max===0?'10⁰':`10⁺${SLICE.max}`;
-$('#ruler-min').textContent=STUDY.fieldStudy?'10⁻¹':STUDY.fullWorld?'10⁻⁹':'10⁻³';
+$('#ruler-min').textContent=STUDY.rhythm?'10⁻²·²':STUDY.fieldStudy?'10⁻¹':STUDY.fullWorld?'10⁻⁹':'10⁻³';
 $('#scale-material').textContent=STUDY.legend;
 $('#scene').setAttribute('aria-label',`${STUDY.title}，使用 W 深入与 S 退远`);
 if(STUDY.squareEntry)$('#entry-hint').textContent=STUDY.finiteObservation?'轻移视点，发现方块的接缝。向内接近，进入材料。':STUDY.perception?'从方块出发。轻移鼠标，观察右侧图面的遮挡与对齐。':'从方块出发。向内进入材料，向外看见悬置它的场所。';
@@ -22,6 +23,12 @@ if(STUDY.fieldStudy){
   $('.location .eyebrow').textContent='SQUARE / FIELD · TWO SCENES';$('.edition b').textContent='COMPOSITION REVIEW';$('.wordmark').href='./index.html?study=field';
   $('#entry-hint').textContent='先看正方形与悬置场地的比例。按 W 深入材料切层，正方形随尺度改变大小；按 S 返回。';
 }
+if(STUDY.rhythm){
+  $('.location .eyebrow').textContent='EXPERIENCE / RHYTHM · THREE FRAGMENTS';$('.edition b').textContent='RHYTHM STUDY';$('.wordmark').href='./index.html?study=rhythm';
+  $('#entry-hint').textContent='持续按 W，经过悬置场地、材料夹层与展开的印迹。留意两次不同的压缩与释放；随时松开或按 S 折返。';
+}
+const scoreDebug=STUDY.rhythm&&new URLSearchParams(location.search).get('debug')==='1'?document.body.appendChild(document.createElement('output')):null;
+if(scoreDebug){scoreDebug.setAttribute('aria-label','Experience Score diagnostics');scoreDebug.style.cssText='position:fixed;left:30px;bottom:65px;z-index:9;padding:12px;background:#eeeee6dc;color:#263c31;font:12px/1.7 monospace;white-space:pre;pointer-events:none';}
 const isEditing=target=>target instanceof Element&&!!target.closest('input,textarea,select,[contenteditable="true"]');
 function resetInputs(){held.clear();wheel=0;wheelUntil=0;pointer={x:0,y:0,until:0};stop(state);}
 function inputAxis(){let sum=0;for(const value of held)sum+=keyMap[value]??0;return clamp(sum,-1,1);}
@@ -35,6 +42,8 @@ function sync(){
   const [title,subtitle]=(STUDY.squareEntry&&!STUDY.fieldStudy&&state.exponent>.28&&state.exponent<.7?'悬置的场所 / A place in suspension':nearest.title).split(' / ');$('#place').textContent=title;$('#subtitle').textContent=subtitle;
   $('#boundary').textContent=STUDY.fullWorld?(state.exponent<=SLICE.min+.002?'已抵达微观边界 · 留言处　按 S / ↓ 返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?'即将离开已知世界 · 航行止于此处　按 W / ↑ 返回':''):(state.exponent<=SLICE.min+.002?'已到达样片内侧 · 10⁻³　按 S / ↓ 沿原路返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?(STUDY.squareEntry?'悬置场所的外部 · 已到样片边缘　按 W / ↑ 返回方块':'样片从 10⁰ 开始 · 按 W / ↑ 深入纸张内部'):'');
   if(STUDY.fieldStudy)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'场景 02 / 材料切层　按 S / ↓ 返回悬置场地':state.exponent>=SLICE.max-.002&&onboarding.hidden?'场景 01 / 场地外部　按 W / ↑ 接近正方形':'';
+  if(STUDY.rhythm)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'节奏测试区间的内端 · 印迹展开　按 S / ↓ 折返':state.exponent>=SLICE.max-.002&&onboarding.hidden?'节奏测试区间的外端　按 W / ↑ 进入':'';
+  if(scoreDebug){const e=experienceAt(state.exponent,reduced.matches);scoreDebug.textContent=`${e.event} / ${e.phase}\npressure ${e.pressure.toFixed(2)}   depth ${e.depth.toFixed(2)}\nlight ${e.light.toFixed(2)}   visual rate ${e.visualRate.toFixed(2)}\nnotation ${e.notation.toFixed(2)}   skin ${e.skin.toFixed(2)}`;}
 }
 function tick(now){
   raf=0;const dt=Math.min((now-last)/1000,.05);last=now;
@@ -82,7 +91,12 @@ document.addEventListener('visibilitychange',()=>document.hidden?suspend():resum
 window.addEventListener('resize',()=>{world?.resize();wake();});
 function paragraph(text,className){const p=document.createElement('p');p.textContent=text;if(className)p.className=className;return p;}
 function read(title,content){resetInputs();$('#reader-title').textContent=title;$('#reader-content').replaceChildren(...content);dialog.showModal();$('#close').focus();wake();}
-$('#about').addEventListener('click',()=>{if(STUDY.fieldStudy){read('Square / Field · 两场景确认版',[
+$('#about').addEventListener('click',()=>{if(STUDY.rhythm){read('Experience / Rhythm · 三片段试航',[
+  paragraph('悬置场地、压缩的材料内部、展开的印迹。第一处跃迁改变净空与物件／环境关系，第二处将实体表面转译为几何线与符号。'),
+  paragraph('Experience Score 沿尺度轴组织压缩、纵深、光线、材质与线索；它们错开变化峰值。视觉尺度有轻微的蓄势与释放，输入轴本身不变。'),
+  paragraph('持续按 W 前进以感受节奏，随时松开停止或按 S 反向。没有必须完成的动画；停下后仍是一个可以观察的空间。'),
+  paragraph('当前只制作三个相邻片段与两次跃迁，尚待作者评价后推广；不代表完整 World 已完成节奏编排。','notice'),
+]);return;}if(STUDY.fieldStudy){read('Square / Field · 两场景确认版',[
   paragraph('正方形是中心主题，尺寸随尺度和场地比例变化。两个场景共用同一条前后轴：悬置场地与材料切层。'),
   paragraph('先确定方形、墙体、台面、切层、线与颜色，再用固定种子增加依附于形体的接缝、颗粒和材料细节。静止、较慢错移和较快分离的构件均由尺度控制，可沿原路复原。'),
   paragraph('马列维奇作为关系语法的参照。这是两个可体验的构成提案，等待作者确认，尚未扩展替换完整 World。','notice'),
