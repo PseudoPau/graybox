@@ -33,3 +33,7 @@ This pass consulted primary statements, museum/collection records and associated
 - **Next target**: a coarse material witness dissolves into the actual detailed construction on approach. The original black square keeps its real registered geometry.
 
 All weights, deformation and random generation derive from seed + exponent. No time-based irreversible animation, new travel axis, scale jump or added gameplay. Inspection of the first pass found enlarged adjacent midground assemblies obscuring the scene; a tighter middle/drawing retirement interval fixes that specific issue. This is an ongoing art study, not aesthetic acceptance.
+
+## Specific subsequent reference: Malevich’s 34 Drawings
+
+The author now explicitly names the 1920 book, asking for its composition and preferably PCG. This is an author direction, not an inferred addition to the historical archive. MoMA’s [work record](https://www.moma.org/collection/works/11073) and the [facsimile publisher](https://artistsbookworks.co.uk/kazimir-malevich/) identify it. See [iteration 06](ITERATION-06-SUPREMATISM.md) for the actual generated rules, placement, checks and limits of original-image inspection. The book’s illustrated geometric combinations inform new spatial geometry; scanned pages are not decorative planes inside the World. This does not remove the Kulper/Chard/Woods questions about depth, relationships and mixed spatial media.

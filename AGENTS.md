@@ -34,6 +34,8 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node --test graybox-mvp/tests/final-model.test.mjs` — navigation and deterministic generation checks.
 
+`node --test graybox-mvp/tests/final-suprematist.test.mjs` — seeded composition bounds, central interval and reversible unfolding.
+
 `node graybox-mvp/tests/final-browser.mjs` — browser checks (existing Playwright in eyes/node_modules; requires running preview and Chrome).
 
 `node graybox-mvp/tests/final-perception-browser.mjs` — focused square registration/return/reduced-motion checks.
@@ -44,6 +46,6 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node --test graybox-mvp/tests/final-ledger.test.mjs` — isolated persistence/moderation draft; requires a temporary loopback listener. Never add test entries to the author's actual store.
 
-Default World is the full-axis development build. `?study=surface`, `square`, `paper`, `perception` retain earlier configurations; iteration 03's diagram-page expression is rejected. No study selector or scale jump in the main artwork. The latest author instruction advances Stage 02 implementation; composition acceptance is still open. Prioritize differentiated World composition and richer references, including Kulper; park Evidence Map restructuring. No passing check implies art acceptance or release approval.
+Default World is the full-axis development build. `?study=surface`, `square`, `paper`, `perception` retain earlier configurations; iteration 03's diagram-page expression is rejected. No study selector or scale jump in the main artwork. The latest author instruction advances Stage 02 implementation; composition acceptance is still open. Prioritize differentiated World composition and richer references, including Kulper and Malevich’s specific 1920 *Suprematism: 34 Drawings*; use bounded compositional PCG rather than arbitrary shape scatter; park Evidence Map restructuring. No passing check implies art acceptance or release approval.
 
 Backend draft is opt-in (`GRAYBOX_ENABLE_LEDGER=true`), not wired to the reader and not a completed public service. Never commit runtime data or moderator keys. Hosting/fees/permissions and release require author decisions after concrete review.

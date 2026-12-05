@@ -1,6 +1,6 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-05, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Full-axis World development build implemented; composition under active revision.** The author directed continued planned development, then prioritized foreground/middle differentiation, Perry Kulper and broader spatial references. Evidence Map restructuring is explicitly deferred. No final art acceptance, public release or main merge is recorded.
+Updated 2026-12-05, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Full-axis World development build implemented; composition under active revision.** The author directed continued planned development, then prioritized foreground/middle differentiation, Perry Kulper and broader spatial references, and now specifically requests Malevich’s *Suprematism: 34 Drawings* through PCG. Evidence Map restructuring is explicitly deferred. No final art acceptance, public release or main merge is recorded.
 
 ## Experience entry
 
@@ -9,6 +9,8 @@ Updated 2026-12-05, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Full-a
 Entry 10⁰. W / ↑ inward to 10⁻⁹; S / ↓ outward to 10⁹. Wheel/trackpad shares the axis. Release to settle; light mouse observation recenters and never redirects travel. Both ends stop and allow reversal. About, Map and ledger reading pause navigation and return at the same coordinate. No scale jumps.
 
 Current composition study: cropped tactile foreground, primary middle construction, distant generated trace field and a simplified next-material target. The complete middle assembly retires before becoming an oversized foreground duplicate; a distant witness develops into actual detail on approach. Entry retains the registered black-square construction. Terrain and structure are more asymmetric. These are provisional spatial choices, not an approved Kulper-style finish. [Research / implementation record](docs/final/SPATIAL-REFERENCES.md).
+
+Iteration 06 integrates bounded seeded Suprematist compositions into +1…+9: three authored families, black/gray fronts with warm edges, unequal directional groups and a clear central interval. Structural pickets/macro slabs yield to the new grammar; terrain retains its material bank. Shape separation derives only from scale and reconstructs on return. The specific 1920 book is identified; complete original-resolution plate review remains outstanding after external image loading timed out. [Source / implementation](docs/final/ITERATION-06-SUPREMATISM.md) · [current screenshots and results](docs/final/evidence/iteration-06/README.md).
 
 The physical ledger is at −9 with a named face and reader. Public submission remains disabled; there are no simulated visitor entries. The prepared backend draft is not connected to the UI or publicly hosted.
 
@@ -25,6 +27,7 @@ Earlier study configurations remain at `?study=paper`, `square`, `perception`, `
 
 ## Checks actually run
 
+- **Iteration 06 rerun:** `node --test graybox-mvp/tests/final-model.test.mjs graybox-mvp/tests/final-suprematist.test.mjs`: **13/13 pass** (11 existing + 2 PCG). Generation is seed/build-order reproducible, bounded and sparser at the macro end; the central interval remains clear throughout continuous reversible unfolding. Full World and normal/reduced observation browser suites also pass on this composition. Actual first-three mesh transforms per visible generated layer match the pure model at journey samples, including exact macro reconstruction after return; zero console/page/HTTP errors, maximum six resident layers, sampled maximum 211 draw calls. Not an FPS benchmark. No Map/backend change or rerun in this iteration.
 - `node --test graybox-mvp/tests/final-model.test.mjs`: **11/11 pass** — frame-rate-independent axis, stop/reversal, full bounds, seeded reconstruction, finite observation/reduced motion, seven-anchor coverage and continuous separate depth-role behavior.
 - `node graybox-mvp/tests/final-world-browser.mjs`: **PASS**, five grouped checks. Real keyboard journey through all anchors, exact +9/−9 endpoints, stop/reverse, ledger reader suspension, full return and lazy-layer bound; zero console/page/HTTP errors. Recorded sample maximum six resident layers; this is not a GPU/FPS benchmark.
 - `node graybox-mvp/tests/final-browser.mjs`: **PASS**, 17 slice/historical-regression checks, including wheel/trackpad, modal/blur suspension, narrow hold navigation, idle sleep, all source routes and earlier configurations. The script now explicitly uses the preserved `surface` study; default World is checked separately above.
@@ -36,7 +39,7 @@ Earlier study configurations remain at `?study=paper`, `square`, `perception`, `
 
 ## Remaining issues / next work
 
-1. Prioritize World spatial composition and richer references. The current foreground/middle separation is a candidate; generated materials and fine fields remain visibly provisional. Broader source text/captions are recorded, but full-resolution review of the entire new reference set is incomplete. No third-party reference images are shipped as Graybox assets.
+1. Continue World spatial calibration against the specific thirty-four-drawing source; the bounded first PCG pass is implemented, not artistically accepted. Prioritize World spatial composition and richer references. The current foreground/middle separation is a candidate; generated materials and fine fields remain visibly provisional. Broader source text/captions are recorded, but full-resolution review of the entire new reference set is incomplete. No third-party reference images are shipped as Graybox assets.
 2. Preserve and later rethink Evidence Map layout/curation; current twelve-record pass is not a finished creation archive. Some original materials/earliest prototype remain missing.
 3. Integrate the real message backend with the browser, evaluate production storage/hosting prices and permissions, validate moderation/abuse and operations. A local tested draft is not a public service. Do not enable pretend submission.
 4. Validate the full P0 experience, production resource bundle, links, backups, public URL and deployment; obtain explicit release/main approval. No provider account accessed, recurring cost incurred, remote push, public publication or main merge.

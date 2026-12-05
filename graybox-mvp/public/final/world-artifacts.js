@@ -1,32 +1,38 @@
 import * as THREE from '../exhibition/vendor/three.module.js';
 import {seeded} from './model.js';
+import {createSuprematistComposition} from './suprematist-scene.js';
 
 // Finite authored families; no general-purpose generator or time-dependent state.
 export function createArtifact(root,config,shared){
   const {mesh,plane,box,grain,material,keepGeometry,canvasTexture,label,palette}=shared;
   const random=seeded(config.seed),range=(a,b)=>a+(b-a)*random();
   const slab=(mat,p,s,r=[0,0,0])=>mesh(root,box,palette[mat],p,s,r);
+  const suprematist=config.suprematist?createSuprematistComposition(root,config,shared):null;
   if(config.kind==='extent'){
-    const count=Math.round(9*config.sparsity);
-    for(let i=0;i<count;i++){
-      const side=i%2?-1:1;
-      slab(i%3?'plaster':'dark',[side*range(1.7,6),range(-3.4,3.4),range(-6,-.5)],
-        [range(1.2,5),range(.025,.09),range(.2,1.4)],[range(-.2,.2),range(-.4,.4),range(-.7,.7)]);
+    if(!suprematist){
+      const count=Math.round(9*config.sparsity);
+      for(let i=0;i<count;i++){
+        const side=i%2?-1:1;
+        slab(i%3?'plaster':'dark',[side*range(1.7,6),range(-3.4,3.4),range(-6,-.5)],
+          [range(1.2,5),range(.025,.09),range(.2,1.4)],[range(-.2,.2),range(-.4,.4),range(-.7,.7)]);
+      }
+      slab('stone',[-1.8,-1.8,-3],[2.8,.045,1.7],[.04,.1,.17]);
+      if(config.exponent<9)slab('oxide',[2.3,.8,-2],[.7,.045,.06],[0,.1,-.5]);
     }
-    slab('stone',[-1.8,-1.8,-3],[2.8,.045,1.7],[.04,.1,.17]);
-    if(config.exponent<9)slab('oxide',[2.3,.8,-2],[.7,.045,.06],[0,.1,-.5]);
     label(root,config.exponent===9?'THE KNOWN EXTENT':'A WORLD IS ALSO A CONSTRUCTION',[-2.4,-2.3,-3],3.2);
   }
   if(config.kind==='structure'){
-    for(let i=0;i<config.density;i++){
-      const side=i%2?-1:1,step=Math.floor(i/2);
-      const x=.65+(i%3-1)*.7+step*.12,y=Math.sin(step*.8)*1.1,z=-step*.42;
-      slab(i%5===0?'oxide':i%3?'plaster':'stone',[x,y,z],
-        [range(.05,.17),range(3,6),range(.4,1.2)],[range(-.08,.08),side*.22,side*(.12+step*.016)]);
-      if(i%4===0)slab('dark',[x,y-1.5,z],[range(1.5,3),.045,.14],[.04,side*.2,.18]);
+    if(!suprematist){
+      for(let i=0;i<config.density;i++){
+        const side=i%2?-1:1,step=Math.floor(i/2);
+        const x=.65+(i%3-1)*.7+step*.12,y=Math.sin(step*.8)*1.1,z=-step*.42;
+        slab(i%5===0?'oxide':i%3?'plaster':'stone',[x,y,z],
+          [range(.05,.17),range(3,6),range(.4,1.2)],[range(-.08,.08),side*.22,side*(.12+step*.016)]);
+        if(i%4===0)slab('dark',[x,y-1.5,z],[range(1.5,3),.045,.14],[.04,side*.2,.18]);
+      }
+      slab('stone',[-.4,-2.25,-2],[7,.075,4],[.03,-.1,-.07]);
+      slab('celluloid',[1.7,.4,1],[.75,2.2,.018],[0,-.3,-.2]);
     }
-    slab('stone',[-.4,-2.25,-2],[7,.075,4],[.03,-.1,-.07]);
-    slab('celluloid',[1.7,.4,1],[.75,2.2,.018],[0,-.3,-.2]);
     label(root,'SECTION / ORGANISATION / VOID',[-2.7,2.7,-2],3.5);
   }
   if(config.kind==='terrain'){
@@ -85,5 +91,5 @@ export function createArtifact(root,config,shared){
     slab('oxide',[-1.48,1.07,.02],[.24,.07,.025]);
     return {ledger:face};
   }
-  return {};
+  return {suprematist};
 }
