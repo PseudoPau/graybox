@@ -42,6 +42,8 @@ Treat square ↔ suspended place ↔ place as abstract body as a spatial/content
 
 The author also confirms Frederick Kiesler's **Vision Machine** as a prior reference and requests broader integration. Keep it distinct from the existing John Armitage commentary on Paul Virilio's same-titled work. Integrate references through spatial construction, perception/occlusion, material continuity, temporal rhythm and archival relationships; the artwork is not confined to the current Suprematist composition study. Lightweight layered/aligned visual experiments may deepen finite observation while retaining the same navigation axis. No eye tracking, inferred psychology, dream reading or new gameplay. See the evidence-based [reference integration worksheet](docs/final/REFERENCE-INTEGRATION.md); candidate translations are not recorded as implemented or artistically accepted.
 
+After the author's next “继续”, iteration 03 implements one bounded layered-image experiment: two three-plane assemblages combine the unchanged original event-coordinate image with generated transparent marks and a matte occluder. Existing mouse observation produces a small capped view offset and recenters; its state never integrates into navigation. Reference-view alignment occurs at authored coordinates, not at every scale. This is a provisional translation of the reference questions, with the earlier rotation-only square and paper studies preserved as comparisons. See [iteration 03](docs/final/ITERATION-03.md).
+
 ## Evidence Map
 
 Real sketches, screenshots, diagrams, conversations/research, rejected directions, accessible prototypes, decisions and reflections. Manually authored spatial layout and relationships, orthographic or near-orthographic camera, orbit/pan/zoom, select, auto-focus, read originals and return to overview. No automated knowledge graph.
@@ -62,6 +64,6 @@ Done means a stranger can enter, learn controls, traverse scales, reach and retu
 
 ## Current slice choices (provisional; not artistic acceptance)
 
-10⁰ → 10⁻³: a suspended black square decomposes into paper laminae, ink structure and fibers. Seeded intermediate structures maintain material continuity. A local outward margin to +0.7 exposes the floating place surrounding the square without adding another key-scale scene. Entry remains 10⁰. Both bounds explicitly identify themselves as study endpoints. The first paper configuration remains at `?study=paper` with its original 0…−3 range. These compositions are provisional.
+10⁰ → 10⁻³: a suspended black square decomposes into paper laminae, ink structure and fibers. Seeded intermediate structures maintain material continuity. Iteration 03 adds the bounded layered-image study to the entry and inner material. A local outward margin to +0.7 exposes the floating place surrounding the square without adding another key-scale scene. Entry remains 10⁰. Both bounds explicitly identify themselves as study endpoints. Earlier square and paper configurations remain at `?study=square` and `?study=paper`; paper retains its 0…−3 range. These compositions are provisional.
 
 Reuse vendored Three.js and existing static service, isolated `/final/` directory; preview root enters World. About and an archive-source preview explain scope; the full Evidence Map and public board are later-stage work.

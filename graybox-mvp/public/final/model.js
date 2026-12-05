@@ -22,6 +22,10 @@ export function look(state,x,y,dt){
   state.pitch+=(clamp(y,-1,1)*.045-state.pitch)*t;
 }
 export function stop(state){state.velocity=0;}
+export function observationPose(state,reduced=false){
+  const factor=reduced?.6:1;
+  return {x:clamp(state.yaw/.065,-1,1)*.28*factor,y:-clamp(state.pitch/.045,-1,1)*.18*factor,z:8.4};
+}
 export function layerTransform(anchor,exponent){
   const relative=anchor-exponent;
   const opacity=smooth(-3.25,-2.7,relative)*(1-smooth(1.15,1.6,relative));

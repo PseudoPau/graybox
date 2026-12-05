@@ -1,8 +1,9 @@
 import * as THREE from '../exhibition/vendor/three.module.js';
 import {SCENES,SLICE,STUDY} from './config.js';
-import {seeded,fiberRecords,layerTransform,squareRecords,squarePose} from './model.js';
+import {seeded,fiberRecords,layerTransform,squareRecords,squarePose,observationPose} from './model.js';
+import {createPerceptionPanels} from './perception-scene.js';
 
-export function createWorld(canvas){
+export function createWorld(canvas,{invalidate=()=>{}}={}){
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
   renderer.setClearColor(STUDY.background);
@@ -11,6 +12,7 @@ export function createWorld(canvas){
   const scene=new THREE.Scene();scene.background=new THREE.Color(STUDY.background);
   scene.fog=new THREE.Fog(STUDY.background,16,65);
   const camera=new THREE.PerspectiveCamera(43,1,.035,90);camera.position.set(0,0,8.4);
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   scene.add(new THREE.HemisphereLight('#fff5df','#6c7261',2.6));
   const key=new THREE.DirectionalLight('#fff4d8',3.2);key.position.set(-5,8,7);scene.add(key);
   const fill=new THREE.DirectionalLight('#b7c8c4',1.2);fill.position.set(6,-3,3);scene.add(fill);
@@ -20,6 +22,21 @@ export function createWorld(canvas){
   const box=keepGeometry(new THREE.BoxGeometry(1,1,1));
   const grain=keepGeometry(new THREE.IcosahedronGeometry(1,0));
   const dummy=new THREE.Object3D();
+  let disposed=false,sourceMap=null,mediaState=STUDY.perception?'loading':'unused';
+  function canvasTexture(canvas){const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;textures.add(t);return t;}
+  if(STUDY.perception){
+    sourceMap=new THREE.TextureLoader().load('../exhibition/assets/event-coordinate-map.png',t=>{
+      if(disposed){t.dispose();return;}
+      const original=t.image,limit=768;
+      if(Math.max(original.width,original.height)>limit){
+        const c=document.createElement('canvas'),ratio=limit/Math.max(original.width,original.height);
+        c.width=Math.round(original.width*ratio);c.height=Math.round(original.height*ratio);
+        c.getContext('2d').drawImage(original,0,0,c.width,c.height);t.image=c;t.needsUpdate=true;
+      }
+      mediaState='ready';invalidate();
+    },undefined,()=>{if(!disposed){mediaState='unavailable';invalidate();console.error('Graybox source image unavailable: event-coordinate-map.png');}});
+    sourceMap.colorSpace=THREE.SRGBColorSpace;textures.add(sourceMap);
+  }
   function texture(kind,seed){
     const random=seeded(seed),c=document.createElement('canvas');c.width=c.height=512;
     const ctx=c.getContext('2d');ctx.fillStyle=kind==='charcoal'?'#242724':kind==='stone'?(STUDY.key==='paper'?'#77796b':'#9a9d93'):kind==='ink'?'#3b4039':'#dfd1b3';ctx.fillRect(0,0,512,512);
@@ -56,7 +73,7 @@ export function createWorld(canvas){
     const geometry=keepGeometry(new THREE.TubeGeometry(curve,28,width,5,false));
     return mesh(parent,geometry,material(color),[0,0,0],[1,1,1]);
   }
-  const layers=[];
+  const layers=[],perceptionPanels=[];
   for(const config of SCENES){
     const root=new THREE.Group();scene.add(root);const moving=[];
     const random=seeded(config.seed);
@@ -118,6 +135,9 @@ export function createWorld(canvas){
       // The end of this study remains visibly material, not a fake final board.
       mesh(root,plane,paper,[0,0,-3.5],[.8,1.2,1],[.03,-.08,.07]);
     }
+    if(config.opticalPanels){
+      perceptionPanels.push(createPerceptionPanels(root,{...config.opticalPanels,anchor:config.exponent},{plane,mesh,material,texture:canvasTexture,sourceMap}));
+    }
     // Geometry/texture data are shared; small material clones allow continuous
     // layer retirement without a visible pop or global opacity side effects.
     const localMaterials=new Map();
@@ -134,7 +154,7 @@ export function createWorld(canvas){
       const t=layerTransform(layer.config.exponent,state.exponent);
       // Inner material becomes legible as the square opens, rather than
       // protruding through its closed front surface at the initial viewpoint.
-      if(STUDY.key==='square'&&layer.config.exponent<0)t.opacity*=Math.max(0,Math.min(1,(-state.exponent-.04)/.16));
+      if(STUDY.squareEntry&&layer.config.exponent<0)t.opacity*=Math.max(0,Math.min(1,(-state.exponent-.04)/.16));
       layer.root.scale.setScalar(t.scale);layer.root.visible=t.opacity>0;if(!layer.root.visible)continue;
       for(const m of layer.localMaterials.values())m.material.opacity=m.opacity*t.opacity;
       for(const m of layer.moving){m.mesh.position.copy(m.base).addScaledVector(m.offset,t.decomposition);m.mesh.rotation.z=m.rotation+t.decomposition*m.base.x*.1;}
@@ -155,11 +175,21 @@ export function createWorld(canvas){
       }
       if(layer.fibers){layer.fibers.instanceMatrix.needsUpdate=true;layer.fibers.computeBoundingSphere();}
     }
-    camera.rotation.set(state.pitch,state.yaw,0,'YXZ');
+    if(STUDY.perception){const p=observationPose(state,reducedMotion.matches);camera.position.set(p.x,p.y,p.z);camera.lookAt(0,0,0);}
+    else{camera.position.set(0,0,8.4);camera.rotation.set(state.pitch,state.yaw,0,'YXZ');}
     renderer.render(scene,camera);draws++;lastMs=performance.now()-started;
   }
   function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
-  function dispose(){for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer.dispose();}
-  function snapshot(){return {draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,layers:layers.map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.root.visible?(l.square??l.fibers)?.instanceMatrix.array.slice(0,16):null}))};}
+  function dispose(){disposed=true;for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer.dispose();}
+  function snapshot(){
+    const panels=perceptionPanels.map(p=>{
+      const points=p.targets.map(target=>{const point=target.getWorldPosition(new THREE.Vector3()).project(camera);return {x:(point.x+1)*canvas.clientWidth/2,y:(1-point.y)*canvas.clientHeight/2};});
+      const spread=Math.max(...points.map(point=>Math.hypot(point.x-points[0].x,point.y-points[0].y)));
+      return {anchor:p.anchor,visible:p.group.parent.visible,points,spreadPx:spread};
+    });
+    return {draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,
+      perception:{enabled:!!STUDY.perception,media:mediaState,textureSize:sourceMap?.image?[sourceMap.image.width,sourceMap.image.height]:null,camera:camera.position.toArray(),panels},
+      layers:layers.map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.root.visible?(l.square??l.fibers)?.instanceMatrix.array.slice(0,16):null}))};
+  }
   resize();return {render,resize,dispose,snapshot};
 }

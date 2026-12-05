@@ -1,6 +1,6 @@
 # Stage 01 engineering playtest evidence
 
-Latest: [iteration 02](iteration-02/README.md), the black-square/suspended-place study. The first-iteration records below remain unchanged as historical evidence.
+Latest: [iteration 03](iteration-03/README.md), the bounded layered-image/observation study. [Iteration 02](iteration-02/README.md) and first-iteration records below remain as historical evidence.
 
 Subsequent content-only update: [Kiesler and reference integration checks](reference-integration/README.md).
 

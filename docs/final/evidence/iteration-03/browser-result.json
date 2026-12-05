@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "checks": [
+    "Real pointer observation changes projected alignment of three physical planes, leaves scale untouched and realigns after idle; original source media loads.",
+    "Entry is the black square at 10^0; moving outward reveals its suspended spatial body.",
+    "Default root enters World; first-visit instructions; real W input enters material and release settles.",
+    "Observation is bounded, returns on idle and never changes scale.",
+    "S reverses travel; opposite input reverses velocity immediately; ArrowUp shares inward axis.",
+    "Inner boundary stops at 10^-3 and ArrowDown returns along the same axis.",
+    "Mouse wheel and repeated small trackpad-like deltas share the scale axis.",
+    "Modal reading pauses navigation; Escape resumes at the exact same scale without stuck keys.",
+    "Source preview labels its unfinished 3D state, preserves six categories and opens actual source routes.",
+    "Window blur cancels held input and momentum.",
+    "Full inward/outward journey returns to the outer slice boundary; no shortcut controls.",
+    "Rendering sleeps once movement and observation have settled.",
+    "Instruction dismissal persists on this browser; controls remain available through Help.",
+    "Narrow layout fits; on-screen hold navigation works. Mobile device optimization remains P1.",
+    "The first paper study remains available through its original configuration and shared runtime.",
+    "The second square study retains its original observation mode without the new layered assemblage."
+  ],
+  "errors": [],
+  "performance": {
+    "draws": 2544,
+    "lastRenderMs": 0.30000001192092896,
+    "calls": 18,
+    "triangles": 258,
+    "geometries": 31,
+    "textures": 18,
+    "perception": {
+      "enabled": true,
+      "media": "ready",
+      "camera": [
+        3.383606333707393e-131,
+        1.7673300939453818e-131,
+        8.4
+      ],
+      "panels": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "points": [
+            {
+              "x": 780.5823932706445,
+              "y": 475.24843974347885
+            },
+            {
+              "x": 792.7493980861356,
+              "y": 474.2941648559894
+            },
+            {
+              "x": 803.3382044661571,
+              "y": 473.46367023794846
+            }
+          ],
+          "spreadPx": 22.82569484930716
+        },
+        {
+          "anchor": -1,
+          "visible": false,
+          "points": [
+            {
+              "x": 715.096415520111,
+              "y": 480.2335040228519
+            },
+            {
+              "x": 713.9926118633318,
+              "y": 480.2860661017461
+            },
+            {
+              "x": 712.8616967028997,
+              "y": 480.3399192046238
+            }
+          ],
+          "spreadPx": 2.2372510773066363
+        }
+      ]
+    },
+    "layers": [
+      {
+        "anchor": 0,
+        "visible": true,
+        "scale": 0.19952623149688797,
+        "sample": {
+          "0": 0.6274366974830627,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1.7281655073165894,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0.017999999225139618,
+          "11": 0,
+          "12": 0.04885602742433548,
+          "13": 0.6359172463417053,
+          "14": 0,
+          "15": 1
+        }
+      },
+      {
+        "anchor": -1,
+        "visible": false,
+        "scale": 0.0199526231496888,
+        "sample": null
+      },
+      {
+        "anchor": -2,
+        "visible": false,
+        "scale": 0.001995262314968879,
+        "sample": null
+      },
+      {
+        "anchor": -3,
+        "visible": false,
+        "scale": 0.00019952623149688788,
+        "sample": null
+      }
+    ]
+  },
+  "failure": null
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "command": "node --test graybox-mvp/tests/final-model.test.mjs",
+  "observedExitCode": 0,
+  "tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "note": "Summary of the actual Node test run reported during this iteration; browser projection and source texture checks are recorded separately."
+}

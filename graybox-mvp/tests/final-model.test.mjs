@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {advance,createNavigation,look,stop,layerTransform,fiberRecords,squareRecords,squarePose} from '../public/final/model.js';
+import {advance,createNavigation,look,stop,layerTransform,fiberRecords,squareRecords,squarePose,observationPose} from '../public/final/model.js';
 import {SLICE} from '../public/final/config.js';
 
 function drive(state,input,seconds,hz=60,reduced=false){for(let i=0;i<Math.round(seconds*hz);i++)advance(state,input,1/hz,reduced);return state;}
@@ -36,6 +36,13 @@ test('limited observation returns to center without changing exponent',()=>{
   const state=createNavigation();for(let i=0;i<120;i++)look(state,9,-9,1/60);
   assert(state.yaw<=.065&&state.pitch>=-.045);assert.equal(state.exponent,0);
   for(let i=0;i<120;i++)look(state,0,0,1/60);assert(Math.abs(state.yaw)<1e-8);assert(Math.abs(state.pitch)<1e-8);
+});
+test('observation parallax is bounded, recenters, and leaves navigation untouched',()=>{
+  const state=createNavigation();state.exponent=-.8;state.velocity=-.3;state.yaw=4;state.pitch=-2;
+  const before={...state},p=observationPose(state);assert.equal(p.x,.28);assert.equal(p.y,.18);assert.equal(p.z,8.4);assert.deepEqual(state,before);
+  const reduced=observationPose(state,true);assert(Math.abs(reduced.x)<Math.abs(p.x));assert(Math.abs(reduced.y)<Math.abs(p.y));
+  state.yaw=state.pitch=0;assert.deepEqual(observationPose(state),{x:0,y:-0,z:8.4});
+  for(const e of [.7,0,-1,-3]){state.exponent=e;assert.deepEqual(observationPose(state),{x:0,y:-0,z:8.4});}
 });
 test('seeded content and scale-derived decomposition are exactly reversible',()=>{
   assert.deepEqual(fiberRecords(11),fiberRecords(11));assert.notDeepEqual(fiberRecords(11),fiberRecords(12));

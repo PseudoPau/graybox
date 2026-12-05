@@ -11,8 +11,10 @@ onboarding.hidden=!firstVisit;
 $('#ruler-max').textContent=SLICE.max===0?'10⁰':`10⁺${SLICE.max}`;
 $('#scale-material').textContent=STUDY.legend;
 $('#scene').setAttribute('aria-label',`${STUDY.title}，使用 W 深入与 S 退远`);
-if(STUDY.key==='square')$('#entry-hint').textContent='从方块出发。向内进入材料，向外看见悬置它的场所。';
+if(STUDY.squareEntry)$('#entry-hint').textContent=STUDY.perception?'从方块出发。轻移鼠标，观察右侧图面的遮挡与对齐。':'从方块出发。向内进入材料，向外看见悬置它的场所。';
 else{$('#entry-hint').textContent='第一轮纸层与纤维的连续尺度研究。';$('.location .eyebrow').textContent='A STUDY IN CONTINUITY · 01';$('.wordmark').href='./index.html?study=paper';}
+if(STUDY.perception)$('.location .eyebrow').textContent='A STUDY IN CONTINUITY · 03';
+else if(STUDY.squareEntry)$('.wordmark').href='./index.html?study=square';
 const isEditing=target=>target instanceof Element&&!!target.closest('input,textarea,select,[contenteditable="true"]');
 function resetInputs(){held.clear();wheel=0;wheelUntil=0;pointer={x:0,y:0,until:0};stop(state);}
 function inputAxis(){let sum=0;for(const value of held)sum+=keyMap[value]??0;return clamp(sum,-1,1);}
@@ -23,8 +25,8 @@ function sync(){
   $('#exponent').textContent=Math.abs(state.exponent)<.005?'0.00':state.exponent.toFixed(2).replace('-','−');
   $('#marker').style.top=`${(SLICE.max-state.exponent)/(SLICE.max-SLICE.min)*100}%`;
   const nearest=SCENES.reduce((a,b)=>Math.abs(b.exponent-state.exponent)<Math.abs(a.exponent-state.exponent)?b:a);
-  const [title,subtitle]=(STUDY.key==='square'&&state.exponent>.28?'悬置的场所 / A place in suspension':nearest.title).split(' / ');$('#place').textContent=title;$('#subtitle').textContent=subtitle;
-  $('#boundary').textContent=state.exponent<=SLICE.min+.002?'已到达样片内侧 · 10⁻³　按 S / ↓ 沿原路返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?(STUDY.key==='square'?'悬置场所的外部 · 已到样片边缘　按 W / ↑ 返回方块':'样片从 10⁰ 开始 · 按 W / ↑ 深入纸张内部'):'';
+  const [title,subtitle]=(STUDY.squareEntry&&state.exponent>.28?'悬置的场所 / A place in suspension':nearest.title).split(' / ');$('#place').textContent=title;$('#subtitle').textContent=subtitle;
+  $('#boundary').textContent=state.exponent<=SLICE.min+.002?'已到达样片内侧 · 10⁻³　按 S / ↓ 沿原路返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?(STUDY.squareEntry?'悬置场所的外部 · 已到样片边缘　按 W / ↑ 返回方块':'样片从 10⁰ 开始 · 按 W / ↑ 深入纸张内部'):'';
 }
 function tick(now){
   raf=0;const dt=Math.min((now-last)/1000,.05);last=now;
@@ -74,6 +76,7 @@ $('#about').addEventListener('click',()=>read('Graybox / Final Edition',[
   paragraph('一个在尺度之间航行的数字艺术作品。你没有实体身体，只有接近、退远与有限的观察。'),
   paragraph(`当前为 Stage 01 可体验样片：${STUDY.description}中间结构由固定种子生成，随同一个尺度参数分解与重组。公式与文字是本次新生成的试验材料。`),
   paragraph('黑色方块与悬置场所依据作者补充的创作起点进行构图研究，使用新生成的几何与材料，尚非最早原型的复原。场所外部仅增加局部观察余量，未扩展完整宏观世界。'),
+  ...(STUDY.perception?[paragraph('本轮把原事件坐标图作为后层图面，前面是新生成的取景线、半透明面和遮挡片。轻移鼠标产生受限视差，停下后视点回正；在入口等参考位置，图面重新对齐。航行坐标独立。此为参照驱动的新研究。')]:[]),
   paragraph('完整尺度范围 10⁹ 至 10⁻⁹、立体 Evidence Map 与真实公共留言板尚未完成。当前两端只是样片边界；无提交留言、声音或发布完成的宣称。','notice'),
   paragraph('W / ↑ 深入；S / ↓ 退远；向下滚动深入，向上滚动退远。松开即减速。轻移鼠标观察，停下自动回正。关闭阅读后停留在原尺度。'),
   paragraph('制作：PseudoPau。Graybox Final Edition，2026。')
@@ -96,7 +99,7 @@ $('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener
 dialog.addEventListener('wheel',event=>event.stopPropagation());
 canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();suspend();$('#failure').hidden=false;$('#failure').textContent='图形上下文已中断。请刷新页面重新进入样片。';});
 try{
-  const {createWorld}=await import('./scene.js');world=createWorld(canvas);sync();wake();
+  const {createWorld}=await import('./scene.js');world=createWorld(canvas,{invalidate:wake});sync();wake();
   // Read-only diagnostics. Ordinary visitors cannot seek or mutate scale through UI.
   window.grayboxFinal={snapshot:()=>({...state,study:STUDY.key,bounds:{min:SLICE.min,max:SLICE.max},axis:inputAxis(),dialog:dialog.open,performance:world.snapshot()})};
 }catch(error){$('#failure').hidden=false;$('#failure').textContent='无法初始化空间渲染。请使用支持 WebGL 2 的浏览器后刷新。';console.error(error);}

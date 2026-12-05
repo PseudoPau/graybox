@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "cases": [
+    {
+      "reducedMotion": false,
+      "textureSize": [
+        768,
+        768
+      ],
+      "observedCamera": [
+        0.22142849057984845,
+        0.08467185508010211,
+        8.4
+      ],
+      "observedSpreadPx": 14.517265060658744,
+      "returnedSpreadPx": 1.3383306113476086e-7,
+      "exponent": 0
+    },
+    {
+      "reducedMotion": true,
+      "textureSize": [
+        768,
+        768
+      ],
+      "observedCamera": [
+        0.13187515875638714,
+        0.05042763151952981,
+        8.4
+      ],
+      "observedSpreadPx": 8.593216602745365,
+      "returnedSpreadPx": 0.000002668652933507729,
+      "exponent": 0
+    }
+  ],
+  "errors": [],
+  "failure": null
+}

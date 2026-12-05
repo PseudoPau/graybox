@@ -1,7 +1,7 @@
 import {chromium} from '../../eyes/node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import {ARCHIVE,SLICE} from '../public/final/config.js';
+import {ARCHIVE,SLICE,STUDY} from '../public/final/config.js';
 
 const base=process.env.GRAYBOX_FINAL_URL||'http://127.0.0.1:4350';
 const out=new URL('../../output/final/',import.meta.url);await fs.mkdir(out,{recursive:true});
@@ -17,7 +17,13 @@ try{
   await page.goto(base);await page.waitForFunction(()=>window.grayboxFinal);
   assert(page.url().endsWith('/final/index.html'));assert(await page.locator('#onboarding').isVisible());await shot('01-entry');
   await page.locator('#begin').click();await page.mouse.move(720,480);
-  assert.equal((await snapshot()).exponent,0);assert.equal((await snapshot()).study,'square');
+  assert.equal((await snapshot()).exponent,0);assert.equal((await snapshot()).study,STUDY.key);
+  await page.waitForFunction(()=>window.grayboxFinal.snapshot().performance.perception.media==='ready');
+  const aligned=(await snapshot()).performance.perception;assert.equal(aligned.panels.length,2);assert.deepEqual(aligned.textureSize,[768,768]);assert(aligned.panels[0].spreadPx<.01);
+  await page.mouse.move(1290,300);await page.waitForTimeout(250);
+  const observed=await snapshot();assert.equal(observed.exponent,0);assert(Math.abs(observed.performance.perception.camera[0])>.1);assert(observed.performance.perception.panels[0].spreadPx>3);await shot('01a-observation');
+  await page.waitForTimeout(1800);assert((await snapshot()).performance.perception.panels[0].spreadPx<.01);await shot('01a-realigned');
+  checks.push('Real pointer observation changes projected alignment of three physical planes, leaves scale untouched and realigns after idle; original source media loads.');
   await page.keyboard.down('s');await page.waitForTimeout(2400);await page.keyboard.up('s');await settle();assert.equal((await snapshot()).exponent,SLICE.max);await shot('01b-suspended-place');
   const initialLayers=(await snapshot()).performance.layers;
   checks.push('Entry is the black square at 10^0; moving outward reveals its suspended spatial body.');
@@ -55,6 +61,8 @@ try{
   const button=await page.locator('#inward').boundingBox();await page.mouse.move(button.x+20,button.y+20);await page.mouse.down();await page.waitForTimeout(500);await page.mouse.up();await settle();assert((await snapshot()).exponent<-.05);await shot('07-narrow');checks.push('Narrow layout fits; on-screen hold navigation works. Mobile device optimization remains P1.');
   await page.goto(`${base}/final/index.html?study=paper`);await page.waitForFunction(()=>window.grayboxFinal);assert.equal((await snapshot()).study,'paper');assert.equal((await snapshot()).bounds.max,0);assert((await page.locator('#place').innerText()).includes('悬置的纸'));await shot('08-paper-comparison');
   checks.push('The first paper study remains available through its original configuration and shared runtime.');
+  await page.goto(`${base}/final/index.html?study=square`);await page.waitForFunction(()=>window.grayboxFinal);assert.equal((await snapshot()).study,'square');assert.equal((await snapshot()).performance.perception.enabled,false);await shot('09-square-comparison');
+  checks.push('The second square study retains its original observation mode without the new layered assemblage.');
   assert.deepEqual(errors,[]);
 }catch(error){failure=error;await shot('failure');}
 const report={status:failure?'FAIL':'PASS',date:'2026-12-05',checks,errors,performance,failure:failure?.stack??null};
