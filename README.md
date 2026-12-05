@@ -12,7 +12,7 @@ node scripts/preview-final.mjs
 
 打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)，也可以双击 `preview-final.command`。Node 即可，无需安装运行依赖；保持终端开启，Control+C 停止。使用其他端口：`GRAYBOX_FINAL_PORT=4351 node scripts/preview-final.mjs`。
 
-当前是 **Stage 01 / Matter, image & perception · 03**：从 10⁰ 的黑色方块出发，W / ↑ 深入至 10⁻³ 纸层与纤维，S / ↓ 退远观察悬置方块的抽象空间体（局部外部余量至 +0.7）。轻移鼠标，观察右侧原图、半透明图面和遮挡片之间的有限视差；停下后回正。表面分离与重组由尺度驱动，观察不改变航行轴。滚轮／触控板映射同一轴；窄屏提供按住操作。[纸张 · 01](http://127.0.0.1:4350/final/index.html?study=paper)和[方块／场所 · 02](http://127.0.0.1:4350/final/index.html?study=square)保留为对照。详见 [第三轮研究记录](docs/final/ITERATION-03.md)。
+当前是 **Stage 01 / A surface has a depth · 04**：从 10⁰ 的黑色方块出发，W / ↑ 深入至 10⁻³ 纸层与纤维，S / ↓ 退远观察悬置场所（局部外部余量至 +0.7）。方块由不同深度的黑色表面拼合，轻移视点会显露接缝与切边，停下后回正；接近时逐渐分离，返回入口时重组。原事件坐标 diagram 已移出默认世界，在档案中完整阅读。滚轮／触控板映射同一轴；窄屏提供按住操作。[第一轮](http://127.0.0.1:4350/final/index.html?study=paper)、[第二轮](http://127.0.0.1:4350/final/index.html?study=square)与[被否定的第三轮表达](http://127.0.0.1:4350/final/index.html?study=perception)保留对照。详见 [第四轮研究记录](docs/final/ITERATION-04.md)。
 
 Evidence Map 目前为真实来源索引；完整立体档案、七尺度世界和公共留言后端尚未完成。尚未发布，等待作者体验验收后再扩展。
 

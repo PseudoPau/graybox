@@ -57,8 +57,20 @@ export function squareRecords(seed,count=12){
   }
   return rectangles.map(r=>({...r,depth:(random()-.5)*.25,turn:(random()-.5)*.18}));
 }
-export function squarePose(record,exponent){
+export function squarePose(record,exponent,registration=null){
   const opening=smooth(.08,.82,-exponent),r=Math.hypot(record.x,record.y);
+  if(registration){
+    // Perspective registration: separate physical fronts form one square only
+    // from the entry viewpoint. Travel/observation exposes their real depth.
+    // Outside, the fronts gather into one plane; approaching unfolds depth.
+    // Keep the outer square legible instead of a small pile of fragments.
+    const z=record.depth/.125*registration.depth*(1-smooth(0,registration.unfoldAt,exponent));
+    const factor=(registration.cameraZ-z)/registration.cameraZ;
+    return {x:(record.x+record.x/r*registration.opening*opening)*factor,
+      y:(record.y+record.y/r*registration.opening*opening)*factor,
+      z:z-registration.thickness/2,rotation:record.turn*opening,
+      width:record.width*factor,height:record.height*factor,opening,thickness:registration.thickness};
+  }
   return {x:record.x+record.x/r*.78*opening,y:record.y+record.y/r*.78*opening,
     z:record.depth*opening,rotation:record.turn*opening,width:record.width,height:record.height,opening};
 }

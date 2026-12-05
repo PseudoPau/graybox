@@ -84,7 +84,8 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       // Newly generated geometry, not an unverified reproduction of a painting.
       tiles=squareRecords(config.seed);
       const charcoal=material('#888d84',texture('charcoal',config.seed));
-      square=new THREE.InstancedMesh(box,charcoal,tiles.length);root.add(square);
+      // Warm cut edges/back belong to the object, not a second image panel.
+      square=new THREE.InstancedMesh(box,config.registration?[edgePaper,edgePaper,edgePaper,edgePaper,charcoal,paper]:charcoal,tiles.length);root.add(square);
       label(root,'00 / SUSPENDED PLACE',[-2.6,-2.65,-.2],2.9);
     }
     // Off-axis architecture frames a central opening in the actual material.
@@ -141,9 +142,12 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
     // Geometry/texture data are shared; small material clones allow continuous
     // layer retirement without a visible pop or global opacity side effects.
     const localMaterials=new Map();
-    root.traverse(object=>{if(!object.material)return;const original=object.material;
+    function localMaterial(original){
       if(!localMaterials.has(original)){const copy=original.clone();copy.transparent=true;copy.forceSinglePass=true;materials.add(copy);localMaterials.set(original,{material:copy,opacity:original.opacity});}
-      object.material=localMaterials.get(original).material;
+      return localMaterials.get(original).material;
+    }
+    root.traverse(object=>{if(!object.material)return;
+      object.material=Array.isArray(object.material)?object.material.map(localMaterial):localMaterial(object.material);
     });
     layers.push({root,config,records,fibers,moving,chipPositions,localMaterials,square,tiles});
   }
@@ -160,9 +164,9 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       for(const m of layer.moving){m.mesh.position.copy(m.base).addScaledVector(m.offset,t.decomposition);m.mesh.rotation.z=m.rotation+t.decomposition*m.base.x*.1;}
       if(layer.square){
         for(let i=0;i<layer.tiles.length;i++){
-          const p=squarePose(layer.tiles[i],state.exponent);
+          const p=squarePose(layer.tiles[i],state.exponent,layer.config.registration);
           dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,0,p.rotation);
-          dummy.scale.set(p.width,p.height,.018);dummy.updateMatrix();layer.square.setMatrixAt(i,dummy.matrix);
+          dummy.scale.set(p.width,p.height,p.thickness??.018);dummy.updateMatrix();layer.square.setMatrixAt(i,dummy.matrix);
         }
         layer.square.instanceMatrix.needsUpdate=true;layer.square.computeBoundingSphere();
       }
@@ -175,13 +179,26 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       }
       if(layer.fibers){layer.fibers.instanceMatrix.needsUpdate=true;layer.fibers.computeBoundingSphere();}
     }
-    if(STUDY.perception){const p=observationPose(state,reducedMotion.matches);camera.position.set(p.x,p.y,p.z);camera.lookAt(0,0,0);}
+    if(STUDY.perception||STUDY.finiteObservation){const p=observationPose(state,reducedMotion.matches);camera.position.set(p.x,p.y,p.z);camera.lookAt(0,0,0);}
     else{camera.position.set(0,0,8.4);camera.rotation.set(state.pitch,state.yaw,0,'YXZ');}
     renderer.render(scene,camera);draws++;lastMs=performance.now()-started;
   }
   function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   function dispose(){disposed=true;for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer.dispose();}
   function snapshot(){
+    const surfaceLayer=layers.find(l=>l.config.registration);
+    let surface={enabled:false};
+    if(surfaceLayer){
+      const matrix=new THREE.Matrix4(),project=point=>{point.applyMatrix4(surfaceLayer.root.matrixWorld).project(camera);return {x:(point.x+1)*canvas.clientWidth/2,y:(1-point.y)*canvas.clientHeight/2};};
+      const tiles=surfaceLayer.tiles.map((record,i)=>{
+        surfaceLayer.square.getMatrixAt(i,matrix);
+        const corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]];
+        const actual=corners.map(([x,y])=>project(new THREE.Vector3(x,y,.5).applyMatrix4(matrix)));
+        const reference=corners.map(([x,y])=>project(new THREE.Vector3(record.x+x*record.width,record.y+y*record.height,0)));
+        return {depth:matrix.elements[14],points:actual,errorPx:Math.max(...actual.map((p,j)=>Math.hypot(p.x-reference[j].x,p.y-reference[j].y)))};
+      });
+      surface={enabled:true,visible:surfaceLayer.root.visible,tiles,registrationErrorPx:Math.max(...tiles.map(t=>t.errorPx))};
+    }
     const panels=perceptionPanels.map(p=>{
       const points=p.targets.map(target=>{const point=target.getWorldPosition(new THREE.Vector3()).project(camera);return {x:(point.x+1)*canvas.clientWidth/2,y:(1-point.y)*canvas.clientHeight/2};});
       const spread=Math.max(...points.map(point=>Math.hypot(point.x-points[0].x,point.y-points[0].y)));
@@ -189,6 +206,7 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
     });
     return {draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,
       perception:{enabled:!!STUDY.perception,media:mediaState,textureSize:sourceMap?.image?[sourceMap.image.width,sourceMap.image.height]:null,camera:camera.position.toArray(),panels},
+      surface,
       layers:layers.map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.root.visible?(l.square??l.fibers)?.instanceMatrix.array.slice(0,16):null}))};
   }
   resize();return {render,resize,dispose,snapshot};

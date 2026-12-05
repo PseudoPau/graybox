@@ -40,19 +40,23 @@ const perceptionStudy={...blackStudy,key:'perception',perception:true,title:'Mat
     ...PAPER_SCENES.slice(2),
   ]};
 const studyKey=new URLSearchParams(globalThis.location?.search??'').get('study');
-export const STUDY=studyKey==='paper'?paperStudy:studyKey==='square'?blackStudy:perceptionStudy;
+const surfaceStudy={...blackStudy,key:'surface',finiteObservation:true,title:'A surface has a depth · 04',
+  description:'方块由不同深度的黑色表面拼合。接近或轻移视点，显露接缝与内部材料；返回入口，重新形成整体。',
+  scenes:[{...squareScene,registration:{cameraZ:8.4,depth:.95,thickness:.028,opening:.65,unfoldAt:.55}},...PAPER_SCENES.slice(1)]};
+export const STUDY=studyKey==='paper'?paperStudy:studyKey==='square'?blackStudy:studyKey==='perception'?perceptionStudy:surfaceStudy;
 export const SLICE=Object.freeze({min:-3,max:STUDY.max,speed:.42,reducedSpeed:.23,seed:6602018});
 export const SCENES=STUDY.scenes;
 export const ARCHIVE = [
   {category:'Observation',title:'Vision Machine 与参照融合',type:'作者补充 · 来源核查与研究',date:'2026-12-05',href:'./sources/perception.html',source:'本次开发对话；docs/final/REFERENCE-INTEGRATION.md',question:'物件、感知与形成的图像，怎样通过同一个空间过程发生联系？',relation:'Kiesler 由作者确认；与已有 Armitage/Virilio 条目分别保留。转译候选涉及分层、遮挡、局部对齐与时间节奏，尚未宣称全部实现。'},
   {category:'World Building',title:'Operational Manual / Design Methods',type:'原项目手册 · 现存第 9 页',date:'2022（页脚 Fall 22；本轮核看）',image:'../exhibition/assets/manual-page-9.png',href:'../exhibition/assets/manual-page-9.png',source:'graybox-mvp/public/exhibition/assets/manual-page-9.png',question:'内容、图解与叙事如何形成容纳 artifacts 的建筑框架？',relation:'原页包含时间、速度与主线简洁性的线索，并列出 Hockney、Harmon、Tarkovsky、Fellini。完整手册仍待定位。'},
   {category:'Cognition & Representation',title:'黑色方块与悬置场所',type:'作者口述转录',date:'2026-12-05（收到口述；原型日期待核）',href:'./sources/origin.html',source:'本次开发对话；docs/final/ORIGIN-AND-REFERENCES.md',question:'从黑色方块，到悬置它的场所，再到作为抽象体的场所。',relation:'作者新补充的早期起点；原始版本文件待补。至上主义、Libeskind、Morphosis、Bratton 为当前提出的参照方向。'},
-  {category:'Cognition & Representation',title:'事件坐标图',type:'原作图像',date:'日期待核',image:'../exhibition/assets/event-coordinate-map.png',href:'../exhibition/assets/event-coordinate-map.png',source:'assets/event-coordinate-map.png',question:'怎样用图像组织事件与位置？',relation:'第三轮研究将原图不改动地放在有纵深的图面后层，与新生成的取景线和遮挡片并置；最终用途仍待体验判断。'},
+  {category:'Cognition & Representation',title:'事件坐标图',type:'原作 diagram · 点击查看原图',date:'日期待核',image:'../exhibition/assets/event-coordinate-map.png',href:'../exhibition/assets/event-coordinate-map.png',source:'assets/event-coordinate-map.png',question:'怎样用图解组织事件与位置？',relation:'作为可完整阅读的创作档案保留。作者指出第三轮将图页缩放进模型，难以辨认且表达过于简陋；当前 World 已移除这种用法。'},
   {category:'Scale & Transition',title:'连续尺度几何试航',type:'可运行原型',date:'日期待核',href:'../scale-probe/index.html',source:'graybox-mvp/public/scale-probe/',question:'一个整体如何成为更大范围中的局部？',relation:'指数导航与可逆嵌套的工程参照；旧快捷跳转不沿用。'},
   {category:'Observation',title:'Genesis 观察与识别试验',type:'可运行历史原型',date:'2026-12-02 至 12-04（记录范围）',href:'../genesis-world/index.html',source:'docs/genesis/evidence/；graybox-mvp/public/genesis-world/',question:'观看、接近与材料反应如何被辨认？',relation:'保留探索过程；不代表 Final Edition 已批准的机制。'},
   {category:'World Building',title:'原作展厅与资料档案',type:'历史展厅',date:'日期待核',image:'../exhibition/assets/original-poster.jpg',href:'../exhibition/index.html',source:'graybox-mvp/public/exhibition/',question:'写作、图像与材料怎样进入一个空间？',relation:'复用渲染库和资料来源；保留旧作入口。'},
   {category:'Being',title:'原始讨论待补充',type:'缺失材料索引',date:'待补充',source:'docs/final/MISSING-SOURCES.md',question:'早期 Being 方向怎样提出，又怎样被放下？',relation:'当前冻结范围排除 AI Agent；未取得原始讨论，不重构其内容。'},
   {category:'Prototypes & Decisions',title:'Paper / Fiber · 01',type:'可体验对照研究',date:'2026-12-05',href:'./index.html?study=paper',source:'Git 26f59c6；DECISIONS.md D004–D006',question:'单一尺度轴与材料递归能否形成有纵深的穿越？',relation:'保留第一轮场景配置，使用当前共享运行时；原始源码与截图在 Git 中保留。'},
   {category:'Prototypes & Decisions',title:'Black square / Suspended place · 02',type:'可体验对照研究',date:'2026-12-05',href:'./index.html?study=square',source:'Git 509050f；DECISIONS.md D008；docs/final/ITERATION-02.md',question:'平面、悬置场所与内部材料能否在同一可逆尺度轴上被看见？',relation:'保留第二轮场景配置与原观察方式，通过当前共享运行时体验；原始实现保存在 Git。'},
-  {category:'Prototypes & Decisions',title:'Matter / Image / Perception · 03',type:'当前可体验研究',date:'2026-12-05',source:'DECISIONS.md D010；docs/final/ITERATION-03.md',question:'轻微观察能否改变前后图层间的遮挡，并在回正后重新建立对齐？',relation:'复用原事件坐标图，加入新生成的图面与有限视差。延续黑色方块、悬置场所和材料内部，未新增尺度场景。'},
+  {category:'Prototypes & Decisions',title:'Matter / Image / Perception · 03',type:'被否定的表达试验 · 可体验对照',date:'2026-12-05',href:'./index.html?study=perception',source:'Git 9acc6e5；DECISIONS.md D010–D011；docs/final/ITERATION-03.md',question:'轻微观察能否改变前后图层间的遮挡，并在回正后重新建立对齐？',relation:'作者认可加入感知层的方向，但指出原 diagram 图页简陋、放入模型看不清，要求更换表达方法。保留失败过程，默认 World 不再使用这套图面装置。'},
+  {category:'Prototypes & Decisions',title:'A surface has a depth · 04',type:'当前可体验研究 · 待体验',date:'2026-12-05',source:'DECISIONS.md D011；docs/final/ITERATION-04.md',question:'完整的平面图像，能否通过接近与观察显露为有深度的材料构造？',relation:'将视差与遮挡转入黑色方块自身；有前后距离的黑色表面在入口拼合，轻移或深入后显露内部。原 diagram 留在档案中完整阅读。'},
 ];

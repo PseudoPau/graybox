@@ -18,12 +18,11 @@ try{
   assert(page.url().endsWith('/final/index.html'));assert(await page.locator('#onboarding').isVisible());await shot('01-entry');
   await page.locator('#begin').click();await page.mouse.move(720,480);
   assert.equal((await snapshot()).exponent,0);assert.equal((await snapshot()).study,STUDY.key);
-  await page.waitForFunction(()=>window.grayboxFinal.snapshot().performance.perception.media==='ready');
-  const aligned=(await snapshot()).performance.perception;assert.equal(aligned.panels.length,2);assert.deepEqual(aligned.textureSize,[768,768]);assert(aligned.panels[0].spreadPx<.01);
+  const aligned=(await snapshot()).performance;assert.equal(aligned.perception.panels.length,0);assert.equal(aligned.perception.media,'unused');assert.equal(aligned.surface.tiles.length,12);assert(aligned.surface.registrationErrorPx<.001);
   await page.mouse.move(1290,300);await page.waitForTimeout(250);
-  const observed=await snapshot();assert.equal(observed.exponent,0);assert(Math.abs(observed.performance.perception.camera[0])>.1);assert(observed.performance.perception.panels[0].spreadPx>3);await shot('01a-observation');
-  await page.waitForTimeout(1800);assert((await snapshot()).performance.perception.panels[0].spreadPx<.01);await shot('01a-realigned');
-  checks.push('Real pointer observation changes projected alignment of three physical planes, leaves scale untouched and realigns after idle; original source media loads.');
+  const observed=await snapshot();assert.equal(observed.exponent,0);assert(Math.abs(observed.performance.perception.camera[0])>.1);assert(observed.performance.surface.registrationErrorPx>3);await shot('01a-observation');
+  await page.waitForTimeout(1800);assert((await snapshot()).performance.surface.registrationErrorPx<.001);await shot('01a-realigned');
+  checks.push('Twelve physical black fronts register as one entry square; observation exposes depth and returns, without changing scale. No source diagram texture or side panels load in World.');
   await page.keyboard.down('s');await page.waitForTimeout(2400);await page.keyboard.up('s');await settle();assert.equal((await snapshot()).exponent,SLICE.max);await shot('01b-suspended-place');
   const initialLayers=(await snapshot()).performance.layers;
   checks.push('Entry is the black square at 10^0; moving outward reveals its suspended spatial body.');
@@ -63,6 +62,8 @@ try{
   checks.push('The first paper study remains available through its original configuration and shared runtime.');
   await page.goto(`${base}/final/index.html?study=square`);await page.waitForFunction(()=>window.grayboxFinal);assert.equal((await snapshot()).study,'square');assert.equal((await snapshot()).performance.perception.enabled,false);await shot('09-square-comparison');
   checks.push('The second square study retains its original observation mode without the new layered assemblage.');
+  await page.goto(`${base}/final/index.html?study=perception`);await page.waitForFunction(()=>window.grayboxFinal?.snapshot().performance.perception.media==='ready');assert.equal((await snapshot()).performance.perception.panels.length,2);assert.equal((await snapshot()).performance.surface.enabled,false);
+  checks.push('Rejected third-study expression remains an attributed archive comparison, separate from the default World.');
   assert.deepEqual(errors,[]);
 }catch(error){failure=error;await shot('failure');}
 const report={status:failure?'FAIL':'PASS',date:'2026-12-05',checks,errors,performance,failure:failure?.stack??null};

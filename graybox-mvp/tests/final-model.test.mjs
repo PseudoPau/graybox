@@ -37,6 +37,22 @@ test('limited observation returns to center without changing exponent',()=>{
   assert(state.yaw<=.065&&state.pitch>=-.045);assert.equal(state.exponent,0);
   for(let i=0;i<120;i++)look(state,0,0,1/60);assert(Math.abs(state.yaw)<1e-8);assert(Math.abs(state.pitch)<1e-8);
 });
+test('depth-separated square fronts register at entry and reconstruct after travel',()=>{
+  const registration={cameraZ:8.4,depth:.95,thickness:.028,opening:.65,unfoldAt:.55};
+  const records=squareRecords(11),poses=records.map(r=>squarePose(r,0,registration));
+  assert(Math.max(...poses.map(p=>p.z))-Math.min(...poses.map(p=>p.z))>1.5);
+  for(let i=0;i<records.length;i++){
+    const r=records[i],p=poses[i],front=p.z+p.thickness/2;
+    const factor=registration.cameraZ/(registration.cameraZ-front);
+    for(const key of ['x','y','width','height'])assert(Math.abs(p[key]*factor-r[key])<1e-12);
+    const outside=squarePose(r,.7,registration);assert.equal(outside.z+outside.thickness/2,0);
+    for(const key of ['x','y','width','height'])assert.equal(outside[key],r[key]);
+    const a=squarePose(r,-.35,registration),b=squarePose(r,-.350001,registration);
+    assert(Math.abs(a.x-b.x)<.00001);assert(Math.abs(a.y-b.y)<.00001);
+    for(let e=0;e>=-3;e-=.01)assert(Object.values(squarePose(r,e,registration)).every(Number.isFinite));
+  }
+  assert.deepEqual(records.map(r=>squarePose(r,0,registration)),poses);
+});
 test('observation parallax is bounded, recenters, and leaves navigation untouched',()=>{
   const state=createNavigation();state.exponent=-.8;state.velocity=-.3;state.yaw=4;state.pitch=-2;
   const before={...state},p=observationPose(state);assert.equal(p.x,.28);assert.equal(p.y,.18);assert.equal(p.z,8.4);assert.deepEqual(state,before);

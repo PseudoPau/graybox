@@ -36,6 +36,6 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node graybox-mvp/tests/final-browser.mjs` — browser checks (existing Playwright in eyes/node_modules; requires running preview and Chrome).
 
-`node graybox-mvp/tests/final-perception-browser.mjs` — focused actual-plane alignment, texture and reduced-motion checks. Default World is iteration 03; `?study=square` and `?study=paper` retain earlier study configurations. Do not add a study selector or scale jump to the artwork's main navigation without a design decision.
+`node graybox-mvp/tests/final-perception-browser.mjs` — focused physical-square registration, return and reduced-motion checks. Default World is iteration 04; `?study=square`, `?study=paper` and `?study=perception` retain earlier configurations. The third study is explicitly rejected expression, not author-approved art. Do not add a study selector or scale jump to the artwork's main navigation without a design decision.
 
 No release approval is implied by a passing check. Stage 02 expansion requires the author's Stage 01 experience acceptance.
