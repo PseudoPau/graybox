@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "items": 10,
+  "categories": 6,
+  "localLinks": 8,
+  "checks": [
+    "Ten attributed source items in six categories",
+    "Kiesler and Armitage/Virilio are separately identified",
+    "Actual manual page and source links return HTTP 200",
+    "Exact author statement retained in perception record",
+    "No page or console errors"
+  ],
+  "errors": [],
+  "worldEntry": {
+    "study": "square",
+    "exponent": 0
+  }
+}

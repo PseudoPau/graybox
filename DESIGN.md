@@ -40,6 +40,8 @@ The author recalls the earliest thegraybox beginning with Malevich's black squar
 
 Treat square ↔ suspended place ↔ place as abstract body as a spatial/content research motif. It informs composition and how a flat object relates to a world, without changing the frozen navigation mapping or adding mechanisms. After the author's “继续”, a reversible Stage 01 composition study makes the black square the entry and retains paper/fiber as inner matter; the first paper configuration stays accessible for comparison. This authorizes further study, not final art acceptance. See [iteration 02](docs/final/ITERATION-02.md).
 
+The author also confirms Frederick Kiesler's **Vision Machine** as a prior reference and requests broader integration. Keep it distinct from the existing John Armitage commentary on Paul Virilio's same-titled work. Integrate references through spatial construction, perception/occlusion, material continuity, temporal rhythm and archival relationships; the artwork is not confined to the current Suprematist composition study. Lightweight layered/aligned visual experiments may deepen finite observation while retaining the same navigation axis. No eye tracking, inferred psychology, dream reading or new gameplay. See the evidence-based [reference integration worksheet](docs/final/REFERENCE-INTEGRATION.md); candidate translations are not recorded as implemented or artistically accepted.
+
 ## Evidence Map
 
 Real sketches, screenshots, diagrams, conversations/research, rejected directions, accessible prototypes, decisions and reflections. Manually authored spatial layout and relationships, orthographic or near-orthographic camera, orbit/pan/zoom, select, auto-focus, read originals and return to overview. No automated knowledge graph.

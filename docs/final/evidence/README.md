@@ -2,6 +2,8 @@
 
 Latest: [iteration 02](iteration-02/README.md), the black-square/suspended-place study. The first-iteration records below remain unchanged as historical evidence.
 
+Subsequent content-only update: [Kiesler and reference integration checks](reference-integration/README.md).
+
 2026-12-05 · local Chrome, 1440×960 and 390×844 · `codex/final-edition-slice`.
 
 `browser-result.json`: complete final scene browser run, 12 checks, no errors. `model-result.txt`: six passing model tests. These are technical checks and engineering screenshot review, not author acceptance or a release record.
