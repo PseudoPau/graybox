@@ -1,15 +1,15 @@
 import * as THREE from '../exhibition/vendor/three.module.js';
-import {SCENES,SLICE} from './config.js';
-import {seeded,fiberRecords,layerTransform} from './model.js';
+import {SCENES,SLICE,STUDY} from './config.js';
+import {seeded,fiberRecords,layerTransform,squareRecords,squarePose} from './model.js';
 
 export function createWorld(canvas){
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
-  renderer.setClearColor('#d8d2c4');
+  renderer.setClearColor(STUDY.background);
   renderer.outputColorSpace=THREE.SRGBColorSpace;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.24;
-  const scene=new THREE.Scene();scene.background=new THREE.Color('#d8d2c4');
-  scene.fog=new THREE.Fog('#d8d2c4',16,65);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(STUDY.background);
+  scene.fog=new THREE.Fog(STUDY.background,16,65);
   const camera=new THREE.PerspectiveCamera(43,1,.035,90);camera.position.set(0,0,8.4);
   scene.add(new THREE.HemisphereLight('#fff5df','#6c7261',2.6));
   const key=new THREE.DirectionalLight('#fff4d8',3.2);key.position.set(-5,8,7);scene.add(key);
@@ -22,13 +22,13 @@ export function createWorld(canvas){
   const dummy=new THREE.Object3D();
   function texture(kind,seed){
     const random=seeded(seed),c=document.createElement('canvas');c.width=c.height=512;
-    const ctx=c.getContext('2d');ctx.fillStyle=kind==='stone'?'#77796b':kind==='ink'?'#3b4039':'#dfd1b3';ctx.fillRect(0,0,512,512);
+    const ctx=c.getContext('2d');ctx.fillStyle=kind==='charcoal'?'#242724':kind==='stone'?(STUDY.key==='paper'?'#77796b':'#9a9d93'):kind==='ink'?'#3b4039':'#dfd1b3';ctx.fillRect(0,0,512,512);
     for(let i=0;i<18000;i++){
       const x=random()*512,y=random()*512,bright=random()>.5;
       ctx.fillStyle=bright?'rgba(255,250,223,.10)':'rgba(34,37,28,.075)';
       ctx.fillRect(x,y,kind==='stone'?random()*4:random()*1.5,random()*2+.3);
     }
-    if(kind!=='stone'){
+    if(kind!=='stone'&&kind!=='charcoal'){
       ctx.strokeStyle=kind==='ink'?'#a59a7955':'#857d5c33';ctx.lineWidth=.5;
       for(let i=0;i<550;i++){const x=random()*512,y=random()*512;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+10,y-3,x+24,y+4,x+40+random()*70,y+random()*9);ctx.stroke();}
       ctx.fillStyle=kind==='ink'?'#d1c5a0':'#746e55';ctx.font='9px monospace';
@@ -38,9 +38,11 @@ export function createWorld(canvas){
   }
   const paperTex=texture('paper',SLICE.seed),stoneTex=texture('stone',81),inkTex=texture('ink',121);
   function material(color,map=null,extra={}){const m=new THREE.MeshStandardMaterial({color,map,roughness:.95,side:THREE.DoubleSide,...extra});materials.add(m);return m;}
-  const paper=material('#f3e6c9',paperTex),edgePaper=material('#c6b690',paperTex),stone=material('#9e9e8c',stoneTex),dark=material('#495044',stoneTex),ink=material('#7e8577',inkTex),moss=material('#737a40');
+  const paper=material(STUDY.paper,paperTex),edgePaper=material(STUDY.edgePaper,paperTex),stone=material(STUDY.stone,stoneTex),dark=material(STUDY.dark,stoneTex),ink=material('#7e8577',inkTex),moss=material('#737a40');
   const celluloid=material('#b48448',paperTex,{transparent:true,opacity:.58,depthWrite:false,metalness:.15,roughness:.65});
   const fiber=material('#d7c7a5'),fiberDark=material('#7f765b');
+  const oxide=material('#97503a');
+  const plaster=material('#eeeee6',stoneTex);
   function mesh(parent,geometry,mat,position,scale,rotation=[0,0,0]){const m=new THREE.Mesh(geometry,mat);m.position.set(...position);m.scale.set(...scale);m.rotation.set(...rotation);parent.add(m);return m;}
   function label(parent,text,position,width,color='#4d5145'){
     const c=document.createElement('canvas');c.width=1024;c.height=160;const ctx=c.getContext('2d');
@@ -58,6 +60,16 @@ export function createWorld(canvas){
   for(const config of SCENES){
     const root=new THREE.Group();scene.add(root);const moving=[];
     const random=seeded(config.seed);
+    let square=null,tiles=[];
+    if(config.square){
+      const palette={paper,stone,dark,celluloid,oxide,plaster};
+      for(const v of config.volumes)mesh(root,box,palette[v.material],v.position,v.size,v.rotation);
+      // Newly generated geometry, not an unverified reproduction of a painting.
+      tiles=squareRecords(config.seed);
+      const charcoal=material('#888d84',texture('charcoal',config.seed));
+      square=new THREE.InstancedMesh(box,charcoal,tiles.length);root.add(square);
+      label(root,'00 / SUSPENDED PLACE',[-2.6,-2.65,-.2],2.9);
+    }
     // Off-axis architecture frames a central opening in the actual material.
     // The navigation axis and every nested child retain exactly the same origin.
     if(config.architecture){
@@ -86,8 +98,8 @@ export function createWorld(canvas){
     }
     const records=fiberRecords(config.seed,config.fibers);
     if(config.architecture)for(const r of records){r.x=Math.sign(r.x)*(.58+Math.abs(r.x)*.3);r.y*=.45;r.z*=.1;r.length*=.25;r.width*=.3;}
-    const fibers=new THREE.InstancedMesh(box,config.interior?fiber:edgePaper,records.length);root.add(fibers);
-    const chips=new THREE.InstancedMesh(grain,config.interior?fiberDark:moss,config.grains);root.add(chips);
+    const fibers=records.length?new THREE.InstancedMesh(box,config.interior?fiber:edgePaper,records.length):null;if(fibers)root.add(fibers);
+    const chips=new THREE.InstancedMesh(grain,config.interior?fiberDark:moss,config.grains);if(config.grains)root.add(chips);
     const chipPositions=[];
     for(let i=0;i<chips.count;i++){
       const angle=random()*Math.PI*2,r=.75+random()*2.6;
@@ -113,15 +125,27 @@ export function createWorld(canvas){
       if(!localMaterials.has(original)){const copy=original.clone();copy.transparent=true;copy.forceSinglePass=true;materials.add(copy);localMaterials.set(original,{material:copy,opacity:original.opacity});}
       object.material=localMaterials.get(original).material;
     });
-    layers.push({root,config,records,fibers,moving,chipPositions,localMaterials});
+    layers.push({root,config,records,fibers,moving,chipPositions,localMaterials,square,tiles});
   }
   let draws=0,lastMs=0;
   function render(state){
     const started=performance.now();
     for(const layer of layers){
-      const t=layerTransform(layer.config.exponent,state.exponent);layer.root.visible=t.visible;if(!t.visible)continue;layer.root.scale.setScalar(t.scale);
+      const t=layerTransform(layer.config.exponent,state.exponent);
+      // Inner material becomes legible as the square opens, rather than
+      // protruding through its closed front surface at the initial viewpoint.
+      if(STUDY.key==='square'&&layer.config.exponent<0)t.opacity*=Math.max(0,Math.min(1,(-state.exponent-.04)/.16));
+      layer.root.scale.setScalar(t.scale);layer.root.visible=t.opacity>0;if(!layer.root.visible)continue;
       for(const m of layer.localMaterials.values())m.material.opacity=m.opacity*t.opacity;
       for(const m of layer.moving){m.mesh.position.copy(m.base).addScaledVector(m.offset,t.decomposition);m.mesh.rotation.z=m.rotation+t.decomposition*m.base.x*.1;}
+      if(layer.square){
+        for(let i=0;i<layer.tiles.length;i++){
+          const p=squarePose(layer.tiles[i],state.exponent);
+          dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,0,p.rotation);
+          dummy.scale.set(p.width,p.height,.018);dummy.updateMatrix();layer.square.setMatrixAt(i,dummy.matrix);
+        }
+        layer.square.instanceMatrix.needsUpdate=true;layer.square.computeBoundingSphere();
+      }
       // Deterministic deformation is a function of scale alone: no history/tick.
       for(let i=0;i<layer.records.length;i++){
         const r=layer.records[i],spread=1+t.decomposition*.23;
@@ -129,14 +153,13 @@ export function createWorld(canvas){
         dummy.rotation.set(.1*Math.sin(i),.18*Math.cos(i),r.angle+t.decomposition*.16*Math.sin(i));
         dummy.scale.set(r.width,r.length*(1+t.decomposition*.14),r.width*.5);dummy.updateMatrix();layer.fibers.setMatrixAt(i,dummy.matrix);
       }
-      layer.fibers.instanceMatrix.needsUpdate=true;
-      layer.fibers.computeBoundingSphere();
+      if(layer.fibers){layer.fibers.instanceMatrix.needsUpdate=true;layer.fibers.computeBoundingSphere();}
     }
     camera.rotation.set(state.pitch,state.yaw,0,'YXZ');
     renderer.render(scene,camera);draws++;lastMs=performance.now()-started;
   }
   function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   function dispose(){for(const g of geometries)g.dispose();for(const m of materials)m.dispose();for(const t of textures)t.dispose();renderer.dispose();}
-  function snapshot(){return {draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,layers:layers.map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.fibers.instanceMatrix.array.slice(0,16)}))};}
+  function snapshot(){return {draws,lastRenderMs:lastMs,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,layers:layers.map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.root.visible?(l.square??l.fibers)?.instanceMatrix.array.slice(0,16):null}))};}
   resize();return {render,resize,dispose,snapshot};
 }

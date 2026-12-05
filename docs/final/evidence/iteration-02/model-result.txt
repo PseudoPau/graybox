@@ -1,0 +1,15 @@
+✔ one axis, exact frame-rate-independent scale motion (4.540465ms)
+✔ release settles quickly; reversal crosses zero promptly (0.338777ms)
+✔ both slice boundaries stop and permit reverse travel (1.971273ms)
+✔ square starts closed, opens continuously and reconstructs exactly (2.818179ms)
+✔ limited observation returns to center without changing exponent (0.420688ms)
+✔ seeded content and scale-derived decomposition are exactly reversible (2.67912ms)
+✔ suspension halts velocity; reduced motion lowers speed (0.4092ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.157228

@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {advance,createNavigation,look,stop,layerTransform,fiberRecords} from '../public/final/model.js';
+import {advance,createNavigation,look,stop,layerTransform,fiberRecords,squareRecords,squarePose} from '../public/final/model.js';
+import {SLICE} from '../public/final/config.js';
 
 function drive(state,input,seconds,hz=60,reduced=false){for(let i=0;i<Math.round(seconds*hz);i++)advance(state,input,1/hz,reduced);return state;}
 test('one axis, exact frame-rate-independent scale motion',()=>{
@@ -15,8 +16,21 @@ test('release settles quickly; reversal crosses zero promptly',()=>{
 });
 test('both slice boundaries stop and permit reverse travel',()=>{
   const state=drive(createNavigation(),-1,12);assert.equal(state.exponent,-3);assert.equal(state.velocity,0);
-  drive(state,1,.5);assert(state.exponent> -3);drive(state,1,12);assert.equal(state.exponent,0);assert.equal(state.velocity,0);
-  drive(state,-1,.5);assert(state.exponent<0);
+  drive(state,1,.5);assert(state.exponent> -3);drive(state,1,12);assert.equal(state.exponent,SLICE.max);assert.equal(state.velocity,0);
+  drive(state,-1,.5);assert(state.exponent<SLICE.max);
+});
+test('square starts closed, opens continuously and reconstructs exactly',()=>{
+  const records=squareRecords(11);assert.equal(records.length,12);assert.deepEqual(records,squareRecords(11));
+  const closed=records.map(r=>squarePose(r,0));
+  assert(Math.abs(Math.min(...closed.map(p=>p.x-p.width/2))+1.5)<1e-12);
+  assert(Math.abs(Math.max(...closed.map(p=>p.x+p.width/2))-1.5)<1e-12);
+  assert(Math.abs(closed.reduce((area,p)=>area+p.width*p.height,0)-9)<1e-12);
+  assert(closed.every(p=>p.z===0&&p.rotation===0&&p.opening===0));
+  const middle=squarePose(records[5],-.4),next=squarePose(records[5],-.40001);
+  assert(middle.opening>0&&middle.opening<1);assert(Math.abs(next.x-middle.x)<.001);
+  assert(Math.abs(squarePose(records[5],-.82).x)>Math.abs(middle.x));
+  for(let e=0;e>=-3;e-=.01)records.map(r=>squarePose(r,e));
+  assert.deepEqual(records.map(r=>squarePose(r,0)),closed);
 });
 test('limited observation returns to center without changing exponent',()=>{
   const state=createNavigation();for(let i=0;i<120;i++)look(state,9,-9,1/60);

@@ -3,13 +3,13 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#d8d2c4"><title>Graybox — The World / Final Edition study</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"></head>
 <body>
   <main id="world" aria-label="The World，连续尺度穿越">
-    <canvas id="scene" aria-label="悬置的纸与纤维构成的空间，使用 W 和 S 前后航行"></canvas>
+    <canvas id="scene" aria-label="黑色方块与悬置场所，使用 W 和 S 前后航行"></canvas>
     <div class="vignette" aria-hidden="true"></div>
     <header><a class="wordmark" href="./index.html" aria-label="Graybox，重新进入">GRAYBOX<span>THE WORLD</span></a><nav aria-label="作品空间"><button id="archive">Evidence Map <span>↗</span></button><button id="about">About</button></nav></header>
-    <section class="location" aria-label="当前位置"><span class="eyebrow">A STUDY IN CONTINUITY · 01</span><h1 id="place">悬置的纸</h1><p id="subtitle">Suspended matter</p></section>
-    <aside class="scale" aria-label="连续尺度，只读"><div>10<sup id="exponent">0.00</sup></div><div class="ruler"><span>10⁰</span><div class="ticks"><i id="marker"></i></div><span>10⁻³</span></div><p>PAPER → FIBER</p></aside>
+    <section class="location" aria-label="当前位置"><span class="eyebrow">A STUDY IN CONTINUITY · 02</span><h1 id="place">黑色方块</h1><p id="subtitle">Black square</p></section>
+    <aside class="scale" aria-label="连续尺度，只读"><div>10<sup id="exponent">0.00</sup></div><div class="ruler"><span id="ruler-max">10⁺⁰·⁷</span><div class="ticks"><i id="marker"></i></div><span>10⁻³</span></div><p id="scale-material">SQUARE → MATTER</p></aside>
     <div id="boundary" class="boundary" role="status" aria-live="polite"></div>
-    <section id="onboarding" aria-label="初次操作说明"><p class="eyebrow">YOU ARE ALREADY HERE</p><h2>向前，进入更小的世界。</h2><p><kbd>W</kbd> / <kbd>↑</kbd> 深入　 <kbd>S</kbd> / <kbd>↓</kbd> 退远<br>滚轮与触控板也可前后航行。<br>轻移鼠标观察；停下后视线回正。</p><button id="begin">开始感知 <span>↗</span></button></section>
+    <section id="onboarding" aria-label="初次操作说明"><p class="eyebrow">YOU ARE ALREADY HERE</p><h2>向前，进入更小的世界。</h2><p id="entry-hint">从方块出发。向内进入材料，向外看见悬置它的场所。</p><p><kbd>W</kbd> / <kbd>↑</kbd> 深入　 <kbd>S</kbd> / <kbd>↓</kbd> 退远<br>滚轮与触控板也可前后航行。<br>轻移鼠标观察；停下后视线回正。</p><button id="begin">开始感知 <span>↗</span></button></section>
     <footer><span class="edition">FINAL EDITION <b>VERTICAL SLICE</b></span><button id="help" aria-label="显示操作说明">操作 <span>?</span></button><span class="hint">W / ↑ 深入　 S / ↓ 退远　 ·　 滚动穿越</span></footer>
     <div class="touch" aria-label="按住航行"><button id="outward" aria-label="按住退远">−<small>退远</small></button><button id="inward" aria-label="按住深入">+<small>深入</small></button></div>
     <p id="failure" role="alert" hidden></p>

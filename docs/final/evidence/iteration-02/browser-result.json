@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "date": "2026-12-05",
+  "checks": [
+    "Entry is the black square at 10^0; moving outward reveals its suspended spatial body.",
+    "Default root enters World; first-visit instructions; real W input enters material and release settles.",
+    "Observation is bounded, returns on idle and never changes scale.",
+    "S reverses travel; opposite input reverses velocity immediately; ArrowUp shares inward axis.",
+    "Inner boundary stops at 10^-3 and ArrowDown returns along the same axis.",
+    "Mouse wheel and repeated small trackpad-like deltas share the scale axis.",
+    "Modal reading pauses navigation; Escape resumes at the exact same scale without stuck keys.",
+    "Source preview labels its unfinished 3D state, preserves six categories and opens actual source routes.",
+    "Window blur cancels held input and momentum.",
+    "Full inward/outward journey returns to the outer slice boundary; no shortcut controls.",
+    "Rendering sleeps once movement and observation have settled.",
+    "Instruction dismissal persists on this browser; controls remain available through Help.",
+    "Narrow layout fits; on-screen hold navigation works. Mobile device optimization remains P1.",
+    "The first paper study remains available through its original configuration and shared runtime."
+  ],
+  "errors": [],
+  "performance": {
+    "draws": 2380,
+    "lastRenderMs": 0.30000001192092896,
+    "calls": 10,
+    "triangles": 242,
+    "geometries": 31,
+    "textures": 11,
+    "layers": [
+      {
+        "anchor": 0,
+        "visible": true,
+        "scale": 0.19952623149688797,
+        "sample": {
+          "0": 0.6274366974830627,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 1.7281655073165894,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0.017999999225139618,
+          "11": 0,
+          "12": 0.04885602742433548,
+          "13": 0.6359172463417053,
+          "14": 0,
+          "15": 1
+        }
+      },
+      {
+        "anchor": -1,
+        "visible": false,
+        "scale": 0.0199526231496888,
+        "sample": null
+      },
+      {
+        "anchor": -2,
+        "visible": false,
+        "scale": 0.001995262314968879,
+        "sample": null
+      },
+      {
+        "anchor": -3,
+        "visible": false,
+        "scale": 0.00019952623149688788,
+        "sample": null
+      }
+    ]
+  },
+  "failure": null
+}

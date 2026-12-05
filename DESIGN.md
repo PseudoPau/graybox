@@ -38,7 +38,7 @@ Lightweight seeded PCG, mathematical functions, recursion and parametric deforma
 
 The author recalls the earliest thegraybox beginning with Malevich's black square, widening to the place in which it is suspended, with that place itself a suspended/abstract spatial body. The phrase “悬浮藏” is read in context as “悬浮着” (the place itself floats); the exact wording is retained in the transcript and this reading is identified as interpretation. This is an attributed author recollection; earliest source files/date are still missing. The author proposes Suprematism, Libeskind, Morphosis and Benjamin Bratton as useful references, not a finalized list of copied forms. See [source record and research](docs/final/ORIGIN-AND-REFERENCES.md).
 
-Treat square ↔ suspended place ↔ place as abstract body as a spatial/content research motif. It informs composition and how a flat object relates to a world, without changing the frozen navigation mapping or adding mechanisms. The current paper/fiber slice remains a mechanism study; it is not the approved final entry art. Concrete visual replacement remains an author art-direction decision after experiencing the running study.
+Treat square ↔ suspended place ↔ place as abstract body as a spatial/content research motif. It informs composition and how a flat object relates to a world, without changing the frozen navigation mapping or adding mechanisms. After the author's “继续”, a reversible Stage 01 composition study makes the black square the entry and retains paper/fiber as inner matter; the first paper configuration stays accessible for comparison. This authorizes further study, not final art acceptance. See [iteration 02](docs/final/ITERATION-02.md).
 
 ## Evidence Map
 
@@ -60,4 +60,6 @@ Done means a stranger can enter, learn controls, traverse scales, reach and retu
 
 ## Current slice choices (provisional; not artistic acceptance)
 
-10⁰ → 10⁻³: a suspended paper/material study becomes an interior of fibers and printed fragments. Seeded intermediate structures maintain a visible target. Reuse vendored Three.js and existing static service, isolated `/final/` directory; preview root enters World. Temporary endpoints mark the slice limits, not the finished cosmic boundaries. About and an archive-source preview may explain scope; the full Evidence Map and public board are later-stage work.
+10⁰ → 10⁻³: a suspended black square decomposes into paper laminae, ink structure and fibers. Seeded intermediate structures maintain material continuity. A local outward margin to +0.7 exposes the floating place surrounding the square without adding another key-scale scene. Entry remains 10⁰. Both bounds explicitly identify themselves as study endpoints. The first paper configuration remains at `?study=paper` with its original 0…−3 range. These compositions are provisional.
+
+Reuse vendored Three.js and existing static service, isolated `/final/` directory; preview root enters World. About and an archive-source preview explain scope; the full Evidence Map and public board are later-stage work.

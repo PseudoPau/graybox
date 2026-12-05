@@ -12,7 +12,9 @@ node scripts/preview-final.mjs
 
 打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)，也可以双击 `preview-final.command`。Node 即可，无需安装运行依赖；保持终端开启，Control+C 停止。使用其他端口：`GRAYBOX_FINAL_PORT=4351 node scripts/preview-final.mjs`。
 
-当前是 **Stage 01 / 10⁰ ↔ 10⁻³ Vertical Slice**：W / ↑ 深入，S / ↓ 退远，滚轮／触控板映射同一尺度轴，轻移鼠标观察，停下自动回正。纸层、印迹与纤维由固定种子生成，随尺度可逆分离与重组。窄屏提供按住前后操作。Evidence Map 目前为真实来源索引；完整立体档案、七尺度世界和公共留言后端尚未完成。尚未发布，等待作者体验验收后再扩展。
+当前是 **Stage 01 / Black square & suspended place**：从 10⁰ 的黑色方块出发，W / ↑ 深入至 10⁻³ 纸层与纤维，S / ↓ 退远观察悬置方块的抽象空间体（局部外部余量至 +0.7）。表面分离与重组完全由尺度驱动。滚轮／触控板映射同一轴，轻移鼠标观察，停下自动回正；窄屏提供按住操作。[第一轮纸张对照研究](http://127.0.0.1:4350/final/index.html?study=paper)保持可运行。详见 [第二轮研究记录](docs/final/ITERATION-02.md)。
+
+Evidence Map 目前为真实来源索引；完整立体档案、七尺度世界和公共留言后端尚未完成。尚未发布，等待作者体验验收后再扩展。
 
 验证：
 

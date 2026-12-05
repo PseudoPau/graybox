@@ -34,3 +34,27 @@ export function fiberRecords(seed,count=180){
     return {x:Math.cos(angle)*radius,y:Math.sin(angle)*radius,z:-1.7+random()*3.2,angle:angle+.4+random()*.7,length:.3+random()*1.4,width:.009+random()*.028,tint:random()};
   });
 }
+
+// A closed silhouette at entry; the same finite set of tiles opens as we
+// approach. No time, randomness or visit history enters the deformation.
+export function squareRecords(seed,count=12){
+  const random=seeded(seed),rectangles=[{x:0,y:0,width:3,height:3}];
+  while(rectangles.length<count){
+    let largest=0;
+    for(let i=1;i<rectangles.length;i++)if(rectangles[i].width*rectangles[i].height>rectangles[largest].width*rectangles[largest].height)largest=i;
+    const r=rectangles.splice(largest,1)[0],cut=.33+random()*.34;
+    if(r.width>=r.height){
+      const a=r.width*cut,b=r.width-a;
+      rectangles.push({...r,x:r.x-b/2,width:a},{...r,x:r.x+a/2,width:b});
+    }else{
+      const a=r.height*cut,b=r.height-a;
+      rectangles.push({...r,y:r.y-b/2,height:a},{...r,y:r.y+a/2,height:b});
+    }
+  }
+  return rectangles.map(r=>({...r,depth:(random()-.5)*.25,turn:(random()-.5)*.18}));
+}
+export function squarePose(record,exponent){
+  const opening=smooth(.08,.82,-exponent),r=Math.hypot(record.x,record.y);
+  return {x:record.x+record.x/r*.78*opening,y:record.y+record.y/r*.78*opening,
+    z:record.depth*opening,rotation:record.turn*opening,width:record.width,height:record.height,opening};
+}
