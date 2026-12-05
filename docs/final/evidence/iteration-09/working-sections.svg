@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="600" viewBox="0 0 1440 600">
+<rect width="1440" height="600" fill="#ece9df"/>
+<style>text{font-family:monospace;fill:#283e3d;font-size:16px}.small{font-size:13px}.title{font-size:24px}.axis{fill:none;stroke:#ad5134;stroke-width:2;stroke-dasharray:8 7}.form{fill:#8b9c94}.line{fill:none;stroke:#334e50;stroke-width:2}</style>
+<text x="35" y="44" class="title">GRAYBOX / 09 — AUTHORED SPATIAL SECTIONS</text><text x="35" y="72" class="small">New working drawing · 2026-12-05 · provisional construction, not historical research evidence</text>
+<path d="M480 100V540M960 100V540" stroke="#adb7aa"/>
+<text x="35" y="126">I / SITE — DISTANCE</text>
+<path fill="#c6c4ac" d="M25 470L220 335 330 348 455 500Z"/>
+<path class="form" d="M40 190L82 170 100 450 55 470Z M380 160L410 165 445 430 397 395Z M120 250L360 239 360 249 120 265Z"/>
+<path class="line" d="M84 470L225 350 M112 470L235 351 M90 450V420 M125 410V389 M153 389V373 M180 368V359"/>
+<rect x="224" y="286" width="48" height="48" fill="#26322c"/>
+<path class="axis" d="M248 510V178"/>
+<text x="35" y="537" class="small">Cropped near cut → walk → offset megastructure</text><text x="35" y="561" class="small">Square object opens into the next material section.</text>
+<text x="510" y="126">II / INTERIOR — OCCLUSION</text>
+<path fill="#9f885f" d="M505 180Q600 260 553 340T580 490L648 490Q620 380 650 290T620 180Z"/>
+<path fill="#68543e" d="M930 180Q820 260 879 340T850 490L792 490Q820 380 787 290T820 180Z"/>
+<path fill="#c2aa78" d="M550 188Q700 245 878 185L840 230Q700 270 600 226Z M570 460Q700 422 850 470L825 490H595Z"/>
+<path class="line" d="M580 220Q620 300 590 390 M839 220Q804 310 843 407"/>
+<path d="M586 265l15 13m-9 21l12 10m230-38l-14 15m10 48l-14 13" stroke="#eee4c7" stroke-width="3"/>
+<path class="axis" d="M720 510V178"/>
+<circle cx="720" cy="425" r="10" fill="#ad5134"/><text x="735" y="430" class="small">eye inside</text>
+<text x="510" y="537" class="small">Host walls pass the eye; fibers follow those walls.</text><text x="510" y="561" class="small">Compression first; membrane remains during release.</text>
+<text x="990" y="126">III / RELATIONS — GENERATION</text>
+<path d="M1020 430L1150 320 1380 335 1290 480Z" fill="#173c51"/>
+<path d="M1030 420L1335 390M1060 400L1350 365M1100 365L1365 345M1090 440L1205 325M1160 460L1250 330M1230 470L1310 330" stroke="#668d9d" fill="none"/>
+<path fill="#c8825c" d="M1005 350Q1070 190 1140 320T1280 300 1400 315L1400 350Q1340 250 1280 340T1140 355 1005 385Z"/>
+<path d="M1005 350Q1070 190 1140 320T1280 300 1400 315" stroke="#eddfb2" fill="none" stroke-width="2"/>
+<path class="line" d="M1075 220H1335V465H1075Z"/>
+<text x="1000" y="180" class="small">y = 1.45 sin(0.55u) cos(0.38v)</text><path class="axis" d="M1190 510V192"/>
+<text x="990" y="537" class="small">Filled surface + formula + sections + text planes.</text><text x="990" y="561" class="small">Square becomes domain; no recycled solid wireframe.</text>
+</svg>

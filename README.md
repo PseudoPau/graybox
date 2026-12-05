@@ -12,7 +12,9 @@ node scripts/preview-final.mjs
 
 打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)，也可以双击 `preview-final.command`。Node 即可，无需安装运行依赖；保持终端开启，Control+C 停止。使用其他端口：`GRAYBOX_FINAL_PORT=4351 node scripts/preview-final.mjs`。
 
-最新体验测试：[**Experience / Rhythm · 三片段与两次跃迁**](http://127.0.0.1:4350/final/index.html?study=rhythm)。持续按 W / ↑ 经过开放场地、材料夹层与印迹展开；随时松开停止或 S / ↓ 折返。压缩、光线、材质与表征错开变化峰值。[Experience Score 与验收记录](docs/final/EXPERIENCE-SCORE.md)。`&debug=1` 仅显示临时只读参数，不提供尺度跳转。
+最新体验测试：[**Spatial Art · 09**](http://127.0.0.1:4350/final/index.html?study=spatial)：地貌与巨构场地 → 膜与纤维内部 → 公式生成的关系空间。W / ↑ 深入，松开停止，S / ↓ 返回。保留原 Experience Score；本轮等待作者艺术验收。[约 12 秒](http://127.0.0.1:4350/final/index.html?study=spatial&pace=12)／[约 20 秒](http://127.0.0.1:4350/final/index.html?study=spatial&pace=20)对照指完整 +0.55 → −2.2 区间，先退至外端再持续前进；不是自动播放。`&ui=0` 在关闭引导后隐藏 UI。[实际截图、三档录屏、图稿、失败与取舍](docs/final/ITERATION-09-SPATIAL-ART.md)。
+
+保留对照：[**Experience / Rhythm · 08**](http://127.0.0.1:4350/final/index.html?study=rhythm)。原三个片段、两次跃迁与 Score 配置保持。[Experience Score 记录](docs/final/EXPERIENCE-SCORE.md)。`&debug=1` 仅显示临时只读参数，不提供尺度跳转。
 
 保留的两场景版：[**两个场景 · 正方形与场地**](http://127.0.0.1:4350/final/index.html?study=field)。入口是悬置场地，按 W / ↑ 深入到材料切层，S / ↓ 返回。正方形保持中心地位，尺寸随缩放及场地比例变化；先定义基本形体、线、布局和颜色，再以 PCG 丰富材料。两场景确认后再扩展这一修正。[设计与实现](docs/final/ITERATION-07-SQUARE-FIELD.md)。
 

@@ -1,0 +1,35 @@
+[
+  {
+    "pace": "current",
+    "duration": 6.766,
+    "decodedPortions": [
+      0.3,
+      0.5,
+      0.85,
+      0.98
+    ],
+    "error": null
+  },
+  {
+    "pace": "12",
+    "duration": 12.4,
+    "decodedPortions": [
+      0.3,
+      0.5,
+      0.85,
+      0.98
+    ],
+    "error": null
+  },
+  {
+    "pace": "20",
+    "duration": 20.366,
+    "decodedPortions": [
+      0.3,
+      0.5,
+      0.85,
+      0.98
+    ],
+    "error": null
+  }
+]

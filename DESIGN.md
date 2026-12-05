@@ -8,11 +8,17 @@ An independently accessible interactive digital artwork with a traceable creatio
 
 ## Central square and authored base — latest author direction
 
-The square is the persistent compositional centre across the scale journey. Its size is **not constant**: it changes with zoom and with its proportion to each field. Keep square and surrounding place in a readable relationship, including stillness, relative speed, transformation, separation and recombination. Malevich supplies a foundational reference for relationships; the previous pure abstract plate-like expression does not match the desired degree of abstraction and is not a final direction.
+The square is the persistent **organizing motif**, with changing size and role. Iteration 09 explicitly rejects interpreting this as an always complete, centrally visible black tile. Test object → aperture/space → medium/surface → mathematical boundary/generation rule. Visual emphasis may move off the navigation axis; observation still never redirects that axis. Keep a perceptible relationship through the transitions. Malevich is a reference for relationships, not a composition to reproduce wholesale.
 
-Define primary forms, lines, square position/proportion, layout and colour first. PCG enriches that authored base with materials, local detail and bounded variation; it must not replace it with a generated primary composition or move the centre. The author asks to review **two scenes first** and subsequently says to continue. The subsequent rhythm brief below authorizes a three-fragment test before propagation across the complete World; the two-scene study remains preserved. The existing full-axis build is preserved as the previous iteration, not claimed to satisfy the new centre requirement. [Two-scene study](docs/final/ITERATION-07-SQUARE-FIELD.md).
+Define spatial construction, primary forms, lines, square proportion, layout and atmosphere first. PCG enriches authored hosts with bounded material detail; it does not select the primary composition. The earlier two-scene and three-fragment proposals remain preserved. The existing full-axis build has not received this pass. [Two-scene study](docs/final/ITERATION-07-SQUARE-FIELD.md).
 
-## Experience and rhythm — current pass
+## Spatial Art — Iteration 09
+
+Source: author's Iteration 09 brief, evaluating `dc393ea`. Keep the existing Experience Score, continuous axis, reversible transitions, finite observation and PCG foundation. Three differently shaped frontal sculptures are insufficient. Author three enterable spaces: a site with terrain, distance, megastructure and scale references; an enclosing material interior with attached fibers, membranes, occlusion and near parallax; a representation world whose formulae, strings, images, curves and relations are the actual spatial construction, including formula and generated form together. Establish strong differences before unity. No new engine, generic editor or core functions.
+
+Continue only the same three fragments / two events. Preserve Iteration 08 for comparison. Compare current navigation speed and roughly 12 / 20 seconds for the complete test interval; these are experiments, not timing requirements or automatic journeys. Always support stop/reverse/finite observation. Deliver actual UI-hidden stills and continuous recordings, archive working drawings, derivations, failures and tradeoffs. Technical tests do not decide artistic acceptance; author playtesting precedes propagation. [Implementation and evidence](docs/final/ITERATION-09-SPATIAL-ART.md).
+
+## Experience and rhythm — retained foundation
 
 Source: author’s Experience & Rhythm Pass. Pause horizontal expansion and new core functions. Compose the global experience as a score, with locally pulsed transitions and unequal fragment lengths, intensities and responsibilities. Each fragment has its own spatial construction, composition and visual centre. Related PCG rules can be reused with different parameters, enriching the authored base. Keep single-axis forward/backward travel, finite observation, stopping and reversal.
 

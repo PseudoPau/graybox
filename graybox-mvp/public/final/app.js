@@ -6,6 +6,7 @@ const $=s=>document.querySelector(s),state=createNavigation();
 const canvas=$('#scene'),dialog=$('#reader'),onboarding=$('#onboarding');
 const held=new Set();let wheel=0,wheelUntil=0,pointer={x:0,y:0,until:0},raf=0,last=0,lastInput=performance.now(),world,mapView=null,mapRequest=0,suspended=false,disposed=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(STUDY.spatial&&new URLSearchParams(location.search).get('ui')==='0')document.body.classList.add('review-no-ui');
 const keyMap={w:-1,arrowup:-1,s:1,arrowdown:1};
 let firstVisit=true;try{firstVisit=localStorage.getItem('graybox-final-instructions')!=='seen';}catch{}
 onboarding.hidden=!firstVisit;
@@ -27,6 +28,10 @@ if(STUDY.rhythm){
   $('.location .eyebrow').textContent='EXPERIENCE / RHYTHM · THREE FRAGMENTS';$('.edition b').textContent='RHYTHM STUDY';$('.wordmark').href='./index.html?study=rhythm';
   $('#entry-hint').textContent='持续按 W，经过悬置场地、材料夹层与展开的印迹。留意两次不同的压缩与释放；随时松开或按 S 折返。';
 }
+if(STUDY.spatial){
+  $('.location .eyebrow').textContent='SPATIAL ART · 09';$('.edition b').textContent='SPATIAL REVIEW';$('.wordmark').href='./index.html?study=spatial';
+  $('#entry-hint').textContent='按 W 从场地进入材料，再进入由公式构成的空间。随时松开停止、按 S 返回；轻移鼠标观察。';
+}
 const scoreDebug=STUDY.rhythm&&new URLSearchParams(location.search).get('debug')==='1'?document.body.appendChild(document.createElement('output')):null;
 if(scoreDebug){scoreDebug.setAttribute('aria-label','Experience Score diagnostics');scoreDebug.style.cssText='position:fixed;left:30px;bottom:65px;z-index:9;padding:12px;background:#eeeee6dc;color:#263c31;font:12px/1.7 monospace;white-space:pre;pointer-events:none';}
 const isEditing=target=>target instanceof Element&&!!target.closest('input,textarea,select,[contenteditable="true"]');
@@ -43,6 +48,7 @@ function sync(){
   $('#boundary').textContent=STUDY.fullWorld?(state.exponent<=SLICE.min+.002?'已抵达微观边界 · 留言处　按 S / ↓ 返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?'即将离开已知世界 · 航行止于此处　按 W / ↑ 返回':''):(state.exponent<=SLICE.min+.002?'已到达样片内侧 · 10⁻³　按 S / ↓ 沿原路返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?(STUDY.squareEntry?'悬置场所的外部 · 已到样片边缘　按 W / ↑ 返回方块':'样片从 10⁰ 开始 · 按 W / ↑ 深入纸张内部'):'');
   if(STUDY.fieldStudy)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'场景 02 / 材料切层　按 S / ↓ 返回悬置场地':state.exponent>=SLICE.max-.002&&onboarding.hidden?'场景 01 / 场地外部　按 W / ↑ 接近正方形':'';
   if(STUDY.rhythm)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'节奏测试区间的内端 · 印迹展开　按 S / ↓ 折返':state.exponent>=SLICE.max-.002&&onboarding.hidden?'节奏测试区间的外端　按 W / ↑ 进入':'';
+  if(STUDY.spatial)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'已抵达关系空间的边界　按 S / ↓ 返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?'已到场地外部　按 W / ↑ 进入':'';
   if(scoreDebug){const e=experienceAt(state.exponent,reduced.matches);scoreDebug.textContent=`${e.event} / ${e.phase}\npressure ${e.pressure.toFixed(2)}   depth ${e.depth.toFixed(2)}\nlight ${e.light.toFixed(2)}   visual rate ${e.visualRate.toFixed(2)}\nnotation ${e.notation.toFixed(2)}   skin ${e.skin.toFixed(2)}`;}
 }
 function tick(now){
@@ -91,7 +97,11 @@ document.addEventListener('visibilitychange',()=>document.hidden?suspend():resum
 window.addEventListener('resize',()=>{world?.resize();wake();});
 function paragraph(text,className){const p=document.createElement('p');p.textContent=text;if(className)p.className=className;return p;}
 function read(title,content){resetInputs();$('#reader-title').textContent=title;$('#reader-content').replaceChildren(...content);dialog.showModal();$('#close').focus();wake();}
-$('#about').addEventListener('click',()=>{if(STUDY.rhythm){read('Experience / Rhythm · 三片段试航',[
+$('#about').addEventListener('click',()=>{if(STUDY.spatial){read('Spatial Art · 三个可进入的空间',[
+  paragraph('场地的远方、膜与纤维的内部、由公式生成的关系空间。正方形从物件变成孔洞、材料表面与数学定义域。'),
+  paragraph('保留第八轮 Experience Score 与两次可逆跃迁。纤维依附层壁，公式与所生成的曲面共处；没有自动播放，随时停止、反向与有限观察。'),
+  paragraph('本轮只制作原来的三个片段。当前速度与约 12／20 秒全区间版本用于体验对照，尚待作者艺术验收。','notice'),
+]);return;}if(STUDY.rhythm){read('Experience / Rhythm · 三片段试航',[
   paragraph('悬置场地、压缩的材料内部、展开的印迹。第一处跃迁改变净空与物件／环境关系，第二处将实体表面转译为几何线与符号。'),
   paragraph('Experience Score 沿尺度轴组织压缩、纵深、光线、材质与线索；它们错开变化峰值。视觉尺度有轻微的蓄势与释放，输入轴本身不变。'),
   paragraph('持续按 W 前进以感受节奏，随时松开停止或按 S 反向。没有必须完成的动画；停下后仍是一个可以观察的空间。'),

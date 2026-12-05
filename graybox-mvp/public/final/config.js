@@ -1,5 +1,6 @@
 import {fieldFor} from './field-config.js';
 import {RHYTHM_FIELDS} from './rhythm-config.js';
+import {SPATIAL_SCENES,spatialSpeed} from './spatial-config.js';
 // Authored content anchors; intermediate representations belong to this one object.
 export const PAPER_SCENES = [
   {exponent:0,title:'悬置的纸 / Suspended matter',material:'paper',seed:11,architecture:true,
@@ -78,9 +79,10 @@ const rhythmStudy={...blackStudy,key:'rhythm',fieldStudy:true,rhythm:true,finite
     {...PAPER_SCENES[1],exponent:-.85,title:'材料的夹层 / A compressed interior',kind:'score',seed:23,field:RHYTHM_FIELDS.compressed,panels:null,fibers:90,grains:14,strands:2,architecture:false},
     {...PAPER_SCENES[2],exponent:-2.2,title:'印迹的展开 / An expanded inscription',kind:'score',seed:37,field:RHYTHM_FIELDS.inscription,panels:null,fibers:24,grains:0,strands:0,architecture:false},
   ]};
-export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,field:fieldStudy,rhythm:rhythmStudy,world:worldStudy};
+const spatialStudy={...rhythmStudy,key:'spatial',spatial:true,title:'Spatial Art · 09',legend:'SPACE / MATTER / RELATION',background:'#d8dfd8',scenes:SPATIAL_SCENES};
+export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,field:fieldStudy,rhythm:rhythmStudy,spatial:spatialStudy,world:worldStudy};
 export const STUDY=STUDIES[studyKey]??worldStudy;
-export const settingsForStudy=study=>Object.freeze({min:study.min??-3,max:study.max,speed:study.fullWorld?.7:.42,reducedSpeed:study.fullWorld?.4:.23,releaseRate:study.fullWorld?20:12,seed:6602018});
+export const settingsForStudy=(study,pace=new URLSearchParams(globalThis.location?.search??'').get('pace'))=>Object.freeze({min:study.min??-3,max:study.max,speed:study.spatial?spatialSpeed(pace):study.fullWorld?.7:.42,reducedSpeed:study.spatial?Math.min(.23,spatialSpeed(pace)):study.fullWorld?.4:.23,releaseRate:study.fullWorld?20:12,seed:6602018});
 export const SLICE=settingsForStudy(STUDY);
 export const SCENES=STUDY.scenes;
 export const ARCHIVE = [

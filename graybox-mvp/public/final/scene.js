@@ -1,11 +1,12 @@
 import * as THREE from '../exhibition/vendor/three.module.js';
 import {SCENES,SLICE,STUDY} from './config.js';
-import {seeded,fiberRecords,layerTransform,squareRecords,squarePose,observationPose,compositionWeights} from './model.js';
+import {seeded,smooth,fiberRecords,layerTransform,squareRecords,squarePose,observationPose,compositionWeights} from './model.js';
 import {createPerceptionPanels} from './perception-scene.js';
 import {createArtifact} from './world-artifacts.js';
 import {createSpatialComposition} from './spatial-composition.js';
 import {squarePresence} from './field-model.js';
 import {experienceAt,scoredLayer} from './experience-score.js';
+import {createSpatialStudy} from './spatial-scene.js';
 
 export function createWorld(canvas,{invalidate=()=>{}}={}){
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
@@ -145,7 +146,8 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       // The end of this study remains visibly material, not a fake final board.
       mesh(root,plane,paper,[0,0,-3.5],[.8,1.2,1],[.03,-.08,.07]);
     }
-    const artifact=config.kind||config.field?createArtifact(root,config,{mesh,plane,box,grain,material,keepGeometry,keepMaterial,canvasTexture,label,palette:{paper,edgePaper,stone,dark,celluloid,oxide,plaster}}):{};
+    const shared={mesh,plane,box,grain,material,keepGeometry,keepMaterial,canvasTexture,label,palette:{paper,edgePaper,stone,dark,celluloid,oxide,plaster}};
+    const artifact=config.spatial?createSpatialStudy(root,config,shared):config.kind||config.field?createArtifact(root,config,shared):{};
     if(!STUDY.rhythm&&(STUDY.fullWorld||STUDY.fieldStudy))createSpatialComposition(root,config,{mesh,plane,box,material,keepGeometry,canvasTexture,palette:{paper,stone,dark,celluloid,oxide}});
     const optical=config.opticalPanels?createPerceptionPanels(root,{...config.opticalPanels,anchor:config.exponent},{plane,mesh,material,texture:canvasTexture,sourceMap}):null;
     // Geometry/texture data are shared; small material clones allow continuous
@@ -174,7 +176,7 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
   function render(state){
     const started=performance.now();
     const experience=STUDY.rhythm?experienceAt(state.exponent,reducedMotion.matches):null;lastExperience=experience;
-    if(experience){scene.background.copy(scoreWarm).lerp(scoreCool,experience.backgroundMix);scene.fog.color.copy(scene.background);renderer.toneMappingExposure=experience.light;camera.fov=experience.fov;camera.updateProjectionMatrix();key.intensity=2.4+experience.light*.65;}
+    if(experience){scene.background.copy(scoreWarm).lerp(scoreCool,experience.backgroundMix);if(STUDY.spatial){scene.background.set('#d8dfd8').lerp(new THREE.Color('#6b5b42'),smooth(.22,.85,-state.exponent)).lerp(new THREE.Color('#102737'),experience.notation);scene.fog.near=12;scene.fog.far=100;}scene.fog.color.copy(scene.background);renderer.toneMappingExposure=experience.light;camera.fov=experience.fov;camera.updateProjectionMatrix();key.intensity=2.4+experience.light*.65;}
     for(const config of SCENES){const relative=config.exponent-state.exponent;if(relative>=-3.25&&relative<=1.6&&!layers.has(config.exponent))buildLayer(config);}
     for(const layer of layers.values()){const relative=layer.config.exponent-state.exponent;if(relative< -3.8||relative>2.2)releaseLayer(layer);}
     for(const layer of layers.values()){
@@ -191,6 +193,7 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       for(const m of layer.localMaterials.values()){m.material.opacity=m.opacity*t.opacity*(weights?.[m.role]??1);m.material.depthWrite=m.depthWrite&&m.material.opacity>=.995;}
       layer.suprematist?.update(layer.config.exponent-state.exponent);
       layer.field?.update(relative,experience?{...experience,...layerScore}:null);
+      layer.spatial?.update(relative,{...experience,...layerScore});
       for(const m of layer.moving){m.mesh.position.copy(m.base).addScaledVector(m.offset,t.decomposition);m.mesh.rotation.z=m.rotation+t.decomposition*m.base.x*.1;}
       if(layer.square){
         for(let i=0;i<layer.tiles.length;i++){
@@ -240,6 +243,7 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       perception:{enabled:!!STUDY.perception,media:mediaState,textureSize:sourceMap?.image?[sourceMap.image.width,sourceMap.image.height]:null,camera:camera.position.toArray(),panels},
       surface,
       layers:[...layers.values()].sort((a,b)=>b.config.exponent-a.config.exponent).map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.root.visible?(l.square??l.fibers)?.instanceMatrix.array.slice(0,16):null,
+        spatial:l.spatial?{kind:l.spatial.kind,attachments:l.spatial.attachments,pose:l.spatial.pose,scale:l.spatial.frame.scale.toArray(),rotation:l.spatial.frame.rotation.toArray().slice(0,3),anchors:l.spatial.anchors.map(a=>({name:a.name,position:a.object.getWorldPosition(new THREE.Vector3()).toArray()}))}:null,
         composition:l.suprematist?{family:l.config.suprematist.family,count:l.suprematist.records.length,poses:l.suprematist.objects.slice(0,3).map(o=>({position:o.position.toArray(),rotation:o.rotation.toArray().slice(0,3)}))}:null,
         field:l.field?{details:l.field.details.length,roles:Object.fromEntries([...l.localMaterials.values()].filter(m=>['skin','contour','notation'].includes(m.role)).map(m=>[m.role,m.material.opacity])),hosts:l.field.hosts.map(h=>h.position.toArray()),square:l.field.core?{position:l.field.core.position.toArray(),size:l.field.core.scale.toArray(),opacity:l.field.core.children[0].material[4].opacity,
           screen:[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,.5]].map(([x,y])=>{const p=l.field.core.localToWorld(new THREE.Vector3(x,y,.5)).project(camera);return [(p.x+1)*canvas.clientWidth/2,(1-p.y)*canvas.clientHeight/2];})}:null}:null}))};
