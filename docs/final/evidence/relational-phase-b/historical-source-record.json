@@ -1,0 +1,21 @@
+{
+  "container_filename": "Graybox-Design-Studies-2026-12-05.zip",
+  "container_sha256": "c9ee1bece36a1cb4f20bc324c2c050b9c5f56ff589ff2a6616892ef9cd9f6dcb",
+  "original_manifest_item": {
+    "id": "concept-board",
+    "title": "Original generated concept board",
+    "path": "originals/concept-board.png",
+    "type": "image",
+    "date": "2026-12-05",
+    "date_basis": "discussion date",
+    "source": "Graybox-chat conversation, 2026-12-05",
+    "provenance": "original-generated",
+    "decision_status": "study",
+    "description": "Original generated visual, preserved byte-for-byte; text in image may be imperfect.",
+    "related": [
+      "visual-language"
+    ],
+    "sha256": "f64af4c4128e1a2899ace50908b98f9426f6d22ce649ae19eff24f1d923d5722"
+  },
+  "note": "Only the relevant original image is extracted. Source date and attribution are source-package claims, not independently recovered chat history."
+}

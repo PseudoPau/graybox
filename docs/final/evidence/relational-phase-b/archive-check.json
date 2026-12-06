@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-06",
+  "scope": "local archive integrity only; not art/runtime acceptance",
+  "assets": [
+    {
+      "id": "final-composite",
+      "result": "MISSING",
+      "placeholder_created": false
+    },
+    {
+      "id": "early-world-scroll",
+      "result": "MISSING",
+      "placeholder_created": false
+    },
+    {
+      "id": "webb-ef-study",
+      "result": "MISSING",
+      "placeholder_created": false
+    },
+    {
+      "id": "historical-concept-board",
+      "file": "docs/final/evidence/relational-phase-b/originals/historical-concept-board-2026-12-05.png",
+      "sha256": "f64af4c4128e1a2899ace50908b98f9426f6d22ce649ae19eff24f1d923d5722",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "result": "PASS"
+    }
+  ],
+  "relative_links_checked": 68,
+  "relative_links_result": "PASS",
+  "d024_unique": true,
+  "runtime_paths_changed": [],
+  "main": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+  "unrelated_tracked_patch_unchanged": true,
+  "remote_original_access": "Phase B originals unavailable; historical original verification pending push",
+  "runtime_tests": "not run; runtime unchanged"
+}

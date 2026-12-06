@@ -3,6 +3,10 @@
 Design Constitution v1.0 · 2026-12-06
 Status: author-confirmed design direction, frozen for production. Source: Graybox-chat discussion and the author's explicit direction to write the constitution into GitHub. The specific examples and parameters below are design proposals, not validated simulation laws or accepted artwork.
 
+## 2026-12-06 applicability amendment / D024
+
+[Phase B visual direction](PHASE-B-VISUAL-DIRECTION.md) and DECISIONS D024 record the author's later explicit amendment: Phase B is allowed; Phase A stays a technical candidate rather than accepted artwork; Phase C still requires review. The endpoint is now a nonfigurative Kiesler-inspired Reference Book / spatial creation story/archive. This supersedes the public message-board requirement in §6 and reuse of the message feature as a current requirement in §9. The v1.0 text below is retained as the original record; those specific older clauses are historical. Navigation, spatial construction, continuous inheritance and author art gates remain effective. D024's E/F direction and overlapping A/C/B scale intentions refine the visual production, without replacing the +9…−9 navigation axis.
+
 ## 0. Authority / 适用范围
 
 This constitution governs spatial design, visual production and implementation of Final Edition. It supersedes conflicting scene-construction assumptions in earlier briefs; it does not remove historical evidence or expand the frozen product scope. DESIGN.md retains the experience structure; DECISIONS.md records changes and STATUS.md records actual implementation. No main merge or public release is authorized by this document.

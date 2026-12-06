@@ -4,11 +4,17 @@
 
 当前有效定义见 [DESIGN.md](DESIGN.md)，新增决策见 [DECISIONS.md](DECISIONS.md)，真实进度、测试与待验收事项见 [STATUS.md](STATUS.md)。工程协作规则见 [AGENTS.md](AGENTS.md)。旧定位文档与原型保留为历史材料。
 
-## 当前制作 / Phase A 构造研究
+## 当前制作 / Phase B 视觉方向归档
+
+[**Phase B 定稿方向 / D024**](docs/final/PHASE-B-VISUAL-DIRECTION.md)：世界长卷 A→C→B→D→E→F、黑色方块、连续 B→D→E→F 分镜；E/F 的投影/几何/绘图媒介；终点改为非具象 Reference Book / 空间化创作故事与档案。Phase B 可继续，Phase A 保留技术候选，Phase C 仍需作者审查。此次没有运行时修改。
+
+[真实图稿与 provenance](docs/final/evidence/relational-phase-b/README.md)：已恢复一张历史生成概念图；三个指定 Phase B 原图仍缺件，未声称已完整归档。旧留言功能仅在历史版本保留，不再是当前 P0。
+
+## 保留的 Phase A 构造研究
 
 [**Relational Morphogenesis — 完整构造研究页**](http://127.0.0.1:4350/final/studies/relational-phase-a/index.html)：总构造、连续尺度剖面、七个主要世界的综合图、六处具体继承坐标、物性/作用/历史/尺度与工程复用。可关闭标注、叠加路径、放大图纸；保留独立 SVG 和原始绘图源文件。[研究与限制](docs/final/PHASE-A-CONSTRUCTION.md) · [实际图稿与失败记录](docs/final/evidence/relational-phase-a/README.md)。
 
-本阶段依据 Design Constitution v1.0，已同步设计提交 `6694779`。构造提案等待作者审查后再进入 Phase B；没有改写作品运行时，也不把图纸检查视为艺术验收。下列 Iteration 10 仍是可体验的历史开发底稿。
+本阶段依据 Design Constitution v1.0，已同步设计提交 `6694779`。D024 已允许 Phase B 视觉开发，构造提案仍是候选而非艺术成品验收；没有改写作品运行时，也不把图纸检查视为艺术验收。下列 Iteration 10 仍是可体验的历史开发底稿。
 
 ## Final Edition 本地体验
 
@@ -20,7 +26,7 @@ node scripts/preview-final.mjs
 
 保留的完整运行底稿：[**World Genealogy · 10**](http://127.0.0.1:4352/final/index.html)。十九个尺度状态、七个主要世界、六个渲染根；从 0 的物件出发，S / ↓ 退远至 +9，W / ↑ 深入至 −9。松开停止，鼠标有限观察。物件印迹展开为同一条内部纤维；物质收束到自身截线、采样和公式；末端字符逐渐让出带名牌的留言处。[谱系、实际录屏、截图与失败记录](docs/final/ITERATION-10-WORLD-GENEALOGY.md)。
 
-本轮独立预览与真实本地留言：`GRAYBOX_FINAL_PORT=4352 GRAYBOX_ENABLE_LEDGER=true node scripts/preview-final.mjs`。需要时单独启动于 4352；当前 Phase A 使用 4350，其留言服务禁用。留言持久保存至忽略的本地目录，审核后公开显示；不含模拟留言。审核：`GRAYBOX_FINAL_PORT=4352 node scripts/moderate-final.mjs list`，随后 `approve ID` / `reject ID`。本地持久化尚非公共托管，无新增账号、费用或正式发布。
+历史留言功能的独立预览（不是新方向的要求）：`GRAYBOX_FINAL_PORT=4352 GRAYBOX_ENABLE_LEDGER=true node scripts/preview-final.mjs`。需要时单独启动于 4352；当前 Phase A 使用 4350，其留言服务禁用。留言持久保存至忽略的本地目录，审核后公开显示；不含模拟留言。审核：`GRAYBOX_FINAL_PORT=4352 node scripts/moderate-final.mjs list`，随后 `approve ID` / `reject ID`。本地持久化尚非公共托管，无新增账号、费用或正式发布。
 
 保留的 [**Spatial Art · 09**](http://127.0.0.1:4352/final/index.html?study=spatial) 及其 [12 秒](http://127.0.0.1:4352/final/index.html?study=spatial&pace=12)／[20 秒](http://127.0.0.1:4352/final/index.html?study=spatial&pace=20)对照入口仍可体验。[原始证据](docs/final/ITERATION-09-SPATIAL-ART.md)。
 
