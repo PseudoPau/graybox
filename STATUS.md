@@ -26,6 +26,8 @@ Earlier study configurations remain at `?study=paper`, `square`, `perception`, `
 
 ## GitHub archive
 
+**Iteration 10 uploaded and independently verified, 2026-12-06:** implementation/evidence commit [6153f27](https://github.com/PseudoPau/graybox/commit/6153f27ba72c37f769cf19b91a6cc57668855e93), full SHA `6153f27ba72c37f769cf19b91a6cc57668855e93`, normal push to `origin/codex/final-edition-slice` succeeded after local checks. Local HEAD and remote tracking matched; GitHub connector independently returned the exact commit and canonical URL. Complete runtime, 7 stopped worlds/intermediate stills, 3 actual videos, SVG, samples, failures and test reports are included. Main remains `68c69a6631d75ad8e2a3d3d562954c362c45cbd6`; no force push, PR, merge or public deployment. This verification is recorded in a subsequent documentation-only commit.
+
 The completed two-scene version **631be7c**, Iteration 08 **dc393ea**, and Iteration 09 **[649e995](https://github.com/PseudoPau/graybox/commit/649e995bf33ed75b2b2c3062a8f0f06232f8f0be)** are uploaded to `origin/codex/final-edition-slice`. Normal push succeeded; local HEAD/remote tracking matched the full 09 implementation SHA, and the GitHub connector independently returned that commit and its actual files. Actual media, working drawing and failure records are included. Main remains `68c69a6`; no force push, PR, main merge or public-site deployment. Unrelated dirty files remain excluded. This verification is recorded in a subsequent documentation-only commit.
 
 ## Actual stage progress
