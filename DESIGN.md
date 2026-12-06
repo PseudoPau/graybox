@@ -2,6 +2,10 @@
 
 Effective 2026-12-05. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
+## Design Constitution v1.0 — effective 2026-12-06
+
+[Relational Morphogenesis / 关系式形态发生](docs/final/DESIGN-CONSTITUTION.md) is the authoritative spatial/art direction. It supersedes conflicting construction assumptions in earlier studies; the frozen experience structure remains. Black Square is origin/source, not a compulsory center; world organization exists independently of observation. Use attraction/repulsion/motion, composition/transformation/transcription and condition-bound morphogenesis. Prioritize nested scale contrast, actual relationships, authored composition, and spatially continuous transitions without main-geometry crossfades. Existing artifact families, K and the seven-world construction are provisional means, not compulsory motifs. Read the constitution before any further art production. Author acceptance of Iteration 10 has not occurred.
+
 ## Work and spaces
 
 An independently accessible interactive digital artwork with a traceable creation history. Open directly into **The World**, a continuous Powers-of-Ten-like scale journey. **Evidence Map** is a spatial archive of actual creation materials. No large introductory landing page. This is wrap-up, not a new positioning exercise.
