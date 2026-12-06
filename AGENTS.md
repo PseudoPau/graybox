@@ -2,7 +2,7 @@
 
 ## Read before work
 
-Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local instructions in the affected directory. These root documents govern Final Edition. Older PRODUCT/ARCHITECTURE/ROADMAP, Genesis and EYES documents remain historical evidence, not current product requirements.
+Read `docs/final/DESIGN-CONSTITUTION.md` (v1.0, authoritative spatial/art direction), `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local instructions in the affected directory. These root documents govern Final Edition. Older PRODUCT/ARCHITECTURE/ROADMAP, Genesis and EYES documents remain historical evidence, not current product requirements.
 
 ## Authority and preservation
 
@@ -13,6 +13,8 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 - No fabricated archives, sources, test results, acceptance or public messages. Distinguish implemented, technically tested, author accepted and released.
 
 ## Implementation
+
+- Apply the constitution before adding scene content. For each major world prepare a construction drawing, target image and continuous first-person storyboard; define material/action/history/scale and concrete inheritance. Design complete low-fidelity world relations first; validate a small representative construction/transition before propagation. Existing K, square and artifact-family motifs are optional unless supported by local relations. Disable whole-scene/main-geometry crossfades as the primary transition mechanism. Do not build a general morphogenesis simulator. Author art review gates propagation; technical tests are not acceptance.
 
 - Final Edition lives in `graybox-mvp/public/final/`. Reuse the existing vendored Three.js and static server. Keep old routes working.
 - Use one scale exponent for World movement. Observation never changes navigation axis. No free roam, gameplay, shortcuts or generalized generation engine.
