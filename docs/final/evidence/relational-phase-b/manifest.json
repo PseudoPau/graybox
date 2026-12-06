@@ -3,14 +3,14 @@
   "collection": "Relational Morphogenesis / Phase B visual direction",
   "archived_on": "2026-12-06",
   "timezone": "Asia/Shanghai",
-  "authority": "Author direct Work handoff in this chat, 2026-12-06; D024",
+  "authority": "Author direct Work handoff and supplied Phase B Visual Design Specification, 2026-12-06; D024/D025",
   "referenced_conversation": {
     "id": "6b137d4e-b2cc-83ee-9e75-7d5d3baaf888",
     "title": "评价讨论问题",
     "url": "chatgpt-conversation://6b137d4e-b2cc-83ee-9e75-7d5d3baaf888",
     "retrieval_status": "Two read_thread calls with turnLimit=10 timed out; browser fallback also timed out. Full source transcript and attachments were not retrieved. Later, author supplied two original images directly in this Work chat; final composite and E/F image were inspected and archived. Full transcript remains unavailable."
   },
-  "archive_status": "final-composite-and-ef-originals-archived-early-scroll-missing",
+  "archive_status": "author-specification-final-composite-and-ef-archived-early-scroll-missing",
   "approval_scope": "Author-confirmed direction and three research themes per direct handoff; not blanket acceptance of generated details, Phase A artwork, runtime, Phase C or release.",
   "items": [
     {
@@ -94,6 +94,24 @@
       "visual_inspection": "Viewed actual image: Graybox overview with ruins/chair/film/moss, seven scale panels, glowing physical message board and Evidence Map sketch.",
       "decision_status": "historical study only; not one of the three specified Phase B images",
       "non_authoritative": "Legacy scale labels, UI/control diagrams, literal furniture, decorative greenery/light effects and message board are not current Phase B requirements."
+    },
+    {
+      "id": "visual-design-specification",
+      "role": "Full author-supplied production specification and textual account of the three research themes; latest explicit visual wording",
+      "type": "author-supplied design specification",
+      "availability": "archived",
+      "path": "../../PHASE-B-VISUAL-DESIGN-SPECIFICATION.md",
+      "sha256": "727b687c029126dd3a254fcd35000d196f792e3a6b9ec4aaea25894491352e52",
+      "bytes": 18173,
+      "source": {
+        "kind": "direct-user-pasted-text-attachment",
+        "received_on": "2026-12-06",
+        "received_filename": "已粘贴的文本.txt",
+        "local_source_path": "/Users/zhwei/.codex/attachments/86bcf362-a980-47d9-8f11-f6b097603e0b/已粘贴的文本.txt",
+        "preservation": "Exact supplied UTF-8 bytes copied to a Markdown filename; no edits, preface, omissions or reconstructed paragraphs."
+      },
+      "decision_status": "effective Phase B specification / D025; not runtime or art acceptance",
+      "scope": "C as an ordered but partially unreadable intermediate; broad intact black face/local morphogenesis; relay inheritance; Reference Book within F; eight visual review criteria; engineering translation; one composite with three research themes, not three separately completed original plates."
     }
   ],
   "search_record": {

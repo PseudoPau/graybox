@@ -6,6 +6,8 @@
 
 ## 当前制作 / Phase B 视觉方向归档
 
+[**作者完整视觉设计定稿说明 / D025**](docs/final/PHASE-B-VISUAL-DESIGN-SPECIFICATION.md)：原文逐字节保留，明确各世界的画面/组织、接力继承、F 内部的 Reference Book、工程转译和八项视觉审查标准；最终综合图是一张包含三项研究的原图。Creative Direction 已收束，缺失早期长卷继续登记，不自动阻塞 Phase B。
+
 [**Phase B 定稿方向 / D024**](docs/final/PHASE-B-VISUAL-DIRECTION.md)：世界长卷 A→C→B→D→E→F、黑色方块、连续 B→D→E→F 分镜；E/F 的投影/几何/绘图媒介；终点改为非具象 Reference Book / 空间化创作故事与档案。Phase B 可继续，Phase A 保留技术候选，Phase C 仍需作者审查。此次没有运行时修改。
 
 [真实图稿与 provenance](docs/final/evidence/relational-phase-b/README.md)：作者已补充最终组合及 E/F 原图，均已实际查看并原字节归档；另恢复一张历史生成概念图。早期独立长卷仍缺件。旧留言功能仅在历史版本保留，不再是当前 P0。

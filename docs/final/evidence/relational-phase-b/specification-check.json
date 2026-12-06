@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-06",
+  "scope": "D025 text receipt and documentation consistency; not visual/runtime acceptance",
+  "starting_head": "ca4926c300e839e858bdcfed2fffa67a4b6fb37e",
+  "original_specification": {
+    "path": "docs/final/PHASE-B-VISUAL-DESIGN-SPECIFICATION.md",
+    "byte_for_byte_equal_to_supplied_attachment": true,
+    "bytes": 18173,
+    "sha256": "727b687c029126dd3a254fcd35000d196f792e3a6b9ec4aaea25894491352e52",
+    "utf8_decode": "PASS"
+  },
+  "previous_image_hashes_unchanged": [
+    "final-composite",
+    "webb-ef-study",
+    "historical-concept-board"
+  ],
+  "decision_history_prefix_preserved": true,
+  "d025_entries": 1,
+  "local_relative_links_checked": 85,
+  "local_links_result": "PASS",
+  "runtime_and_scripts_unchanged": true,
+  "main_unchanged": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+  "unrelated_tracked_patch_unchanged": true,
+  "earlier_world_scroll": "still missing; no fabricated original",
+  "runtime_tests": "not run; documentation-only change",
+  "remote_upload": "pending"
+}
