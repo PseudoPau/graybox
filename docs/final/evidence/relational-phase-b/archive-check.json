@@ -57,7 +57,29 @@
     "historical_image_remote_tree_bytes": 2533959,
     "matches_local_git_blob": true,
     "direct_raw_image_head": "25s timeout; no remote rendered-image claim",
-    "new_attachment_upload": "pending supplement push"
+    "new_attachment_upload": "PASS: normal development-branch push",
+    "verified_image_commit": "9ff5f40a154f94c8f6d73482c3d9a41d79251535",
+    "github_connector_supplement_commit": "PASS",
+    "local_head_tracking_and_remote_tip_match": true,
+    "remote_main_unchanged": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+    "image_objects": [
+      {
+        "path": "docs/final/evidence/relational-phase-b/originals/a_wide_high_resolution_architectural_infographic.png",
+        "blob_sha": "83022614f0a3bc4330495bb2739ccab4c8161978",
+        "bytes": 2751310
+      },
+      {
+        "path": "docs/final/evidence/relational-phase-b/originals/a_wide_highly_detailed_architectural_concept_coll.png",
+        "blob_sha": "c5212208883a0bf585d0aa9402965a69677f6e35",
+        "bytes": 2824204
+      },
+      {
+        "path": "docs/final/evidence/relational-phase-b/originals/historical-concept-board-2026-12-05.png",
+        "blob_sha": "f2b6875db27bc66b97594724d4b563060e0643a1",
+        "bytes": 2533959
+      }
+    ],
+    "remote_tree_and_local_blob_match": "PASS: all three image objects; tree response was not truncated"
   },
   "runtime_tests": "not run; runtime unchanged"
 }
