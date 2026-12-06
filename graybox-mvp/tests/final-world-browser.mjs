@@ -1,11 +1,11 @@
-import {chromium} from '../../eyes/node_modules/playwright/index.mjs';
+import {testBrowser} from './final-browser-session.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import {STUDIES} from '../public/final/config.js';
 import {suprematistRecords,suprematistPose} from '../public/final/suprematist-model.js';
 const base=process.env.GRAYBOX_FINAL_URL||'http://127.0.0.1:4350';
 const out=new URL('../../output/final/world/',import.meta.url);await fs.mkdir(out,{recursive:true});
-const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+const session=await testBrowser(),browser=session.browser;
 const context=await browser.newContext({viewport:{width:1440,height:960}}),page=await context.newPage();
 const errors=[],checks=[],samples=[];let failure;
 page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
@@ -24,9 +24,9 @@ async function shot(name){
 }
 async function go(target,key){await page.keyboard.down(key);try{await page.waitForFunction(t=>{const s=window.grayboxFinal.snapshot();return Math.abs(t)===9?s.exponent===t:Math.abs(s.exponent-t)<.045;},target,{timeout:45000});}finally{await page.keyboard.up(key);}await page.waitForTimeout(700);}
 try{
-  await page.goto(base);await page.waitForFunction(()=>window.grayboxFinal);assert(page.url().endsWith('/final/index.html'));await page.locator('#begin').click();await page.mouse.move(720,480);
+  await page.goto(base+'/final/index.html?study=world');await page.waitForFunction(()=>window.grayboxFinal);assert(page.url().endsWith('/final/index.html?study=world'));await page.locator('#begin').click();await page.mouse.move(720,480);
   assert.equal((await snapshot()).study,'world');assert.deepEqual((await snapshot()).bounds,{min:-9,max:9});await shot('00-entry');
-  checks.push('Default entry remains the black square, with a read-only +9 to -9 scale axis.');
+  checks.push('The preserved World entry remains the black square, with a read-only +9 to -9 scale axis.');
   for(const anchor of [3,6,9]){await go(anchor,'s');await shot(`outer-${anchor}`);}
   let s=await snapshot();assert.equal(s.exponent,9);assert.equal(s.velocity,0);assert((await page.locator('#boundary').innerText()).includes('已知世界'));const outer=s.performance.layers.find(l=>l.anchor===9);assert(outer.visible);checks.push('Outward travel reaches terrain, megastructure and sparse macro boundary, stops and permits reversal.');
   for(const anchor of [6,3,0,-3,-6,-9]){await go(anchor,'w');await shot(`inward-${anchor}`);}
@@ -41,4 +41,4 @@ try{
   checks.push('About accurately identifies the full-axis development build and unfinished public messaging.');
   assert.deepEqual(errors,[]);
 }catch(error){failure=error;await page.screenshot({path:new URL('failure.png',out).pathname});}
-await context.close();await browser.close();const report={status:failure?'FAIL':'PASS',date:'2026-12-05',checks,samples,errors,failure:failure?.stack??null};await fs.writeFile(new URL('result.json',out),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(failure)process.exitCode=1;
+try{await session.close();}catch(error){failure??=error;}const report={status:failure?'FAIL':'PASS',date:new Date().toISOString(),checks,samples,errors,failure:failure?.stack??null};await fs.writeFile(new URL('result.json',out),JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(failure)process.exitCode=1;

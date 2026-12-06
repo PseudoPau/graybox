@@ -7,6 +7,8 @@ import {createSpatialComposition} from './spatial-composition.js';
 import {squarePresence} from './field-model.js';
 import {experienceAt,scoredLayer} from './experience-score.js';
 import {createSpatialStudy} from './spatial-scene.js';
+import {createGenealogy} from './genealogy-scene.js';
+import {genealogyAt,genealogyLayer,genealogyResident} from './genealogy-model.js';
 
 export function createWorld(canvas,{invalidate=()=>{}}={}){
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
@@ -147,8 +149,8 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       mesh(root,plane,paper,[0,0,-3.5],[.8,1.2,1],[.03,-.08,.07]);
     }
     const shared={mesh,plane,box,grain,material,keepGeometry,keepMaterial,canvasTexture,label,palette:{paper,edgePaper,stone,dark,celluloid,oxide,plaster}};
-    const artifact=config.spatial?createSpatialStudy(root,config,shared):config.kind||config.field?createArtifact(root,config,shared):{};
-    if(!STUDY.rhythm&&(STUDY.fullWorld||STUDY.fieldStudy))createSpatialComposition(root,config,{mesh,plane,box,material,keepGeometry,canvasTexture,palette:{paper,stone,dark,celluloid,oxide}});
+    const artifact=config.genealogy?createGenealogy(root,config,shared):config.spatial?createSpatialStudy(root,config,shared):config.kind||config.field?createArtifact(root,config,shared):{};
+    if(!STUDY.genealogy&&!STUDY.rhythm&&(STUDY.fullWorld||STUDY.fieldStudy))createSpatialComposition(root,config,{mesh,plane,box,material,keepGeometry,canvasTexture,palette:{paper,stone,dark,celluloid,oxide}});
     const optical=config.opticalPanels?createPerceptionPanels(root,{...config.opticalPanels,anchor:config.exponent},{plane,mesh,material,texture:canvasTexture,sourceMap}):null;
     // Geometry/texture data are shared; small material clones allow continuous
     // layer retirement without a visible pop or global opacity side effects.
@@ -173,27 +175,38 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
   }
   let draws=0,lastMs=0,lastExperience=null;
   const scoreWarm=new THREE.Color(STUDY.background),scoreCool=new THREE.Color('#dbe6e2');
+  const genealogyColors=[[9,'#18303c'],[6,'#bccdcb'],[3,'#b7b19a'],[0,'#d4d9cf'],[-3,'#584b36'],[-6,'#d7dcd4'],[-9,'#d6cec0']].map(([e,c])=>[e,new THREE.Color(c)]);
   function render(state){
     const started=performance.now();
-    const experience=STUDY.rhythm?experienceAt(state.exponent,reducedMotion.matches):null;lastExperience=experience;
-    if(experience){scene.background.copy(scoreWarm).lerp(scoreCool,experience.backgroundMix);if(STUDY.spatial){scene.background.set('#d8dfd8').lerp(new THREE.Color('#6b5b42'),smooth(.22,.85,-state.exponent)).lerp(new THREE.Color('#102737'),experience.notation);scene.fog.near=12;scene.fog.far=100;}scene.fog.color.copy(scene.background);renderer.toneMappingExposure=experience.light;camera.fov=experience.fov;camera.updateProjectionMatrix();key.intensity=2.4+experience.light*.65;}
-    for(const config of SCENES){const relative=config.exponent-state.exponent;if(relative>=-3.25&&relative<=1.6&&!layers.has(config.exponent))buildLayer(config);}
-    for(const layer of layers.values()){const relative=layer.config.exponent-state.exponent;if(relative< -3.8||relative>2.2)releaseLayer(layer);}
+    const experience=STUDY.genealogy?genealogyAt(state.exponent,reducedMotion.matches):STUDY.rhythm?experienceAt(state.exponent,reducedMotion.matches):null;lastExperience=experience;
+    if(experience){
+      scene.background.copy(scoreWarm).lerp(scoreCool,experience.backgroundMix);
+      if(STUDY.spatial){scene.background.set('#d8dfd8').lerp(new THREE.Color('#6b5b42'),smooth(.22,.85,-state.exponent)).lerp(new THREE.Color('#102737'),experience.notation);scene.fog.near=12;scene.fog.far=100;}
+      if(STUDY.genealogy){
+        for(let i=1;i<genealogyColors.length;i++){const [a,c]=genealogyColors[i-1],[b,d]=genealogyColors[i];if(state.exponent<=a&&state.exponent>=b){scene.background.copy(c).lerp(d,smooth(b,a,a+b-state.exponent));break;}}
+        scene.fog.near=14;scene.fog.far=110;
+      }
+      scene.fog.color.copy(scene.background);renderer.toneMappingExposure=experience.light;camera.fov=experience.fov;camera.updateProjectionMatrix();key.intensity=2.4+experience.light*.65;
+    }
+    for(const config of STUDY.layers??SCENES){const relative=config.exponent-state.exponent;if((STUDY.genealogy?genealogyResident(config,state.exponent,.35):relative>=-3.25&&relative<=1.6)&&!layers.has(config.exponent))buildLayer(config);}
+    for(const layer of layers.values()){const relative=layer.config.exponent-state.exponent;if(STUDY.genealogy?!genealogyResident(layer.config,state.exponent,.8):relative< -3.8||relative>2.2)releaseLayer(layer);}
     for(const layer of layers.values()){
-      const t=layerTransform(layer.config.exponent,experience?.visualExponent??state.exponent);
-      const layerScore=experience?scoredLayer(layer.config.exponent,experience):null;
+      const t=STUDY.genealogy?genealogyLayer(layer.config,state.exponent,experience):layerTransform(layer.config.exponent,experience?.visualExponent??state.exponent);
+      const layerScore=experience&&!STUDY.genealogy?scoredLayer(layer.config.exponent,experience):null;
       if(layerScore)t.opacity=layerScore.opacity;
       // Inner material becomes legible as the square opens, rather than
       // protruding through its closed front surface at the initial viewpoint.
       if(!STUDY.rhythm&&STUDY.squareEntry&&layer.config.exponent<0&&state.exponent>-.2)t.opacity*=Math.max(0,Math.min(1,(-state.exponent-.04)/.16));
       layer.root.scale.setScalar(t.scale);layer.root.visible=t.opacity>0;if(!layer.root.visible)continue;
       const relative=layer.config.exponent-state.exponent;
-      const weights=layerScore?{midground:1,axisSquare:squarePresence(layerScore.squarePhase),skin:layerScore.skin,contour:layerScore.contour,notation:layerScore.notation}:(STUDY.fullWorld||STUDY.fieldStudy)&&layer.config.kind!=='ledger'?{...compositionWeights(relative),axisSquare:squarePresence(relative)}:null;
+      const weights=STUDY.genealogy?{midground:1,genePlace:1-smooth(.15,2.3,-state.exponent),geneObject:1,geneImprint:1-smooth(2.55,2.8,-state.exponent),geneSkin:1-smooth(6.6,8.5,-state.exponent),geneFiber:(1-experience.extraction*.75)*(1-experience.decay),geneCarrier:(1-experience.extraction*.85)*(1-experience.decay),geneSection:smooth(3.15,4.55,-state.exponent)*(1-experience.decay),geneSamples:smooth(3.4,5,-state.exponent)*(1-experience.decay),geneGenerated:smooth(3.1,4.4,-state.exponent)*(1-experience.decay),geneText:(.2+.8*experience.notation)*(1-experience.decay),genePrint:1-experience.extraction,geneHuman:experience.board}:layerScore?{midground:1,axisSquare:squarePresence(layerScore.squarePhase),skin:layerScore.skin,contour:layerScore.contour,notation:layerScore.notation}:(STUDY.fullWorld||STUDY.fieldStudy)&&layer.config.kind!=='ledger'?{...compositionWeights(relative),axisSquare:squarePresence(relative)}:null;
       for(const child of layer.root.children)child.visible=(weights?.[child.userData.role||'midground']??1)>.001;
+      if(STUDY.genealogy)layer.root.traverse(object=>{if(object.userData.role)object.visible=(weights[object.userData.role]??1)>.001;});
       for(const m of layer.localMaterials.values()){m.material.opacity=m.opacity*t.opacity*(weights?.[m.role]??1);m.material.depthWrite=m.depthWrite&&m.material.opacity>=.995;}
       layer.suprematist?.update(layer.config.exponent-state.exponent);
       layer.field?.update(relative,experience?{...experience,...layerScore}:null);
       layer.spatial?.update(relative,{...experience,...layerScore});
+      layer.genealogy?.update(state.exponent,experience);
       for(const m of layer.moving){m.mesh.position.copy(m.base).addScaledVector(m.offset,t.decomposition);m.mesh.rotation.z=m.rotation+t.decomposition*m.base.x*.1;}
       if(layer.square){
         for(let i=0;i<layer.tiles.length;i++){
@@ -243,6 +256,7 @@ export function createWorld(canvas,{invalidate=()=>{}}={}){
       perception:{enabled:!!STUDY.perception,media:mediaState,textureSize:sourceMap?.image?[sourceMap.image.width,sourceMap.image.height]:null,camera:camera.position.toArray(),panels},
       surface,
       layers:[...layers.values()].sort((a,b)=>b.config.exponent-a.config.exponent).map(l=>({anchor:l.config.exponent,visible:l.root.visible,scale:l.root.scale.x,sample:l.root.visible?(l.square??l.fibers)?.instanceMatrix.array.slice(0,16):null,
+        genealogy:l.genealogy?{kind:l.genealogy.kind,skinBands:l.genealogy.bands.length,imprint:l.genealogy.imprint?{morph:l.genealogy.imprint.morphTargetInfluences[0],vertex:l.genealogy.imprint.localToWorld(l.genealogy.imprint.getVertexPosition(0,new THREE.Vector3())).toArray()}:null,carrierVertex:l.genealogy.carrierMesh?.localToWorld(l.genealogy.carrierMesh.getVertexPosition(0,new THREE.Vector3())).toArray(),witnesses:l.genealogy.witnesses.map(w=>({...w,world:l.root.localToWorld(new THREE.Vector3(...w.point)).toArray(),screen:(()=>{const p=l.root.localToWorld(new THREE.Vector3(...w.point)).project(camera);return [(p.x+1)*canvas.clientWidth/2,(1-p.y)*canvas.clientHeight/2];})()})),peels:l.genealogy.peels.slice(0,2).map(p=>({position:p.mesh.position.toArray(),rotation:p.mesh.rotation.y})),sectionSample:l.genealogy.bands.find(b=>b.s===0)?.mesh.geometry.attributes.position.array.slice(0,9),generated:l.genealogy.cages.slice(0,3).map(c=>({center:c.mesh.position.toArray(),scale:c.mesh.scale.x})),roles:Object.fromEntries([...l.localMaterials.values()].map(m=>[m.role,m.material.opacity]))}:null,
         spatial:l.spatial?{kind:l.spatial.kind,attachments:l.spatial.attachments,pose:l.spatial.pose,scale:l.spatial.frame.scale.toArray(),rotation:l.spatial.frame.rotation.toArray().slice(0,3),anchors:l.spatial.anchors.map(a=>({name:a.name,position:a.object.getWorldPosition(new THREE.Vector3()).toArray()}))}:null,
         composition:l.suprematist?{family:l.config.suprematist.family,count:l.suprematist.records.length,poses:l.suprematist.objects.slice(0,3).map(o=>({position:o.position.toArray(),rotation:o.rotation.toArray().slice(0,3)}))}:null,
         field:l.field?{details:l.field.details.length,roles:Object.fromEntries([...l.localMaterials.values()].filter(m=>['skin','contour','notation'].includes(m.role)).map(m=>[m.role,m.material.opacity])),hosts:l.field.hosts.map(h=>h.position.toArray()),square:l.field.core?{position:l.field.core.position.toArray(),size:l.field.core.scale.toArray(),opacity:l.field.core.children[0].material[4].opacity,

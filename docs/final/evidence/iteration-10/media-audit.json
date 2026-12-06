@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-06T02:21:03.482Z",
+  "videos": [
+    {
+      "name": "full-journey",
+      "duration": 32.966,
+      "width": 960,
+      "height": 582,
+      "paused": true,
+      "decodedPortions": [
+        0.2,
+        0.5,
+        0.85,
+        0.98
+      ],
+      "error": null
+    },
+    {
+      "name": "object-to-matter",
+      "duration": 5.533,
+      "width": 960,
+      "height": 582,
+      "paused": true,
+      "decodedPortions": [
+        0.2,
+        0.5,
+        0.85,
+        0.98
+      ],
+      "error": null
+    },
+    {
+      "name": "matter-to-rules",
+      "duration": 5.766,
+      "width": 960,
+      "height": 582,
+      "paused": true,
+      "decodedPortions": [
+        0.2,
+        0.5,
+        0.85,
+        0.98
+      ],
+      "error": null
+    }
+  ],
+  "svg": {
+    "texts": 89,
+    "overflow": []
+  },
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

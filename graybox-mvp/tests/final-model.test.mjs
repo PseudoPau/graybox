@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {advance,createNavigation,look,stop,layerTransform,fiberRecords,squareRecords,squarePose,observationPose,compositionWeights} from '../public/final/model.js';
-import {SLICE,SCENES,STUDY} from '../public/final/config.js';
+import {SLICE,SCENES,STUDY,STUDIES} from '../public/final/config.js';
 
 function drive(state,input,seconds,hz=60,reduced=false){for(let i=0;i<Math.round(seconds*hz);i++)advance(state,input,1/hz,reduced);return state;}
 test('one axis, exact frame-rate-independent scale motion',()=>{
@@ -72,9 +72,9 @@ test('suspension halts velocity; reduced motion lowers speed',()=>{
 });
 
 test('full World has all seven anchors and continuous visible coverage',()=>{
-  assert.equal(STUDY.key,'world');assert.deepEqual([SLICE.min,SLICE.max],[-9,9]);
+  assert.equal(STUDY.key,'genealogy');assert.deepEqual([SLICE.min,SLICE.max],[-9,9]);
   for(const anchor of [9,6,3,0,-3,-6,-9])assert(SCENES.some(c=>c.exponent===anchor));
-  for(let e=-9;e<=9;e+=.02)assert(SCENES.some(c=>layerTransform(c.exponent,e).opacity>.5));
+  for(let e=-9;e<=9;e+=.02)assert(STUDIES.world.scenes.some(c=>layerTransform(c.exponent,e).opacity>.5));
 });
 
 test('depth roles change continuously without repeating complete distant scenes',()=>{

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1210" viewBox="0 0 2100 1210" role="img" aria-labelledby="title desc"><title id="title">Graybox / World Genealogy · 10</title><desc id="desc">十九个尺度状态、七个主要世界，四个包含关系、同根的材料表征转译，以及通往人的表达。此图为本轮新制作，不是历史研究证据。</desc><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8" fill="none" stroke="#596d66"/></marker></defs><style>text{font-family:monospace,'PingFang SC','Noto Sans CJK SC',sans-serif;fill:#293e3c}.title{font:36px Georgia,serif}.head{font-size:24px}.small{font-size:17px}.tiny{font-size:14px}.node{font-size:20px}.coord{font-size:29px;fill:#a65b3b}.line{fill:none;stroke:#596d66;stroke-width:2;marker-end:url(#arrow)}</style><rect width="2100" height="1210" fill="#eae7dd"/>
+<text x="55" y="60" class="title">GRAYBOX / WORLD GENEALOGY · 10</text>
+<text x="55" y="94" class="small">New production diagram · 2026-12-05–06 · 19 states / 7 semantic worlds / 6 render roots</text>
+<text x="55" y="124" class="small">物理尺度 → 构成与截面 → 认知与生成规则 → 人的表达；同一条尺度轴可随时停止、反向与观察。</text>
+<rect x="55" y="186" width="260" height="303" rx="3" fill="#f3efe4" stroke="#b1baad"/>
+<text x="71" y="222" class="head">1 / EXTENT</text>
+<text x="71" y="256" class="head">已知世界</text>
+<text x="71" y="310" class="coord">+9</text>
+<text x="122" y="306" class="node">已知世界的边界</text>
+<text x="71" y="368" class="coord">+8</text>
+<text x="122" y="364" class="node">人造宇宙</text>
+<text x="71" y="426" class="coord">+7</text>
+<text x="122" y="422" class="node">组织的外部</text>
+<text x="71" y="466" class="tiny">render root +9</text>
+<path d="M315 338H339" class="line"/>
+<text x="90" y="532" class="small">A / CONTAINMENT</text>
+<rect x="344" y="186" width="260" height="303" rx="3" fill="#f3efe4" stroke="#b1baad"/>
+<text x="360" y="222" class="head">2 / ORGANIZATION</text>
+<text x="360" y="256" class="head">空间组织</text>
+<text x="360" y="310" class="coord">+6</text>
+<text x="411" y="306" class="node">巨构</text>
+<text x="360" y="368" class="coord">+5</text>
+<text x="411" y="364" class="node">空间的编织</text>
+<text x="360" y="426" class="coord">+4</text>
+<text x="411" y="422" class="node">建筑的切面</text>
+<text x="360" y="466" class="tiny">render root +6</text>
+<path d="M604 338H628" class="line"/>
+<text x="379" y="532" class="small">A / CONTAINMENT</text>
+<rect x="633" y="186" width="260" height="303" rx="3" fill="#f3efe4" stroke="#b1baad"/>
+<text x="649" y="222" class="head">3 / TERRAIN</text>
+<text x="649" y="256" class="head">材料地貌</text>
+<text x="649" y="310" class="coord">+3</text>
+<text x="700" y="306" class="node">材料地貌</text>
+<text x="649" y="368" class="coord">+2</text>
+<text x="700" y="364" class="node">峡谷与切层</text>
+<text x="649" y="426" class="coord">+1</text>
+<text x="700" y="422" class="node">场所的外部</text>
+<text x="649" y="466" class="tiny">render root +3</text>
+<path d="M893 338H917" class="line"/>
+<text x="668" y="532" class="small">A / CONTAINMENT</text>
+<rect x="922" y="186" width="260" height="303" rx="3" fill="#f3efe4" stroke="#b1baad"/>
+<text x="938" y="222" class="head">4 / OBJECT</text>
+<text x="938" y="256" class="head">黑色物件</text>
+<text x="938" y="310" class="coord">0</text>
+<text x="989" y="306" class="node">黑色方块</text>
+<text x="938" y="368" class="coord">-1</text>
+<text x="989" y="364" class="node">表面成为空间</text>
+<text x="938" y="426" class="coord">-2</text>
+<text x="989" y="422" class="node">印迹与纤维</text>
+<text x="938" y="466" class="tiny">render root 0</text>
+<path d="M1182 338H1206" class="line"/>
+<text x="957" y="532" class="small">A / CONTAINMENT</text>
+<rect x="1211" y="186" width="260" height="303" rx="3" fill="#dce2d9" stroke="#b1baad"/>
+<text x="1227" y="222" class="head">5 / MATTER</text>
+<text x="1227" y="256" class="head">材料内部</text>
+<text x="1227" y="310" class="coord">-3</text>
+<text x="1278" y="306" class="node">材料内部</text>
+<text x="1227" y="368" class="coord">-4</text>
+<text x="1278" y="364" class="node">纤维的断面</text>
+<text x="1227" y="426" class="coord">-5</text>
+<text x="1278" y="422" class="node">晶体与颗粒</text>
+<text x="1227" y="466" class="tiny">render root -3</text>
+<path d="M1471 338H1495" class="line"/>
+<text x="1246" y="532" class="small">B / REPRESENTATION</text>
+<rect x="1500" y="186" width="260" height="303" rx="3" fill="#dce2d9" stroke="#b1baad"/>
+<text x="1516" y="222" class="head">6 / RULES</text>
+<text x="1516" y="256" class="head">认知与规则</text>
+<text x="1516" y="310" class="coord">-6</text>
+<text x="1567" y="306" class="node">表征与符号</text>
+<text x="1516" y="368" class="coord">-7</text>
+<text x="1567" y="364" class="node">残余的痕迹</text>
+<text x="1516" y="426" class="coord">-8</text>
+<text x="1567" y="422" class="node">最后的表面</text>
+<text x="1516" y="466" class="tiny">与物质共用 root −3</text>
+<path d="M1760 338H1784" class="line"/>
+<text x="1535" y="532" class="small">C / GENERATION</text>
+<rect x="1789" y="186" width="260" height="303" rx="3" fill="#f3efe4" stroke="#b1baad"/>
+<text x="1805" y="222" class="head">7 / HUMAN</text>
+<text x="1805" y="256" class="head">留言处</text>
+<text x="1805" y="310" class="coord">-9</text>
+<text x="1856" y="306" class="node">留言处</text>
+<text x="1805" y="466" class="tiny">render root -9</text>
+<path d="M1220 505H1750" stroke="#7a987e" stroke-width="4" fill="none"/>
+<text x="1270" y="553" class="small">same lamina-23 / sections / K samples</text>
+<path d="M60 617H2040" stroke="#9b5c3f" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="65" y="608" class="head">Square</text>
+<rect x="340" y="584" width="1510" height="33" fill="#eae7dd"/>
+<text x="350" y="608" class="small">单元 → 建筑构造 → 黑色物件 → 材料断面 → 定义域 → 名牌</text>
+<path d="M60 675H2040" stroke="#527780" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="65" y="666" class="head">Fiber &amp; Line</text>
+<rect x="340" y="642" width="1510" height="33" fill="#eae7dd"/>
+<text x="350" y="666" class="small">网络 → 路径 → 纤维 K(t) → 截线／采样 → 函数／生成框架</text>
+<path d="M60 733H2040" stroke="#8d956b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="65" y="724" class="head">Surface &amp; Image</text>
+<rect x="340" y="700" width="1510" height="33" fill="#eae7dd"/>
+<text x="350" y="724" class="small">构件切层 → 地貌 → 物件表皮 → 薄膜 → 几何表征 → 留言表面</text>
+<text x="55" y="810" class="head">KEY INHERITANCE / 重点跃迁的实际对应</text>
+<rect x="55" y="835" width="970" height="230" fill="#f4f0e6" stroke="#b1baad"/><rect x="1060" y="835" width="980" height="230" fill="#e0e5dc" stroke="#b1baad"/>
+<text x="75" y="870" class="head">0 → −3 / 印迹成为内部的同一条纤维</text>
+<text x="75" y="905" class="small">surface projection of K(t) → morph → 0.1 K(t)</text>
+<text x="75" y="939" class="small">下一根的缩放 = 父根缩放 × 0.1；末端管面顶点实际重合。</text>
+<text x="75" y="972" class="small">黑色分块表皮显露内部；不是方形门洞后的独立房间。</text>
+<text x="75" y="1025" class="small">四个外部包含关系同样采用局部坐标映射，具体主体可识别。</text>
+<text x="1080" y="870" class="head">−3 → −6 / 同一物质暴露自己的规则</text>
+<text x="1080" y="905" class="small">lamina(u,z) → bands retract to section zᵢ → samples</text>
+<text x="1080" y="939" class="small">K(t) = (.32 sin(.75t), .48 cos(.45t), t)</text>
+<text x="1080" y="972" class="small">C(t,q) = K(t) + r(qx,qy,0), q ∈ ∂[−½,½]²</text>
+<text x="1080" y="1025" class="small">同根、同采样、同曲线；文字沿结构生长，而非插入图表页。</text>
+<text x="55" y="1110" class="tiny">Solid arrows: authored world relations. Dashed family lines: shared lineage, not a claim of exact identity for every object.</text>
+<text x="55" y="1138" class="tiny">Scale coordinates are artistic. The .1 visual map is not a claim of physically correct 10³ magnification.</text>
+<text x="55" y="1166" class="tiny">Source: genealogy-config.js / genealogy-model.js / genealogy-scene.js. Human continuation is an authored family relation.</text>
+</svg>

@@ -1,6 +1,7 @@
 import {fieldFor} from './field-config.js';
 import {RHYTHM_FIELDS} from './rhythm-config.js';
 import {SPATIAL_SCENES,spatialSpeed} from './spatial-config.js';
+import {GENEALOGY_NODES,GENEALOGY_LAYERS,WORLD_GENEALOGY} from './genealogy-config.js';
 // Authored content anchors; intermediate representations belong to this one object.
 export const PAPER_SCENES = [
   {exponent:0,title:'悬置的纸 / Suspended matter',material:'paper',seed:11,architecture:true,
@@ -80,9 +81,10 @@ const rhythmStudy={...blackStudy,key:'rhythm',fieldStudy:true,rhythm:true,finite
     {...PAPER_SCENES[2],exponent:-2.2,title:'印迹的展开 / An expanded inscription',kind:'score',seed:37,field:RHYTHM_FIELDS.inscription,panels:null,fibers:24,grains:0,strands:0,architecture:false},
   ]};
 const spatialStudy={...rhythmStudy,key:'spatial',spatial:true,title:'Spatial Art · 09',legend:'SPACE / MATTER / RELATION',background:'#d8dfd8',scenes:SPATIAL_SCENES};
-export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,field:fieldStudy,rhythm:rhythmStudy,spatial:spatialStudy,world:worldStudy};
-export const STUDY=STUDIES[studyKey]??worldStudy;
-export const settingsForStudy=(study,pace=new URLSearchParams(globalThis.location?.search??'').get('pace'))=>Object.freeze({min:study.min??-3,max:study.max,speed:study.spatial?spatialSpeed(pace):study.fullWorld?.7:.42,reducedSpeed:study.spatial?Math.min(.23,spatialSpeed(pace)):study.fullWorld?.4:.23,releaseRate:study.fullWorld?20:12,seed:6602018});
+const genealogyStudy={...worldStudy,key:'genealogy',genealogy:true,squareEntry:false,perception:false,title:'Graybox / World Genealogy · 10',legend:'WORLD / GENEALOGY',background:'#d4d9cf',description:'十九个尺度状态、七个主要世界：整体包含局部，物质显露结构，规则生成空间，最终抵达人的表达。',scenes:GENEALOGY_NODES,layers:GENEALOGY_LAYERS,worlds:WORLD_GENEALOGY};
+export const STUDIES={paper:paperStudy,square:blackStudy,perception:perceptionStudy,surface:surfaceStudy,field:fieldStudy,rhythm:rhythmStudy,spatial:spatialStudy,world:worldStudy,genealogy:genealogyStudy};
+export const STUDY=STUDIES[studyKey]??genealogyStudy;
+export const settingsForStudy=(study,pace=new URLSearchParams(globalThis.location?.search??'').get('pace'))=>Object.freeze({min:study.min??-3,max:study.max,speed:study.genealogy?.55:study.spatial?spatialSpeed(pace):study.fullWorld?.7:.42,reducedSpeed:study.genealogy?.32:study.spatial?Math.min(.23,spatialSpeed(pace)):study.fullWorld?.4:.23,releaseRate:study.fullWorld?20:12,seed:6602018});
 export const SLICE=settingsForStudy(STUDY);
 export const SCENES=STUDY.scenes;
 export const ARCHIVE = [

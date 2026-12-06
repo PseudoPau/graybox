@@ -16,7 +16,8 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 - Final Edition lives in `graybox-mvp/public/final/`. Reuse the existing vendored Three.js and static server. Keep old routes working.
 - Use one scale exponent for World movement. Observation never changes navigation axis. No free roam, gameplay, shortcuts or generalized generation engine.
-- The square is the persistent organizing motif, with variable size and role: object → aperture/space → material/surface → mathematical domain or rule. Iteration 09 explicitly permits off-axis visual emphasis and a square that is interrupted, cropped or implicit; do not require a full central black tile in every world. Author spatial construction, primary forms, lines, layout and colours before seeded host-local detail. Current scope: Spatial Art Pass on the same three fragments / two events and existing Experience Score; preserve Iteration 08, no full-corridor expansion before author review.
+- The square remains an organizing motif with variable size/role and off-axis emphasis permitted. Current scope is Iteration 10 World Genealogy: a complete +9…−9 journey, nineteen named states and seven semantic worlds. Supersedes the earlier three-fragment-only gate; preserve 09/08 and earlier studies. Worlds must derive from one another through containment, representation or generation. Author spatial construction first; PCG enriches it. The Square, Fiber & Line, Surface & Image families share concrete geometry/data/parameters at key transitions, not only similar functions.
+- The black square is a material object, not a portal. Its imprint/seam must develop into the same internal artifact. Material → representation reuses actual surfaces/sections/samples; avoid an independent mathematical page appearing inside matter. Text/formulae are spatial ink with depth, attachment and curved organization, not rigid rectangular cards or uniformly floating formula particles.
 - Put scene/artifact data in configuration. PCG is seeded and derived from scale, with reversible state. Share geometry/materials; bound GPU work and texture sizes; release resources.
 - Do not add dependencies/services without checking existing capabilities. Public messages require real shared persistence, server validation/moderation and abuse controls; a local fixture is not a public backend.
 - Test meaningful movement invariants and browser interactions; inspect screenshots at endpoints and intermediate positions. Do not claim aesthetic acceptance from automated tests.
@@ -41,6 +42,12 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node graybox-mvp/tests/final-spatial-browser.mjs` — Iteration 09 actual three-pace journeys, hidden-UI stills/recordings, rendered transforms, stop/reverse, observation, reader and narrow/reduced smoke.
 
+`node --test graybox-mvp/tests/final-genealogy.test.mjs` — full-axis coverage/residency, exact containment mappings, same-data sections and reversible score.
+
+`node graybox-mvp/tests/final-genealogy-browser.mjs` — actual complete 10 journey, stopped worlds/media, same-data transforms, return/observation and narrow/reduced smoke; defaults to port 4352.
+
+`node graybox-mvp/tests/final-ledger-reader-browser.mjs` — actual reader submission/pending/approval/display with a separate temporary store; never posts into the review store.
+
 `node graybox-mvp/tests/final-rhythm-browser.mjs` — actual uniform-input journey/video, stopping inside events, reverse, host/representation transforms and boundaries.
 
 `node --test graybox-mvp/tests/final-field.test.mjs` — two-scene authored base, variable square size, subordinate PCG and reversible opening.
@@ -53,14 +60,14 @@ Read `DESIGN.md`, the latest entries in `DECISIONS.md`, `STATUS.md`, then local 
 
 `node graybox-mvp/tests/final-perception-browser.mjs` — focused square registration/return/reduced-motion checks.
 
-`node graybox-mvp/tests/final-world-browser.mjs` — full +9…−9 journey, all anchors, boundaries, ledger reading and resource retirement.
+`node graybox-mvp/tests/final-world-browser.mjs` — preserved `?study=world` full +9…−9 journey, anchors, boundaries, historical reader and resource retirement.
 
 `node graybox-mvp/tests/final-map-browser.mjs` — checks the preserved first archive pass; further restructuring is deferred per the author's latest direction.
 
 `node --test graybox-mvp/tests/final-ledger.test.mjs` — isolated persistence/moderation draft; requires a temporary loopback listener. Never add test entries to the author's actual store.
 
-Default World is the full-axis development build. `?study=surface`, `square`, `paper`, `perception` retain earlier configurations; iteration 03's diagram-page expression is rejected. No study selector or scale jump in the main artwork. `?study=spatial` is Iteration 09; `&pace=12` / `&pace=20` compare nominal full-boundary journey durations, not forced playback; `&ui=0` hides overlays for review after dismissing instructions. `?study=rhythm` preserves Iteration 08, and `?study=field` the earlier two scenes. Art acceptance remains open. The default full World retains iteration 06. Kulper and Malevich remain references, with a less purely abstract intended expression; PCG enriches authored construction; park Evidence Map restructuring. No passing check implies art acceptance or release approval.
+Default World / `?study=genealogy` is Iteration 10; `?study=world` preserves the previous full World, `spatial` preserves 09, `rhythm` 08, and `field` the two-scene proposal. Earlier surface/square/paper/perception remain (03's diagram-page expression is rejected). No study selector or scale jump in the main artwork. `&ui=0` hides overlays for review; no autoplay. Keep map restructuring parked. Record new drawings, SVG genealogy, experiments/failures, actual media, tradeoffs and provenance in `docs/final/evidence/iteration-10/` following the existing repository Creative Archive convention. No fabricated sources, author acceptance or release.
 
-Backend draft is opt-in (`GRAYBOX_ENABLE_LEDGER=true`), not wired to the reader and not a completed public service. Never commit runtime data or moderator keys. Hosting/fees/permissions and release require author decisions after concrete review.
+The existing backend is opt-in (`GRAYBOX_ENABLE_LEDGER=true`); Iteration 10 connects the reader to its real API, storing pending submissions for manual approval. Independent local review can run on 4352 with the existing ignored `runtime-work/final-ledger` store. Never test-post into that actual store; use isolated temporary data for browser/API submission tests. Disabled service remains honestly unavailable. Local persistence is not public hosting; no account/cost decision has been made. Never commit data/keys. Hosting/fees/permissions and release require author decisions.
 
 The author explicitly authorizes uploading this completed review version to the existing GitHub development branch. Normal push only; no force push, main merge or public-site deployment.

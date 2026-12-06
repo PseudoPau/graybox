@@ -1,0 +1,5065 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Actual rendered shell compression / representation transforms match the unchanged score; stop in both events, immediate reverse, finite observation/recentering and reader suspension pass.",
+    "Three complete uniform-input outer-to-inner journeys cover all five phases of both events; current / 12 / 20 pace stay bounded and respond to release / reversal.",
+    "Narrow 390×844 entry and reduced-motion keyboard travel render without errors; no claim of mobile artistic acceptance."
+  ],
+  "journeys": [
+    {
+      "pace": "current",
+      "seconds": 6.788,
+      "uniform": [
+        {
+          "exponent": 0.540531973097289,
+          "velocity": -0.2044797847783095,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.5186817675605154,
+          "velocity": -0.30923014048412145,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.4903948976300781,
+          "velocity": -0.36315918104062267,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.4523074717121763,
+          "velocity": -0.3944597736974085,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.41887446417277124,
+          "velocity": -0.406883713382167,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.37777730906511825,
+          "velocity": -0.41410647252094457,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3431079719313393,
+          "velocity": -0.41697577545071196,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3083477067824682,
+          "velocity": -0.41844565425974295,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.2664127682431585,
+          "velocity": -0.41930214594526694,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.23146920177811442,
+          "velocity": -0.4196416142249152,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.18953585475161208,
+          "velocity": -0.4198388380128952,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.1544756708659748,
+          "velocity": -0.41991736692779696,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.11949469543140367,
+          "velocity": -0.41995756345122837,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.07749761650368758,
+          "velocity": -0.41998093202949976,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.042512775945819106,
+          "velocity": -0.41999020756655253,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.0005134499970028961,
+          "velocity": -0.4199955999760229,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": -0.03447228245626554,
+          "velocity": -0.41999774034987297,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.0694581450565586,
+          "velocity": -0.41999883954752903,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.10448607443481137,
+          "velocity": -0.4199994045215088,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.14648603344571667,
+          "velocity": -0.41999973243426636,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 37,
+          "triangles": 7714,
+          "resident": 3
+        },
+        {
+          "exponent": -0.18147201717618286,
+          "velocity": -0.4199998625905343,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 76,
+          "triangles": 63516,
+          "resident": 3
+        },
+        {
+          "exponent": -0.22347200771775624,
+          "velocity": -0.41999993825794707,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.26547200346781125,
+          "velocity": -0.41999997225750735,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.30045800178090837,
+          "velocity": -0.41999998575273056,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3354440009145927,
+          "velocity": -0.4199999926832571,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3704300004696928,
+          "velocity": -0.41999999624245704,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.41247200021087754,
+          "velocity": -0.41999999831297724,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.44745800010829695,
+          "velocity": -0.41999999913362257,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4824440000556164,
+          "velocity": -0.41999999955506834,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.517472000028539,
+          "velocity": -0.4199999997716863,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5524580000146563,
+          "velocity": -0.41999999988274855,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5944580000065853,
+          "velocity": -0.4199999999473155,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6294440000033819,
+          "velocity": -0.4199999999729437,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 69,
+          "triangles": 63432,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6714440000015195,
+          "velocity": -0.4199999999878428,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 67,
+          "triangles": 63408,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7064720000007794,
+          "velocity": -0.4199999999937616,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 65,
+          "triangles": 63384,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7414580000004001,
+          "velocity": -0.4199999999967962,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 64,
+          "triangles": 63372,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7834580000001796,
+          "velocity": -0.41999999999856047,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 63,
+          "triangles": 63360,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8184440000000921,
+          "velocity": -0.41999999999926074,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 61,
+          "triangles": 63336,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8604020000000412,
+          "velocity": -0.41999999999966753,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9024440000000186,
+          "velocity": -0.41999999999985066,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9374300000000095,
+          "velocity": -0.41999999999992327,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9724160000000048,
+          "velocity": -0.41999999999996057,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.014416000000002,
+          "velocity": -0.4199999999999823,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0494440000000007,
+          "velocity": -0.41999999999999094,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0914439999999999,
+          "velocity": -0.41999999999999593,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1264299999999998,
+          "velocity": -0.4199999999999979,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1684299999999996,
+          "velocity": -0.41999999999999904,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2034159999999996,
+          "velocity": -0.4199999999999995,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2454159999999994,
+          "velocity": -0.4199999999999998,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3014439999999992,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.336429999999999,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.378429999999999,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4134159999999996,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4554159999999998,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4904019999999998,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5253880000000004,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5604160000000005,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6024160000000007,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6374020000000007,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.679402000000001,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.714430000000001,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7494160000000016,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.791416000000002,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8264020000000019,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8613880000000025,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9033880000000027,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9383740000000027,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9734020000000025,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0154020000000026,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.050388000000003,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0854160000000026,
+          "velocity": -0.4199999999999999,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1273740000000023,
+          "velocity": -0.4199999999999999,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.162402000000002,
+          "velocity": -0.4199999999999999,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1973880000000023,
+          "velocity": -0.4199999999999999,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.2,
+          "velocity": 0,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        }
+      ],
+      "video": {
+        "frames": 203,
+        "seconds": 6.7664549350738525,
+        "source": "actual Chrome JPEG screencast; original timestamps resampled to 30 fps, not a GPU frame-rate measurement"
+      }
+    },
+    {
+      "pace": "12",
+      "seconds": 12.213,
+      "uniform": [
+        {
+          "exponent": 0.544845066318415,
+          "velocity": -0.11147719721398588,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.5300294224087487,
+          "velocity": -0.17628537926998822,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.5107527799057751,
+          "velocity": -0.20540557257953207,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.48581149936520324,
+          "velocity": -0.21982532825495768,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.4672899230633415,
+          "velocity": -0.22436938450673077,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.4447034719387291,
+          "velocity": -0.22701110884316464,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.42574495890244846,
+          "velocity": -0.2280596712195865,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.40669982741160615,
+          "velocity": -0.22859861929284725,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3838222616494109,
+          "velocity": -0.22891142652861884,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.36474819838255357,
+          "velocity": -0.2290355870604272,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.34184055443370576,
+          "velocity": -0.2291077688029782,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.32275455242879014,
+          "velocity": -0.22913641943032026,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3036438931872361,
+          "velocity": -0.2291511454978875,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.28072829490283063,
+          "velocity": -0.22915969255597723,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.261639135635486,
+          "velocity": -0.22916308508388725,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.24254977008295803,
+          "velocity": -0.22916482733033017,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.21963323002494708,
+          "velocity": -0.22916584019957592,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.20054369694556,
+          "velocity": -0.22916624223114623,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.18145413942034422,
+          "velocity": -0.22916644869608682,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.16234165268539708,
+          "velocity": -0.22916655481650886,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.1394249937178107,
+          "velocity": -0.22916661640915112,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.12033541344042295,
+          "velocity": -0.2291666408567161,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.09741874855035533,
+          "velocity": -0.2291666550695083,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.0783062492561246,
+          "velocity": -0.22916666071566175,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.0592166662846465,
+          "velocity": -0.229166663610504,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.03629999982834737,
+          "velocity": -0.22916666529344426,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.017210416578513806,
+          "velocity": -0.22916666596144272,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": -0.0019020833785682429,
+          "velocity": -0.22916666630478566,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": -0.02479583335367496,
+          "velocity": -0.22916666650393291,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": -0.04388541667711298,
+          "velocity": -0.22916666658309412,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.06299791667202713,
+          "velocity": -0.22916666662378196,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.08208750000275288,
+          "velocity": -0.22916666664464305,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.10500416666790358,
+          "velocity": -0.22916666665677082,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.12409375000063501,
+          "velocity": -0.2291666666615846,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.14320625000032586,
+          "velocity": -0.22916666666405883,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 37,
+          "triangles": 7714,
+          "resident": 3
+        },
+        {
+          "exponent": -0.16612291666681306,
+          "velocity": -0.22916666666549487,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 37,
+          "triangles": 7714,
+          "resident": 3
+        },
+        {
+          "exponent": -0.18138541666675245,
+          "velocity": -0.22916666666597885,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 76,
+          "triangles": 63516,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2043250000000385,
+          "velocity": -0.22916666666635785,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2234145833333531,
+          "velocity": -0.2291666666665081,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.24633125000000886,
+          "velocity": -0.22916666666659538,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2654208333333379,
+          "velocity": -0.22916666666663002,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2883375000000021,
+          "velocity": -0.2291666666666502,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.30742708333333424,
+          "velocity": -0.22916666666665822,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3265395833333339,
+          "velocity": -0.22916666666666233,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.34562916666666704,
+          "velocity": -0.22916666666666444,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.36471875000000004,
+          "velocity": -0.22916666666666555,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3876354166666666,
+          "velocity": -0.22916666666666616,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4067479166666667,
+          "velocity": -0.2291666666666664,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4258375000000001,
+          "velocity": -0.22916666666666655,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4449270833333333,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4640395833333333,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.48693333333333366,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5060229166666669,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5251124999999999,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5480520833333331,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5671416666666665,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5862312499999995,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6091708333333329,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.628260416666666,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 69,
+          "triangles": 63432,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6473499999999994,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 69,
+          "triangles": 63432,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6664624999999992,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 67,
+          "triangles": 63408,
+          "resident": 3
+        },
+        {
+          "exponent": -0.689356249999999,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 66,
+          "triangles": 63396,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7084458333333321,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 65,
+          "triangles": 63384,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7275583333333323,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 64,
+          "triangles": 63372,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7504749999999989,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 64,
+          "triangles": 63372,
+          "resident": 3
+        },
+        {
+          "exponent": -0.769564583333332,
+          "velocity": -0.22916666666666657,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 63,
+          "triangles": 63360,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7886541666666651,
+          "velocity": -0.2291666666666666,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 63,
+          "triangles": 63360,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8115708333333317,
+          "velocity": -0.2291666666666666,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 62,
+          "triangles": 63348,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8344874999999982,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8535999999999984,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8726895833333316,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.895606249999998,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9147187499999978,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9337854166666645,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9567020833333311,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9758145833333308,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9949041666666638,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0140166666666643,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0369104166666647,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0598270833333319,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0789395833333322,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0980062499999994,
+          "velocity": -0.2291666666666666,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1209229166666665,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1400354166666669,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1591479166666672,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1782145833333344,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2011541666666679,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2202437500000018,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2393333333333354,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2584458333333357,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2813395833333365,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3004520833333368,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3233458333333372,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3424583333333375,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3615479166666715,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3844645833333387,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.403577083333339,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4226666666666725,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4455833333333397,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4646729166666737,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4837625000000072,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5028520833333407,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5257916666666747,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5487083333333418,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5677979166666758,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5868875000000093,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6021729166666763,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6250895833333432,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6403750000000097,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6632687500000098,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6900125000000104,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7091020833333437,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7281916666666777,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7473041666666778,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.770220833333345,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7893333333333452,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8084229166666792,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8275125000000128,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.85042916666668,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8695187500000134,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8924354166666806,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9115250000000146,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9306145833333481,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.953554166666682,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9726437500000156,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9955604166666827,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.014650000000016,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.033739583333349,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0566791666666817,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0757458333333485,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 59,
+          "triangles": 66912,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0948583333333484,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.113970833333348,
+          "velocity": -0.2291666666666666,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1330375000000146,
+          "velocity": -0.2291666666666666,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.155977083333347,
+          "velocity": -0.2291666666666666,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1750666666666802,
+          "velocity": -0.2291666666666666,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1979833333333465,
+          "velocity": -0.2291666666666666,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.2,
+          "velocity": 0,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        }
+      ],
+      "video": {
+        "frames": 363,
+        "seconds": 12.199620008468628,
+        "source": "actual Chrome JPEG screencast; original timestamps resampled to 30 fps, not a GPU frame-rate measurement"
+      }
+    },
+    {
+      "pace": "20",
+      "seconds": 20.146,
+      "uniform": [
+        {
+          "exponent": 0.546907039791049,
+          "velocity": -0.0668863183283918,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.5397368821811129,
+          "velocity": -0.10126505744890252,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.5284931950574835,
+          "velocity": -0.12120556045986677,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.5180302405757236,
+          "velocity": -0.1291319246057874,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.5070719971994192,
+          "velocity": -0.1332059775953523,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.4936175714201281,
+          "velocity": -0.1355705713610235,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.48228114176389025,
+          "velocity": -0.13650913411112167,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.4708876421014032,
+          "velocity": -0.1369911368112254,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.45946483390615783,
+          "velocity": -0.13723867124926162,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.4457328221778922,
+          "velocity": -0.13738257742313667,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.43427246817290555,
+          "velocity": -0.13743974538324413,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.42282238199970285,
+          "velocity": -0.137469055997623,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.41135676516129405,
+          "velocity": -0.13748412129035212,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.39760785815448035,
+          "velocity": -0.13749286523584242,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3861545419891227,
+          "velocity": -0.13749633591298163,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3747010147866597,
+          "velocity": -0.13749811829327757,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3609511443118335,
+          "velocity": -0.13749915449466765,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3494974457234144,
+          "velocity": -0.13749956578731354,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.3357337256314607,
+          "velocity": -0.13749980505168444,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.32429373747542245,
+          "velocity": -0.13749989980337804,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.31282624357309613,
+          "velocity": -0.13749994858476777,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.29907624711220615,
+          "velocity": -0.13749997689764698,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.287622498516962,
+          "velocity": -0.13749998813569309,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.2738724993336282,
+          "velocity": -0.13749999466902327,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.2624187496577822,
+          "velocity": -0.1374999972622553,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.2509512498243933,
+          "velocity": -0.13749999859514447,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.2394974999098167,
+          "velocity": -0.13749999927853077,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.22574749995947824,
+          "velocity": -0.137499999675823,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.21429374997919,
+          "velocity": -0.1374999998335176,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.2005437499906496,
+          "velocity": -0.13749999992519463,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.18907624999520198,
+          "velocity": -0.13749999996161413,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.17762249999753615,
+          "velocity": -0.13749999998028678,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.1661549999987359,
+          "velocity": -0.1374999999898843,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.1524187499994315,
+          "velocity": -0.1374999999954511,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.13866874999974463,
+          "velocity": -0.13749999999795606,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.12720124999986906,
+          "velocity": -0.1374999999989512,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.11576124999993292,
+          "velocity": -0.13749999999946094,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.10199749999997,
+          "velocity": -0.13749999999975798,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.09054374999998457,
+          "velocity": -0.13749999999987572,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.07679374999999314,
+          "velocity": -0.13749999999994417,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.06533999999999665,
+          "velocity": -0.13749999999997137,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.05387249999999844,
+          "velocity": -0.13749999999998533,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.0401362499999995,
+          "velocity": -0.1374999999999934,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.02866874999999969,
+          "velocity": -0.13749999999999662,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.014932499999999975,
+          "velocity": -0.13749999999999848,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": 0.0034650000000001164,
+          "velocity": -0.13749999999999923,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": -0.010284999999999832,
+          "velocity": -0.13749999999999968,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": -0.02173874999999971,
+          "velocity": -0.13749999999999984,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 7728,
+          "resident": 3
+        },
+        {
+          "exponent": -0.0354887499999997,
+          "velocity": -0.13749999999999993,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.04694249999999984,
+          "velocity": -0.13749999999999993,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.05839624999999973,
+          "velocity": -0.13749999999999993,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.07214624999999972,
+          "velocity": -0.13749999999999993,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.08361374999999965,
+          "velocity": -0.13749999999999993,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.09736374999999964,
+          "velocity": -0.13749999999999993,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.10881749999999978,
+          "velocity": -0.13749999999999993,
+          "event": "cruise",
+          "phase": "cruise",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.12028499999999971,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.13173874999999963,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 38,
+          "triangles": 7726,
+          "resident": 3
+        },
+        {
+          "exponent": -0.14548874999999967,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 37,
+          "triangles": 7714,
+          "resident": 3
+        },
+        {
+          "exponent": -0.15694249999999985,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 37,
+          "triangles": 7714,
+          "resident": 3
+        },
+        {
+          "exponent": -0.16840999999999984,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 37,
+          "triangles": 7714,
+          "resident": 3
+        },
+        {
+          "exponent": -0.18215999999999985,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 76,
+          "triangles": 63516,
+          "resident": 3
+        },
+        {
+          "exponent": -0.19589624999999983,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2096599999999999,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "approach",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.22111374999999983,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.23256749999999998,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2440212499999999,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 75,
+          "triangles": 63504,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2554887499999999,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2692387499999999,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.2806925000000001,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.29214625000000005,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3058962500000001,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 74,
+          "triangles": 63492,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3173637500000001,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3288175000000003,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.34027125000000025,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3517387500000002,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3654750000000005,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "gather",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.37694250000000046,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 73,
+          "triangles": 63480,
+          "resident": 3
+        },
+        {
+          "exponent": -0.3883825000000003,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.39985000000000054,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4136000000000006,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.42506750000000054,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.43652125000000047,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4479750000000007,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4617250000000007,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 72,
+          "triangles": 63468,
+          "resident": 3
+        },
+        {
+          "exponent": -0.47317875000000065,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4846462500000006,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.4983825000000006,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "cross",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5098500000000009,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.521303750000001,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.532757500000001,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5465075000000011,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5579750000000014,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 71,
+          "triangles": 63456,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5694287500000015,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5831787500000016,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.5946325000000017,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.606100000000002,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6198500000000021,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 70,
+          "triangles": 63444,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6312900000000021,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 69,
+          "triangles": 63432,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6427575000000022,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 69,
+          "triangles": 63432,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6565075000000024,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 67,
+          "triangles": 63408,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6679750000000026,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "release",
+          "calls": 67,
+          "triangles": 63408,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6794287500000027,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 66,
+          "triangles": 63396,
+          "resident": 3
+        },
+        {
+          "exponent": -0.6908825000000027,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 66,
+          "triangles": 63396,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7046325000000029,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 65,
+          "triangles": 63384,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7160862500000031,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 64,
+          "triangles": 63372,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7298362500000033,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 64,
+          "triangles": 63372,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7412900000000033,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 64,
+          "triangles": 63372,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7527437500000036,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 64,
+          "triangles": 63372,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7642112500000037,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 63,
+          "triangles": 63360,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7779612500000038,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 63,
+          "triangles": 63360,
+          "resident": 3
+        },
+        {
+          "exponent": -0.7894150000000039,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 63,
+          "triangles": 63360,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8008687500000041,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 63,
+          "triangles": 63360,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8146187500000043,
+          "velocity": -0.13749999999999993,
+          "event": "aperture",
+          "phase": "reorient",
+          "calls": 62,
+          "triangles": 63348,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8260862500000044,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8375400000000044,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8489937500000047,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8604612500000047,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8742112500000049,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8856650000000049,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.8994150000000051,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9108687500000053,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9223362500000054,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9337900000000054,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9475400000000057,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9589937500000055,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9704475000000055,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9842112500000053,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -0.9979612500000054,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.009415000000006,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.020868750000006,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.034618750000006,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0460862500000057,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0598225000000059,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0712762500000057,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.082743750000006,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.0964937500000058,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1079612500000053,
+          "velocity": -0.13749999999999993,
+          "event": "compressed-cruise",
+          "phase": "cruise",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1216975000000056,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1331650000000058,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1446187500000056,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1583550000000051,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1698225000000053,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.1812762500000051,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.192730000000005,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2041837500000054,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2179475000000053,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.229401250000005,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 39,
+          "triangles": 55802,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2408687500000053,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2546050000000049,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.266072500000005,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2775262500000049,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.2912762500000048,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "approach",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.302730000000005,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3164800000000052,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3279475000000054,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3394012500000054,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3508550000000055,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3623225000000059,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3760725000000058,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.3898087500000063,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4012762500000062,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4127300000000063,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4241975000000067,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4379337500000071,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4493875000000072,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4631512500000072,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4746050000000075,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4860587500000082,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.4998087500000084,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5135587500000087,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5250262500000082,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "gather",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5387625000000087,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5502162500000085,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 62,
+          "triangles": 68210,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5639800000000081,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.5754337500000088,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.589183750000009,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.600637500000009,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6121050000000088,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.625855000000009,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6373087500000094,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6487625000000095,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6625125000000094,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6739662500000092,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.6854337500000094,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.699170000000009,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "cross",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7106375000000091,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.722091250000009,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7358412500000089,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7472950000000087,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7587625000000089,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7702162500000087,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7839662500000086,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.7954200000000085,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8068737500000083,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8206375000000086,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8320912500000084,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8458412500000083,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8572812500000087,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.8687625000000088,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.882512500000009,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.896248750000009,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9077162500000093,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 61,
+          "triangles": 67562,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9191700000000094,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9329200000000095,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "release",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9443737500000096,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9558275000000103,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9695775000000104,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9810450000000102,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -1.9924987500000104,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0062487500000104,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0177025000000106,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0314525000000105,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0429062500000104,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.05436000000001,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0658275000000104,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 60,
+          "triangles": 66914,
+          "resident": 3
+        },
+        {
+          "exponent": -2.0795775000000103,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 59,
+          "triangles": 66912,
+          "resident": 3
+        },
+        {
+          "exponent": -2.09103125000001,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.10248500000001,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.11624875000001,
+          "velocity": -0.13749999999999993,
+          "event": "inscription",
+          "phase": "reorient",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.12770250000001,
+          "velocity": -0.13749999999999993,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.13915625000001,
+          "velocity": -0.13749999999999993,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1506100000000097,
+          "velocity": -0.13749999999999993,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1643600000000096,
+          "velocity": -0.13749999999999993,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.17582750000001,
+          "velocity": -0.13749999999999993,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.1872812500000096,
+          "velocity": -0.13749999999999993,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        },
+        {
+          "exponent": -2.2,
+          "velocity": 0,
+          "event": "released-cruise",
+          "phase": "cruise",
+          "calls": 23,
+          "triangles": 12408,
+          "resident": 3
+        }
+      ],
+      "video": {
+        "frames": 605,
+        "seconds": 20.149370908737183,
+        "source": "actual Chrome JPEG screencast; original timestamps resampled to 30 fps, not a GPU frame-rate measurement"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "name": "01-site",
+      "exponent": 0,
+      "calls": 39,
+      "triangles": 7728,
+      "geometries": 4,
+      "textures": 3,
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 1,
+          "genealogy": null,
+          "spatial": {
+            "kind": "site",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 1
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "near cut",
+                "position": [
+                  -5.1,
+                  0.8,
+                  4.3
+                ]
+              },
+              {
+                "name": "distant cantilever",
+                "position": [
+                  -9,
+                  4.2,
+                  -28
+                ]
+              },
+              {
+                "name": "square / aperture",
+                "position": [
+                  0,
+                  0.05,
+                  1.3
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -0.85,
+          "visible": false,
+          "scale": 0.14125375446227545,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "interior",
+            "attachments": 952,
+            "pose": null,
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "lamina beside eye",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "roof",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.00630957344480193,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "relations",
+            "attachments": 0,
+            "pose": null,
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "analytic plane",
+                "position": [
+                  0,
+                  -0.034702653946410617,
+                  -0.03785744066881158
+                ]
+              },
+              {
+                "name": "formula surface",
+                "position": [
+                  0.01451201892304444,
+                  0.003785744066881158,
+                  -0.02523829377920772
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "03-relations",
+      "exponent": -2.2,
+      "calls": 23,
+      "triangles": 12408,
+      "geometries": 46,
+      "textures": 17,
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": false,
+          "scale": 158.48931924611142,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "site",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 1
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "near cut",
+                "position": [
+                  -808.2955281551682,
+                  126.79145539688915,
+                  681.5040727582791
+                ]
+              },
+              {
+                "name": "distant cantilever",
+                "position": [
+                  -1426.4038732150027,
+                  665.655140833668,
+                  -4437.70093889112
+                ]
+              },
+              {
+                "name": "square / aperture",
+                "position": [
+                  0,
+                  7.924465962305572,
+                  206.03611501994484
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -0.85,
+          "visible": false,
+          "scale": 22.3872113856834,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "interior",
+            "attachments": 952,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0.2,
+              "depth": 1.130599771082823
+            },
+            "scale": [
+              1,
+              1,
+              1.130599771082823
+            ],
+            "rotation": [
+              0,
+              0,
+              0.014000000000000002
+            ],
+            "anchors": [
+              {
+                "name": "lamina beside eye",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "roof",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -2.2,
+          "visible": true,
+          "scale": 1,
+          "genealogy": null,
+          "spatial": {
+            "kind": "relations",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 1,
+              "depth": 1.075
+            },
+            "scale": [
+              1,
+              1,
+              1.075
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "analytic plane",
+                "position": [
+                  0,
+                  -5.5,
+                  -6.449999999999999
+                ]
+              },
+              {
+                "name": "formula surface",
+                "position": [
+                  2.3,
+                  0.6,
+                  -4.3
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "event-02-release",
+      "exponent": -1.7835472735921232,
+      "calls": 61,
+      "triangles": 67562,
+      "geometries": 46,
+      "textures": 17,
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": false,
+          "scale": 51.793591442686235,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "site",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 1
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "near cut",
+                "position": [
+                  -264.14731635769976,
+                  41.43487315414899,
+                  222.7124432035508
+                ]
+              },
+              {
+                "name": "distant cantilever",
+                "position": [
+                  -466.14232298417613,
+                  217.5330840592822,
+                  -1450.2205603952145
+                ]
+              },
+              {
+                "name": "square / aperture",
+                "position": [
+                  0,
+                  2.5896795721343118,
+                  67.33166887549211
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 7.3160392483646115,
+          "genealogy": null,
+          "spatial": {
+            "kind": "interior",
+            "attachments": 952,
+            "pose": {
+              "squeeze": 0.9683888010875447,
+              "unroll": 0.12652701833202737,
+              "depth": 1.145223100378491
+            },
+            "scale": [
+              0.9683888010875447,
+              1,
+              1.145223100378491
+            ],
+            "rotation": [
+              0,
+              0,
+              0.008856891283241916
+            ],
+            "anchors": [
+              {
+                "name": "lamina beside eye",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "roof",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -2.2,
+          "visible": true,
+          "scale": 0.32679546917769353,
+          "genealogy": null,
+          "spatial": {
+            "kind": "relations",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0.6326350916601368,
+              "depth": 1.0941466566048352
+            },
+            "scale": [
+              1,
+              0.8714222820810479,
+              1.0941466566048352
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "analytic plane",
+                "position": [
+                  0,
+                  -1.5662726943851484,
+                  -2.145373019966291
+                ]
+              },
+              {
+                "name": "formula surface",
+                "position": [
+                  0.7516295791086951,
+                  0.17086611211474345,
+                  -1.4302486799775274
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "event-02-cross",
+      "exponent": -1.4650299414899828,
+      "calls": 62,
+      "triangles": 68210,
+      "geometries": 46,
+      "textures": 17,
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": false,
+          "scale": 23.21293574255354,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "site",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 1
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "near cut",
+                "position": [
+                  -118.38597228702305,
+                  18.570348594042834,
+                  99.81562369298022
+                ]
+              },
+              {
+                "name": "distant cantilever",
+                "position": [
+                  -208.91642168298188,
+                  97.49433011872487,
+                  -649.9622007914991
+                ]
+              },
+              {
+                "name": "square / aperture",
+                "position": [
+                  0,
+                  1.160646787127677,
+                  30.176816465319604
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 3.2789143257272353,
+          "genealogy": null,
+          "spatial": {
+            "kind": "interior",
+            "attachments": 952,
+            "pose": {
+              "squeeze": 0.8828483835011428,
+              "unroll": 0.029792339223658676,
+              "depth": 0.9916353654856762
+            },
+            "scale": [
+              0.8828483835011428,
+              1,
+              0.9916353654856762
+            ],
+            "rotation": [
+              0,
+              0,
+              0.0020854637456561077
+            ],
+            "anchors": [
+              {
+                "name": "lamina beside eye",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "roof",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -2.2,
+          "visible": true,
+          "scale": 0.14646372293710938,
+          "genealogy": null,
+          "spatial": {
+            "kind": "relations",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0.14896169611829338,
+              "depth": 0.9501581551428214
+            },
+            "scale": [
+              1,
+              0.7021365936414027,
+              0.9501581551428214
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "analytic plane",
+                "position": [
+                  0,
+                  -0.5656064673330509,
+                  -0.8349822046876392
+                ]
+              },
+              {
+                "name": "formula surface",
+                "position": [
+                  0.33686656275535154,
+                  0.0617025237090601,
+                  -0.5566548031250927
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "02-interior",
+      "exponent": -0.8106256295630831,
+      "calls": 62,
+      "triangles": 63348,
+      "geometries": 46,
+      "textures": 17,
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 6.465850063782856,
+          "genealogy": null,
+          "spatial": {
+            "kind": "site",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 1
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "near cut",
+                "position": [
+                  -32.975835325292564,
+                  5.172680051026285,
+                  27.80315527426628
+                ]
+              },
+              {
+                "name": "distant cantilever",
+                "position": [
+                  -58.1926505740457,
+                  27.156570267887997,
+                  -181.04380178591998
+                ]
+              },
+              {
+                "name": "square / aperture",
+                "position": [
+                  0,
+                  0.3232925031891428,
+                  8.405605082917713
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 0.9133255972994715,
+          "genealogy": null,
+          "spatial": {
+            "kind": "interior",
+            "attachments": 952,
+            "pose": {
+              "squeeze": 0.9989119384803323,
+              "unroll": 0,
+              "depth": 0.9990508105919262
+            },
+            "scale": [
+              0.9989119384803323,
+              1,
+              0.9990508105919262
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "lamina beside eye",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "roof",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.04079675586051517,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "relations",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 0.9435115654517097
+            },
+            "scale": [
+              1,
+              0.65,
+              0.9435115654517097
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "analytic plane",
+                "position": [
+                  0,
+                  -0.14584840220134174,
+                  -0.2309532659238353
+                ]
+              },
+              {
+                "name": "formula surface",
+                "position": [
+                  0.09383253847918488,
+                  0.015910734785600917,
+                  -0.15396884394922353
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "event-01-cross",
+      "exponent": -0.4081315056138995,
+      "calls": 72,
+      "triangles": 63468,
+      "geometries": 46,
+      "textures": 17,
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 2.207910785147489,
+          "genealogy": null,
+          "spatial": {
+            "kind": "site",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 1
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "near cut",
+                "position": [
+                  -11.260345004252192,
+                  1.766328628117991,
+                  9.494016376134201
+                ]
+              },
+              {
+                "name": "distant cantilever",
+                "position": [
+                  -19.8711970663274,
+                  9.273225297619453,
+                  -61.82150198412969
+                ]
+              },
+              {
+                "name": "square / aperture",
+                "position": [
+                  0,
+                  0.11039553925737444,
+                  2.8702840206917357
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -0.85,
+          "visible": true,
+          "scale": 0.3118756879198331,
+          "genealogy": null,
+          "spatial": {
+            "kind": "interior",
+            "attachments": 952,
+            "pose": {
+              "squeeze": 0.8261331329400494,
+              "unroll": 0,
+              "depth": 0.9646528336274686
+            },
+            "scale": [
+              0.8261331329400494,
+              1,
+              0.9646528336274686
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "lamina beside eye",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "roof",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.013930975258458376,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "relations",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 0.9435115654517097
+            },
+            "scale": [
+              1,
+              0.65,
+              0.9435115654517097
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "analytic plane",
+                "position": [
+                  0,
+                  -0.049803236548988696,
+                  -0.07886421764626259
+                ]
+              },
+              {
+                "name": "formula surface",
+                "position": [
+                  0.03204124309445426,
+                  0.005433080350798767,
+                  -0.052576145097508395
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "01-return",
+      "exponent": 0.04079379811256971,
+      "calls": 39,
+      "triangles": 7728,
+      "geometries": 46,
+      "textures": 17,
+      "layers": [
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 0.9103453996594496,
+          "genealogy": null,
+          "spatial": {
+            "kind": "site",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 1
+            },
+            "scale": [
+              1,
+              1,
+              1
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "near cut",
+                "position": [
+                  -4.642761538263192,
+                  0.7282763197275597,
+                  3.914485218535633
+                ]
+              },
+              {
+                "name": "distant cantilever",
+                "position": [
+                  -8.193108596935046,
+                  3.8234506785696887,
+                  -25.489671190464588
+                ]
+              },
+              {
+                "name": "square / aperture",
+                "position": [
+                  0,
+                  0.04551726998297248,
+                  1.1834490195572844
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -0.85,
+          "visible": false,
+          "scale": 0.12858970555935792,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "interior",
+            "attachments": 952,
+            "pose": {
+              "squeeze": 0.9808121529821148,
+              "unroll": 0,
+              "depth": 1.0504822697977223
+            },
+            "scale": [
+              0.9808121529821148,
+              1,
+              1.0504822697977223
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "lamina beside eye",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "name": "roof",
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -2.2,
+          "visible": false,
+          "scale": 0.0057438911592888635,
+          "sample": null,
+          "genealogy": null,
+          "spatial": {
+            "kind": "relations",
+            "attachments": 0,
+            "pose": {
+              "squeeze": 1,
+              "unroll": 0,
+              "depth": 0.9435115654517097
+            },
+            "scale": [
+              1,
+              0.65,
+              0.9435115654517097
+            ],
+            "rotation": [
+              0,
+              0,
+              0
+            ],
+            "anchors": [
+              {
+                "name": "analytic plane",
+                "position": [
+                  0,
+                  -0.020534410894457688,
+                  -0.03251656643690923
+                ]
+              },
+              {
+                "name": "formula surface",
+                "position": [
+                  0.013210949666364385,
+                  0.002240117552122657,
+                  -0.021677710957939484
+                ]
+              }
+            ]
+          },
+          "composition": null,
+          "field": null
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  },
+  "failure": null
+}

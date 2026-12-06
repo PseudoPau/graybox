@@ -1,12 +1,15 @@
 import {SLICE,SCENES,ARCHIVE,STUDY} from './config.js';
 import {advance,clamp,createNavigation,look,stop} from './model.js';
 import {experienceAt} from './experience-score.js';
+import {genealogyAt} from './genealogy-model.js';
+import {createLedgerReader} from './ledger-reader.js';
 
 const $=s=>document.querySelector(s),state=createNavigation();
 const canvas=$('#scene'),dialog=$('#reader'),onboarding=$('#onboarding');
-const held=new Set();let wheel=0,wheelUntil=0,pointer={x:0,y:0,until:0},raf=0,last=0,lastInput=performance.now(),world,mapView=null,mapRequest=0,suspended=false,disposed=false;
+canvas.tabIndex=-1;
+const held=new Set();let wheel=0,wheelUntil=0,pointer={x:0,y:0,until:0},raf=0,last=0,lastInput=performance.now(),world,mapView=null,mapRequest=0,ledgerReader=null,suspended=false,disposed=false;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-if(STUDY.spatial&&new URLSearchParams(location.search).get('ui')==='0')document.body.classList.add('review-no-ui');
+if((STUDY.spatial||STUDY.genealogy)&&new URLSearchParams(location.search).get('ui')==='0')document.body.classList.add('review-no-ui');
 const keyMap={w:-1,arrowup:-1,s:1,arrowdown:1};
 let firstVisit=true;try{firstVisit=localStorage.getItem('graybox-final-instructions')!=='seen';}catch{}
 onboarding.hidden=!firstVisit;
@@ -32,7 +35,8 @@ if(STUDY.spatial){
   $('.location .eyebrow').textContent='SPATIAL ART · 09';$('.edition b').textContent='SPATIAL REVIEW';$('.wordmark').href='./index.html?study=spatial';
   $('#entry-hint').textContent='按 W 从场地进入材料，再进入由公式构成的空间。随时松开停止、按 S 返回；轻移鼠标观察。';
 }
-const scoreDebug=STUDY.rhythm&&new URLSearchParams(location.search).get('debug')==='1'?document.body.appendChild(document.createElement('output')):null;
+if(STUDY.genealogy){$('.wordmark').href='./index.html';$('.location .eyebrow').textContent='WORLD GENEALOGY · 10';$('.edition b').textContent='WORLD IN DEVELOPMENT';$('#entry-hint').textContent='从黑色物件出发。W 深入它的材料、结构和规则；S 退远，看见场地、地貌、巨构与已知世界的边界。';}
+const scoreDebug=(STUDY.rhythm||STUDY.genealogy)&&new URLSearchParams(location.search).get('debug')==='1'?document.body.appendChild(document.createElement('output')):null;
 if(scoreDebug){scoreDebug.setAttribute('aria-label','Experience Score diagnostics');scoreDebug.style.cssText='position:fixed;left:30px;bottom:65px;z-index:9;padding:12px;background:#eeeee6dc;color:#263c31;font:12px/1.7 monospace;white-space:pre;pointer-events:none';}
 const isEditing=target=>target instanceof Element&&!!target.closest('input,textarea,select,[contenteditable="true"]');
 function resetInputs(){held.clear();wheel=0;wheelUntil=0;pointer={x:0,y:0,until:0};stop(state);}
@@ -49,7 +53,7 @@ function sync(){
   if(STUDY.fieldStudy)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'场景 02 / 材料切层　按 S / ↓ 返回悬置场地':state.exponent>=SLICE.max-.002&&onboarding.hidden?'场景 01 / 场地外部　按 W / ↑ 接近正方形':'';
   if(STUDY.rhythm)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'节奏测试区间的内端 · 印迹展开　按 S / ↓ 折返':state.exponent>=SLICE.max-.002&&onboarding.hidden?'节奏测试区间的外端　按 W / ↑ 进入':'';
   if(STUDY.spatial)$('#boundary').textContent=state.exponent<=SLICE.min+.002?'已抵达关系空间的边界　按 S / ↓ 返回':state.exponent>=SLICE.max-.002&&onboarding.hidden?'已到场地外部　按 W / ↑ 进入':'';
-  if(scoreDebug){const e=experienceAt(state.exponent,reduced.matches);scoreDebug.textContent=`${e.event} / ${e.phase}\npressure ${e.pressure.toFixed(2)}   depth ${e.depth.toFixed(2)}\nlight ${e.light.toFixed(2)}   visual rate ${e.visualRate.toFixed(2)}\nnotation ${e.notation.toFixed(2)}   skin ${e.skin.toFixed(2)}`;}
+  if(scoreDebug){const e=STUDY.genealogy?genealogyAt(state.exponent,reduced.matches):experienceAt(state.exponent,reduced.matches);scoreDebug.textContent=`${e.event} / ${e.phase}\npressure ${e.pressure.toFixed(2)}   depth ${e.depth.toFixed(2)}\nlight ${e.light.toFixed(2)}   visual rate ${e.visualRate.toFixed(2)}\nnotation ${e.notation.toFixed(2)}   ${STUDY.genealogy?'sections '+e.sectioning.toFixed(2):'skin '+e.skin.toFixed(2)}`;}
 }
 function tick(now){
   raf=0;const dt=Math.min((now-last)/1000,.05);last=now;
@@ -97,7 +101,12 @@ document.addEventListener('visibilitychange',()=>document.hidden?suspend():resum
 window.addEventListener('resize',()=>{world?.resize();wake();});
 function paragraph(text,className){const p=document.createElement('p');p.textContent=text;if(className)p.className=className;return p;}
 function read(title,content){resetInputs();$('#reader-title').textContent=title;$('#reader-content').replaceChildren(...content);dialog.showModal();$('#close').focus();wake();}
-$('#about').addEventListener('click',()=>{if(STUDY.spatial){read('Spatial Art · 三个可进入的空间',[
+$('#about').addEventListener('click',()=>{if(STUDY.genealogy){read('Graybox / World Genealogy · 10',[
+  paragraph('世界可以相互推导：整体包含局部，物质显露结构，规则成为可以穿越的空间。十九个尺度坐标组织七个主要世界，既穿越物理尺度，也穿越认知尺度。'),
+  paragraph('方块是一个层状物件：接近可发现接缝与内部纤维。材料和表征共用同一组曲面、截线、采样点与生成参数；公式沿这些结构生长。'),
+  paragraph('W / ↑ 深入，S / ↓ 退远；滚轮与触控板共享这一条尺度轴。松开减速停止，轻移鼠标观察，停止后回正。所有转化均可停留和折返。'),
+  paragraph('本轮为完整 +9 至 −9 的低保真谱系制作，尚待体验评价。留言使用可选的真实持久化与人工审核服务；未连接时明确显示不可提交。尚未正式发布。','notice'),
+]);return;}if(STUDY.spatial){read('Spatial Art · 三个可进入的空间',[
   paragraph('场地的远方、膜与纤维的内部、由公式生成的关系空间。正方形从物件变成孔洞、材料表面与数学定义域。'),
   paragraph('保留第八轮 Experience Score 与两次可逆跃迁。纤维依附层壁，公式与所生成的曲面共处；没有自动播放，随时停止、反向与有限观察。'),
   paragraph('本轮只制作原来的三个片段。当前速度与约 12／20 秒全区间版本用于体验对照，尚待作者艺术验收。','notice'),
@@ -123,6 +132,7 @@ $('#about').addEventListener('click',()=>{if(STUDY.spatial){read('Spatial Art ·
 ]);});
 $('#board-entry').addEventListener('click',()=>{
   if(!STUDY.fullWorld||state.exponent> -8.65)return;
+  if(STUDY.genealogy){read('留言处 / The visitors’ ledger',[]);ledgerReader?.dispose();ledgerReader=createLedgerReader($('#reader-content'));return;}
   const status=paragraph('留言服务尚未开放，暂不能提交或读取公共留言。这里没有模拟的访客留言。','notice');
   const form=document.createElement('form');form.className='board-form';form.addEventListener('submit',event=>event.preventDefault());
   for(const [name,title,tag] of [['signature','署名','input'],['message','留言','textarea']]){const label=document.createElement('label');label.textContent=title;const field=document.createElement(tag);field.name=name;field.disabled=true;field.placeholder='留言服务开放后可填写';field.maxLength=name==='signature'?40:800;label.append(field);form.append(label);}
@@ -135,7 +145,7 @@ $('#archive').addEventListener('click',async()=>{
   try{const {createEvidenceMap}=await import('./evidence-map.js');if(dialog.open&&request===mapRequest)mapView=createEvidenceMap($('#reader-content'));}
   catch(error){if(dialog.open&&request===mapRequest)$('#reader-content').append(paragraph('档案空间暂时无法初始化，请关闭后重新打开。'));console.error(error);}
 });
-$('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{mapRequest++;mapView?.dispose();mapView=null;dialog.classList.remove('evidence');resetInputs();activity();});
+$('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{mapRequest++;mapView?.dispose();mapView=null;ledgerReader?.dispose();ledgerReader=null;dialog.classList.remove('evidence');resetInputs();canvas.focus({preventScroll:true});activity();});
 dialog.addEventListener('wheel',event=>event.stopPropagation());
 canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();suspend();$('#failure').hidden=false;$('#failure').textContent='图形上下文已中断。请刷新页面重新进入样片。';});
 try{
@@ -143,5 +153,5 @@ try{
   // Read-only diagnostics. Ordinary visitors cannot seek or mutate scale through UI.
   window.grayboxFinal={mapSnapshot:()=>mapView?.snapshot()??null,snapshot:()=>({...state,study:STUDY.key,bounds:{min:SLICE.min,max:SLICE.max},axis:inputAxis(),dialog:dialog.open,performance:world.snapshot()})};
 }catch(error){$('#failure').hidden=false;$('#failure').textContent='无法初始化空间渲染。请使用支持 WebGL 2 的浏览器后刷新。';console.error(error);}
-window.addEventListener('pagehide',event=>{suspend();if(!event.persisted){mapRequest++;mapView?.dispose();mapView=null;world?.dispose();disposed=true;}});
+window.addEventListener('pagehide',event=>{suspend();if(!event.persisted){mapRequest++;mapView?.dispose();mapView=null;ledgerReader?.dispose();world?.dispose();disposed=true;}});
 window.addEventListener('pageshow',event=>{if(event.persisted)resume();});

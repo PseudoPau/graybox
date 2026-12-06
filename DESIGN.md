@@ -10,13 +10,27 @@ An independently accessible interactive digital artwork with a traceable creatio
 
 The square is the persistent **organizing motif**, with changing size and role. Iteration 09 explicitly rejects interpreting this as an always complete, centrally visible black tile. Test object → aperture/space → medium/surface → mathematical boundary/generation rule. Visual emphasis may move off the navigation axis; observation still never redirects that axis. Keep a perceptible relationship through the transitions. Malevich is a reference for relationships, not a composition to reproduce wholesale.
 
-Define spatial construction, primary forms, lines, square proportion, layout and atmosphere first. PCG enriches authored hosts with bounded material detail; it does not select the primary composition. The earlier two-scene and three-fragment proposals remain preserved. The existing full-axis build has not received this pass. [Two-scene study](docs/final/ITERATION-07-SQUARE-FIELD.md).
+Define spatial construction, primary forms, lines, square proportion, layout and atmosphere first. PCG enriches authored hosts with bounded material detail; it does not select the primary composition. Earlier two-scene/three-fragment proposals and the former full World remain preserved; Iteration 10 is the current complete-axis build. [Two-scene study](docs/final/ITERATION-07-SQUARE-FIELD.md).
 
-## Spatial Art — Iteration 09
+## World Genealogy — Iteration 10, current scope
+
+Source: author's complete Iteration 10 brief and experience of 09. Spatial differences improved, but site→matter lacks logic and matter→representation is abrupt. Continuous images alone are insufficient: **worlds derive from one another**. This explicitly supersedes the three-fragment-only production gate. Preserve 09 and historical studies; produce the complete +9…−9 journey now.
+
+Graybox traverses physical and cognitive scales. Physical worlds expose their constituents and rules; rules become spaces that can be watched, traversed and reorganized. Coordinates are artistic/navigation values, not strict metric units. Preserve single-axis navigation, finite observation, continuous stop/reversal, independent spatial construction, related artifact families, symphonic global rhythm/local pulses and both boundaries.
+
+Nineteen states organize seven worlds: extent (+9), organization (+6), terrain (+3), black object (0), matter (−3), cognition/rules (−6), human presence (−9). Intermediate nodes retain the author's full names/duties: +8 sparse universe, +7 whole organization; +5 weaving, +4 section; +2 canyon, +1 place; −1 surface opens, −2 ink/fiber; −4 sections, −5 order/grains; −7 residual signs, −8 anticipated ledger. They are continuous states, not nineteen independent scene sets.
+
+Three relation types: **containment** (a visible constituent becomes environment), **representation** (same object in another language, preserving coordinates/form/parameters), **generation** (the rule produces geometry/organization). Square; Fiber & Line; Surface & Image are the shared families. Key transitions require actual inheritance; ordinary details may be parameter variants. Use a few authored configurations/local mappings/shared functions, not a generic relation engine.
+
+The black square is a laminated object with seams, imprints and fibers that grow into its interior, not a gate. Matter→representation extracts its own curves, sections, samples and coordinates before exposing corresponding formulae and generated forms. No inverse solver is needed. Text/images/formulae carry real depth, attachment, scale, orientation, occlusion and parallax; transparent texture planes/curved glyph strips are permitted, rigid cards/chart pages and formula particle clouds are not. Key expressions should remain clear; others may be spatial material.
+
+Extend the existing Experience Score across the full genealogy with unequal cruise/compression/disclosure/extraction/release/arrival duties. Events follow changes in world relation rather than every integer. The macro end recedes sparsely. The ledger appears before −9 as a named spatial object; symbols recede toward human expression. Deliver a standalone SVG genealogy, complete runnable axis, key/transition screenshots, full journey and two focused recordings, real costs/checks/limits and archived working/failure records. Low fidelity is allowed; artistic acceptance is still pending. No main merge or release.
+
+## Spatial Art — preserved Iteration 09
 
 Source: author's Iteration 09 brief, evaluating `dc393ea`. Keep the existing Experience Score, continuous axis, reversible transitions, finite observation and PCG foundation. Three differently shaped frontal sculptures are insufficient. Author three enterable spaces: a site with terrain, distance, megastructure and scale references; an enclosing material interior with attached fibers, membranes, occlusion and near parallax; a representation world whose formulae, strings, images, curves and relations are the actual spatial construction, including formula and generated form together. Establish strong differences before unity. No new engine, generic editor or core functions.
 
-Continue only the same three fragments / two events. Preserve Iteration 08 for comparison. Compare current navigation speed and roughly 12 / 20 seconds for the complete test interval; these are experiments, not timing requirements or automatic journeys. Always support stop/reverse/finite observation. Deliver actual UI-hidden stills and continuous recordings, archive working drawings, derivations, failures and tradeoffs. Technical tests do not decide artistic acceptance; author playtesting precedes propagation. [Implementation and evidence](docs/final/ITERATION-09-SPATIAL-ART.md).
+That pass was limited to three fragments / two events, with 12 / 20 second comparison speeds. Iteration 10 now supersedes its scope gate; its implementation/evidence remain intact for comparison. Technical checks never implied art acceptance. [Preserved record](docs/final/ITERATION-09-SPATIAL-ART.md).
 
 ## Experience and rhythm — retained foundation
 
@@ -24,7 +38,7 @@ Source: author’s Experience & Rhythm Pass. Pause horizontal expansion and new 
 
 Build an Experience Score along scale for spatial order, density, clearance, depth, parallax, atmosphere, light, material and perceived speed. Distinguish cruise, landmark world and transition event. Approach → gather → cross → release → reorient must remain reversible; neighboring worlds may coexist only in finite transition ranges. Different channels need not peak together. Small motion-gain experiments are permitted; no input locking or forced completion. No new engine, generic PCG/timeline editor or unnecessary global rewrite.
 
-Immediate scope now advances from the two-scene review to **three adjacent fragments and two deliberately different transitions**. Preserve the earlier versions. Test empty/compressed contrast, object/environment reversal, material/image/geometry/symbol translation, depth/parallax and rhythm under constant input. Not all expressions are required simultaneously. Author playtesting precedes full-corridor propagation. [Runnable score and actual implementation](docs/final/EXPERIENCE-SCORE.md).
+Iteration 08 established a three-fragment/two-event score. Its navigation/score foundation remains; Iteration 10 explicitly authorizes the complete genealogy rather than further isolated fragment refinement. Preserve the earlier versions and their actual evidence. [Original score record](docs/final/EXPERIENCE-SCORE.md).
 
 ## The World
 
@@ -35,9 +49,9 @@ A disembodied first-person perceiver travels along one continuous scale exponent
 | 10⁹ | Artificial universe, macro boundary |
 | 10⁶ | Megastructures, spatial organization |
 | 10³ | Terrain, canyons, material landscapes |
-| 10⁰ | Human scale, objects, entry |
-| 10⁻³ | Object interiors, paper, photos, material |
-| 10⁻⁶ | Grains, crystals, fibers, text fragments |
+| 10⁰ | Black material object, its place, initial world |
+| 10⁻³ | Material interior; imprints/fibers become environment |
+| 10⁻⁶ | Representation, cognition and generative rules |
 | 10⁻⁹ | Micro boundary, public message board |
 
 Coordinates are artistic navigation, not strict physical units. These are nested worlds along one axis, not seven levels. Each scene needs foreground, middle ground, background and a visible next-scale target.

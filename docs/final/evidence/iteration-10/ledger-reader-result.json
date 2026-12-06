@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "checks": [
+    "The actual browser form submits to the real API; pending data survives a separate store reopen and is absent from public results. All data is in an isolated temporary test directory.",
+    "After explicit test-fixture moderation, the reader displays the approved original text safely without HTML execution; editor suspension and reopen work. No test message is sent to 4352 or the actual review store."
+  ],
+  "fixturePosts": 1,
+  "actualReviewPosts": 0,
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": true
+  },
+  "failure": null
+}

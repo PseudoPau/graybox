@@ -1,0 +1,487 @@
+{
+  "iteration": 10,
+  "productionWindow": "2026-12-05–06 Asia/Shanghai",
+  "baseCommit": "b6504fe3c094ed1a6b631252348ea708e3244b5a",
+  "branch": "codex/final-edition-slice",
+  "source": "Author’s Iteration 10 brief; new working-tree production, final delivery commit recorded in STATUS.md",
+  "acceptance": "pending author experience review; not released",
+  "worlds": [
+    {
+      "id": "extent",
+      "anchor": 9,
+      "name": "已知世界 / Extent",
+      "family": "Square",
+      "relation": "containment",
+      "child": "organization"
+    },
+    {
+      "id": "organization",
+      "anchor": 6,
+      "name": "空间组织 / Organization",
+      "family": "Square · Fiber & Line",
+      "relation": "containment",
+      "child": "terrain"
+    },
+    {
+      "id": "terrain",
+      "anchor": 3,
+      "name": "材料地貌 / Terrain",
+      "family": "Surface & Image",
+      "relation": "containment",
+      "child": "object"
+    },
+    {
+      "id": "object",
+      "anchor": 0,
+      "name": "黑色物件 / Black square",
+      "family": "Square · Surface & Image",
+      "relation": "containment",
+      "child": "matter"
+    },
+    {
+      "id": "matter",
+      "anchor": -3,
+      "name": "材料内部 / Matter",
+      "family": "Fiber & Line · Surface & Image",
+      "relation": "representation",
+      "child": "rules"
+    },
+    {
+      "id": "rules",
+      "anchor": -6,
+      "name": "认知与规则 / Rules",
+      "family": "Square · Fiber & Line",
+      "relation": "generation",
+      "child": "human"
+    },
+    {
+      "id": "human",
+      "anchor": -9,
+      "name": "留言处 / Human presence",
+      "family": "Surface & Image",
+      "relation": "return",
+      "child": null
+    }
+  ],
+  "nodes": [
+    {
+      "exponent": 9,
+      "title": "已知世界的边界 / The known extent",
+      "world": "extent"
+    },
+    {
+      "exponent": 8,
+      "title": "人造宇宙 / An artificial universe",
+      "world": "extent"
+    },
+    {
+      "exponent": 7,
+      "title": "组织的外部 / Outside the order",
+      "world": "extent"
+    },
+    {
+      "exponent": 6,
+      "title": "巨构 / Megastructure",
+      "world": "organization"
+    },
+    {
+      "exponent": 5,
+      "title": "空间的编织 / Woven space",
+      "world": "organization"
+    },
+    {
+      "exponent": 4,
+      "title": "建筑的切面 / Architectural sections",
+      "world": "organization"
+    },
+    {
+      "exponent": 3,
+      "title": "材料地貌 / Material terrain",
+      "world": "terrain"
+    },
+    {
+      "exponent": 2,
+      "title": "峡谷与切层 / Canyons and strata",
+      "world": "terrain"
+    },
+    {
+      "exponent": 1,
+      "title": "场所的外部 / Outside the place",
+      "world": "terrain"
+    },
+    {
+      "exponent": 0,
+      "title": "黑色方块 / Black square",
+      "world": "object"
+    },
+    {
+      "exponent": -1,
+      "title": "表面成为空间 / A surface becomes space",
+      "world": "object"
+    },
+    {
+      "exponent": -2,
+      "title": "印迹与纤维 / Ink and fiber",
+      "world": "object"
+    },
+    {
+      "exponent": -3,
+      "title": "材料内部 / Inside matter",
+      "world": "matter"
+    },
+    {
+      "exponent": -4,
+      "title": "纤维的断面 / Fiber sections",
+      "world": "matter"
+    },
+    {
+      "exponent": -5,
+      "title": "晶体与颗粒 / Samples and order",
+      "world": "matter"
+    },
+    {
+      "exponent": -6,
+      "title": "表征与符号 / Representation and rules",
+      "world": "rules"
+    },
+    {
+      "exponent": -7,
+      "title": "残余的痕迹 / Residual traces",
+      "world": "rules"
+    },
+    {
+      "exponent": -8,
+      "title": "最后的表面 / The last surface",
+      "world": "rules"
+    },
+    {
+      "exponent": -9,
+      "title": "留言处 / The visitors’ ledger",
+      "world": "human"
+    }
+  ],
+  "relations": [
+    {
+      "from": "extent",
+      "to": "organization",
+      "kind": "containment",
+      "parent": 9,
+      "child": 6,
+      "ratio": 0.1,
+      "witness": "organization-in-unit",
+      "inheritance": "The selected unit contains the actual child structure."
+    },
+    {
+      "from": "organization",
+      "to": "terrain",
+      "kind": "containment",
+      "parent": 6,
+      "child": 3,
+      "ratio": 0.1,
+      "witness": "terrain-as-constituent-slab",
+      "inheritance": "The constituent slab is the actual terrain root."
+    },
+    {
+      "from": "terrain",
+      "to": "object",
+      "kind": "containment",
+      "parent": 3,
+      "child": 0,
+      "ratio": 0.1,
+      "witness": "place-in-cut",
+      "inheritance": "The site and black object occupy the cleft."
+    },
+    {
+      "from": "object",
+      "to": "matter",
+      "kind": "containment",
+      "parent": 0,
+      "child": -3,
+      "ratio": 0.1,
+      "witness": "lamina-23-in-black-object",
+      "inheritance": "The small weft seam is the same lamina-23 dataset."
+    },
+    {
+      "from": "matter",
+      "to": "rules",
+      "kind": "representation",
+      "parent": -3,
+      "child": -3,
+      "ratio": 1,
+      "witness": "carrier-knot",
+      "inheritance": "One root: strips contract onto their own sampled sections; K centres remain fixed."
+    },
+    {
+      "from": "rules",
+      "to": "human",
+      "kind": "generation",
+      "parent": -3,
+      "child": -9,
+      "inheritance": "The K rule grows cross-sectional frames; spatial text recedes towards an already visible named surface. Family correspondence, not an exact geometric identity."
+    }
+  ],
+  "records": [
+    {
+      "id": "01-extent",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "01-extent.png",
+      "actualExponent": 9,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "02-organization",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "02-organization.png",
+      "actualExponent": 6.030946278544311,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "03-terrain",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "03-terrain.png",
+      "actualExponent": 3.029004497524317,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "04-black-object",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "04-black-object.png",
+      "actualExponent": 0,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "05-matter",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "05-matter.png",
+      "actualExponent": -2.968616455748121,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "06-rules",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "06-rules.png",
+      "actualExponent": -5.965993217803506,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "07-human-ledger",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "07-human-ledger.png",
+      "actualExponent": -9,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "material-disclosure",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "material-disclosure.png",
+      "actualExponent": -1.4716322645223827,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "imprint-merge",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "imprint-merge.png",
+      "actualExponent": -2.823690645607505,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "structure-extraction",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "structure-extraction.png",
+      "actualExponent": -4.467304836775807,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "ledger-anticipation",
+      "type": "actual paused Chrome screenshot",
+      "date": "2026-12-06",
+      "category": "World Building",
+      "file": "ledger-anticipation.png",
+      "actualExponent": -7.9688115988234784,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Does the actual stopped space communicate its place and inherited world relation without UI?",
+      "relation": "World Genealogy low-fidelity playtest, not artistic acceptance"
+    },
+    {
+      "id": "genealogy-diagram",
+      "type": "new authored SVG / configuration-derived layout",
+      "date": "2026-12-05–06",
+      "category": "Cognition & Representation",
+      "file": "world-genealogy.svg",
+      "source": [
+        "scripts/draw-final-genealogy.mjs",
+        "graybox-mvp/public/final/genealogy-config.js"
+      ],
+      "question": "How do nineteen states become seven derivable worlds?",
+      "relation": "Containment / representation / generation; map and corresponding actual world captures."
+    },
+    {
+      "id": "lamina-data",
+      "type": "reproducible generated samples",
+      "date": "2026-12-06",
+      "category": "Scale & Transition",
+      "file": "lamina-23-samples.json",
+      "source": [
+        "graybox-mvp/public/final/spatial-model.js",
+        "graybox-mvp/public/final/genealogy-model.js"
+      ],
+      "question": "Can material, sections and rules preserve actual coordinates?",
+      "relation": "Same seed-23 material kernel as 09; current shared matter/representation root."
+    },
+    {
+      "id": "full-journey",
+      "type": "actual Chrome input recording",
+      "date": "2026-12-06",
+      "category": "Scale & Transition",
+      "file": "full-journey.webm",
+      "captureDuration": 32.9156391620636,
+      "capturedFrames": 987,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Do inherited worlds remain continuous under uniform input?",
+      "relation": "actual continuous Chrome screencast, resampled at 30fps using original timestamps"
+    },
+    {
+      "id": "object-to-matter",
+      "type": "actual Chrome input recording",
+      "date": "2026-12-06",
+      "category": "Scale & Transition",
+      "file": "object-to-matter.webm",
+      "captureDuration": 5.499830007553101,
+      "capturedFrames": 166,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Do inherited worlds remain continuous under uniform input?",
+      "relation": "standalone chronological excerpt from the same uninterrupted full journey, no transition effects"
+    },
+    {
+      "id": "matter-to-rules",
+      "type": "actual Chrome input recording",
+      "date": "2026-12-06",
+      "category": "Scale & Transition",
+      "file": "matter-to-rules.webm",
+      "captureDuration": 5.733154058456421,
+      "capturedFrames": 173,
+      "source": [
+        "graybox-mvp/tests/final-genealogy-browser.mjs",
+        "genealogy-result.json"
+      ],
+      "question": "Do inherited worlds remain continuous under uniform input?",
+      "relation": "standalone chronological excerpt from the same uninterrupted full journey, no transition effects"
+    },
+    {
+      "id": "shutter",
+      "type": "actual failed production experiment",
+      "date": "2026-12-05–06",
+      "category": "Prototypes & Decisions",
+      "file": "experiments/01-dark-shutter-approach.png",
+      "source": "actual Chrome production trial",
+      "question": "Does the object still read as a door?",
+      "relation": "Superseded as described in ITERATION-10-WORLD-GENEALOGY.md; failure is retained."
+    },
+    {
+      "id": "roof",
+      "type": "actual failed production experiment",
+      "date": "2026-12-05–06",
+      "category": "Prototypes & Decisions",
+      "file": "experiments/01-clipped-rule-and-roof.png",
+      "source": "actual Chrome production trial",
+      "question": "Does enclosure prevent rule-space readability?",
+      "relation": "Superseded as described in ITERATION-10-WORLD-GENEALOGY.md; failure is retained."
+    },
+    {
+      "id": "depth-conflict",
+      "type": "actual failed production experiment",
+      "date": "2026-12-05–06",
+      "category": "Prototypes & Decisions",
+      "file": "experiments/02-coincident-carrier-depth-conflict.png",
+      "source": "actual Chrome production trial",
+      "question": "Does exact inheritance cause duplicate-surface depth conflict?",
+      "relation": "Superseded as described in ITERATION-10-WORLD-GENEALOGY.md; failure is retained."
+    }
+  ],
+  "deliveryChecks": {
+    "date": "2026-12-06",
+    "mediaAudit": "media-audit.json",
+    "genealogyPreview": "genealogy-preview.png",
+    "unitChecks": 32,
+    "result": "PASS; artistic acceptance pending"
+  }
+}

@@ -1,0 +1,40 @@
+✔ both review scenes have a central square with different authored proportions (9.923402ms)
+✔ PCG enriches existing hosts without altering authored form, layout or colour (8.327747ms)
+✔ static and differently paced relationships stay bounded and reconstruct (20.331106ms)
+✔ the square opens as physical edge pieces without a translucent back sheet (11.013742ms)
+✔ nineteen coordinates form seven worlds with one shared matter/representation root (8.974955ms)
+✔ every scale is covered, resident work is bounded, visual travel is monotone and reversible (926.695095ms)
+✔ the four containing witnesses map to the exact same child positions at every scale (6.934962ms)
+✔ material points, extracted sections and generated centres inherit real geometric data (5.849314ms)
+✔ spatial glyphs separate by their own indices and reconstruct without animation history (0.767769ms)
+✔ real disk persistence, pending moderation and public-field privacy (48.11302ms)
+✔ signed wait/replay/client checks and serialized concurrent submissions (19.178602ms)
+✔ server validation, honeypot and moderation authorization (6.131999ms)
+✔ corrupt data fails closed and the original bytes are retained (11.805127ms)
+✔ HTTP origin enforcement, actual storage submission, private admin and unavailable mode (137.321643ms)
+✔ legacy static entry and assets remain available with the ledger disabled (37.768707ms)
+✔ one axis, exact frame-rate-independent scale motion (5.010446ms)
+✔ release settles quickly; reversal crosses zero promptly (1.581922ms)
+✔ both slice boundaries stop and permit reverse travel (17.32145ms)
+✔ square starts closed, opens continuously and reconstructs exactly (7.305348ms)
+✔ limited observation returns to center without changing exponent (1.615976ms)
+✔ depth-separated square fronts register at entry and reconstruct after travel (14.191415ms)
+✔ observation parallax is bounded, recenters, and leaves navigation untouched (1.535069ms)
+✔ seeded content and scale-derived decomposition are exactly reversible (4.74984ms)
+✔ suspension halts velocity; reduced motion lowers speed (0.982862ms)
+✔ full World has all seven anchors and continuous visible coverage (5.905295ms)
+✔ depth roles change continuously without repeating complete distant scenes (18.75945ms)
+✔ three reused fragments have unequal intervals and distinct spatial responsibilities (4.370037ms)
+✔ score is bounded, continuous, monotone in visual travel and exactly reversible (505.019487ms)
+✔ two events separate pressure, illumination and representation peaks (14.206607ms)
+✔ spatial review preserves 08 and pace variants change only the spatial navigation rate (3.756126ms)
+✔ laminae enclose the axial eye, with continuous host positions and finite mathematical surfaces (35.15305ms)
+✔ spatial deformation is reversible, bounded and covered throughout both score events (140.128694ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1175.800753

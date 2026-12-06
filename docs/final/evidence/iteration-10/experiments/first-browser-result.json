@@ -1,0 +1,4367 @@
+{
+  "status": "FAIL",
+  "checks": [
+    "Default entry and complete +9 → −9 uniform-input journey: all 19 states, five phases of both key events, early physical ledger, bounded residency and actual geometry transforms."
+  ],
+  "samples": [
+    {
+      "name": "04-black-object",
+      "exponent": 0,
+      "calls": 105,
+      "triangles": 23396,
+      "geometries": 58,
+      "textures": 16,
+      "resident": 3,
+      "layers": [
+        {
+          "anchor": 3,
+          "visible": true,
+          "scale": 10,
+          "genealogy": {
+            "kind": "terrain",
+            "skinBands": 0,
+            "imprint": null,
+            "witnesses": [
+              {
+                "id": "place-in-cut",
+                "point": [
+                  0,
+                  0,
+                  0
+                ],
+                "child": 0,
+                "ratio": 0.1,
+                "world": [
+                  0,
+                  0,
+                  0
+                ],
+                "screen": [
+                  720,
+                  480
+                ]
+              }
+            ],
+            "peels": [],
+            "generated": [],
+            "roles": {
+              "midground": 1
+            }
+          },
+          "spatial": null,
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": 0,
+          "visible": true,
+          "scale": 1,
+          "genealogy": {
+            "kind": "object",
+            "skinBands": 0,
+            "imprint": {
+              "morph": 0,
+              "vertex": [
+                0.21678899228572845,
+                -1.4249999523162842,
+                1.0169999599456787
+              ]
+            },
+            "witnesses": [
+              {
+                "id": "lamina-23-in-black-object",
+                "point": [
+                  -0.1264341548962343,
+                  0,
+                  0.6000000000000001
+                ],
+                "child": -3,
+                "ratio": 0.1,
+                "world": [
+                  -0.1264341548962343,
+                  0,
+                  0.6000000000000001
+                ],
+                "screen": [
+                  701.6701413579557,
+                  480
+                ]
+              }
+            ],
+            "peels": [
+              {
+                "position": [
+                  0.04885602767793262,
+                  0.6359172459295952,
+                  0.96
+                ],
+                "rotation": 0
+              },
+              {
+                "position": [
+                  1.123352003152852,
+                  -0.8640827540704048,
+                  0.96
+                ],
+                "rotation": 0
+              }
+            ],
+            "generated": [],
+            "roles": {
+              "genePlace": 1,
+              "geneObject": 1,
+              "geneImprint": 1
+            }
+          },
+          "spatial": null,
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -3,
+          "visible": true,
+          "scale": 0.1,
+          "genealogy": {
+            "kind": "matter",
+            "skinBands": 26,
+            "imprint": null,
+            "carrierVertex": [
+              0.0364664763212204,
+              0.04284805655479432,
+              -1.5001920700073244
+            ],
+            "witnesses": [
+              {
+                "id": "lamina-23/0/0",
+                "point": [
+                  -1.1117816609199962,
+                  -2.8562051989138126,
+                  -6.610669331857935
+                ],
+                "sheet": 0,
+                "u": -2.8562051989138126,
+                "z": -6.610669331857935,
+                "world": [
+                  -0.11117816609199963,
+                  -0.28562051989138126,
+                  -0.6610669331857935
+                ],
+                "screen": [
+                  706.1251123269902,
+                  515.6450620647964
+                ]
+              },
+              {
+                "id": "lamina-23/1/0",
+                "point": [
+                  1.5787727549135544,
+                  -0.7767521165311333,
+                  -11.453087219269946
+                ],
+                "sheet": 1,
+                "u": -0.7767521165311333,
+                "z": -11.453087219269946,
+                "world": [
+                  0.15787727549135544,
+                  -0.07767521165311334,
+                  -1.1453087219269946
+                ],
+                "screen": [
+                  738.7033306757725,
+                  489.2019903709217
+                ]
+              },
+              {
+                "id": "lamina-23/2/0",
+                "point": [
+                  -2.5041889209426023,
+                  -4.709316975623369,
+                  -14.16807396733202
+                ],
+                "sheet": 2,
+                "u": -4.709316975623369,
+                "z": -14.16807396733202,
+                "world": [
+                  -0.2504188920942602,
+                  -0.47093169756233694,
+                  -1.4168073967332022
+                ],
+                "screen": [
+                  691.1539648827069,
+                  534.2471543265843
+                ]
+              },
+              {
+                "id": "lamina-23/3/0",
+                "point": [
+                  2.4862407179883883,
+                  1.9919792063534256,
+                  -7.951287067728117
+                ],
+                "sheet": 3,
+                "u": 1.9919792063534256,
+                "z": -7.951287067728117,
+                "world": [
+                  0.24862407179883883,
+                  0.19919792063534258,
+                  -0.7951287067728118
+                ],
+                "screen": [
+                  750.575577643842,
+                  455.50280853816236
+                ]
+              },
+              {
+                "id": "carrier-knot",
+                "point": [
+                  -0.21812440320746693,
+                  0.4322146091292849,
+                  -1
+                ],
+                "world": [
+                  -0.021812440320746695,
+                  0.04322146091292849,
+                  -0.1
+                ],
+                "screen": [
+                  717.09815214302,
+                  474.24997378186833
+                ]
+              }
+            ],
+            "peels": [],
+            "sectionSample": {
+              "0": -0.9804002642631531,
+              "1": -6,
+              "2": -16,
+              "3": -0.9996662139892578,
+              "4": -6,
+              "5": -15.5,
+              "6": -1.031766414642334,
+              "7": -6,
+              "8": -15
+            },
+            "generated": [
+              {
+                "center": [
+                  0.28150264319093443,
+                  0.47993214546403923,
+                  -14
+                ],
+                "scale": 0.08
+              },
+              {
+                "center": [
+                  -0.08682663491636301,
+                  0.3367579466071613,
+                  -12.2
+                ],
+                "scale": 0.08
+              },
+              {
+                "center": [
+                  -0.3195338705198736,
+                  -0.015543992524667443,
+                  -10.4
+                ],
+                "scale": 0.08
+              }
+            ],
+            "roles": {
+              "geneSkin": 0.6700045516613564,
+              "geneSection": 0,
+              "geneSamples": 0,
+              "geneFiber": 0.6700045516613564,
+              "geneCarrier": 0.6700045516613564,
+              "geneGenerated": 0,
+              "geneText": 0.1340009103322713,
+              "genePrint": 0.6700045516613564
+            }
+          },
+          "spatial": null,
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "01-extent",
+      "exponent": 9,
+      "calls": 64,
+      "triangles": 432,
+      "geometries": 29,
+      "textures": 1,
+      "resident": 2,
+      "layers": [
+        {
+          "anchor": 9,
+          "visible": true,
+          "scale": 1,
+          "genealogy": {
+            "kind": "extent",
+            "skinBands": 0,
+            "imprint": null,
+            "witnesses": [
+              {
+                "id": "organization-in-unit",
+                "point": [
+                  0,
+                  0,
+                  0
+                ],
+                "child": 6,
+                "ratio": 0.1,
+                "world": [
+                  0,
+                  0,
+                  0
+                ],
+                "screen": [
+                  720,
+                  480
+                ]
+              }
+            ],
+            "peels": [],
+            "generated": [],
+            "roles": {
+              "midground": 1
+            }
+          },
+          "spatial": null,
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": 6,
+          "visible": true,
+          "scale": 0.1,
+          "genealogy": {
+            "kind": "organization",
+            "skinBands": 0,
+            "imprint": null,
+            "witnesses": [
+              {
+                "id": "terrain-as-constituent-slab",
+                "point": [
+                  0,
+                  0,
+                  0
+                ],
+                "child": 3,
+                "ratio": 0.1,
+                "world": [
+                  0,
+                  0,
+                  0
+                ],
+                "screen": [
+                  720,
+                  480
+                ]
+              }
+            ],
+            "peels": [],
+            "generated": [],
+            "roles": {
+              "midground": 0.8648156577150655
+            }
+          },
+          "spatial": null,
+          "composition": null,
+          "field": null
+        }
+      ]
+    },
+    {
+      "name": "07-human-ledger",
+      "exponent": -9,
+      "calls": 6,
+      "triangles": 184,
+      "geometries": 92,
+      "textures": 19,
+      "resident": 2,
+      "layers": [
+        {
+          "anchor": -3,
+          "visible": false,
+          "scale": 15.848931924611142,
+          "sample": null,
+          "genealogy": {
+            "kind": "matter",
+            "skinBands": 26,
+            "imprint": null,
+            "carrierVertex": [
+              5.779547007454663,
+              6.790959314388233,
+              -237.76441991387554
+            ],
+            "witnesses": [
+              {
+                "id": "lamina-23/0/0",
+                "point": [
+                  -1.1117816609199962,
+                  -2.8562051989138126,
+                  -6.610669331857935
+                ],
+                "sheet": 0,
+                "u": -2.8562051989138126,
+                "z": -6.610669331857935,
+                "world": [
+                  -17.620551858952126,
+                  -45.26780176030544,
+                  -104.77204821673102
+                ],
+                "screen": [
+                  530.2752291844749,
+                  967.4094400132664
+                ]
+              },
+              {
+                "id": "lamina-23/1/0",
+                "point": [
+                  1.5787727549135544,
+                  -0.7767521165311333,
+                  -11.453087219269946
+                ],
+                "sheet": 1,
+                "u": -0.7767521165311333,
+                "z": -11.453087219269946,
+                "world": [
+                  25.021861917055713,
+                  -12.310691417199552,
+                  -181.51919966484328
+                ],
+                "screen": [
+                  880.5441401524907,
+                  558.9873021763326
+                ]
+              },
+              {
+                "id": "lamina-23/2/0",
+                "point": [
+                  -2.5041889209426023,
+                  -4.709316975623369,
+                  -14.16807396733202
+                ],
+                "sheet": 2,
+                "u": -4.709316975623369,
+                "z": -14.16807396733202,
+                "world": [
+                  -39.68871973438473,
+                  -74.6376441580704,
+                  -224.5488398111005
+                ],
+                "screen": [
+                  512.3890552098709,
+                  870.4281096560967
+                ]
+              },
+              {
+                "id": "lamina-23/3/0",
+                "point": [
+                  2.4862407179883883,
+                  1.9919792063534256,
+                  -7.951287067728117
+                ],
+                "sheet": 3,
+                "u": 1.9919792063534256,
+                "z": -7.951287067728117,
+                "world": [
+                  39.40425988759429,
+                  31.570742836736372,
+                  -126.01940744946387
+                ],
+                "screen": [
+                  1077.2110664979714,
+                  193.8020419362253
+                ]
+              },
+              {
+                "id": "carrier-knot",
+                "point": [
+                  -0.21812440320746693,
+                  0.4322146091292849,
+                  -1
+                ],
+                "world": [
+                  -3.4570388175315756,
+                  6.8501399169124495,
+                  -15.848931924611142
+                ],
+                "screen": [
+                  546.2777887954912,
+                  135.7685590941642
+                ]
+              }
+            ],
+            "peels": [],
+            "sectionSample": {
+              "0": -1.1178269386291504,
+              "1": -6,
+              "2": -14.0600004196167,
+              "3": -1.1193851232528687,
+              "4": -6,
+              "5": -14.045000076293945,
+              "6": -1.120947003364563,
+              "7": -6,
+              "8": -14.030000686645508
+            },
+            "generated": [
+              {
+                "center": [
+                  0.28150264319093443,
+                  0.47993214546403923,
+                  -14
+                ],
+                "scale": 1.33
+              },
+              {
+                "center": [
+                  -0.08682663491636301,
+                  0.3367579466071613,
+                  -12.2
+                ],
+                "scale": 1.33
+              },
+              {
+                "center": [
+                  -0.3195338705198736,
+                  -0.015543992524667443,
+                  -10.4
+                ],
+                "scale": 1.33
+              }
+            ],
+            "roles": {
+              "geneSkin": 0,
+              "geneSection": 1.2147978189354122e-12,
+              "geneSamples": 1.2147978189354122e-12,
+              "geneFiber": 3.0369945473385306e-13,
+              "geneCarrier": 1.8221967284031187e-13,
+              "geneGenerated": 1.2147978189354122e-12,
+              "geneText": 2.429598803430352e-13,
+              "genePrint": 0
+            }
+          },
+          "spatial": null,
+          "composition": null,
+          "field": null
+        },
+        {
+          "anchor": -9,
+          "visible": true,
+          "scale": 1,
+          "genealogy": {
+            "kind": "human",
+            "skinBands": 0,
+            "imprint": null,
+            "witnesses": [
+              {
+                "id": "surface-to-human-expression",
+                "point": [
+                  0,
+                  0,
+                  0
+                ],
+                "world": [
+                  0,
+                  0,
+                  0
+                ],
+                "screen": [
+                  720,
+                  480
+                ]
+              }
+            ],
+            "peels": [],
+            "generated": [],
+            "roles": {
+              "midground": 1,
+              "geneHuman": 1
+            }
+          },
+          "spatial": null,
+          "composition": null,
+          "field": null
+        }
+      ]
+    }
+  ],
+  "uniform": [
+    {
+      "t": 1796485125.169,
+      "exponent": 8.990163141645825,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.255,
+      "exponent": 8.962899272534337,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.342,
+      "exponent": 8.949170582123122,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.428,
+      "exponent": 8.885707910658725,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.516,
+      "exponent": 8.842355976652462,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.602,
+      "exponent": 8.797832015569787,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.689,
+      "exponent": 8.752680033832577,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.776,
+      "exponent": 8.69806548493249,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.863,
+      "exponent": 8.652348608683264,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485125.951,
+      "exponent": 8.606612116840678,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.037,
+      "exponent": 8.560782469061134,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.124,
+      "exponent": 8.514988158068945,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.211,
+      "exponent": 8.460055177938647,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.3,
+      "exponent": 8.414189959879131,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.389,
+      "exponent": 8.368377411630307,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.474,
+      "exponent": 8.322508671800048,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.561,
+      "exponent": 8.26750940320671,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.648,
+      "exponent": 8.221694693519174,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 64,
+      "triangles": 432,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.734,
+      "exponent": 8.175879842610318,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.819,
+      "exponent": 8.13000991924132,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.906,
+      "exponent": 8.084249958497645,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485126.992,
+      "exponent": 8.029194981372124,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.078,
+      "exponent": 7.983379990438366,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.167,
+      "exponent": 7.937564995094372,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.252,
+      "exponent": 7.8916949974875,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.337,
+      "exponent": 7.845879998714483,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.424,
+      "exponent": 7.8000099993451375,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.509,
+      "exponent": 7.745064999710931,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 408,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.596,
+      "exponent": 7.699249999856336,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 60,
+      "triangles": 396,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.683,
+      "exponent": 7.653379999931071,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 360,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.769,
+      "exponent": 7.607564999969389,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 360,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.855,
+      "exponent": 7.561749999989067,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 360,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485127.942,
+      "exponent": 7.515879999999181,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 348,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.028,
+      "exponent": 7.460935000005048,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 348,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.114,
+      "exponent": 7.415065000007381,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 348,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.201,
+      "exponent": 7.369250000008577,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 348,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.287,
+      "exponent": 7.323380000009191,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 348,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.374,
+      "exponent": 7.277565000009508,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 54,
+      "triangles": 348,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.463,
+      "exponent": 7.222565000009692,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 53,
+      "triangles": 336,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.55,
+      "exponent": 7.176695000009764,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 53,
+      "triangles": 336,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.637,
+      "exponent": 7.130880000009801,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 53,
+      "triangles": 336,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.723,
+      "exponent": 7.085065000009821,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 52,
+      "triangles": 324,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.81,
+      "exponent": 7.030065000009832,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 52,
+      "triangles": 324,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.9,
+      "exponent": 6.984250000009836,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 52,
+      "triangles": 324,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485128.987,
+      "exponent": 6.9384350000098385,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 52,
+      "triangles": 324,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485129.076,
+      "exponent": 6.883380000009838,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 51,
+      "triangles": 324,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485129.161,
+      "exponent": 6.837565000009839,
+      "event": "extent",
+      "phase": "cruise",
+      "calls": 51,
+      "triangles": 324,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485129.246,
+      "exponent": 6.7917500000098405,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 51,
+      "triangles": 324,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485129.335,
+      "exponent": 6.745935000009841,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 50,
+      "triangles": 312,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485129.422,
+      "exponent": 6.70012000000984,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 49,
+      "triangles": 312,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485129.509,
+      "exponent": 6.64506500000984,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 49,
+      "triangles": 312,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485129.596,
+      "exponent": 6.599250000009841,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 48,
+      "triangles": 300,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485129.683,
+      "exponent": 6.55343500000984,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 48,
+      "triangles": 300,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485129.77,
+      "exponent": 6.507565000009839,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 47,
+      "triangles": 288,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485129.858,
+      "exponent": 6.46175000000984,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 46,
+      "triangles": 276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485129.944,
+      "exponent": 6.406750000009839,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 46,
+      "triangles": 276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.031,
+      "exponent": 6.360935000009839,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.119,
+      "exponent": 6.315120000009836,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.208,
+      "exponent": 6.269305000009836,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.294,
+      "exponent": 6.214250000009836,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.383,
+      "exponent": 6.168435000009835,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.47,
+      "exponent": 6.1226200000098325,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.555,
+      "exponent": 6.0768050000098315,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.643,
+      "exponent": 6.021750000009832,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.731,
+      "exponent": 5.975935000009831,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.819,
+      "exponent": 5.930120000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.906,
+      "exponent": 5.884305000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485130.992,
+      "exponent": 5.829250000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.083,
+      "exponent": 5.783435000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.169,
+      "exponent": 5.737675000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.254,
+      "exponent": 5.691750000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.34,
+      "exponent": 5.645935000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.427,
+      "exponent": 5.5909900000098265,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.517,
+      "exponent": 5.545120000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 62,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.604,
+      "exponent": 5.4993050000098265,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.69,
+      "exponent": 5.453490000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.78,
+      "exponent": 5.398490000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.87,
+      "exponent": 5.352620000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485131.955,
+      "exponent": 5.306805000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.046,
+      "exponent": 5.251805000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.135,
+      "exponent": 5.205990000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.223,
+      "exponent": 5.160120000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.311,
+      "exponent": 5.114305000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.398,
+      "exponent": 5.059305000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.484,
+      "exponent": 5.013490000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.569,
+      "exponent": 4.967675000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.654,
+      "exponent": 4.921805000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.74,
+      "exponent": 4.875990000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.828,
+      "exponent": 4.820990000009829,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485132.916,
+      "exponent": 4.775175000009829,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485133.001,
+      "exponent": 4.72936000000983,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485133.086,
+      "exponent": 4.683490000009829,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.173,
+      "exponent": 4.63767500000983,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.258,
+      "exponent": 4.591860000009831,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.343,
+      "exponent": 4.536860000009831,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.43,
+      "exponent": 4.491045000009829,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.518,
+      "exponent": 4.445175000009831,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.606,
+      "exponent": 4.399360000009831,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.692,
+      "exponent": 4.353545000009829,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.777,
+      "exponent": 4.298545000009828,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.865,
+      "exponent": 4.252675000009829,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485133.952,
+      "exponent": 4.2068600000098275,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.038,
+      "exponent": 4.161045000009825,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.123,
+      "exponent": 4.115175000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.209,
+      "exponent": 4.060230000009825,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.295,
+      "exponent": 4.014360000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.383,
+      "exponent": 3.968545000009824,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.469,
+      "exponent": 3.9226750000098254,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.554,
+      "exponent": 3.876860000009826,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 56,
+      "triangles": 7056,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.643,
+      "exponent": 3.8218600000098264,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.73,
+      "exponent": 3.776045000009825,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485134.819,
+      "exponent": 3.7302300000098256,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485134.908,
+      "exponent": 3.684360000009827,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485134.995,
+      "exponent": 3.6293600000098274,
+      "event": "organization",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.084,
+      "exponent": 3.583545000009826,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.17,
+      "exponent": 3.537730000009826,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.257,
+      "exponent": 3.4918600000098277,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.344,
+      "exponent": 3.4369150000098267,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 55,
+      "triangles": 7044,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.446,
+      "exponent": 3.3911000000098266,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.535,
+      "exponent": 3.336045000009825,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.621,
+      "exponent": 3.290230000009825,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.709,
+      "exponent": 3.244360000009826,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.797,
+      "exponent": 3.1894150000098245,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.883,
+      "exponent": 3.1435450000098237,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485135.972,
+      "exponent": 3.097730000009824,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.083,
+      "exponent": 3.033600000009824,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 109,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.17,
+      "exponent": 2.987730000009823,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 108,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.259,
+      "exponent": 2.9419150000098226,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 108,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.347,
+      "exponent": 2.8868600000098232,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 107,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.434,
+      "exponent": 2.8411000000098223,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 107,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.521,
+      "exponent": 2.795285000009822,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 107,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.609,
+      "exponent": 2.749415000009821,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 107,
+      "triangles": 10276,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.695,
+      "exponent": 2.6944150000098204,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 10264,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.781,
+      "exponent": 2.64860000000982,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 10264,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.868,
+      "exponent": 2.6027300000098195,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 10264,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485136.955,
+      "exponent": 2.5569150000098193,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 10264,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.043,
+      "exponent": 2.511100000009819,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 10264,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.129,
+      "exponent": 2.4561000000098185,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 104,
+      "triangles": 10264,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.216,
+      "exponent": 2.4102850000098184,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 104,
+      "triangles": 10264,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.302,
+      "exponent": 2.3644700000098164,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.387,
+      "exponent": 2.318600000009817,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.474,
+      "exponent": 2.2727300000098163,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.561,
+      "exponent": 2.2177850000098167,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.651,
+      "exponent": 2.1719700000098148,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.737,
+      "exponent": 2.1261000000098162,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.823,
+      "exponent": 2.080285000009816,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.91,
+      "exponent": 2.025285000009816,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485137.996,
+      "exponent": 1.9794700000098142,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.083,
+      "exponent": 1.9336000000098152,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.168,
+      "exponent": 1.8877850000098155,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.255,
+      "exponent": 1.8419700000098138,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.343,
+      "exponent": 1.7869150000098144,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.429,
+      "exponent": 1.7411000000098147,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.515,
+      "exponent": 1.695285000009815,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.6,
+      "exponent": 1.6494700000098133,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.689,
+      "exponent": 1.6036550000098135,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485138.776,
+      "exponent": 1.5486000000098141,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485138.861,
+      "exponent": 1.5027850000098144,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485138.949,
+      "exponent": 1.4569700000098127,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.036,
+      "exponent": 1.411155000009813,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.122,
+      "exponent": 1.3653400000098133,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.21,
+      "exponent": 1.310340000009813,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.296,
+      "exponent": 1.2644700000098121,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.383,
+      "exponent": 1.2186550000098144,
+      "event": "terrain",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.47,
+      "exponent": 1.1727850000098134,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.556,
+      "exponent": 1.1269700000098117,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.644,
+      "exponent": 1.0719700000098116,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.73,
+      "exponent": 1.0261550000098139,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 70,
+      "triangles": 10012,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.816,
+      "exponent": 0.9803400000098121,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 69,
+      "triangles": 10000,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.901,
+      "exponent": 0.9344700000098112,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 69,
+      "triangles": 10000,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485139.988,
+      "exponent": 0.8886550000098135,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 69,
+      "triangles": 10000,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485140.072,
+      "exponent": 0.8428400000098117,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 69,
+      "triangles": 10000,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485140.161,
+      "exponent": 0.7877850000098123,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 67,
+      "triangles": 9976,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485140.265,
+      "exponent": 0.7419700000098106,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 67,
+      "triangles": 9976,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485140.352,
+      "exponent": 0.6869700000098105,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 67,
+      "triangles": 9976,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485140.442,
+      "exponent": 0.6411550000098128,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 66,
+      "triangles": 9964,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485140.532,
+      "exponent": 0.5861550000098128,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 66,
+      "triangles": 9964,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485140.619,
+      "exponent": 0.5403400000098111,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 66,
+      "triangles": 9964,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485140.707,
+      "exponent": 0.49452500000980937,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 66,
+      "triangles": 9964,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485140.798,
+      "exponent": 0.43952500000980943,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 66,
+      "triangles": 9964,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485140.918,
+      "exponent": 0.3937100000098119,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 23408,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.004,
+      "exponent": 0.32952500000980955,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 23408,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.093,
+      "exponent": 0.283710000009812,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 23408,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.182,
+      "exponent": 0.22865500000981287,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 106,
+      "triangles": 23408,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.269,
+      "exponent": 0.18289500000981052,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 23396,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.355,
+      "exponent": 0.13702500000980977,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 23396,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.442,
+      "exponent": 0.09121000000981219,
+      "event": "place",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 23396,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.53,
+      "exponent": 0.03615500000981301,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 23396,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.619,
+      "exponent": -0.009604999990189376,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 23396,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.706,
+      "exponent": -0.05541999999018697,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 23396,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.797,
+      "exponent": -0.11041999999018695,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 105,
+      "triangles": 23396,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.886,
+      "exponent": -0.15628999999018772,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 104,
+      "triangles": 23384,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485141.973,
+      "exponent": -0.20210499999018927,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 104,
+      "triangles": 23384,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.061,
+      "exponent": -0.25715999999018846,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 103,
+      "triangles": 23372,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.149,
+      "exponent": -0.30297499999019,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 103,
+      "triangles": 23372,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.237,
+      "exponent": -0.34878999999018756,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 103,
+      "triangles": 23372,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.324,
+      "exponent": -0.3946049999901891,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 101,
+      "triangles": 23348,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.412,
+      "exponent": -0.44965999999018824,
+      "event": "material-disclosure",
+      "phase": "approach",
+      "calls": 100,
+      "triangles": 23336,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.499,
+      "exponent": -0.4954749999901898,
+      "event": "material-disclosure",
+      "phase": "approach",
+      "calls": 100,
+      "triangles": 23336,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.587,
+      "exponent": -0.5412899999901873,
+      "event": "material-disclosure",
+      "phase": "approach",
+      "calls": 99,
+      "triangles": 23324,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.674,
+      "exponent": -0.5871599999901883,
+      "event": "material-disclosure",
+      "phase": "approach",
+      "calls": 98,
+      "triangles": 23312,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.763,
+      "exponent": -0.6421049999901892,
+      "event": "material-disclosure",
+      "phase": "approach",
+      "calls": 97,
+      "triangles": 23300,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.852,
+      "exponent": -0.6879749999901902,
+      "event": "material-disclosure",
+      "phase": "approach",
+      "calls": 97,
+      "triangles": 23300,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485142.939,
+      "exponent": -0.7337899999901879,
+      "event": "material-disclosure",
+      "phase": "approach",
+      "calls": 90,
+      "triangles": 16628,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.029,
+      "exponent": -0.7887899999901881,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 89,
+      "triangles": 16616,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.119,
+      "exponent": -0.8346049999901898,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 89,
+      "triangles": 16616,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.205,
+      "exponent": -0.8804749999901905,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 88,
+      "triangles": 16604,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.3,
+      "exponent": -0.9354199999901874,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 88,
+      "triangles": 16604,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.389,
+      "exponent": -0.9812349999901891,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 88,
+      "triangles": 16604,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.478,
+      "exponent": -1.0362899999901887,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 16592,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.568,
+      "exponent": -1.0821049999901904,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 16592,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.661,
+      "exponent": -1.127919999990188,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 86,
+      "triangles": 16580,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.753,
+      "exponent": -1.1829199999901883,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 86,
+      "triangles": 16580,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.841,
+      "exponent": -1.22873499999019,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 85,
+      "triangles": 16568,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485143.929,
+      "exponent": -1.2837349999901901,
+      "event": "material-disclosure",
+      "phase": "gather",
+      "calls": 85,
+      "triangles": 16568,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485144.018,
+      "exponent": -1.329604999990191,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 85,
+      "triangles": 16568,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485144.108,
+      "exponent": -1.3754199999901888,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 84,
+      "triangles": 16556,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485144.197,
+      "exponent": -1.430419999990189,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 84,
+      "triangles": 16556,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485144.286,
+      "exponent": -1.4762349999901907,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 84,
+      "triangles": 16556,
+      "resident": 3,
+      "board": false
+    },
+    {
+      "t": 1796485144.372,
+      "exponent": -1.5220499999901924,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 83,
+      "triangles": 16544,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485144.461,
+      "exponent": -1.5771049999901918,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 83,
+      "triangles": 16544,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485144.553,
+      "exponent": -1.6229199999901895,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 82,
+      "triangles": 16508,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485144.641,
+      "exponent": -1.6687899999901905,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 82,
+      "triangles": 16508,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485144.729,
+      "exponent": -1.7237349999901914,
+      "event": "material-disclosure",
+      "phase": "cross",
+      "calls": 82,
+      "triangles": 16508,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485144.82,
+      "exponent": -1.7696049999901924,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 81,
+      "triangles": 16472,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485144.907,
+      "exponent": -1.81541999999019,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 79,
+      "triangles": 16424,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485144.995,
+      "exponent": -1.8704199999901903,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 78,
+      "triangles": 16388,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.087,
+      "exponent": -1.916234999990192,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 78,
+      "triangles": 16388,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.175,
+      "exponent": -1.9620499999901937,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 77,
+      "triangles": 16376,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.265,
+      "exponent": -2.0171049999901927,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 77,
+      "triangles": 16376,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.354,
+      "exponent": -2.0628649999901914,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 77,
+      "triangles": 16376,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.443,
+      "exponent": -2.1087349999901916,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 76,
+      "triangles": 16232,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.534,
+      "exponent": -2.1636799999901926,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 74,
+      "triangles": 16184,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.622,
+      "exponent": -2.209549999990193,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 74,
+      "triangles": 16184,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.711,
+      "exponent": -2.2645499999901926,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 51,
+      "triangles": 14240,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.801,
+      "exponent": -2.310419999990189,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 51,
+      "triangles": 14240,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.891,
+      "exponent": -2.3562349999901904,
+      "event": "material-disclosure",
+      "phase": "release",
+      "calls": 51,
+      "triangles": 14240,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485145.982,
+      "exponent": -2.41123499999019,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 51,
+      "triangles": 14240,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.07,
+      "exponent": -2.4570499999901916,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 50,
+      "triangles": 14204,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.157,
+      "exponent": -2.502864999990189,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 50,
+      "triangles": 14204,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.246,
+      "exponent": -2.5578649999901892,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 49,
+      "triangles": 14168,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.335,
+      "exponent": -2.6036799999901907,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 49,
+      "triangles": 14168,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.422,
+      "exponent": -2.649549999990191,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 49,
+      "triangles": 14168,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.51,
+      "exponent": -2.7045499999901907,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 49,
+      "triangles": 14168,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.6,
+      "exponent": -2.7503649999901882,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 49,
+      "triangles": 14168,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.687,
+      "exponent": -2.79617999999019,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 49,
+      "triangles": 14168,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.772,
+      "exponent": -2.8420499999901905,
+      "event": "material-disclosure",
+      "phase": "reorient",
+      "calls": 49,
+      "triangles": 14168,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.864,
+      "exponent": -2.89704999999019,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 48,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485146.955,
+      "exponent": -2.942809999990189,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 48,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.044,
+      "exponent": -2.997864999990188,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 48,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.138,
+      "exponent": -3.0436799999901893,
+      "event": "material-disclosure",
+      "phase": "cruise",
+      "calls": 48,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.231,
+      "exponent": -3.098679999990189,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 48,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.325,
+      "exponent": -3.126179999990189,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 60,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.417,
+      "exponent": -3.1994949999901863,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 96,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.513,
+      "exponent": -3.2453099999901878,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 96,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.606,
+      "exponent": -3.3003099999901875,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 96,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.7,
+      "exponent": -3.355364999990186,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 96,
+      "triangles": 14132,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.791,
+      "exponent": -3.4011799999901875,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 95,
+      "triangles": 13492,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.887,
+      "exponent": -3.456179999990187,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 95,
+      "triangles": 20068,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485147.984,
+      "exponent": -3.5111799999901874,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 94,
+      "triangles": 20032,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.072,
+      "exponent": -3.556994999990185,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 94,
+      "triangles": 20032,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.16,
+      "exponent": -3.6028099999901864,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.249,
+      "exponent": -3.657809999990186,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.337,
+      "exponent": -3.7036249999901876,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.425,
+      "exponent": -3.749494999990184,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.516,
+      "exponent": -3.804439999990185,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.604,
+      "exponent": -3.850309999990185,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.689,
+      "exponent": -3.8961799999901854,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.779,
+      "exponent": -3.951179999990185,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.868,
+      "exponent": -3.996994999990183,
+      "event": "structure-extraction",
+      "phase": "approach",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485148.955,
+      "exponent": -4.042809999990186,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.043,
+      "exponent": -4.088624999990188,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.132,
+      "exponent": -4.143624999990188,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.22,
+      "exponent": -4.189494999990186,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.308,
+      "exponent": -4.2353099999901875,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.4,
+      "exponent": -4.290309999990188,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.495,
+      "exponent": -4.33612499999019,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 87,
+      "triangles": 19744,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.586,
+      "exponent": -4.391124999990191,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485149.681,
+      "exponent": -4.446124999990191,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485149.767,
+      "exponent": -4.4919949999901885,
+      "event": "structure-extraction",
+      "phase": "gather",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485149.858,
+      "exponent": -4.53780999999019,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485149.95,
+      "exponent": -4.59280999999019,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.036,
+      "exponent": -4.638624999990191,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.123,
+      "exponent": -4.684439999990189,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.215,
+      "exponent": -4.739439999990188,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.302,
+      "exponent": -4.785254999990189,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.387,
+      "exponent": -4.83112499999019,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.477,
+      "exponent": -4.88612499999019,
+      "event": "structure-extraction",
+      "phase": "cross",
+      "calls": 88,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.564,
+      "exponent": -4.931939999990187,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.653,
+      "exponent": -4.9777549999901884,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.743,
+      "exponent": -5.032754999990188,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.832,
+      "exponent": -5.078624999990189,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485150.919,
+      "exponent": -5.124439999990186,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.004,
+      "exponent": -5.1702549999901875,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.089,
+      "exponent": -5.216069999990185,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.177,
+      "exponent": -5.271069999990185,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.265,
+      "exponent": -5.316884999990186,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.352,
+      "exponent": -5.3627549999901865,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.439,
+      "exponent": -5.408624999990187,
+      "event": "structure-extraction",
+      "phase": "release",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.526,
+      "exponent": -5.463624999990187,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.617,
+      "exponent": -5.509384999990185,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 1,
+      "board": false
+    },
+    {
+      "t": 1796485151.705,
+      "exponent": -5.5552549999901855,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485151.793,
+      "exponent": -5.610254999990185,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485151.883,
+      "exponent": -5.656069999990183,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485151.969,
+      "exponent": -5.701939999990183,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485152.057,
+      "exponent": -5.747699999990186,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485152.144,
+      "exponent": -5.802754999990185,
+      "event": "structure-extraction",
+      "phase": "reorient",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485152.231,
+      "exponent": -5.848569999990183,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485152.318,
+      "exponent": -5.894439999990183,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 87,
+      "triangles": 19888,
+      "resident": 2,
+      "board": false
+    },
+    {
+      "t": 1796485152.404,
+      "exponent": -5.940254999990184,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485152.491,
+      "exponent": -5.986069999990182,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485152.578,
+      "exponent": -6.041069999990182,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485152.668,
+      "exponent": -6.0868849999901835,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485152.759,
+      "exponent": -6.132754999990184,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485152.846,
+      "exponent": -6.187754999990184,
+      "event": "structure-extraction",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485152.934,
+      "exponent": -6.233569999990182,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.02,
+      "exponent": -6.279384999990183,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 91,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.109,
+      "exponent": -6.334384999990183,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 89,
+      "triangles": 19640,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.197,
+      "exponent": -6.380199999990185,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.287,
+      "exponent": -6.426069999990182,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.376,
+      "exponent": -6.481014999990183,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.462,
+      "exponent": -6.526884999990185,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.553,
+      "exponent": -6.572699999990187,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.638,
+      "exponent": -6.618514999990184,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.725,
+      "exponent": -6.664384999990186,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.812,
+      "exponent": -6.719384999990186,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.902,
+      "exponent": -6.765199999990187,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485153.987,
+      "exponent": -6.811014999990185,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.076,
+      "exponent": -6.866069999990185,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.163,
+      "exponent": -6.911884999990187,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.253,
+      "exponent": -6.957699999990188,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.342,
+      "exponent": -7.012699999990188,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.429,
+      "exponent": -7.0585149999901855,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.52,
+      "exponent": -7.104384999990186,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.609,
+      "exponent": -7.159329999990186,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.695,
+      "exponent": -7.205199999990187,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.785,
+      "exponent": -7.2510149999901845,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.874,
+      "exponent": -7.2968299999901856,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485154.961,
+      "exponent": -7.351829999990185,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.047,
+      "exponent": -7.397699999990186,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.134,
+      "exponent": -7.4435149999901835,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.222,
+      "exponent": -7.489384999990184,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 90,
+      "triangles": 19784,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.309,
+      "exponent": -7.544329999990184,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 89,
+      "triangles": 19640,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.4,
+      "exponent": -7.590199999990185,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 88,
+      "triangles": 19640,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.487,
+      "exponent": -7.6360149999901825,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 88,
+      "triangles": 19640,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.574,
+      "exponent": -7.681829999990184,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 87,
+      "triangles": 19640,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.661,
+      "exponent": -7.736829999990183,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 86,
+      "triangles": 19496,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.747,
+      "exponent": -7.782644999990181,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 86,
+      "triangles": 19496,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.836,
+      "exponent": -7.8285149999901815,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 85,
+      "triangles": 19496,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485155.923,
+      "exponent": -7.874329999990183,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 85,
+      "triangles": 19496,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.011,
+      "exponent": -7.929329999990182,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 84,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.1,
+      "exponent": -7.97514499999018,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 84,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.187,
+      "exponent": -8.02101499999018,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 84,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.276,
+      "exponent": -8.07601499999018,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 83,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.364,
+      "exponent": -8.121829999990181,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 83,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.451,
+      "exponent": -8.167644999990179,
+      "event": "traces",
+      "phase": "cruise",
+      "calls": 83,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.538,
+      "exponent": -8.21345999999018,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 83,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.624,
+      "exponent": -8.25932999999018,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 83,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.711,
+      "exponent": -8.31427499999018,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 83,
+      "triangles": 19352,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.799,
+      "exponent": -8.360144999990178,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 75,
+      "triangles": 18584,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.886,
+      "exponent": -8.405959999990179,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 74,
+      "triangles": 18584,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485156.973,
+      "exponent": -8.45182999999018,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 74,
+      "triangles": 18584,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.06,
+      "exponent": -8.50677499999018,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 51,
+      "triangles": 12296,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.146,
+      "exponent": -8.552644999990177,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 51,
+      "triangles": 12296,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.234,
+      "exponent": -8.598459999990178,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 50,
+      "triangles": 11656,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.32,
+      "exponent": -8.644274999990179,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 44,
+      "triangles": 6904,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.407,
+      "exponent": -8.690144999990176,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.493,
+      "exponent": -8.745144999990176,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.582,
+      "exponent": -8.790959999990177,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.668,
+      "exponent": -8.836774999990178,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.755,
+      "exponent": -8.882589999990175,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.842,
+      "exponent": -8.937589999990175,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485157.93,
+      "exponent": -8.983404999990176,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    },
+    {
+      "t": 1796485158.016,
+      "exponent": -9,
+      "event": "arrival",
+      "phase": "cruise",
+      "calls": 6,
+      "triangles": 184,
+      "resident": 2,
+      "board": true
+    }
+  ],
+  "videos": [
+    {
+      "name": "full-journey",
+      "frames": 986,
+      "seconds": 32.93230891227722,
+      "source": "actual continuous Chrome screencast, resampled at 30fps using original timestamps"
+    },
+    {
+      "name": "object-to-matter",
+      "frames": 169,
+      "seconds": 5.599826097488403,
+      "source": "standalone chronological excerpt from the same uninterrupted full journey, no transition effects",
+      "range": [
+        0,
+        -3.05
+      ]
+    },
+    {
+      "name": "matter-to-rules",
+      "frames": 170,
+      "seconds": 5.649823188781738,
+      "source": "standalone chronological excerpt from the same uninterrupted full journey, no transition effects",
+      "range": [
+        -3.05,
+        -6.2
+      ]
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  },
+  "failure": "page.waitForFunction: Timeout 45000ms exceeded.\n    at go (/Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/final-genealogy-browser.mjs:22:76)\n    at async file:///Users/zhwei/Documents/dev/graybox/graybox-mvp/tests/final-genealogy-browser.mjs:40:3"
+}
