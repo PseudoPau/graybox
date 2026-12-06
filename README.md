@@ -8,7 +8,7 @@
 
 [**Phase B 定稿方向 / D024**](docs/final/PHASE-B-VISUAL-DIRECTION.md)：世界长卷 A→C→B→D→E→F、黑色方块、连续 B→D→E→F 分镜；E/F 的投影/几何/绘图媒介；终点改为非具象 Reference Book / 空间化创作故事与档案。Phase B 可继续，Phase A 保留技术候选，Phase C 仍需作者审查。此次没有运行时修改。
 
-[真实图稿与 provenance](docs/final/evidence/relational-phase-b/README.md)：已恢复一张历史生成概念图；三个指定 Phase B 原图仍缺件，未声称已完整归档。旧留言功能仅在历史版本保留，不再是当前 P0。
+[真实图稿与 provenance](docs/final/evidence/relational-phase-b/README.md)：作者已补充最终组合及 E/F 原图，均已实际查看并原字节归档；另恢复一张历史生成概念图。早期独立长卷仍缺件。旧留言功能仅在历史版本保留，不再是当前 P0。
 
 ## 保留的 Phase A 构造研究
 

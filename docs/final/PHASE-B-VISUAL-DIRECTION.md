@@ -1,8 +1,8 @@
 # Graybox — Phase B 视觉方向定稿 / Visual Direction
 
-2026-12-06 · Asia/Shanghai · D024。**作者确认方向；原始 Phase B 图片归档尚缺件；Phase C 未获准。**
+2026-12-06 · Asia/Shanghai · D024。**作者确认方向；最终组合及 E/F 原图已归档，早期长卷尚缺件；Phase C 未获准。**
 
-来源：作者在本次 Work 接续请求中，明确转述并确认《评价讨论问题》对话的最终结论，指定仓库、分支、三项原创研究、三个原图文件名及最后修改。本记录以该直接指令为依据。引用对话 ID `6b137d4e-b2cc-83ee-9e75-7d5d3baaf888`；两次 `read_thread(turnLimit=10)` 超时，浏览器备用读取也超时，未恢复完整逐字稿或其附件。不得把本记录当作逐字对话导出，也不声称已亲自核验缺失图片。
+来源：作者在本次 Work 接续请求中，明确转述并确认《评价讨论问题》对话的最终结论，指定仓库、分支、三项原创研究、三个原图文件名及最后修改。本记录以该直接指令为依据。引用对话 ID `6b137d4e-b2cc-83ee-9e75-7d5d3baaf888`；两次 `read_thread(turnLimit=10)` 超时，浏览器备用读取也超时，未由原对话恢复完整逐字稿或附件。随后作者在本 Work 聊天补充两张图，明确说明“这是 Graybox-chat 中实际生成的原始图稿”；已实际查看并保存最终组合图与 E/F 研究。不得把本记录当作逐字对话导出，早期长卷仍未取得。
 
 [真实图稿与缺件索引](evidence/relational-phase-b/README.md) · [provenance manifest](evidence/relational-phase-b/manifest.json) · [Phase A 技术候选](PHASE-A-CONSTRUCTION.md) · [空间宪章 v1.0 与 D024 适用说明](DESIGN-CONSTITUTION.md)。
 
@@ -57,13 +57,17 @@ E/F 应更有机，同时靠近作者指定的 **Michael Webb 投影透视、几
 
 ## 原始图稿、权威层级与缺件
 
-三个指定文件目前均未找到可验证原始字节：
+作者补充附件后，三个指定文件的状态如下。归档名称依据此前交接的文件名/用途及实际图像内容对应；附件传输名为 `codex-clipboard-*.png`，原传输名与来源路径完整保留在 manifest 中，不声称已恢复生成服务端文件名元数据。
 
 | 指定文件名 | 作者给定用途 | 本次实际状态 |
 | --- | --- | --- |
-| `a_wide_high_resolution_architectural_infographic.png` | 最终组合图，三项研究的归档锚点 | 缺原件；未查看内容、未生成校验值或可访问图片链接。 |
+| [a_wide_high_resolution_architectural_infographic.png](evidence/relational-phase-b/originals/a_wide_high_resolution_architectural_infographic.png) | 最终组合图，三项研究的归档锚点 | 已查看并按收到的原始字节归档，1774×887，来源/哈希见 manifest。 |
 | `a_wide_cinematic_architectural_abstract_concept.png` | 早期已认可长卷 | 缺原件；保留作者所述确认状态，受最后修改约束。 |
-| `a_wide_highly_detailed_architectural_concept_coll.png` | Webb 方向 E/F 研究 | 缺原件；未把文件名当成视觉内容核验。 |
+| [a_wide_highly_detailed_architectural_concept_coll.png](evidence/relational-phase-b/originals/a_wide_highly_detailed_architectural_concept_coll.png) | Webb 方向 E/F 研究 | 已查看并按收到的原始字节归档，1774×887，来源/哈希见 manifest。 |
+
+实际查看补充原图：最终组合明确包含三条横向研究板——A→C→B→D→E→F 长卷、黑方块向外演替/向内展开、B→D→E→F 分镜与示意主次条带；E/F 单图以投影线、节点、曲面、透明媒介及材料/影像样本构成场。它们是作者确认来源的 **AI-generated concept art**，不是新的运行截图。
+
+原图纠错：组合图将 B 标作 10⁰…10⁻²，不能覆盖作者最后明确的约 10⁻²…10³；C/D 具体刻度和整图比例同样不硬定。图中的积分/微分等表达尚没有与真实运行生成函数核对，必须作为概念标记；以后以实际使用的函数/参数和结果替换。E 的金色/发光节点不授权装饰性金色光粒。分镜的主次条带不是透明度动画参数，不授权整场淡化；F 的环形纸页与悬置矩形样本也不要求做具象书本或刚性展板。保留原图全部内容，纠正通过旁注和文档表达，不涂改原件。
 
 实际找到并查看的历史图是 [2026-12-05 concept-board.png](evidence/relational-phase-b/originals/historical-concept-board-2026-12-05.png)，从现有下载 ZIP 按原字节提取，SHA-256 与包内原 manifest 相符。它含废墟、椅子、胶片、苔藓、旧尺度面板及发光留言板，是历史生成概念图；**不是**上述缺失图的替代物，也没有据此推定三项最新研究的具体形状。其他未具名历史概念图继续列为待定位。
 

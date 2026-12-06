@@ -8,9 +8,9 @@
     "id": "6b137d4e-b2cc-83ee-9e75-7d5d3baaf888",
     "title": "评价讨论问题",
     "url": "chatgpt-conversation://6b137d4e-b2cc-83ee-9e75-7d5d3baaf888",
-    "retrieval_status": "Two read_thread calls with turnLimit=10 timed out; browser fallback also timed out. Full source transcript and attachments were not retrieved."
+    "retrieval_status": "Two read_thread calls with turnLimit=10 timed out; browser fallback also timed out. Full source transcript and attachments were not retrieved. Later, author supplied two original images directly in this Work chat; final composite and E/F image were inspected and archived. Full transcript remains unavailable."
   },
-  "archive_status": "direction-recorded-original-phase-b-images-missing",
+  "archive_status": "final-composite-and-ef-originals-archived-early-scroll-missing",
   "approval_scope": "Author-confirmed direction and three research themes per direct handoff; not blanket acceptance of generated details, Phase A artwork, runtime, Phase C or release.",
   "items": [
     {
@@ -18,12 +18,26 @@
       "expected_filename": "a_wide_high_resolution_architectural_infographic.png",
       "role": "Final composite of world scroll A→C→B→D→E→F, black square study and continuous B→D→E→F storyboard, as described by author",
       "type": "AI-generated concept art",
-      "availability": "missing",
-      "path": null,
-      "sha256": null,
-      "dimensions": null,
-      "visual_inspection": "not possible; bytes unavailable",
-      "decision_status": "direction-confirmed-per-author-handoff; image details not authoritative"
+      "availability": "archived",
+      "path": "originals/a_wide_high_resolution_architectural_infographic.png",
+      "sha256": "15fae13cd0c44d0932be147b4487b7e2f1e2350a317fb044760789d1e6715dfe",
+      "dimensions": {
+        "width": 1774,
+        "height": 887
+      },
+      "visual_inspection": "Actual image inspected: three horizontal plates: world scroll A→C→B→D→E→F; Black Square with outward evolution and inward unfolding; B→D, D→E, E→F storyboard strips and schematic emphasis bars.",
+      "decision_status": "direction-confirmed-per-author-handoff; image details not authoritative",
+      "bytes": 2751310,
+      "non_authoritative": "The B label 10^0…10^-2 does not override author-confirmed 10^-2…10^3 overlapping bodily range. C/D printed ranges, generated formulas, gold/light nodes, panel proportions and emphasis bars are illustrative, not implementation laws, measured values, permission for decorative gold particles or whole-scene opacity fades. The ring of pages at F is a conceptual drawing, not a literal-book endpoint specification.",
+      "source": {
+        "kind": "direct-user-attachment",
+        "received_on": "2026-12-06",
+        "received_filename": "codex-clipboard-707a14af-a7de-451e-bf99-6f36e50c3118.png",
+        "local_source_path": "/var/folders/hf/5jqbz6y12t182r0q2q664yhr0000gn/T/codex-clipboard-707a14af-a7de-451e-bf99-6f36e50c3118.png",
+        "author_statement": "这是 Graybox-chat 中实际生成的原始图稿",
+        "archive_filename_basis": "Assigned from the earlier handoff filename/role and actual visible content. Attachment transport filename is retained in metadata; original service-side filename metadata was not recovered.",
+        "byte_preservation": "Exact supplied attachment bytes; no crop, redraw, re-encoding or image edit."
+      }
     },
     {
       "id": "early-world-scroll",
@@ -42,12 +56,26 @@
       "expected_filename": "a_wide_highly_detailed_architectural_concept_coll.png",
       "role": "Webb-oriented E/F study, per handoff",
       "type": "AI-generated concept art",
-      "availability": "missing",
-      "path": null,
-      "sha256": null,
-      "dimensions": null,
-      "visual_inspection": "not possible; bytes unavailable",
-      "decision_status": "reference-study; final E/F corrections govern"
+      "availability": "archived",
+      "path": "originals/a_wide_highly_detailed_architectural_concept_coll.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182",
+      "dimensions": {
+        "width": 1774,
+        "height": 887
+      },
+      "visual_inspection": "Actual image inspected: E / Field of Operation and F / Field of Information; pale drawing ground, projected construction lines/nodes, translucent curved surfaces, material/photo samples and mathematical inscriptions.",
+      "decision_status": "reference-study; final E/F corrections govern",
+      "bytes": 2824204,
+      "non_authoritative": "Projection/perspective, geometry and drawing media are the directional reference. Visible equations are generated conceptual notation, not verified runtime functions; rectangular samples are not authority for rigid UI cards.",
+      "source": {
+        "kind": "direct-user-attachment",
+        "received_on": "2026-12-06",
+        "received_filename": "codex-clipboard-22ebe855-0ad6-449b-8f66-6c7fc3fc16f8.png",
+        "local_source_path": "/var/folders/hf/5jqbz6y12t182r0q2q664yhr0000gn/T/codex-clipboard-22ebe855-0ad6-449b-8f66-6c7fc3fc16f8.png",
+        "author_statement": "这是 Graybox-chat 中实际生成的原始图稿",
+        "archive_filename_basis": "Assigned from the earlier handoff filename/role and actual visible content. Attachment transport filename is retained in metadata; original service-side filename metadata was not recovered.",
+        "byte_preservation": "Exact supplied attachment bytes; no crop, redraw, re-encoding or image edit."
+      }
     },
     {
       "id": "historical-concept-board",
@@ -81,8 +109,8 @@
       "current macOS temporary directory",
       "Codex application support"
     ],
-    "result": "No exact specified Phase B filename found. One historical original recovered from the identified ZIP. Not an exhaustive search of cloud storage or every disk."
+    "result": "At initial audit no exact specified Phase B filename was found. Subsequently author directly supplied final composite and E/F originals. Early scroll remains missing; one distinct historical original was recovered from the identified ZIP."
   },
-  "missing_other_history": "Other historical concept images mentioned in handoff have no verified filenames or bytes; do not invent inventory or matches.",
+  "missing_other_history": "Early-world-scroll original remains missing. Other historical concept images mentioned in handoff have no verified filenames or bytes; do not invent inventory or matches.",
   "ingest_rule": "When originals arrive, view actual files, retain original bytes and filenames, record exact source, SHA-256, byte size and dimensions, test local and remote accessibility, and update availability. Never substitute regeneration, screenshots or a historical board for missing originals."
 }

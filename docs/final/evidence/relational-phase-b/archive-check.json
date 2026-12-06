@@ -4,8 +4,15 @@
   "assets": [
     {
       "id": "final-composite",
-      "result": "MISSING",
-      "placeholder_created": false
+      "path": "originals/a_wide_high_resolution_architectural_infographic.png",
+      "sha256": "15fae13cd0c44d0932be147b4487b7e2f1e2350a317fb044760789d1e6715dfe",
+      "bytes": 2751310,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "matches_supplied_attachment_bytes": true,
+      "result": "PASS"
     },
     {
       "id": "early-world-scroll",
@@ -14,26 +21,43 @@
     },
     {
       "id": "webb-ef-study",
-      "result": "MISSING",
-      "placeholder_created": false
+      "path": "originals/a_wide_highly_detailed_architectural_concept_coll.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182",
+      "bytes": 2824204,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "matches_supplied_attachment_bytes": true,
+      "result": "PASS"
     },
     {
       "id": "historical-concept-board",
-      "file": "docs/final/evidence/relational-phase-b/originals/historical-concept-board-2026-12-05.png",
+      "path": "originals/historical-concept-board-2026-12-05.png",
       "sha256": "f64af4c4128e1a2899ace50908b98f9426f6d22ce649ae19eff24f1d923d5722",
+      "bytes": 2533959,
       "dimensions": [
         1672,
         941
       ],
+      "matches_supplied_attachment_bytes": null,
       "result": "PASS"
     }
   ],
-  "relative_links_checked": 68,
+  "relative_links_checked": 77,
   "relative_links_result": "PASS",
   "d024_unique": true,
-  "runtime_paths_changed": [],
+  "runtime_and_scripts_unchanged_from": "40e823438a7eac7fb59057f3c9993464459c5d9e",
   "main": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
   "unrelated_tracked_patch_unchanged": true,
-  "remote_original_access": "Phase B originals unavailable; historical original verification pending push",
+  "remote_verification": {
+    "initial_commit": "fdcdc00067a40eac7f77173fff2dcdb27d41d63c",
+    "github_connector_commit": "PASS",
+    "historical_image_remote_tree_blob": "f2b6875db27bc66b97594724d4b563060e0643a1",
+    "historical_image_remote_tree_bytes": 2533959,
+    "matches_local_git_blob": true,
+    "direct_raw_image_head": "25s timeout; no remote rendered-image claim",
+    "new_attachment_upload": "pending supplement push"
+  },
   "runtime_tests": "not run; runtime unchanged"
 }

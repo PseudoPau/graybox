@@ -16,7 +16,7 @@ B→D enlarges/enters the same local constituent; D→E keeps matter and action 
 
 The endpoint is now a **Frederick Kiesler-inspired nonfigurative Reference Book**, a spatial creation story/archive using real materials, failures and decisions. A literal book, public message board, signature/submission feature or decorative generated text is not the current endpoint requirement. Preserve the old ledger/API/data as history. This replaces the old board P0/completion requirement; no new public backend or hosting is commissioned. Evidence Map remains preserved/parked pending a specific reviewed organization.
 
-[Originals and provenance](docs/final/evidence/relational-phase-b/README.md): three specified Phase B images are missing; their directional approval is reported by the author, not independently recovered image content. One actual historical AI-generated concept board is preserved, inspected and hashed. Original generated labels, ratios, formulae and literal books are not authoritative. Phase A's [construction candidates](docs/final/PHASE-A-CONSTRUCTION.md) and Iteration 10 remain intact and unaccepted as finished artwork.
+[Originals and provenance](docs/final/evidence/relational-phase-b/README.md): the author directly supplied two original AI-generated concept images in this Work chat; the final three-study composite and E/F study have been inspected, archived byte-for-byte and hashed. The separate earlier world-scroll image remains missing. One distinct historical concept board is also preserved. Original generated labels, ratios, formulae and literal books are not authoritative. Phase A's [construction candidates](docs/final/PHASE-A-CONSTRUCTION.md) and Iteration 10 remain intact and unaccepted as finished artwork.
 
 ## Work and spaces
 
