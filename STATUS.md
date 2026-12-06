@@ -2,6 +2,10 @@
 
 Updated 2026-12-06, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current focus: Iteration 10 World Genealogy, complete +9…−9 implementation checked locally, ready for author experience review.** The author explicitly replaces the three-fragment-only gate. Nineteen named states / seven semantic worlds / six render roots: extent → organization → terrain → black object → matter → rules → human expression. Matter/rules share actual geometry and samples. Existing Score is retimed, navigation/observation preserved. Default World is the new genealogy; 09/08/earlier full World remain explicit studies. No art acceptance, release or main merge is implied.
 
+## Creative Direction handoff — 2026-12-06
+
+[Design Constitution v1.0 / Relational Morphogenesis](docs/final/DESIGN-CONSTITUTION.md) is frozen for design production (D022). Iteration 10 is an implemented review baseline, not art-accepted: author identifies scattered elements, weak scale contrast and abrupt opacity transitions. The next work is design/construction and validation against the constitution, not further ontology or engine expansion. No runtime changes or new checks from this documentation handoff. Preserve the existing review entries below.
+
 ## Experience entry
 
 [**Current complete World · 10, local persistent ledger enabled**](http://127.0.0.1:4352/final/index.html) · [Preserved 09](http://127.0.0.1:4352/final/index.html?study=spatial) · [08](http://127.0.0.1:4352/final/index.html?study=rhythm) · [Former full World](http://127.0.0.1:4352/final/index.html?study=world). Independent preview: `GRAYBOX_FINAL_PORT=4352 GRAYBOX_ENABLE_LEDGER=true node scripts/preview-final.mjs`. Existing 4350 process is retained with its backend disabled; source changes are shared. No public hosting/provider/cost introduced.
