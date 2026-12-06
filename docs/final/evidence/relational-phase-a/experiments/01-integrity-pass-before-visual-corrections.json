@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-06",
+  "status": "PASS",
+  "scope": "Phase A static construction page + affine drawing data; no artistic acceptance, runtime journey or public backend validation",
+  "checks": [
+    "Page loads 9 drawings / 7 worlds / 6 joints / 19 states / 8 gates; source links resolve; annotation/path controls and 200% horizontal zoom work.",
+    "All 6 local frame maps invert within 1e−10 and register the same straight line through the hierarchy. This is a drawing-coordinate check, not a runtime seam or collision test.",
+    "390×844 page has no document-level horizontal overflow; drawings retain their own scroll/zoom. No artwork runtime/API changed or exercised by this study check."
+  ],
+  "drawings": [
+    {
+      "name": "00-whole-body",
+      "texts": 18,
+      "polygons": 82,
+      "overflow": []
+    },
+    {
+      "name": "01-extent",
+      "texts": 40,
+      "polygons": 26,
+      "overflow": []
+    },
+    {
+      "name": "02-organization",
+      "texts": 38,
+      "polygons": 33,
+      "overflow": []
+    },
+    {
+      "name": "03-terrain",
+      "texts": 38,
+      "polygons": 45,
+      "overflow": []
+    },
+    {
+      "name": "04-object",
+      "texts": 39,
+      "polygons": 41,
+      "overflow": []
+    },
+    {
+      "name": "05-matter",
+      "texts": 39,
+      "polygons": 790,
+      "overflow": []
+    },
+    {
+      "name": "06-rules",
+      "texts": 45,
+      "polygons": 280,
+      "overflow": []
+    },
+    {
+      "name": "07-human",
+      "texts": 37,
+      "polygons": 285,
+      "overflow": []
+    },
+    {
+      "name": "08-continuous-section",
+      "texts": 82,
+      "polygons": 38,
+      "overflow": []
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  },
+  "failure": null
+}

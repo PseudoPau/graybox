@@ -4,6 +4,12 @@
 
 当前有效定义见 [DESIGN.md](DESIGN.md)，新增决策见 [DECISIONS.md](DECISIONS.md)，真实进度、测试与待验收事项见 [STATUS.md](STATUS.md)。工程协作规则见 [AGENTS.md](AGENTS.md)。旧定位文档与原型保留为历史材料。
 
+## 当前制作 / Phase A 构造研究
+
+[**Relational Morphogenesis — 完整构造研究页**](http://127.0.0.1:4350/final/studies/relational-phase-a/index.html)：总构造、连续尺度剖面、七个主要世界的综合图、六处具体继承坐标、物性/作用/历史/尺度与工程复用。可关闭标注、叠加路径、放大图纸；保留独立 SVG 和原始绘图源文件。[研究与限制](docs/final/PHASE-A-CONSTRUCTION.md) · [实际图稿与失败记录](docs/final/evidence/relational-phase-a/README.md)。
+
+本阶段依据 Design Constitution v1.0，已同步设计提交 `6694779`。构造提案等待作者审查后再进入 Phase B；没有改写作品运行时，也不把图纸检查视为艺术验收。下列 Iteration 10 仍是可体验的历史开发底稿。
+
 ## Final Edition 本地体验
 
 ```sh
@@ -12,9 +18,9 @@ node scripts/preview-final.mjs
 
 打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)，也可以双击 `preview-final.command`。Node 即可，无需安装运行依赖；保持终端开启，Control+C 停止。使用其他端口：`GRAYBOX_FINAL_PORT=4351 node scripts/preview-final.mjs`。
 
-最新完整体验：[**World Genealogy · 10**](http://127.0.0.1:4352/final/index.html)。十九个尺度状态、七个主要世界、六个渲染根；从 0 的物件出发，S / ↓ 退远至 +9，W / ↑ 深入至 −9。松开停止，鼠标有限观察。物件印迹展开为同一条内部纤维；物质收束到自身截线、采样和公式；末端字符逐渐让出带名牌的留言处。[谱系、实际录屏、截图与失败记录](docs/final/ITERATION-10-WORLD-GENEALOGY.md)。
+保留的完整运行底稿：[**World Genealogy · 10**](http://127.0.0.1:4352/final/index.html)。十九个尺度状态、七个主要世界、六个渲染根；从 0 的物件出发，S / ↓ 退远至 +9，W / ↑ 深入至 −9。松开停止，鼠标有限观察。物件印迹展开为同一条内部纤维；物质收束到自身截线、采样和公式；末端字符逐渐让出带名牌的留言处。[谱系、实际录屏、截图与失败记录](docs/final/ITERATION-10-WORLD-GENEALOGY.md)。
 
-本轮独立预览与真实本地留言：`GRAYBOX_FINAL_PORT=4352 GRAYBOX_ENABLE_LEDGER=true node scripts/preview-final.mjs`。已启动于 4352；旧 4350 进程不重启，其留言服务仍禁用。留言持久保存至忽略的本地目录，审核后公开显示；不含模拟留言。审核：`GRAYBOX_FINAL_PORT=4352 node scripts/moderate-final.mjs list`，随后 `approve ID` / `reject ID`。本地持久化尚非公共托管，无新增账号、费用或正式发布。
+本轮独立预览与真实本地留言：`GRAYBOX_FINAL_PORT=4352 GRAYBOX_ENABLE_LEDGER=true node scripts/preview-final.mjs`。需要时单独启动于 4352；当前 Phase A 使用 4350，其留言服务禁用。留言持久保存至忽略的本地目录，审核后公开显示；不含模拟留言。审核：`GRAYBOX_FINAL_PORT=4352 node scripts/moderate-final.mjs list`，随后 `approve ID` / `reject ID`。本地持久化尚非公共托管，无新增账号、费用或正式发布。
 
 保留的 [**Spatial Art · 09**](http://127.0.0.1:4352/final/index.html?study=spatial) 及其 [12 秒](http://127.0.0.1:4352/final/index.html?study=spatial&pace=12)／[20 秒](http://127.0.0.1:4352/final/index.html?study=spatial&pace=20)对照入口仍可体验。[原始证据](docs/final/ITERATION-09-SPATIAL-ART.md)。
 

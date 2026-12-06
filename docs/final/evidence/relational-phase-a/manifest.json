@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "phase": "A — Construction Study",
+  "authority": "Design Constitution v1.0 / D022; author production request",
+  "synchronizedDesignCommit": "66947793c5446df7acb8b50121fc2d95c5e5941c",
+  "branch": "codex/final-edition-slice",
+  "source": "New agent-authored proposal, not recovered historical research. Delivery commit recorded in STATUS.md.",
+  "acceptance": "Awaiting author Phase A review. No Design Gate accepted. Phase B/C not started.",
+  "runtime": "Iteration 10 and earlier artwork runtime unchanged; 4350 existing server, ledger disabled",
+  "reproducibility": {
+    "command": "node scripts/draw-relational-construction.mjs",
+    "outputs": "9 SVGs + 1 frame JSON",
+    "result": "Two successive builds byte-identical; final file checksums listed below",
+    "report": "reproducibility.json"
+  },
+  "integrityReport": "browser-check.json",
+  "files": [
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/construction-data.js",
+      "bytes": 17476,
+      "sha256": "754968d546c68b521034d2f35eb436e0acd09ac45811b93fc19535fa05ac6dae"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/00-whole-body.svg",
+      "bytes": 36638,
+      "sha256": "e7327251f18c19f375ba8ff06b6d545c769b98b2d13112503740ef3a4d533b2e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/01-extent.svg",
+      "bytes": 14459,
+      "sha256": "4e36add2b6b988cbf3119cc3d257e5bee26118130203e33edfd3a963fc4c1040"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/02-organization.svg",
+      "bytes": 12771,
+      "sha256": "464ce71c9a65b45df0421bce72541510b496dc3b17c4ceb445b90bfd9e93b4cc"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/03-terrain.svg",
+      "bytes": 12428,
+      "sha256": "80d6088e7a38ab4d766fa53eb38a79785173fc5160aeb321be9bd413e11d0f02"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/04-object.svg",
+      "bytes": 24800,
+      "sha256": "29b24061d6b756b52868748442f3224f175a9a95719dec874d7cd8d5a169d75a"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/05-matter.svg",
+      "bytes": 114904,
+      "sha256": "dfa9d038b8a4e9411c641f41c84d0ed503e700e04e148bbc736bcb7c026bbac3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/06-rules.svg",
+      "bytes": 55444,
+      "sha256": "7a07830adb181d2525cf6e64831b4f261a8e831e8975178906fbcd9469f03ebf"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/07-human.svg",
+      "bytes": 42787,
+      "sha256": "50bb774300dbf72d50beac68a4e83d1d4ad9decd2241e9c5df5aa52904eb1532"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/08-continuous-section.svg",
+      "bytes": 21147,
+      "sha256": "34e9fdb74ca70081e41608cebb758ec8e27721164100a8278999f1e40c31640b"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/drawings/local-frames.json",
+      "bytes": 6777,
+      "sha256": "80b753bf50462e807689403c18a827d5ac67b2d2da3cfda3786fa9faf60b48b2"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/index.html",
+      "bytes": 7247,
+      "sha256": "eb4eef44d4e37a2a24d5ea192c701c7b183ccb058c7c90ab052e471318a951a0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/study.css",
+      "bytes": 5602,
+      "sha256": "b85ad6d4c4fb1a898a2af6e3f94d74cc4f0791e1e78fee8fce979e9cccc369c8"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-a/study.js",
+      "bytes": 3699,
+      "sha256": "238b99d60974faeeb5f77fe4dfd100b98d7c2f19943b3823ff8fa2e011b27d6a"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": "00-whole-body",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "整体在移除相机后如何通过母体、颈与空隙成立？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/00-whole-body.svg",
+      "actualRender": "00-whole-body.png"
+    },
+    {
+      "id": "08-continuous-section",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "+9至−9如何经具体部位连续发展？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/08-continuous-section.svg",
+      "actualRender": "08-continuous-section.png"
+    },
+    {
+      "id": "01-extent",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "聚集域与空隙如何彼此约束？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/01-extent.svg",
+      "actualRender": "01-extent.png"
+    },
+    {
+      "id": "02-organization",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "台、脊、系带如何承托？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/02-organization.svg",
+      "actualRender": "02-organization.png"
+    },
+    {
+      "id": "03-terrain",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "层理、切蚀与沉积如何保存不同历史？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/03-terrain.svg",
+      "actualRender": "03-terrain.png"
+    },
+    {
+      "id": "04-object",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "裂缝、夹层和起皮如何来自同一物件？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/04-object.svg",
+      "actualRender": "04-object.png"
+    },
+    {
+      "id": "05-matter",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "膜、附着和纤维如何形成内部？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/05-matter.svg",
+      "actualRender": "05-matter.png"
+    },
+    {
+      "id": "06-rules",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "来源、记录与重织如何选择性对应？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "Cognition & Representation",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/06-rules.svg",
+      "actualRender": "06-rules.png"
+    },
+    {
+      "id": "07-human",
+      "date": "2026-12-06",
+      "type": "composite spatial construction drawing / independent SVG + actual Chrome render",
+      "source": "Authored construction-data.js + draw-relational-construction.mjs; based on constitution and production brief",
+      "originalQuestion": "人的书写如何进入已存在的稳定空间？",
+      "relation": "Phase A candidate for later target images/first-person storyboards and selective runtime implementation; no artistic acceptance",
+      "category": "World Building",
+      "svg": "graybox-mvp/public/final/studies/relational-phase-a/drawings/07-human.svg",
+      "actualRender": "07-human.png"
+    }
+  ],
+  "experiments": [
+    {
+      "file": "experiments/00-preview-not-running.json",
+      "type": "actual failed/limited check or superseded browser-rendered drawing",
+      "source": "local production inspection, not historical research",
+      "relation": "Corrections and limits explained in README.md; earlier integrity PASS is not art acceptance"
+    },
+    {
+      "file": "experiments/00-preview-not-running.png",
+      "type": "actual failed/limited check or superseded browser-rendered drawing",
+      "source": "local production inspection, not historical research",
+      "relation": "Corrections and limits explained in README.md; earlier integrity PASS is not art acceptance"
+    },
+    {
+      "file": "experiments/01-cropped-overall.png",
+      "type": "actual failed/limited check or superseded browser-rendered drawing",
+      "source": "local production inspection, not historical research",
+      "relation": "Corrections and limits explained in README.md; earlier integrity PASS is not art acceptance"
+    },
+    {
+      "file": "experiments/01-integrity-pass-before-visual-corrections.json",
+      "type": "actual failed/limited check or superseded browser-rendered drawing",
+      "source": "local production inspection, not historical research",
+      "relation": "Corrections and limits explained in README.md; earlier integrity PASS is not art acceptance"
+    },
+    {
+      "file": "experiments/01-unregistered-fiber-ends.png",
+      "type": "actual failed/limited check or superseded browser-rendered drawing",
+      "source": "local production inspection, not historical research",
+      "relation": "Corrections and limits explained in README.md; earlier integrity PASS is not art acceptance"
+    },
+    {
+      "file": "experiments/02-parallel-backbone-draft.png",
+      "type": "actual failed/limited check or superseded browser-rendered drawing",
+      "source": "local production inspection, not historical research",
+      "relation": "Corrections and limits explained in README.md; earlier integrity PASS is not art acceptance"
+    }
+  ],
+  "actualCost": {
+    "newRuntimeDependencies": 0,
+    "newServices": 0,
+    "artworkRuntimeEdits": 0,
+    "sourceFiles": 6,
+    "sourceLines": 378,
+    "note": "Includes authored data, dedicated generator, HTML/CSS/JS page and browser check. Line counts include compact SVG/CSS source; no unmeasured hours estimate."
+  }
+}

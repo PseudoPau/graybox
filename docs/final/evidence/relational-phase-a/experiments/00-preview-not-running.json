@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-06",
+  "status": "FAIL",
+  "scope": "Phase A static construction page + affine drawing data; no artistic acceptance, runtime journey or public backend validation",
+  "checks": [],
+  "drawings": [],
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  },
+  "failure": "page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:4350/final/studies/relational-phase-a/index.html\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4350/final/studies/relational-phase-a/index.html\", waiting until \"load\"\u001b[22m\n\n    at /Users/zhwei/Documents/dev/graybox/scripts/check-relational-study.mjs:13:13"
+}

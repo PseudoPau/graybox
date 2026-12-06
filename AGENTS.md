@@ -18,7 +18,7 @@ Read `docs/final/DESIGN-CONSTITUTION.md` (v1.0, authoritative spatial/art direct
 
 - Final Edition lives in `graybox-mvp/public/final/`. Reuse the existing vendored Three.js and static server. Keep old routes working.
 - Use one scale exponent for World movement. Observation never changes navigation axis. No free roam, gameplay, shortcuts or generalized generation engine.
-- The square remains an organizing motif with variable size/role and off-axis emphasis permitted. Current scope is Iteration 10 World Genealogy: a complete +9…−9 journey, nineteen named states and seven semantic worlds. Supersedes the earlier three-fragment-only gate; preserve 09/08 and earlier studies. Worlds must derive from one another through containment, representation or generation. Author spatial construction first; PCG enriches it. The Square, Fiber & Line, Surface & Image families share concrete geometry/data/parameters at key transitions, not only similar functions.
+- The square remains an organizing motif with variable size/role and off-axis emphasis permitted. Current work is Relational Morphogenesis Phase A construction study under D022/D023; keep the complete +9…−9, nineteen named states and seven semantic worlds. Iteration 10 is the historical runtime baseline, not art acceptance. Supersedes the earlier three-fragment-only gate; preserve 09/08 and earlier studies. Worlds must derive from one another through containment, representation or generation. Author spatial construction first; PCG enriches it. The Square, Fiber & Line, Surface & Image families share concrete geometry/data/parameters at key transitions, not only similar functions.
 - The black square is a material object, not a portal. Its imprint/seam must develop into the same internal artifact. Material → representation reuses actual surfaces/sections/samples; avoid an independent mathematical page appearing inside matter. Text/formulae are spatial ink with depth, attachment and curved organization, not rigid rectangular cards or uniformly floating formula particles.
 - Put scene/artifact data in configuration. PCG is seeded and derived from scale, with reversible state. Share geometry/materials; bound GPU work and texture sizes; release resources.
 - Do not add dependencies/services without checking existing capabilities. Public messages require real shared persistence, server validation/moderation and abuse controls; a local fixture is not a public backend.
@@ -33,6 +33,10 @@ Read `docs/final/DESIGN-CONSTITUTION.md` (v1.0, authoritative spatial/art direct
 - When design changes, update DESIGN and DECISIONS together. When implementation/checks change, update STATUS. Keep README's current entry aligned without deleting history.
 
 ## Local commands
+
+`node scripts/draw-relational-construction.mjs` — reproducible Phase A construction SVGs/frame data; does not modify the artwork runtime.
+
+`node scripts/check-relational-study.mjs` — local study/page/diagram/coordinate checks and actual browser renders; existing preview on 4350 required. Never an art/experience gate pass.
 
 `node scripts/preview-final.mjs` — Final Edition at http://127.0.0.1:4350/.
 
@@ -68,7 +72,7 @@ Read `docs/final/DESIGN-CONSTITUTION.md` (v1.0, authoritative spatial/art direct
 
 `node --test graybox-mvp/tests/final-ledger.test.mjs` — isolated persistence/moderation draft; requires a temporary loopback listener. Never add test entries to the author's actual store.
 
-Default World / `?study=genealogy` is Iteration 10; `?study=world` preserves the previous full World, `spatial` preserves 09, `rhythm` 08, and `field` the two-scene proposal. Earlier surface/square/paper/perception remain (03's diagram-page expression is rejected). No study selector or scale jump in the main artwork. `&ui=0` hides overlays for review; no autoplay. Keep map restructuring parked. Record new drawings, SVG genealogy, experiments/failures, actual media, tradeoffs and provenance in `docs/final/evidence/iteration-10/` following the existing repository Creative Archive convention. No fabricated sources, author acceptance or release.
+Default World / `?study=genealogy` is Iteration 10; `?study=world` preserves the previous full World, `spatial` preserves 09, `rhythm` 08, and `field` the two-scene proposal. Earlier surface/square/paper/perception remain (03's diagram-page expression is rejected). No study selector or scale jump in the main artwork. `&ui=0` hides overlays for review; no autoplay. Keep map restructuring parked. Keep the Iteration 10 archive intact. Phase A source/page/drawings live in `graybox-mvp/public/final/studies/relational-phase-a/`; drawing source is `scripts/draw-relational-construction.mjs`. Archive actual browser renders, experiments/failures, tradeoffs and provenance in `docs/final/evidence/relational-phase-a/` with `docs/final/PHASE-A-CONSTRUCTION.md`, following the existing Creative Archive convention. Stop after submission for the author’s Phase A review; do not begin Phase B/C without acceptance. No fabricated sources, author acceptance or release.
 
 The existing backend is opt-in (`GRAYBOX_ENABLE_LEDGER=true`); Iteration 10 connects the reader to its real API, storing pending submissions for manual approval. Independent local review can run on 4352 with the existing ignored `runtime-work/final-ledger` store. Never test-post into that actual store; use isolated temporary data for browser/API submission tests. Disabled service remains honestly unavailable. Local persistence is not public hosting; no account/cost decision has been made. Never commit data/keys. Hosting/fees/permissions and release require author decisions.
 

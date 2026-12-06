@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "status": "PASS",
+  "scope": "Nine new construction SVGs and local-frame JSON, two successive builds with unchanged authored input",
+  "sha256": {
+    "04-object.svg": "29b24061d6b756b52868748442f3224f175a9a95719dec874d7cd8d5a169d75a",
+    "00-whole-body.svg": "e7327251f18c19f375ba8ff06b6d545c769b98b2d13112503740ef3a4d533b2e",
+    "03-terrain.svg": "80d6088e7a38ab4d766fa53eb38a79785173fc5160aeb321be9bd413e11d0f02",
+    "06-rules.svg": "7a07830adb181d2525cf6e64831b4f261a8e831e8975178906fbcd9469f03ebf",
+    "local-frames.json": "80b753bf50462e807689403c18a827d5ac67b2d2da3cfda3786fa9faf60b48b2",
+    "08-continuous-section.svg": "34e9fdb74ca70081e41608cebb758ec8e27721164100a8278999f1e40c31640b",
+    "07-human.svg": "50bb774300dbf72d50beac68a4e83d1d4ad9decd2241e9c5df5aa52904eb1532",
+    "05-matter.svg": "dfa9d038b8a4e9411c641f41c84d0ed503e700e04e148bbc736bcb7c026bbac3",
+    "02-organization.svg": "464ce71c9a65b45df0421bce72541510b496dc3b17c4ceb445b90bfd9e93b4cc",
+    "01-extent.svg": "4e36add2b6b988cbf3119cc3d257e5bee26118130203e33edfd3a963fc4c1040"
+  }
+}

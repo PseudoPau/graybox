@@ -1,0 +1,148 @@
+{
+  "date": "2026-12-06",
+  "status": "PASS",
+  "scope": "Phase A static construction page + affine drawing data; no artistic acceptance, runtime journey or public backend validation",
+  "checks": [
+    "Page loads 9 drawings / 7 worlds / 6 joints / 19 states / 8 gates; source links resolve; annotation/path controls and 200% horizontal zoom work.",
+    "All 6 local frame maps invert within 1e−10 and register one straight line. Both peeled-membrane attachment edges coincide with their actual base surface within 1e−12; F03/R02 frames derive from those source coordinates. Drawing checks only, not runtime seam/collision tests.",
+    "390×844 page has no document-level horizontal overflow; drawings retain their own scroll/zoom. No artwork runtime/API changed or exercised by this study check."
+  ],
+  "drawings": [
+    {
+      "name": "00-whole-body",
+      "texts": 18,
+      "polygons": 176,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 192.10000610351562,
+          "y": 290,
+          "width": 845.800048828125,
+          "height": 420
+        },
+        {
+          "x": 1311.1800537109375,
+          "y": 230,
+          "width": 307.639892578125,
+          "height": 290
+        },
+        {
+          "x": 1325.6600341796875,
+          "y": 620,
+          "width": 268.679931640625,
+          "height": 270
+        }
+      ]
+    },
+    {
+      "name": "01-extent",
+      "texts": 40,
+      "polygons": 26,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 225,
+          "y": 311.2799987792969,
+          "width": 750,
+          "height": 372.4399719238281
+        }
+      ]
+    },
+    {
+      "name": "02-organization",
+      "texts": 38,
+      "polygons": 31,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 358.6700134277344,
+          "y": 270,
+          "width": 482.6600036621094,
+          "height": 455
+        }
+      ]
+    },
+    {
+      "name": "03-terrain",
+      "texts": 38,
+      "polygons": 45,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 225,
+          "y": 399.7813720703125,
+          "width": 750,
+          "height": 195.27862548828125
+        }
+      ]
+    },
+    {
+      "name": "04-object",
+      "texts": 39,
+      "polygons": 137,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 373.6099853515625,
+          "y": 270,
+          "width": 452.780029296875,
+          "height": 455
+        }
+      ]
+    },
+    {
+      "name": "05-matter",
+      "texts": 39,
+      "polygons": 790,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 225,
+          "y": 360.3500061035156,
+          "width": 750,
+          "height": 274.3000183105469
+        }
+      ]
+    },
+    {
+      "name": "06-rules",
+      "texts": 45,
+      "polygons": 280,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 225,
+          "y": 387.9200134277344,
+          "width": 750,
+          "height": 219.16000366210938
+        }
+      ]
+    },
+    {
+      "name": "07-human",
+      "texts": 37,
+      "polygons": 285,
+      "overflow": [],
+      "geometryBounds": [
+        {
+          "x": 225,
+          "y": 361.1099853515625,
+          "width": 750,
+          "height": 272.780029296875
+        }
+      ]
+    },
+    {
+      "name": "08-continuous-section",
+      "texts": 81,
+      "polygons": 38,
+      "overflow": [],
+      "geometryBounds": []
+    }
+  ],
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  },
+  "failure": null
+}
