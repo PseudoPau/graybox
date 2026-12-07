@@ -1,6 +1,8 @@
 # Graybox · 已有展厅与尺度试航
 
-本目录保留三维展厅、八切片阅读和连续尺度交互探索。无模型调用，不保存访客数据。新职责见上级 [ARCHITECTURE.md](../ARCHITECTURE.md)。
+本目录同时容纳当前 Final Edition 与历史展厅、八切片阅读、连续尺度试航。当前方向见上级 [README](../README.md)、[DESIGN](../DESIGN.md) 和 [STATUS](../STATUS.md)；旧 `ARCHITECTURE.md` 只代表历史分工。
+
+Final Edition 从仓库根目录运行 `node scripts/preview-final.mjs`，默认端口 4350。以下 4320 命令与展厅说明用于保留的旧体验；不能把旧展览写成新版作品已经发布。
 
 ```sh
 node server.mjs

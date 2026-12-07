@@ -1,5 +1,8 @@
 # Spark、Studio、Graybox：创作系统的分工
 
+> 历史记录：本文保留早期产品 / Studio / 展厅规划，不作为 Final Edition 当前需求。现行定义见 [DESIGN.md](DESIGN.md)，实际进度见 [STATUS.md](STATUS.md)，入口见 [README.md](README.md)。
+
+
 2026-12-01。作者确认当前分工：Spark 是原材料，Studio 是工厂／加工台，Graybox 是市场／展厅。Studio 采用即时的 ASCII／terminal console 表达；Graybox 保留航行器体验，在航行中发现 Studio 的各种产物。
 
 当前任务的优先级、前置关系与完成标准见 [ROADMAP.md](ROADMAP.md)。

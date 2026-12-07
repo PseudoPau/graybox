@@ -1,5 +1,8 @@
 # Graybox · 当前定义
 
+> 历史记录：本文保留早期产品 / Studio / 展厅规划，不作为 Final Edition 当前需求。现行定义见 [DESIGN.md](DESIGN.md)，实际进度见 [STATUS.md](STATUS.md)，入口见 [README.md](README.md)。
+
+
 2026-12-01。作者确认：**Spark 是原材料，Studio 是工厂／加工台，Graybox 是市场／展厅。** 详细分工见 [ARCHITECTURE.md](ARCHITECTURE.md)，实现顺序见 [ROADMAP.md](ROADMAP.md)。
 
 Graybox 是一个通过航行发现、体验和重新取用创作产物的世界。Studio 产生的成功品、失败品、半成品、未采用与被放下的版本都会留下记录，进入这个产物场。访客在航行时看到它们，接近、停靠并操作，深入查看材料、来源、版本与失败，然后返回航线，或把某个东西带回 Studio 继续加工。

@@ -1,5 +1,8 @@
 # 当前任务与优先级
 
+> 历史记录：本文保留早期产品 / Studio / 展厅规划，不作为 Final Edition 当前需求。现行定义见 [DESIGN.md](DESIGN.md)，实际进度见 [STATUS.md](STATUS.md)，入口见 [README.md](README.md)。
+
+
 2026-12-01。范围为 Spark、Studio、Graybox。按作者最新确认的“原料—工厂—市场／展厅”分工，以现有代码、README 与验证记录为依据；历史分支按需复用，不把每份旧计划的未完成项全部累加进来。
 
 ## 当前完成情况
