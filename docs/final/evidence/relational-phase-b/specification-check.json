@@ -23,5 +23,18 @@
   "unrelated_tracked_patch_unchanged": true,
   "earlier_world_scroll": "still missing; no fabricated original",
   "runtime_tests": "not run; documentation-only change",
-  "remote_upload": "pending"
+  "remote_upload": {
+    "result": "PASS",
+    "verified_on": "2026-12-07",
+    "method": "normal push; independent GitHub connector commit and full UTF-8 file fetch; ls-remote",
+    "commit": "ae50db5670387eb24a6945cf8c34b1c5a379692f",
+    "commit_url": "https://github.com/PseudoPau/graybox/commit/ae50db5670387eb24a6945cf8c34b1c5a379692f",
+    "file_blob_sha": "f44aefcbe70c96cdd27369a215094f24536d09cd",
+    "remote_full_text_byte_equal": true,
+    "remote_text_bytes": 18173,
+    "remote_text_sha256": "727b687c029126dd3a254fcd35000d196f792e3a6b9ec4aaea25894491352e52",
+    "local_tracking_remote_tip_match": true,
+    "remote_main": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+    "failed_attempt": "First upload returned Empty reply from server; command-local HTTP/1.1 + postBuffer/low-speed timeout retry succeeded. No force push or global config change."
+  }
 }
