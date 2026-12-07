@@ -1,8 +1,10 @@
-# Graybox / Production — P0.1 admission package
+# Graybox / Production — sequence and retained P0.1 package
 
 2026-12-07 · Asia/Shanghai · D027 · `codex/final-edition-slice`
 
-**D028 update:** the author's subsequent direct request authorizes bounded B/D/E main-space reconstruction while preserving this shared kernel. [Current construction/score/evidence](BDE-SPATIAL-RECONSTRUCTION.md). It supersedes the original P0.1 wait only for this requested slice; no blanket art acceptance or other-world propagation. The original P0.1 submission below remains evidence of that stage.
+**D030 / current amendment:** [The author's latest direct instruction](evidence/production-continuum/author-request.md) preserves D028 rhythm/organization and D029 inheritance/transcription; do only the requested local peel/render/two-skin corrections, retain E for evaluation with E→F, then continue **A→C→B, E→F and Reference Book**. BDE perfection is expressly not a prerequisite. This supersedes the older P0.1 waiting/BDE-only clauses and D029's self-review hold for this commissioned production. It does not grant finished art acceptance, main merge or publication. [Actual continuous production and evidence](CONTINUOUS-WORLD-PRODUCTION.md). The original P0.1 package below remains historical evidence.
+
+**D028 historical update:** the author's subsequent direct request authorizes bounded B/D/E main-space reconstruction while preserving this shared kernel. [Current construction/score/evidence](BDE-SPATIAL-RECONSTRUCTION.md). It supersedes the original P0.1 wait only for this requested slice; no blanket art acceptance or other-world propagation. The original P0.1 submission below remains evidence of that stage.
 
 Source: the author directly supplied **Graybox / Production Brief** as a UTF-8 attachment in this Work chat. [Verbatim received bytes](evidence/production-p01/author-production-brief.txt) include pasted Mermaid CSS; they are preserved rather than silently reconstructed. [Receipt/provenance](evidence/production-p01/manifest.json). This document summarizes execution, not a replacement Creative Direction brief.
 
@@ -14,12 +16,12 @@ Creative Direction is closed. Preserve constitution v1.0, D024/D025, the current
 | --- | --- | --- |
 | P0.1 | Representative spatial construction and Phase C admission: construction drawing, target view, inheritance, author confirmation | Baseline preserved; D028 authorizes bounded B/D/E reconstruction, art acceptance pending. |
 | P0.2 | High-quality interactive B→D→E slice | Representative spatial reconstruction candidate under D028; high-quality experience/art completion not claimed. |
-| P0.3 | Continuous A→C→B macro/architectural space | Follows representative experience/art review; not started. |
-| P0.4 | E→F using actual generators and results | Not started. |
-| P0.5 | Reference Book / spatial creation story using real materials | Not started; previous visual candidates preserved. |
-| P0.6 | Whole-axis integration, experience acceptance and independent release candidate | Not started; final publication/main approval remains separate. |
+| P0.3 | Continuous A→C→B macro/architectural space | D030 explicitly authorizes production; first continuous construction implemented, art review pending. |
+| P0.4 | E→F using actual generators and results | D030 first continuous generator/result construction implemented, art review pending. |
+| P0.5 | Reference Book / spatial creation story using real materials | D030 first attached creation-narrative construction implemented; previous visual candidates preserved. |
+| P0.6 | Whole-axis integration, experience acceptance and independent release candidate | D030 initial integration and technical journey evidence implemented; final experience acceptance/publication/main approval remain separate. |
 
-Each stage produces real reviewable results. Engineering, tests, evidence and development-branch version control are autonomous. The author chooses consequential construction/representative imagery, accepts actual experience/art quality, and confirms final publication. No public messaging, new world research, wholesale concept regeneration, generic PCG tools, gameplay or Evidence Map overhaul.
+Each stage produces real reviewable results. D030 removes BDE perfection as a condition for the commissioned subsequent production; earlier waits below record P0.1 only. Engineering, tests, evidence and development-branch version control are autonomous. The author chooses consequential construction/representative imagery, accepts actual experience/art quality, and confirms final publication. No public messaging, new world research, wholesale concept regeneration, generic PCG tools, gameplay or Evidence Map overhaul.
 
 ## P0.1 concrete result
 

@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-07",
+  "baseline": "684951b6395038ea6db6d5c68a1d28949f76f04b",
+  "preserved": [
+    {
+      "path": "graybox-mvp/public/final/index.html",
+      "sha256": "6317c6a543dbba730b8ee835615a9d00d35464713e54ae85f9748e3945a7c789"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/space-model.js",
+      "sha256": "6b2ee4745f6db4cde3e3334f3247cdefaf6ddeee01e7362902dceff8955e412e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/passage.js",
+      "sha256": "b0b2173ba95f0ba44d880e245c867c8ee8149c9ccb85ac98c762919453115835"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/material-model.js",
+      "sha256": "c17a72917f3c86036138312ff5b1769c537190163ca4f34a704eb94033aad872"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/passage.js",
+      "sha256": "dfb74d893ec6d530b1d1acd2dc48f884cb52b06bf662e7a239838cdb0067d035"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/index.html",
+      "sha256": "d1f5d4731cf7634cb2bd4624a41b7a61a8651074f7c06201c7222f86b54ff4bb"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    }
+  ],
+  "stops": [
+    {
+      "id": "stop-01",
+      "exponent": -5.5896
+    },
+    {
+      "id": "stop-02",
+      "exponent": -4.889
+    },
+    {
+      "id": "stop-03",
+      "exponent": -3.5144
+    },
+    {
+      "id": "stop-04",
+      "exponent": -2.1725
+    },
+    {
+      "id": "stop-05",
+      "exponent": -1.2232
+    },
+    {
+      "id": "stop-06",
+      "exponent": -0.8143
+    },
+    {
+      "id": "stop-07",
+      "exponent": 0.3859
+    },
+    {
+      "id": "stop-08",
+      "exponent": 1.5835
+    },
+    {
+      "id": "stop-09",
+      "exponent": 2.9146
+    },
+    {
+      "id": "stop-10",
+      "exponent": 3.6507
+    },
+    {
+      "id": "stop-11",
+      "exponent": 4.5854
+    },
+    {
+      "id": "stop-12",
+      "exponent": 5.7184
+    }
+  ],
+  "videoFrames": [
+    {
+      "path": "movie-0.png",
+      "time": 66.64499999999995,
+      "stop": {
+        "key": "s",
+        "target": -6,
+        "position": -6,
+        "seconds": 64.07
+      },
+      "sha256": "1b81d1e64b800fb7217b85c6d5e975204c4301768a49b5946fa5db013afb662b"
+    },
+    {
+      "path": "movie-1.png",
+      "time": 102.08499999999997,
+      "stop": {
+        "key": "w",
+        "target": -2.7,
+        "position": -2.694085714285706,
+        "seconds": 99.51
+      },
+      "sha256": "9ed35b7d537942dc59294e92f48c533d4eedacf7d71de3204d31c12a12de7f78"
+    },
+    {
+      "path": "movie-2.png",
+      "time": 131.09399999999997,
+      "stop": {
+        "key": "w",
+        "target": 0,
+        "position": 0.003980952380970201,
+        "seconds": 128.519
+      },
+      "sha256": "2f02e4ea41d01d8b817fc8b0673ef4a8247016ed34f153de88a847f071ed95d2"
+    },
+    {
+      "path": "movie-4.png",
+      "time": 154.92899999999997,
+      "stop": {
+        "key": "w",
+        "target": 2.12,
+        "position": 2.125980952380972,
+        "seconds": 152.354
+      },
+      "sha256": "89a7dc0bedc35c437230349a3236173f6333ebc4339897f0945e9a6d954095e5"
+    },
+    {
+      "path": "movie-5.png",
+      "time": 172.56899999999996,
+      "stop": {
+        "key": "w",
+        "target": 3.73,
+        "position": 3.7368952380952525,
+        "seconds": 169.994
+      },
+      "sha256": "1ee667040def2a2a38f34fa6e6b651b2c0dd947d79eb36bd94200b3dbb26e240"
+    },
+    {
+      "path": "movie-6.png",
+      "time": 182.92699999999996,
+      "stop": {
+        "key": "w",
+        "target": 4.65,
+        "position": 4.654228571428555,
+        "seconds": 180.352
+      },
+      "sha256": "497cd2a7dedb0321746e8085fa64c6d69b2161b3bb33dc99e3a1711c67f9ff0a"
+    },
+    {
+      "path": "movie-8.png",
+      "time": 198.48699999999997,
+      "stop": {
+        "key": "w",
+        "target": 6,
+        "position": 6,
+        "seconds": 195.912
+      },
+      "sha256": "e81a54d21966d938cd62be59d04241907ab42e1b6ddfef8a789ded1b59143af5"
+    },
+    {
+      "path": "movie-9.png",
+      "time": 262.46,
+      "stop": {
+        "key": "s",
+        "target": 0,
+        "position": -0.005419047618952711,
+        "seconds": 260.034
+      },
+      "sha256": "359184669fcb42664e82629662cdb23b6b3e07493be56a8b09ab490b43b3527e"
+    }
+  ],
+  "errors": [],
+  "layerGap": {
+    "samples": 12423,
+    "minimum": 0.0020000000000000018
+  },
+  "rawFailureSourceSha256": "dedbde9f33818c6d08a8e2cc2e1b32d6fbe5b13cc8f6320c56ad4e39ec9c136c",
+  "video": {
+    "duration": 262.96,
+    "width": 1280,
+    "height": 800
+  },
+  "status": "PASS",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

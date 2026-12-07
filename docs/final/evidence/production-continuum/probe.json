@@ -1,0 +1,207 @@
+{
+  "date": "2026-12-07",
+  "scope": "D030 local corrections then authorized continuous ACB/EF/Reference Book production candidate, not art acceptance",
+  "views": [
+    {
+      "id": "B",
+      "exponent": 0,
+      "camera": [
+        0,
+        0,
+        9
+      ],
+      "geometry": 134,
+      "triangles": 303252,
+      "drawCalls": 134,
+      "textures": 1
+    },
+    {
+      "id": "B-near",
+      "exponent": 0.48,
+      "camera": [
+        0,
+        0,
+        3.4689361702127663
+      ],
+      "geometry": 134,
+      "triangles": 303228,
+      "drawCalls": 132,
+      "textures": 1
+    },
+    {
+      "id": "lip",
+      "exponent": 0.88,
+      "camera": [
+        0,
+        0,
+        0.3880851063829791
+      ],
+      "geometry": 134,
+      "triangles": 302784,
+      "drawCalls": 123,
+      "textures": 1
+    },
+    {
+      "id": "throat",
+      "exponent": 1.26,
+      "camera": [
+        0,
+        0,
+        -0.07511111111111113
+      ],
+      "geometry": 134,
+      "triangles": 302772,
+      "drawCalls": 122,
+      "textures": 1
+    },
+    {
+      "id": "D",
+      "exponent": 2.12,
+      "camera": [
+        0,
+        0,
+        -0.6101538461538463
+      ],
+      "geometry": 134,
+      "triangles": 300828,
+      "drawCalls": 119,
+      "textures": 1
+    },
+    {
+      "id": "E",
+      "exponent": 3.73,
+      "camera": [
+        0,
+        0,
+        -2.1328
+      ],
+      "geometry": 134,
+      "triangles": 91176,
+      "drawCalls": 52,
+      "textures": 1
+    },
+    {
+      "id": "A",
+      "exponent": -6,
+      "camera": [
+        0,
+        0,
+        23672.41192705843
+      ],
+      "geometry": 285,
+      "triangles": 375720,
+      "drawCalls": 309,
+      "textures": 28
+    },
+    {
+      "id": "A-C",
+      "exponent": -4.5,
+      "camera": [
+        0,
+        0,
+        3305.5407044827616
+      ],
+      "geometry": 285,
+      "triangles": 375720,
+      "drawCalls": 309,
+      "textures": 28
+    },
+    {
+      "id": "C",
+      "exponent": -2.7,
+      "camera": [
+        0,
+        0,
+        311.3454400435097
+      ],
+      "geometry": 285,
+      "triangles": 374040,
+      "drawCalls": 306,
+      "textures": 28
+    },
+    {
+      "id": "C-B",
+      "exponent": -0.65,
+      "camera": [
+        0,
+        0,
+        21.122363364178184
+      ],
+      "geometry": 285,
+      "triangles": 364904,
+      "drawCalls": 257,
+      "textures": 28
+    },
+    {
+      "id": "EF",
+      "exponent": 4.15,
+      "camera": [
+        0,
+        0,
+        -3.074356470134991
+      ],
+      "geometry": 285,
+      "triangles": 89560,
+      "drawCalls": 133,
+      "textures": 28
+    },
+    {
+      "id": "F",
+      "exponent": 4.65,
+      "camera": [
+        0,
+        0,
+        -6.387138361758213
+      ],
+      "geometry": 285,
+      "triangles": 57252,
+      "drawCalls": 106,
+      "textures": 28
+    },
+    {
+      "id": "rules",
+      "exponent": 5.15,
+      "camera": [
+        0,
+        0,
+        -13.803533210001529
+      ],
+      "geometry": 285,
+      "triangles": 47364,
+      "drawCalls": 83,
+      "textures": 28
+    },
+    {
+      "id": "archive-approach",
+      "exponent": 5.5,
+      "camera": [
+        0,
+        0,
+        -23.962387540341222
+      ],
+      "geometry": 285,
+      "triangles": 37476,
+      "drawCalls": 61,
+      "textures": 28
+    },
+    {
+      "id": "Reference-Book",
+      "exponent": 6,
+      "camera": [
+        0,
+        0,
+        -53.14961506170117
+      ],
+      "geometry": 285,
+      "triangles": 24132,
+      "drawCalls": 26,
+      "textures": 28
+    }
+  ],
+  "model": "19 states / 7 semantics; exact D028 4001 camera positions; full-axis 12001 monotone samples; 808 corrected lip inheritance; D029 E centers/projections unchanged; E/F 303 exact projection-plane samples PASS",
+  "status": "PASS",
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

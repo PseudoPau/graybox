@@ -12,11 +12,11 @@ F 末端是非具象 **Reference Book**，用真实原稿、图稿、失败、�
 
 ## 当前阶段
 
-截至 2026-12-07，重点是 **D029 / B→D→E 物性与形态发生**。作者认可 D028 的空间节奏；本轮保留相机、压缩／释放与单轴可逆航行，将做作的裂缝替换为局部角部剥离，延续至内部薄层、撕裂、纤维与 E 的实际约束／位移／投影。
+截至 2026-12-07，当前是 **D030 / BDE 局部修正后继续完整世界制作**。保留 D028 航行／空间与 D029 几何继承／数据转写；缩小黑面右下剥离，修正规则卷曲、层间重叠和深度异常，仅收窄 D 的两处局部曲面。E 与 E→F 一起评价。
 
-最新候选附构造图、同位 D028 对照、连续往返实机录屏及十二处非关键帧停留。**本轮自评：尚不建议向完整世界传播，等待作者艺术与体验验收，不自动启动下一轮局部优化。** D028、P0.1、长卷、十二帧及所有历史保留。默认主作品仍是 Iteration 10；新研究独立于它。实况、检查与限度以 [STATUS.md](STATUS.md) 为准。
+新候选已连续接入 **A→C→B→D→E→F／Reference Book**，附同函数构造图、对照、4 分 23 秒连续实机往返、关键与十二处非关键停留。它是完整世界的首版制作稿，尚非艺术验收／发布成品。作者明确取消“BDE 完美后才推进”的前置条件。默认 Iteration 10、全部历史、长卷与十二帧不变。实际结果与问题见 [STATUS.md](STATUS.md) 和[本轮制作记录](docs/final/CONTINUOUS-WORLD-PRODUCTION.md)。
 
-生产顺序：P0.1 构造确认 → P0.2 高质量 B→D→E → P0.3 A→C→B → P0.4 E→F → P0.5 Reference Book → P0.6 整合与发布候选。当前不扩展其他世界、不重做概念图。见[生产计划](docs/final/PRODUCTION-PLAN.md)。
+继续以完整世界的继承、构图与体验推进 A/C、E/F 和 Reference Book，不重开概念图或 BDE 完美度门槛。最终作者体验验收、main 合并和发布仍单独决定。[生产计划与 D030 修订](docs/final/PRODUCTION-PLAN.md)。
 
 ## 本地体验
 
@@ -30,8 +30,11 @@ node scripts/preview-final.mjs
 
 | 审查入口（相对本地服务） | 用途 |
 | --- | --- |
+| [D030 最新制作审查](http://127.0.0.1:4350/final/studies/production-continuum/index.html) | 局部修正、全段构造、录屏、对照与停留 |
+| [完整连续候选](http://127.0.0.1:4350/final/studies/production-continuum/world.html) | 从 B 出发，S 退至 A，W 深入至 F／Reference Book |
+| `/final/studies/production-continuum/passage.html` | 本轮修正后的 BDE 独立对照 |
 | [D029 材料审查页](http://127.0.0.1:4350/final/studies/production-material/index.html) | 局部剥离构造图、D028 对照、实际录屏、停留与传播判断 |
-| `/final/studies/production-material/passage.html` | 最新可交互 B→D→E 材料候选，待作者验收 |
+| `/final/studies/production-material/passage.html` | 保留的 D029 可交互材料候选 |
 | `/final/studies/production-p01/index.html` | P0.1 构造图、目标与继承说明 |
 | `/final/studies/production-p01/maquette.html` | 可交互构造相机稿 |
 | [B→D→E 重构审查页](http://127.0.0.1:4350/final/studies/production-bde/index.html) | 主要空间、构造依据、连续录屏与十二处停留 |

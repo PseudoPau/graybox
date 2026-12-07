@@ -1,12 +1,16 @@
 # Graybox — Phase B 视觉方向定稿 / Visual Direction
 
-2026-12-06 · Asia/Shanghai · D024/D025。**作者确认方向；最终组合及 E/F 原图已归档，早期长卷尚缺件；Phase C 未获准。**
+2026-12-06 · Asia/Shanghai · D024/D025。**作者确认方向；最终组合及 E/F 原图已归档，早期长卷尚缺件；当时未授权 Phase C；当前生产范围以随后 D030 修订为准。**
 
 来源：作者在本次 Work 接续请求中，明确转述并确认《评价讨论问题》对话的最终结论，指定仓库、分支、三项原创研究、三个原图文件名及最后修改。本记录以该直接指令为依据。引用对话 ID `6b137d4e-b2cc-83ee-9e75-7d5d3baaf888`；两次 `read_thread(turnLimit=10)` 超时，浏览器备用读取也超时，未由原对话恢复完整逐字稿或附件。随后作者在本 Work 聊天补充两张图，明确说明“这是 Graybox-chat 中实际生成的原始图稿”；已实际查看并保存最终组合图与 E/F 研究。不得把本记录当作逐字对话导出，早期长卷仍未取得。
 
 作者随后直接提供完整 [Visual Design Specification / Phase B 视觉设计定稿说明](PHASE-B-VISUAL-DESIGN-SPECIFICATION.md)，全文按所收附件字节保留。该说明为 D025 的有效文字依据；本文保留方向索引、纠错、阶段与 provenance，不替代作者原文。即使图像暂不可读，也可据该说明理解和深化方向；早期独立长卷缺件不自动阻塞 Phase B。
 
 [真实图稿与缺件索引](evidence/relational-phase-b/README.md) · [provenance manifest](evidence/relational-phase-b/manifest.json) · [Phase A 技术候选](PHASE-A-CONSTRUCTION.md) · [空间宪章 v1.0 与 D024 适用说明](DESIGN-CONSTITUTION.md)。
+
+## 2026-12-07 局部修正后继续完整世界 / D030（当前适用）
+
+[作者最新直接指令](evidence/production-continuum/author-request.md) 保留 D028 节奏／组织和 D029 几何继承／数据转写；缩小右下剥离、消除规则圆角／重复卷曲并排查渲染，仅调整 D 的少数宽大均质面，E 留待 E→F 后整体评价。完成后继续 A→C→B、E→F 和 Reference Book，**BDE 的完美程度不再是完整世界制作前置条件**。此指令取代 D029 的自评暂停建议和更早局部范围／P0.1 等待限制，授权当前连续生产，不意味着艺术验收或发布。现有图稿、D024/D025 原文及历史不变。[实际构造、全段实机与问题](CONTINUOUS-WORLD-PRODUCTION.md)。以下条目保留各历史阶段的范围，不作为对 D030 的重复门槛。
 
 ## 2026-12-07 B/D/E 物性与形态发生 / D029
 

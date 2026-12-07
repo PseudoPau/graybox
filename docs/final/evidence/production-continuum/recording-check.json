@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-07",
+  "stops": [
+    {
+      "key": "s",
+      "target": -6,
+      "position": -6,
+      "seconds": 64.07
+    },
+    {
+      "key": "w",
+      "target": -2.7,
+      "position": -2.694085714285706,
+      "seconds": 99.51
+    },
+    {
+      "key": "w",
+      "target": 0,
+      "position": 0.003980952380970201,
+      "seconds": 128.519
+    },
+    {
+      "key": "w",
+      "target": 1.26,
+      "position": 1.262580952380972,
+      "seconds": 142.607
+    },
+    {
+      "key": "w",
+      "target": 2.12,
+      "position": 2.125980952380972,
+      "seconds": 152.354
+    },
+    {
+      "key": "w",
+      "target": 3.73,
+      "position": 3.7368952380952525,
+      "seconds": 169.994
+    },
+    {
+      "key": "w",
+      "target": 4.65,
+      "position": 4.654228571428555,
+      "seconds": 180.352
+    },
+    {
+      "key": "w",
+      "target": 5.5,
+      "position": 5.503247619047573,
+      "seconds": 189.96
+    },
+    {
+      "key": "w",
+      "target": 6,
+      "position": 6,
+      "seconds": 195.912
+    },
+    {
+      "key": "s",
+      "target": 0,
+      "position": -0.005419047618952711,
+      "seconds": 260.034
+    }
+  ],
+  "errors": [],
+  "journeySeconds": 260.035,
+  "returned": -0.005419047618952711,
+  "input": "Actual S: B→A; W: A→C→B→D→E→F→Reference Book with release stops; S: complete return to B. No position setter, seek, cuts or autoplay.",
+  "status": "PASS",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}
