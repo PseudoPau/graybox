@@ -14,6 +14,8 @@ Updated 2026-12-07, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 - **Pending author decision:** choose whether the seam → layered hosts/attached membranes → same-surface sections/endpoints/projection construction is the basis for P0.2 against the retained twelve-frame target. The Production Brief explicitly makes “作者确认” a P0.1 deliverable, and prohibits unauthorized production phases. Stop at this completed review package until that confirmation. Macro Zoom out, E→F, Reference Book, full-world propagation and public release remain unfinished. Normal development-branch push is already authorized; main merge/public deployment remain unauthorized.
 
 
+- **Development upload verified:** implementation/evidence commit [a39d9ee](https://github.com/PseudoPau/graybox/commit/a39d9eee27bfa075f228ca024f4ae34fb6efc8f7) was normally pushed; `git ls-remote` returned that exact SHA for `codex/final-edition-slice`. Local/tracking refs matched, remote/local main remained `68c69a6631d75ad8e2a3d3d562954c362c45cbd6`. `git diff --check`, verbatim brief receipt/hash (11,103 bytes), 27 new local Markdown links, drawing byte reproducibility, mirrored evidence/hash inventory and preservation audit PASS. Only pre-existing `.gitignore`, `eyes/`, `preview-eyes.command` remain dirty/untracked. No force push/main merge/public deployment. This verification note is a following documentation-only commit.
+
 ## D026 / preserved prior review delivery
 
 - Final author steering: retain Phase A as the tension/impact baseline; newer visual work has lost some of those qualities. This is review feedback for the next pass, not a request to restart now. Finish current task and normally push. No further art pass started.
