@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS",
+  "actualBrowserReport": "PASS",
+  "journey": {
+    "stops": [
+      1.2647809523809528,
+      1.7250000000000005,
+      2.653400000000011,
+      3.154838095238118,
+      4
+    ],
+    "seconds": 94.367,
+    "returned": 0,
+    "input": "W/release at throat, reversal, coexistence, climax, end; S all the way back. No position setter."
+  },
+  "resources": {
+    "geometry": 64,
+    "textures": 1,
+    "drawCalls": 64,
+    "triangles": 248772
+  },
+  "checkedNewMarkdownLinks": 12,
+  "mirroredEvidence": "exact bytes",
+  "constructionReproducibility": "exact bytes",
+  "preserved": "all previously tracked artwork runtime, P0.1 and visual-target bytes; original dirty .gitignore patch; concurrent documentation commit as ancestor",
+  "artifactHashes": 37,
+  "mainRef": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+  "artAcceptance": false
+}

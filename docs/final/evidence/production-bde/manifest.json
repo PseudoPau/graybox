@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-07",
+  "decision": "D028",
+  "scope": "Bounded B/D/E primary-space reconstruction, actual input evidence; art acceptance pending",
+  "source": "author-request.md: two direct user messages in this chat, manually copied, not an attachment reconstruction",
+  "baseAtStart": "fb9bfdb92eaefee9c1abfe696ff56814f46817d3",
+  "concurrentDocumentationCommitPreserved": "ba5a2c290da221bcfd74dcaccc073c4f21a20401",
+  "artifacts": [
+    {
+      "path": "B-near.png",
+      "bytes": 127555,
+      "sha256": "6a1270372083f5a4c54c3b8e14b6a2b5368f1bef9d8ca3a4736a004530be1e79",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "B.png",
+      "bytes": 182071,
+      "sha256": "86b90ffc3d4465e198c6e0d30b44f0fa3e2df32366fb392b9f294de6c80ad4d1",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "D-E.png",
+      "bytes": 373677,
+      "sha256": "164d0a994b5799caf9738aa84c6c9b4fd9f338a01b73d1b0f778598f922f73db",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "D.png",
+      "bytes": 464051,
+      "sha256": "1db322d1eb9a4f3dbdb04f609d6a47f3f8088483d28fa2326dbb4d4822e57f98",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "E.png",
+      "bytes": 211473,
+      "sha256": "47c568a2e630107bb9f4de863e3a62417ee0a6893505d9083e1187dee02ae236",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5001,
+      "sha256": "72dbc9322c44351c6436c4e659306699481ed8b9af1bfdf42e02f592915d336f",
+      "kind": "generated drawing, technical result or explanatory notes"
+    },
+    {
+      "path": "all-stops.png",
+      "bytes": 589675,
+      "sha256": "1d79c218a71657b8734e06a5456f5f5c585e1e3567fbfb15cee911234342c49d",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "author-request.md",
+      "bytes": 1067,
+      "sha256": "000ecce929d6f9f8da8d7b2f58f484e147e7e018a523164019051b8ec26de0f0",
+      "kind": "direct user message transcript excerpt"
+    },
+    {
+      "path": "check.json",
+      "bytes": 30499,
+      "sha256": "8bac3c589eb12e4dffe41ee98e7affb2d99d9ce7593549ff089cfdc264b585e0",
+      "kind": "generated drawing, technical result or explanatory notes"
+    },
+    {
+      "path": "climax.png",
+      "bytes": 283479,
+      "sha256": "509d7a6b675529624ea92ace80a5599903b0d50445f6797e47a23f6176ef87ae",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "construction-render.png",
+      "bytes": 161802,
+      "sha256": "91b5c1f497b19033e15e209783049f3858907b540cc8c2352f816b831911a00a",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "construction.svg",
+      "bytes": 37412,
+      "sha256": "89b550a1ec627a217bc5a9595382cbd536cf9b11d832f5c0452edf419dcd2fe3",
+      "kind": "generated drawing, technical result or explanatory notes"
+    },
+    {
+      "path": "continuous-return.webm",
+      "bytes": 11272694,
+      "sha256": "07f46da9c12db7bd2488269f310ac698dc850de7e2c720dda4dd7552d8130c7a",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "end.png",
+      "bytes": 181968,
+      "sha256": "5674ec629e8afed776ef1b1d858569ac0f88459c950741e626f3992bbda9b066",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "failures/01-empty-D.png",
+      "bytes": 565509,
+      "sha256": "b36d710641db429a620cfefe46d63023126c2894c2086ae65b61ba2b8c16af59",
+      "kind": "actual failed visual experiment / technical probe"
+    },
+    {
+      "path": "failures/01-empty-E.png",
+      "bytes": 101341,
+      "sha256": "29cf142b95b04935affecf658d76adbc41ba3a3d1122db31f7d7ce861a7fdafe",
+      "kind": "actual failed visual experiment / technical probe"
+    },
+    {
+      "path": "failures/01-probe.json",
+      "bytes": 12440,
+      "sha256": "bbd6826226803a533658a38fdb2ec2ee0d0559b64bdd30d94fa7591c2b58e9e7",
+      "kind": "actual failed visual experiment / technical probe"
+    },
+    {
+      "path": "lip.png",
+      "bytes": 50323,
+      "sha256": "77311bc82c4f0bdf776a9981c1baea0b1534ca075c09d05544627045a1cf6741",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "narrow.png",
+      "bytes": 99207,
+      "sha256": "8b87152ec7d624adae95d84019e0fb161f884b83ec490d5a42822e882e988c8a",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "probe.json",
+      "bytes": 12580,
+      "sha256": "6dddfca43b68bb0d8fd38f8185825edf0b5d3f469f0813db93c2a87902009812",
+      "kind": "generated drawing, technical result or explanatory notes"
+    },
+    {
+      "path": "return-B.png",
+      "bytes": 182071,
+      "sha256": "86b90ffc3d4465e198c6e0d30b44f0fa3e2df32366fb392b9f294de6c80ad4d1",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "return-climax.png",
+      "bytes": 283479,
+      "sha256": "509d7a6b675529624ea92ace80a5599903b0d50445f6797e47a23f6176ef87ae",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "reversal.png",
+      "bytes": 654266,
+      "sha256": "d39843c1e165c7a85c4504c6de51767070051122c9dcb82e5d9efe38bd957c98",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "review.png",
+      "bytes": 4161523,
+      "sha256": "5e3f09b46d31428d7820fbdcffc762f94851fab29eb203379741bb57530e08f3",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-01.png",
+      "bytes": 119171,
+      "sha256": "bc0ba91c4dfd96b71074294d1f8eea0caf65a170897165dcfebe7daf75738599",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-02.png",
+      "bytes": 118867,
+      "sha256": "47c4752eaa1dfd9d357ac400683dcdda87f6b91e4cb5496d4eb0c0a397188ff9",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-03.png",
+      "bytes": 35083,
+      "sha256": "4d1c54e47b9852d1389713dadd8e3322039e6957e1c0f9e7d432c10e8ee49440",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-04.png",
+      "bytes": 439968,
+      "sha256": "2c273c787842b3317b06a48dae22496bfd6a627490dad221761ecc33fad6935f",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-05.png",
+      "bytes": 651216,
+      "sha256": "3d4b263ab9e77a866c245e69f485c13959687bf337f3d71a395a1f16d8ee1987",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-06.png",
+      "bytes": 657327,
+      "sha256": "875eeb7b951c6f684d694b3f9672801d393f7ffb464e4a52767f6c3bb6a08de5",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-07.png",
+      "bytes": 408641,
+      "sha256": "895c4350b1d406aba676420a6cbf58a686ebe791c8521a7a0ed170f390ace491",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-08.png",
+      "bytes": 374046,
+      "sha256": "5ed98f447d731a54965cd2e3511f1b4fdd4a707d74f4ac6016494d970f357318",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-09.png",
+      "bytes": 298925,
+      "sha256": "b8c9188ec927f988b765ac4df127b46cdd4742112a1261ba35190c5996355832",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-10.png",
+      "bytes": 293849,
+      "sha256": "a6fb6346ce9a77f5ef9b8e878bdf6b1cd2c00a1c2a198fec34112b9922041a7e",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-11.png",
+      "bytes": 259678,
+      "sha256": "7377a21ab4169be5989dd7a207aaabb700c2a432b7811b4b0bae0e75e1ba972e",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "stop-12.png",
+      "bytes": 226711,
+      "sha256": "be11f6c009cd44a04682b5eed6de1b4086b7351c50948a8bfe653dcadb31c218",
+      "kind": "actual browser screenshot or recording"
+    },
+    {
+      "path": "throat.png",
+      "bytes": 615744,
+      "sha256": "8c75f25b88abadcb31636d58219c0f372e964e49f234f383fd71d82a408e02ad",
+      "kind": "actual browser screenshot or recording"
+    }
+  ],
+  "newConceptImages": false,
+  "otherWorldPropagation": false,
+  "defaultRuntimeModified": false,
+  "authorArtAcceptance": false
+}

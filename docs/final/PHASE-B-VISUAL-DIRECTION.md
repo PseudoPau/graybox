@@ -8,6 +8,10 @@
 
 [真实图稿与缺件索引](evidence/relational-phase-b/README.md) · [provenance manifest](evidence/relational-phase-b/manifest.json) · [Phase A 技术候选](PHASE-A-CONSTRUCTION.md) · [空间宪章 v1.0 与 D024 适用说明](DESIGN-CONSTITUTION.md)。
 
+## 2026-12-07 B/D/E 空间重构 / D028
+
+作者后续明确要求保留共享几何与可逆航行，重构 B/D/E 的主要空间，依据十二帧分镜设计尺度反转和材料向关系转化的高潮，并提交连续实机录屏及非关键帧停留审查。每一主要曲线/曲面须有承托、附着、位移、截取或投影依据；不能靠真正随机散布或任意弯曲。此指令授权限定范围的代表性运行重构，不推定 P0.1 艺术验收，也不授权其他世界、重生成概念图、全轴传播或发布。[当前构造与证据](BDE-SPATIAL-RECONSTRUCTION.md)。下方 D027 的原等待状态对这次明确请求已局部解除；其余原图、反馈范围和后续艺术门槛保留。
+
 ## 2026-12-07 制作顺序修订 / D027
 
 作者新提供的 [Production Brief / 实施与审查包](PRODUCTION-PLAN.md) 将下一步定为 P0.1 代表性构造、目标、继承关系和作者确认，再进入 Phase C / P0.2 高质量 B→D→E 切片；后续依次 A→C→B、E→F、Reference Book 和全轴整合。保留 D026 的长卷与十二帧分镜。独立构造相机灰模仅作本次 Phase B 审查工具，不表示 Phase C 已开始；作者确认仍待定。以下方向、原件、历史缺件和艺术审查范围不变。

@@ -2,6 +2,8 @@
 
 2026-12-07 · Asia/Shanghai · D027 · `codex/final-edition-slice`
 
+**D028 update:** the author's subsequent direct request authorizes bounded B/D/E main-space reconstruction while preserving this shared kernel. [Current construction/score/evidence](BDE-SPATIAL-RECONSTRUCTION.md). It supersedes the original P0.1 wait only for this requested slice; no blanket art acceptance or other-world propagation. The original P0.1 submission below remains evidence of that stage.
+
 Source: the author directly supplied **Graybox / Production Brief** as a UTF-8 attachment in this Work chat. [Verbatim received bytes](evidence/production-p01/author-production-brief.txt) include pasted Mermaid CSS; they are preserved rather than silently reconstructed. [Receipt/provenance](evidence/production-p01/manifest.json). This document summarizes execution, not a replacement Creative Direction brief.
 
 ## Effective sequence and authority
@@ -10,8 +12,8 @@ Creative Direction is closed. Preserve constitution v1.0, D024/D025, the current
 
 | Stage | Deliverable | Gate / actual state |
 | --- | --- | --- |
-| P0.1 | Representative spatial construction and Phase C admission: construction drawing, target view, inheritance, author confirmation | This review package prepared; author confirmation pending. |
-| P0.2 | High-quality interactive B→D→E slice | Not started; follows P0.1 confirmation. |
+| P0.1 | Representative spatial construction and Phase C admission: construction drawing, target view, inheritance, author confirmation | Baseline preserved; D028 authorizes bounded B/D/E reconstruction, art acceptance pending. |
+| P0.2 | High-quality interactive B→D→E slice | Representative spatial reconstruction candidate under D028; high-quality experience/art completion not claimed. |
 | P0.3 | Continuous A→C→B macro/architectural space | Follows representative experience/art review; not started. |
 | P0.4 | E→F using actual generators and results | Not started. |
 | P0.5 | Reference Book / spatial creation story using real materials | Not started; previous visual candidates preserved. |
@@ -36,7 +38,7 @@ Material/action/history/scale: layered composite with black crust, bendable skin
 
 One bounded research exponent drives a strictly monotone fixed-axis camera. The exponent is **not** a reassignment of the main +9…−9 axis or semantic state names. Observation rotates only the camera; W/S or arrows, wheel, hold buttons, stopping and reversal work. The study-only slider is an inspection tool. No runtime selector/jump/autoplay is introduced. Geometry does not change with time, camera or input. Existing vendored Three.js, static preview, Chrome and Playwright are reused. No added dependency/service/account/backend.
 
-## Author decision still required
+## Original P0.1 author decision / historical gate before D028
 
 The concrete choice is whether **local seam → layered hosts/attached membranes → same-surface sections/endpoints/projection** is the representative construction to carry into P0.2 against the preserved art target. The brief's §02 explicitly includes “作者确认” in P0.1 and §07 forbids unauthorized production phases; this is the reason for stopping at the completed admission package. Confirmation is not assumed from this request, successful technical tests or static-image feedback.
 

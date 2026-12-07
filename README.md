@@ -14,7 +14,7 @@ F 末端是非具象 **Reference Book**，用真实原稿、图稿、失败、�
 
 截至 2026-12-07，重点是 **B→D→E 代表性构造与连续实机体验**：保留共享几何和可逆航行，依据已保留的十二帧分镜重构主要空间，检查尺度反转、材料向关系的转化、航行节奏和任意停留位置的构图。
 
-P0.1 构造审查包已经形成；同日 B→D→E 重构仍在开发。构造研究不等于高质量成品，也不表示已获作者艺术验收或 Phase C 准入。默认主作品仍是 **Iteration 10 历史运行底稿**；新研究独立于它。完整实况、检查结果及待审事项以 [STATUS.md](STATUS.md) 为准。
+P0.1 构造审查包已保留；同日 B→D→E 主空间重构候选已形成，附连续往返录屏及十二处非关键帧停留，等待艺术与体验审查。构造研究不等于高质量成品，也不表示已获作者艺术验收或 Phase C 准入。默认主作品仍是 **Iteration 10 历史运行底稿**；新研究独立于它。完整实况、检查结果及待审事项以 [STATUS.md](STATUS.md) 为准。
 
 生产顺序：P0.1 构造确认 → P0.2 高质量 B→D→E → P0.3 A→C→B → P0.4 E→F → P0.5 Reference Book → P0.6 整合与发布候选。当前不扩展其他世界、不重做概念图。见[生产计划](docs/final/PRODUCTION-PLAN.md)。
 
@@ -32,7 +32,8 @@ node scripts/preview-final.mjs
 | --- | --- |
 | `/final/studies/production-p01/index.html` | P0.1 构造图、目标与继承说明 |
 | `/final/studies/production-p01/maquette.html` | 可交互构造相机稿 |
-| `/final/studies/production-bde/passage.html` | 正在开发的 B→D→E 重构，不是默认主作品或已验收版本 |
+| [B→D→E 重构审查页](http://127.0.0.1:4350/final/studies/production-bde/index.html) | 主要空间、构造依据、连续录屏与十二处停留 |
+| `/final/studies/production-bde/passage.html` | 可交互的 B→D→E 候选，不是默认主作品或已验收版本 |
 | `/final/studies/relational-phase-b/index.html` | 保留的长卷、十二帧分镜与视觉研究 |
 | `/final/studies/relational-phase-a/index.html` | 保留的关系式构造候选与张力对照 |
 | `/final/index.html` | Iteration 10 完整尺度底稿 |
