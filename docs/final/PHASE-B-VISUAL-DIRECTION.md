@@ -8,6 +8,10 @@
 
 [真实图稿与缺件索引](evidence/relational-phase-b/README.md) · [provenance manifest](evidence/relational-phase-b/manifest.json) · [Phase A 技术候选](PHASE-A-CONSTRUCTION.md) · [空间宪章 v1.0 与 D024 适用说明](DESIGN-CONSTITUTION.md)。
 
+## 2026-12-07 制作顺序修订 / D027
+
+作者新提供的 [Production Brief / 实施与审查包](PRODUCTION-PLAN.md) 将下一步定为 P0.1 代表性构造、目标、继承关系和作者确认，再进入 Phase C / P0.2 高质量 B→D→E 切片；后续依次 A→C→B、E→F、Reference Book 和全轴整合。保留 D026 的长卷与十二帧分镜。独立构造相机灰模仅作本次 Phase B 审查工具，不表示 Phase C 已开始；作者确认仍待定。以下方向、原件、历史缺件和艺术审查范围不变。
+
 ## 确认范围与阶段
 
 作者认可的三项原创研究是：**世界长卷 A→C→B→D→E→F；黑色方块研究；连续穿越 B→D→E→F 分镜**。最终综合图将三项研究合并在同一张原图中；不得声称已有三张分别完成的独立原图。认可的是整体方向、空间关系及穿越方法，不是把 AI 图里的每个形状、标签、比例、公式和物件自动转为规格。

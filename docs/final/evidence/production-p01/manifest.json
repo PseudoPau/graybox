@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-07",
+  "decision": "D027",
+  "stage": "P0.1 / Phase B construction and camera review; author confirmation pending",
+  "source": {
+    "attachment": "/Users/zhwei/.codex/attachments/339a753d-e2e8-4959-baf0-6e26bf11e6ad/已粘贴的文本.txt",
+    "archive": "author-production-brief.txt",
+    "bytes": 11103,
+    "sha256": "a181574d3902678252c576beabb454ca9d55a313f0f6c179c1361e511c55c224",
+    "verbatim": true,
+    "note": "Includes CSS copied from the source Mermaid rendering; not reconstructed."
+  },
+  "retainedArtTarget": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+  "artifacts": [
+    {
+      "path": "B-close.png",
+      "bytes": 36638,
+      "sha256": "850fbfdf8f374d68441788a0ba291c2810b0d2a5be668ba85b6faa53898cb71d",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "B.png",
+      "bytes": 23061,
+      "sha256": "0c59e5a554a63c364d5971f197ec0faa48161327f8a967242c6a76091292dc90",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "BD-enter.png",
+      "bytes": 113225,
+      "sha256": "a78e4787bc650b9e5a236e228e49f7ca34f29aa2723a57a60fe20403c2bbb5a6",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "BD.png",
+      "bytes": 46228,
+      "sha256": "657efe0ce3ed1c2e1d417533bde0fc77a80b7ed11e6a90fa0215ede93b389ba3",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "D-inside.png",
+      "bytes": 167316,
+      "sha256": "6bbdd5f7846501e8d12904c2733d411162d35e0439ca968a3f186d40d3fbdc3a",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "D.png",
+      "bytes": 157990,
+      "sha256": "bec55cc560ac4531b37338de6e74cc2297dbb31a1feb1c57591aa975df80b0d8",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "DE.png",
+      "bytes": 178781,
+      "sha256": "ecdb1ac5cbd2193cb709761ca0a01256d9e6aee7c83a51863c57003dd8897f37",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "E-emerge.png",
+      "bytes": 98813,
+      "sha256": "2fb56ee7f5515b5f4909abd5549c22000119133364d0671d7b737ab001f02c0c",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "E.png",
+      "bytes": 46885,
+      "sha256": "3e341587d19957871c2a943bc248f239e4d6436d78cee8c1c8ee9fa6b1c0d58c",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6611,
+      "sha256": "0c36d9a02db31433ef9b0f640b3ae7da7667d353b50ee2f96a19acbbe80b03f1",
+      "kind": "generated drawing, technical report or explanatory notes"
+    },
+    {
+      "path": "author-production-brief.txt",
+      "bytes": 11103,
+      "sha256": "a181574d3902678252c576beabb454ca9d55a313f0f6c179c1361e511c55c224",
+      "kind": "author-provided verbatim text"
+    },
+    {
+      "path": "check.json",
+      "bytes": 35382,
+      "sha256": "7203f64b87ca57f09fc22fdfd80845a0e4a3ae39ee72b772f7d4a0daf6a5859d",
+      "kind": "generated drawing, technical report or explanatory notes"
+    },
+    {
+      "path": "construction-render.png",
+      "bytes": 157893,
+      "sha256": "3d8d5f34d907546f8111f4646c9e90c13ce2a676847ea710aad944b042050f30",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "construction.svg",
+      "bytes": 49592,
+      "sha256": "db754ab2a6b81a0431125918c35f87eea0f00584b0ce7c849447ac6413a32bd9",
+      "kind": "generated drawing, technical report or explanatory notes"
+    },
+    {
+      "path": "failures/first-D.png",
+      "bytes": 34791,
+      "sha256": "b0a6901bc8399a34749652b4f8c2def21d373d0aad6f534e4ef4cc3c8f56d8cd",
+      "kind": "failed actual experiment"
+    },
+    {
+      "path": "failures/first-E.png",
+      "bytes": 43481,
+      "sha256": "7c6ee42db9f508db415b89844eac9d248924ac928ce5d6eea4dfc2ed21d97455",
+      "kind": "failed actual experiment"
+    },
+    {
+      "path": "failures/first-camera-check.json",
+      "bytes": 22306,
+      "sha256": "be005690fb2fd3708ceb8d911e1409d081faf0f211dae15583d8b08c6e90b137",
+      "kind": "failed actual experiment"
+    },
+    {
+      "path": "forward-return.webm",
+      "bytes": 7213283,
+      "sha256": "6b9ab2fca5ddb2b338e65fcd074e09e10f0b647bbe552e9213dca8276cbb5bdd",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "narrow.png",
+      "bytes": 80921,
+      "sha256": "7d4c9faf056d033b31ec02ff7e8b0e5776c409158ccf080adb590da4369cd13e",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "return-B.png",
+      "bytes": 23061,
+      "sha256": "0c59e5a554a63c364d5971f197ec0faa48161327f8a967242c6a76091292dc90",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "return-DE.png",
+      "bytes": 178781,
+      "sha256": "ecdb1ac5cbd2193cb709761ca0a01256d9e6aee7c83a51863c57003dd8897f37",
+      "kind": "actual browser evidence"
+    },
+    {
+      "path": "review.png",
+      "bytes": 3352066,
+      "sha256": "8ad6125e21610054fe96c36be0920ee97369912c9b38464d8f6d9a7d7addff5f",
+      "kind": "actual browser evidence"
+    }
+  ],
+  "boundaries": [
+    "No Phase C / P0.2 high-quality production",
+    "No full-world propagation or main runtime modification",
+    "No source image replacement",
+    "No author art acceptance or public release"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS",
+  "briefBytes": 11103,
+  "briefSha256": "a181574d3902678252c576beabb454ca9d55a313f0f6c179c1361e511c55c224",
+  "localMarkdownLinks": 27,
+  "preserved": "main artwork runtime, retained scroll/storyboard, unrelated tracked dirty patch",
+  "drawingReproducibility": "exact bytes PASS",
+  "mirroredEvidence": "exact bytes PASS",
+  "artOrPhaseCAcceptance": false,
+  "finalBrowser": "PASS",
+  "journey": {
+    "seconds": 65.028,
+    "stopExponent": 2.5540624999999983,
+    "returnedExponent": 0,
+    "input": "real W / release / W / release / S / release; no position setter or runtime autoplay"
+  },
+  "resources": {
+    "geometries": 26,
+    "textures": 0,
+    "drawCalls": 21,
+    "triangles": 134948
+  },
+  "uploadedRimMaxError": 0,
+  "artifactHashAudit": 22,
+  "mainRef": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6"
+}

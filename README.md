@@ -4,7 +4,11 @@
 
 当前有效定义见 [DESIGN.md](DESIGN.md)，新增决策见 [DECISIONS.md](DECISIONS.md)，真实进度、测试与待验收事项见 [STATUS.md](STATUS.md)。工程协作规则见 [AGENTS.md](AGENTS.md)。旧定位文档与原型保留为历史材料。
 
-## 当前制作 / Phase B 视觉研究
+## 当前制作 / P0.1 构造与 Phase C 准入
+
+[**P0.1 构造审查页**](http://127.0.0.1:4350/final/studies/production-p01/index.html) · [**可交互相机稿**](http://127.0.0.1:4350/final/studies/production-p01/maquette.html)。构造图、保留目标、B→D→E 同源继承、九处实际停留及连续往返录屏已提交作者审查。当前是独立 Phase B 构造灰模，正式作品仍保留 Iteration 10；P0.2 高质量切片和 Phase C 尚未开始。[生产顺序与准入](docs/final/PRODUCTION-PLAN.md) · [实际证据、自评与限制](docs/final/evidence/production-p01/README.md)。
+
+## 保留的 Phase B 视觉研究
 
 [**当前图稿审查页**](http://127.0.0.1:4350/final/studies/relational-phase-b/index.html) · [**独立 D→E 简模**](http://127.0.0.1:4350/final/studies/relational-phase-b/de-study.html)。作者满意的 12 帧分镜和本版长卷保留，不再重做。简模验证同曲面实体/截线/端点的往返与交接，未修改主作品运行时。继续 Zoom out 后的外部世界和透视变化仍待验证。[实际结果与限制](docs/final/evidence/relational-phase-b/development/README.md)。
 
