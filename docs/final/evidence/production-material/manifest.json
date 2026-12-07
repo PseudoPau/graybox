@@ -588,6 +588,12 @@
       "role": "actual evidence / technical report / audit"
     },
     {
+      "path": "docs/final/evidence/production-material/upload-verification.json",
+      "bytes": 401,
+      "sha256": "4665086a0891445401aa48155a4e0242427e198edbdae4ab57c2db4eeb298757",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
       "path": "graybox-mvp/public/final/studies/production-material/construction.svg",
       "bytes": 260166,
       "sha256": "ef98a41b31cb1769d977877b7a13c0885891285f36a37e2ff67b1e17b2f004b7",
