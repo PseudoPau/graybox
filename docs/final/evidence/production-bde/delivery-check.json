@@ -26,5 +26,13 @@
   "preserved": "all previously tracked artwork runtime, P0.1 and visual-target bytes; original dirty .gitignore patch; concurrent documentation commit as ancestor",
   "artifactHashes": 37,
   "mainRef": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
-  "artAcceptance": false
+  "artAcceptance": false,
+  "upload": {
+    "commit": "edd3745b5fa392e0feae54597a32ebbadd63aca4",
+    "branch": "codex/final-edition-slice",
+    "remoteVerified": true,
+    "remoteMain": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+    "forcePush": false,
+    "deployed": false
+  }
 }
