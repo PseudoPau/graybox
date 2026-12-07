@@ -14,6 +14,8 @@ Read `docs/final/DESIGN-CONSTITUTION.md` (v1.0, authoritative spatial/art direct
 
 ## Implementation
 
+- D026: preserve the author-satisfactory 12-frame storyboard and retained current scroll; apply scope contraction only to unfinished work. No four-set batch regeneration or numeric prompt guesses promoted to specifications. Independent Phase B D→E study is a provisional same-geometry check, not Phase C. Macro Zoom out beyond the retained scroll remains unresolved; do not claim its proposed exterior/perspective solution accepted or implemented.
+
 - Apply the constitution before adding scene content. For each major world prepare a construction drawing, target image and continuous first-person storyboard; define material/action/history/scale and concrete inheritance. Design complete low-fidelity world relations first; validate a small representative construction/transition before propagation. Existing K, square and artifact-family motifs are optional unless supported by local relations. Disable whole-scene/main-geometry crossfades as the primary transition mechanism. Do not build a general morphogenesis simulator. Author art review gates propagation; technical tests are not acceptance.
 
 - Final Edition lives in `graybox-mvp/public/final/`. Reuse the existing vendored Three.js and static server. Keep old routes working.

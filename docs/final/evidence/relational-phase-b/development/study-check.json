@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-07",
+  "scope": "Independent Phase B prototype and review page; technical evidence only, not art acceptance",
+  "views": [
+    {
+      "name": "de-01-matter",
+      "position": 0,
+      "camera": [
+        0.35,
+        1.55,
+        2.2
+      ],
+      "opacities": [
+        1,
+        1
+      ],
+      "triangles": [
+        20968,
+        18644
+      ],
+      "drawCalls": 183
+    },
+    {
+      "name": "de-02-overlap",
+      "position": 0.35,
+      "camera": [
+        0.35,
+        1.55,
+        6.47
+      ],
+      "opacities": [
+        1,
+        1
+      ],
+      "triangles": [
+        20968,
+        18644
+      ],
+      "drawCalls": 130
+    },
+    {
+      "name": "de-03-handover",
+      "position": 0.62,
+      "camera": [
+        0.35,
+        1.55,
+        9.764
+      ],
+      "opacities": [
+        1,
+        1
+      ],
+      "triangles": [
+        20968,
+        18644
+      ],
+      "drawCalls": 88
+    },
+    {
+      "name": "de-04-relations",
+      "position": 1,
+      "camera": [
+        0.35,
+        1.55,
+        14.399999999999999
+      ],
+      "opacities": [
+        1,
+        1
+      ],
+      "triangles": [
+        20968,
+        18644
+      ],
+      "drawCalls": 40
+    },
+    {
+      "name": "de-05-return",
+      "position": 0.35,
+      "camera": [
+        0.35,
+        1.55,
+        6.47
+      ],
+      "opacities": [
+        1,
+        1
+      ],
+      "triangles": [
+        20968,
+        18644
+      ],
+      "drawCalls": 130
+    }
+  ],
+  "controls": "Forward/stop/reverse/wheel settle and exact returned view PASS",
+  "images": [
+    {
+      "src": "assets/targets/scroll-v2.png",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "src": "assets/targets/square-v2.png",
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "src": "assets/targets/storyboard-v1.png",
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "src": "assets/validation/de-01-matter.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "assets/validation/de-02-overlap.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "assets/validation/de-04-relations.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "src": "assets/targets/reference-v2.png",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "src": "assets/sources/author-composite.png",
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "src": "assets/sources/author-ef.png",
+      "width": 1774,
+      "height": 887
+    }
+  ],
+  "status": "PASS",
+  "sharedSampling": {
+    "checkedEndpointPairsPerView": 24,
+    "examples": [
+      {
+        "id": "-2.9/8.4",
+        "u": -2.9,
+        "v": 8.4,
+        "a": [
+          -2.9,
+          0.6266272725378514,
+          8.4
+        ],
+        "b": [
+          -2.9,
+          2.9826710052686227,
+          8.4
+        ],
+        "start": [
+          -2.9,
+          0.6266272725378514,
+          8.4
+        ],
+        "end": [
+          -2.9,
+          2.9826710052686227,
+          8.4
+        ]
+      },
+      {
+        "id": "-2.9/11",
+        "u": -2.9,
+        "v": 11,
+        "a": [
+          -2.9,
+          0.8932155826235536,
+          11
+        ],
+        "b": [
+          -2.9,
+          3.1932155826235533,
+          11
+        ],
+        "start": [
+          -2.9,
+          0.8932155826235536,
+          11
+        ],
+        "end": [
+          -2.9,
+          3.1932155826235533,
+          11
+        ]
+      }
+    ],
+    "result": "All sampled endpoints exactly match the shared analytic surface function"
+  },
+  "errors": [],
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

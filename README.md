@@ -4,7 +4,9 @@
 
 当前有效定义见 [DESIGN.md](DESIGN.md)，新增决策见 [DECISIONS.md](DECISIONS.md)，真实进度、测试与待验收事项见 [STATUS.md](STATUS.md)。工程协作规则见 [AGENTS.md](AGENTS.md)。旧定位文档与原型保留为历史材料。
 
-## 当前制作 / Phase B 视觉方向归档
+## 当前制作 / Phase B 视觉研究
+
+[**当前图稿审查页**](http://127.0.0.1:4350/final/studies/relational-phase-b/index.html) · [**独立 D→E 简模**](http://127.0.0.1:4350/final/studies/relational-phase-b/de-study.html)。作者满意的 12 帧分镜和本版长卷保留，不再重做。简模验证同曲面实体/截线/端点的往返与交接，未修改主作品运行时。继续 Zoom out 后的外部世界和透视变化仍待验证。[实际结果与限制](docs/final/evidence/relational-phase-b/development/README.md)。
 
 [**作者完整视觉设计定稿说明 / D025**](docs/final/PHASE-B-VISUAL-DESIGN-SPECIFICATION.md)：原文逐字节保留，明确各世界的画面/组织、接力继承、F 内部的 Reference Book、工程转译和八项视觉审查标准；最终综合图是一张包含三项研究的原图。Creative Direction 已收束，缺失早期长卷继续登记，不自动阻塞 Phase B。
 

@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-07",
+  "original_hash_check": "PASS",
+  "originals": [
+    "final-composite",
+    "webb-ef-study",
+    "historical-concept-board",
+    "visual-design-specification"
+  ],
+  "early_scroll": "still missing",
+  "assets": [
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-composite.png",
+      "bytes": 2751310,
+      "sha256": "15fae13cd0c44d0932be147b4487b7e2f1e2350a317fb044760789d1e6715dfe",
+      "width": 1774,
+      "height": 887,
+      "kind": "byte-preserved source copy",
+      "status": "candidate/source"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "bytes": 2824204,
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182",
+      "width": 1774,
+      "height": 887,
+      "kind": "byte-preserved source copy",
+      "status": "candidate/source"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/phase-a-construction.png",
+      "bytes": 239172,
+      "sha256": "6b56a1fe0294ace9bd47767de00162c24f72fadbc545dc0212c96692327ed3f5",
+      "width": 1800,
+      "height": 1100,
+      "kind": "byte-preserved source copy",
+      "status": "candidate/source"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/reference-v1.png",
+      "bytes": 2598115,
+      "sha256": "5a1052e272c082adfada4888017fe70030e17e90e8089116c1ba79713d616440",
+      "width": 1672,
+      "height": 941,
+      "kind": "AI-generated concept art",
+      "status": "superseded candidate preserved"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/reference-v2.png",
+      "bytes": 2919372,
+      "sha256": "15b5b051f7b8e3bdaba88b57e1cbec80c4d063c563b9fd2946ad36592982c183",
+      "width": 1774,
+      "height": 887,
+      "kind": "AI-generated concept art",
+      "status": "new correction candidate, awaiting author review"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "bytes": 3119756,
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0",
+      "width": 2172,
+      "height": 724,
+      "kind": "AI-generated concept art",
+      "status": "retained scroll; continued zoom-out unresolved"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v3-unselected.png",
+      "bytes": 3198738,
+      "sha256": "5568e3a345edb56f639f5af7e0eb3c6f3ec0b686d635a1b3fb141186c96b8156",
+      "width": 2172,
+      "height": 724,
+      "kind": "AI-generated concept art",
+      "status": "unselected"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/square-v1.png",
+      "bytes": 2698586,
+      "sha256": "233eb64ed6e384c1c1be81cfcfe95da46a0cc359006328dc9ec1f4bd4f536507",
+      "width": 1774,
+      "height": 887,
+      "kind": "AI-generated concept art",
+      "status": "superseded candidate preserved"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/square-v2.png",
+      "bytes": 2662341,
+      "sha256": "5595702d4c8f2f2d364071ddc7227a6670c5b158db9957983825f46d6c52fe19",
+      "width": 2172,
+      "height": 724,
+      "kind": "AI-generated concept art",
+      "status": "new correction candidate, awaiting author review"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "bytes": 3159980,
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645",
+      "width": 1448,
+      "height": 1086,
+      "kind": "AI-generated concept art",
+      "status": "author-satisfactory static storyboard"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/validation/de-01-matter.png",
+      "bytes": 176724,
+      "sha256": "c07f73557be8b5321256280f355ca4a16014f7b3a4ab793e22db91c023276c34",
+      "width": 1440,
+      "height": 900,
+      "kind": "actual browser capture",
+      "status": "candidate/source"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/validation/de-02-overlap.png",
+      "bytes": 124578,
+      "sha256": "35e468badf2c20e43347c7761fb5651e2cdfaf3af7df982f7644389a58db25cf",
+      "width": 1440,
+      "height": 900,
+      "kind": "actual browser capture",
+      "status": "candidate/source"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/validation/de-04-relations.png",
+      "bytes": 38013,
+      "sha256": "74fabad527336cbf69e879df1a2994e234a0fb0dd818b6e1636b974ce968cf1e",
+      "width": 1440,
+      "height": 900,
+      "kind": "actual browser capture",
+      "status": "candidate/source"
+    }
+  ]
+}

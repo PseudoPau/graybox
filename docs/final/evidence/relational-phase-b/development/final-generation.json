@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-07",
+  "mode": "built-in imagegen",
+  "type": "new AI-generated concept-art targets, not recovered originals or runtime captures",
+  "assets": [
+    {
+      "file": "scroll-v2.png",
+      "prompt": "New Graybox visual development artwork. One wide continuous architectural panorama flowing left to right: vast multi-centered abstract field; interwoven oblique construction; a broad intact deep-black square; its small edge unfolding into enclosing porous material and fibers; precise spatial projection curves derived from the same material; a quiet open information space of folds and sparse unbacked drawing media. Fine graphite and architectural collage, ivory, gray-green, mineral gray, restrained rust. Strong scale/depth/occlusion changes, opaque solids and large negative spaces. Organic organization, NOT plants. No gold glows, particles, book props, card wall, diagram boxes, labels or equations. Powerful overall composition before fine detail. This is a new target image, not original source evidence.",
+      "inputImages": [],
+      "directionSources": "D024/D025 and visual inspection of the two archived originals; text-conditioned generation"
+    },
+    {
+      "file": "square-v1.png",
+      "prompt": "Use case: stylized-concept. Asset: NEW derived Graybox Black Square target study, not original evidence or runtime. Reference image 1: archived three-study composite, use only the square's visual weight, common material genealogy and fine drawing; reference image 2: E/F drawing precision. One wide architectural-art composition, no panels, no text. A materially thick, quietly suspended deep black square in the middle, oblique enough to show a narrow edge; the front stays at least 90% untouched near-black, not distressed all over. Only lower-right edge has one small forked seam and a little lifted skin revealing a cool pale fibrous underlayer. Left: same graphite-black/celluloid/stone layers separate locally, acquire constrained connections and form an offset construction of thin ledges, spines and suspended sheets, becoming loosely accreted distant organization toward the far left, not always orbiting the square. Right: ONE enlarged sectional revelation of that exact lower-right fork, its two dark lips framing the same pale lower membrane, two attached fiber bundles, a small pressure ridge with pore inclusions, from a tiny local region becoming a bodily enclosing depth. Layered strata have coherent thickness and attachment rather than independent floating skins. The same pale layer and rust cut-edge mark appear outward and inward, no single orange curlicue repeated everywhere. Opaque heavy black vs extremely light graphite construction, exquisite line/wash/collage and tactile faint grain. Off-axis balanced composition, 40% negative space, ivory field with gray green/cool gray, tiny ochre and rust. Not a materials catalog, not a literal book, no gold particles, no vegetation, no portal, no random math, no text, no diagram arrows.",
+      "inputImages": [
+        "/Users/zhwei/Documents/dev/graybox/docs/final/evidence/relational-phase-b/originals/a_wide_high_resolution_architectural_infographic.png",
+        "/Users/zhwei/Documents/dev/graybox/docs/final/evidence/relational-phase-b/originals/a_wide_highly_detailed_architectural_concept_coll.png"
+      ]
+    },
+    {
+      "file": "storyboard-v1.png",
+      "prompt": "Graybox new visual storyboard, 12 landscape panels in exactly 4 columns by 3 rows, narrow ivory gutters, NO captions or UI. One continuous fixed-axis first-person inward approach, NOT orbiting sculptures. Graphite architectural collage and pale stone/gray-green wash. Row 1: architectural interstice and broad intact opaque deep black square; closer to ONE peeled lower-right edge; that same black edge crops the screen revealing pale fibrous layered interior; fully inside the same material, enclosing layers exceed frame. Row 2: buckled porous lamina with three attached fiber bundles; SAME lamina and endpoints plus sparse precise section/projection lines; keep material opaque at screen edges while those relations grow dominant; deep perspective fan of anchored lines and folded sheets, NOT an energy vortex. Row 3: those SAME sections develop measured geometric traces; generated fold and its tracing coexist; behind the fold three sparse differently angled unbacked media fragments emerge; quiet reading clearing inside that same space, no literal book, no card wall. Strong foreground/middle/far occlusion and differences in density, same inherited shape at each adjacent step, stops would remain composed. No glowing nodes, decorative vines, invented equations or photographs. Rich finished concept-art framing, not engineering gray models. New Phase B target, not actual film or historical source.",
+      "inputImages": [],
+      "directionSources": "D024/D025 and inspected originals; text-conditioned generation"
+    },
+    {
+      "file": "reference-v1.png",
+      "prompt": "Graybox Phase B NEW first-person target at the end of an organic information space, a NONFIGURATIVE Reference Book, NOT a literal book. A precise architectural drawing world: one close cropped mineral fold at lower left, a middle ruled curved tracing, a far fold opening into immense quiet pale light. Three sparse irregular unbacked media attachment zones at distinctly different depths, connected by continuous geometric projection and sampled edges; leave these zones blank for REAL archival images to be placed later. This is an inhabitable creation-story clearing inside the SAME projective field, not an exhibit of panels. Fine graphite, restrained ink, pale blue-green wash and pearly mineral, little rust registration accents. Deep perspective and occlusion, opaque solids, large negative space. No fake photos or writing, equations, golden nodes, decorative vines, ring of cards, book cover/spine, page-turning, library, desk, UI or board wall. Wide architectural-art composition, overall spatial atmosphere before detail.",
+      "inputImages": [],
+      "directionSources": "D024/D025 and inspected originals; text-conditioned generation"
+    }
+  ],
+  "attempts": [
+    {
+      "asset": "initial-scroll",
+      "outcome": "failed",
+      "error": "image generation failed: network error: error sending request"
+    },
+    {
+      "asset": "shortened-scroll-with-references",
+      "outcome": "failed",
+      "error": "image generation failed: connection failed: error sending request"
+    },
+    {
+      "asset": "initial-storyboard-and-reference",
+      "outcome": "no usable asset returned; rejected parallel calls; exact rejection text was not retained"
+    },
+    {
+      "asset": "text-conditioned-single-call-targets",
+      "outcome": "succeeded"
+    }
+  ],
+  "acceptance": "Author satisfied with storyboard-v1 and says returned scroll/v2 composition is fine. Other targets remain candidates. No geometry/runtime/Phase C acceptance.",
+  "numeric_prompt_constraints": "All numeric ratios/counts in prompts are agent composition hypotheses only, not author requirements or acceptance gates."
+}
