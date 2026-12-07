@@ -1,0 +1,21 @@
+{
+  "verifiedAt": "2026-12-07T12:19:24.699003+00:00",
+  "status": "PASS",
+  "implementationCommit": "1bb57e32e360f055b2dc27389ae20fa55ac043a1",
+  "remote": "https://github.com/PseudoPau/graybox.git",
+  "branch": "codex/final-edition-slice",
+  "verifiedRemoteRef": "1bb57e32e360f055b2dc27389ae20fa55ac043a1",
+  "remoteMain": "68c69a6631d75ad8e2a3d3d562954c362c45cbd6",
+  "method": "normal push, followed by git ls-remote origin refs/heads/codex/final-edition-slice refs/heads/main",
+  "forcePush": false,
+  "mainMerge": false,
+  "publicSiteDeployment": false,
+  "authorization": "Author explicitly authorized normal existing development-branch upload; D030 authorizes current production scope.",
+  "unrelatedWorkPreserved": [
+    ".gitignore",
+    "eyes/",
+    "preview-eyes.command"
+  ],
+  "artifactIntegrity": "103 manifest items verified after commit; all previously tracked artwork bytes retained.",
+  "note": "This upload audit and STATUS note are a following documentation-only commit; verification records the implementation commit at the time of observation."
+}
