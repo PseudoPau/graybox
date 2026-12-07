@@ -1,0 +1,86 @@
+{
+  "baseline": "73a698f490ac7f587c14ff1e819be07a0cad4682",
+  "preservation": [
+    {
+      "path": "graybox-mvp/public/final/index.html",
+      "sha256": "6317c6a543dbba730b8ee835615a9d00d35464713e54ae85f9748e3945a7c789"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/space-model.js",
+      "sha256": "6b2ee4745f6db4cde3e3334f3247cdefaf6ddeee01e7362902dceff8955e412e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/passage.js",
+      "sha256": "b0b2173ba95f0ba44d880e245c867c8ee8149c9ccb85ac98c762919453115835"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/passage.html",
+      "sha256": "195312ea07bf41f2b759cc9846968d263bf6f574cf096221ed3aa23d3418adac"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-p01/construction.js",
+      "sha256": "8eda40b6029a51973737ba4125b0e3d66b598235075a822393f9ecca2d5699ec"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0"
+    }
+  ],
+  "videoFrames": [
+    {
+      "time": 3,
+      "path": "movie-03s.png",
+      "sha256": "bc573d43f82718f403e7c5b977d1d77ceca8a71ae12f39f1849bfd07c2fff8c6"
+    },
+    {
+      "time": 18,
+      "path": "movie-18s.png",
+      "sha256": "7c9db5b838db99e3d5402485ed2b3bed62194633b51267dc3e1f75b86ab504a0"
+    },
+    {
+      "time": 34,
+      "path": "movie-34s.png",
+      "sha256": "4acc070ac3ce2a438d8ce2d82c4c8491b1ceb1910ab9edc4a36466be48da53a6"
+    },
+    {
+      "time": 48,
+      "path": "movie-48s.png",
+      "sha256": "6b047430bb1600fa338dd052e261cc416c01802251a7bc7de0b48fba88ab9383"
+    },
+    {
+      "time": 61,
+      "path": "movie-61s.png",
+      "sha256": "33711469855327eaea7e7eb63f3d90d28133a20f5b6db005f19f53dcfff72a23"
+    },
+    {
+      "time": 75,
+      "path": "movie-75s.png",
+      "sha256": "9f1d5e15d0b291eff49cef31a85ca8c992d29a743a97899ce4ca1df441b163f5"
+    },
+    {
+      "time": 85,
+      "path": "movie-85s.png",
+      "sha256": "9d8b0a8b6e6510c9e5b6c4e5ae2e0d2a2c37437a4a7e0b647021c17e0d7ac869"
+    },
+    {
+      "time": 89,
+      "path": "movie-89s.png",
+      "sha256": "7d09e6576e98a43925091d79de1a5fa01c75a82d31df580a6014ca140a3e4fda"
+    }
+  ],
+  "consoleErrors": [],
+  "video": {
+    "duration": 91.4,
+    "width": 1280,
+    "height": 800
+  },
+  "decoder": "Existing Playwright ffmpeg-1011 native VP8 decoder; eight distinct 1280×800 frames. Source movie unedited.",
+  "status": "PASS",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

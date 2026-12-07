@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-07",
+  "scope": "Native recording bounds correction only; same source as passing model/control/still checks",
+  "errors": [],
+  "journey": {
+    "stops": [
+      1.2649428571428594,
+      1.726800000000005,
+      2.6536666666666915,
+      3.1551714285714647,
+      4
+    ],
+    "viewport": {
+      "inner": [
+        1280,
+        800
+      ],
+      "outer": [
+        1280,
+        887
+      ]
+    },
+    "seconds": 88.699,
+    "returned": 0,
+    "input": "W/release at throat, reversal, coexistence, climax, end; S all the way back. No position setter."
+  },
+  "status": "PASS",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

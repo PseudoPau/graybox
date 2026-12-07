@@ -1,0 +1,813 @@
+{
+  "date": "2026-12-07",
+  "scope": "D029 BDE material/morphogenesis; no art acceptance, full-world propagation or release",
+  "preservedBaseline": "73a698f490ac7f587c14ff1e819be07a0cad4682",
+  "preserved": [
+    {
+      "path": "graybox-mvp/public/final/index.html",
+      "sha256": "6317c6a543dbba730b8ee835615a9d00d35464713e54ae85f9748e3945a7c789"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/space-model.js",
+      "sha256": "6b2ee4745f6db4cde3e3334f3247cdefaf6ddeee01e7362902dceff8955e412e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/passage.js",
+      "sha256": "b0b2173ba95f0ba44d880e245c867c8ee8149c9ccb85ac98c762919453115835"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/passage.html",
+      "sha256": "195312ea07bf41f2b759cc9846968d263bf6f574cf096221ed3aa23d3418adac"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-p01/construction.js",
+      "sha256": "8eda40b6029a51973737ba4125b0e3d66b598235075a822393f9ecca2d5699ec"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0"
+    }
+  ],
+  "geometry": "Prescribed abstract laminate/constraints; not a validated material mechanics simulation",
+  "provenance": "Real local Chrome renders and actual keyboard video; construction SVG from runtime functions; no new concept generation or fabricated originals",
+  "movie": {
+    "path": "docs/final/evidence/production-material/continuous-return.webm",
+    "duration": 91.4,
+    "width": 1280,
+    "height": 800,
+    "journey": {
+      "stops": [
+        1.2649428571428594,
+        1.726800000000005,
+        2.6536666666666915,
+        3.1551714285714647,
+        4
+      ],
+      "viewport": {
+        "inner": [
+          1280,
+          800
+        ],
+        "outer": [
+          1280,
+          887
+        ]
+      },
+      "seconds": 88.699,
+      "returned": 0,
+      "input": "W/release at throat, reversal, coexistence, climax, end; S all the way back. No position setter."
+    },
+    "edited": false
+  },
+  "visualReview": {
+    "propagate": false,
+    "reason": "Regular curl, broad cut-sheet D and uncertain unaided E relation reading; author review pending"
+  },
+  "mirrorsVerified": [
+    "B-near.png",
+    "B.png",
+    "D-E.png",
+    "D.png",
+    "E.png",
+    "climax.png",
+    "continuous-return.webm",
+    "end.png",
+    "lip.png",
+    "return-B.png",
+    "return-climax.png",
+    "reversal.png",
+    "stop-01.png",
+    "stop-02.png",
+    "stop-03.png",
+    "stop-04.png",
+    "stop-05.png",
+    "stop-06.png",
+    "stop-07.png",
+    "stop-08.png",
+    "stop-09.png",
+    "stop-10.png",
+    "stop-11.png",
+    "stop-12.png",
+    "throat.png"
+  ],
+  "entries": [
+    {
+      "path": "docs/final/MATERIAL-MORPHOGENESIS-PASS.md",
+      "bytes": 8574,
+      "sha256": "65a91643d07188917fc3ea4191ebbdc33bffc6babe4abf6b3fd7e6ead87803b3",
+      "role": "construction / verification source or pass account"
+    },
+    {
+      "path": "docs/final/evidence/production-material/B-near.png",
+      "bytes": 188295,
+      "sha256": "3b5da67066d5ce2b3b39545b3ecf87f134b3432d9f74f2593e16cbdae219588d",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/B.png",
+      "bytes": 216601,
+      "sha256": "e91a8033e31a45e918cbafb2211b6f352ccd7e8f29841fbe1ae0f8ad72ac442e",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/D-E.png",
+      "bytes": 445328,
+      "sha256": "ece162ba2718869d30be8b23630f4e5f09b84c49fb98b55b8319fe1041eec7ed",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/D.png",
+      "bytes": 686053,
+      "sha256": "a80ad8acd09191070693c61bf3dc67bd8434ef21818dc8295bb31c80dc511697",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/E.png",
+      "bytes": 183663,
+      "sha256": "b129713a27e5a1d5300b28c8f4529ab4576b5e1a39dbe513fcce2cb61ad1a15d",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/README.md",
+      "bytes": 2605,
+      "sha256": "7a2c422ccf0d3bd335d7b4960a4a0c185462fbb2796ee2dc625e1e4d7c610097",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/all-stops.png",
+      "bytes": 689763,
+      "sha256": "67763e875f5222e77f1325b4ea9aa9ab1e87a3128a7d5658901bd8745bb2bf70",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/author-request.md",
+      "bytes": 3973,
+      "sha256": "004b64a2b6345d5efc235c572577397b8c75e4c454d95e7cee7c1d3c48417267",
+      "role": "direct author message copy"
+    },
+    {
+      "path": "docs/final/evidence/production-material/check.json",
+      "bytes": 33845,
+      "sha256": "7287018ee3b125a1b034ec3cf71f9f28752cd89d01e833832afdc016ad1c7774",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/climax.png",
+      "bytes": 280444,
+      "sha256": "28ac500571c2aee505d198488e7f99d9f91a5f444ecbe542e6d9d0eb837b34eb",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/construction-render.png",
+      "bytes": 236336,
+      "sha256": "d4bfcd705fd9ca218b58dc5d5a5072919d173ebc08c0d25af33cd480185f41b7",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/construction.svg",
+      "bytes": 260166,
+      "sha256": "ef98a41b31cb1769d977877b7a13c0885891285f36a37e2ff67b1e17b2f004b7",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/continuous-return.webm",
+      "bytes": 11422308,
+      "sha256": "6ea092fe0ef5e0c4508a69570313bb6a0b13364d2d3945408222c36df0413291",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/delivery-check.json",
+      "bytes": 2810,
+      "sha256": "6b2082b070ece19df69da5a970536f990f90fb9bb11a4ecceffe918769d60f79",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/end.png",
+      "bytes": 156795,
+      "sha256": "86545a572345e67c5ca93f41bf3a10a50c11b5374c79d6aea1a11e4c238b6afa",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/01-symmetric-leaf/B-near.png",
+      "bytes": 174014,
+      "sha256": "dedbde9f33818c6d08a8e2cc2e1b32d6fbe5b13cc8f6320c56ad4e39ec9c136c",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/01-symmetric-leaf/D.png",
+      "bytes": 250269,
+      "sha256": "524917ac34f2dfa980c205ea0926ad9db360ac2794c69c54de82461f609511f2",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/01-symmetric-leaf/E.png",
+      "bytes": 118081,
+      "sha256": "921903a0f57c0ca313e83db56c02b42dd1af26fcf610ed01b30cdadd6209db00",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/01-symmetric-leaf/lip.png",
+      "bytes": 461337,
+      "sha256": "f8e1cb7b3c0040d60f639febfcb6cb09a843b296deba583566384e5b7c5bb432",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/01-symmetric-leaf/probe.json",
+      "bytes": 12693,
+      "sha256": "4c340b027fb6de5695a083db7bf2d50fbfed966e5717b2dcc8e796789ae2c76c",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/03-wheel-settle-failure.json",
+      "bytes": 30149,
+      "sha256": "c98eaee925cf7b996eaa9e8126ad23b12ad26cf7d8c354fe8285d92d511819af",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/04-recording-inset/README.md",
+      "bytes": 413,
+      "sha256": "ae9e7b66593122e3f68676514cf4e5eb242268159d83f0f0e9418ad1de9c06e7",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/04-recording-inset/check.json",
+      "bytes": 33599,
+      "sha256": "93060267f471dad8329151383dc4205a3621376c4968f941843d59c849005007",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/04-recording-inset/continuous-return.webm",
+      "bytes": 11718360,
+      "sha256": "da89ad145364b319cdbb2bf49e892be21d694729c87dacba96b64638b765fcbe",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/04-recording-inset/native-18s.png",
+      "bytes": 998093,
+      "sha256": "f97a7ea1ee2889797f4a579896a016e9d765bfe964bf06ca958244a684ba2830",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/README.md",
+      "bytes": 519,
+      "sha256": "e81d094bd789ff6cb1eaeb6ff9eac0b7072dabec397b74acb0f0865157cbd947",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-03s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-18s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-34s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-48s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-61s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-75s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-85s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/movie-92s.png",
+      "bytes": 64183,
+      "sha256": "0ca0fcdeee841e2277d3eba43eb26f7351a389c5c149df6639064295a4e76241",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/05-browser-seek/report.json",
+      "bytes": 2015,
+      "sha256": "42e1fa8f0e32cd2b12b3efdae0a320a9e7c18044432f0a0465fb9f32e01feaa5",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/README.md",
+      "bytes": 619,
+      "sha256": "f5aba98ad87a1f43d53149fa5cdaf640de1dc85a2ced87eee846045a0e5357cd",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/check.json",
+      "bytes": 33729,
+      "sha256": "64ebc8bdefc5f4071497eee1c6b3a18c874bef322fed3ef93a4f1e9951228603",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/continuous-return.webm",
+      "bytes": 11322676,
+      "sha256": "3c5cd93bd63d3e853ef81b67932219aa7f0d0355678d427d14485f5e2bacf813",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/delivery-check.json",
+      "bytes": 2811,
+      "sha256": "ab84c5ca3ef0d5b5f9b9cf7b2164b214da5f8ce7e83acafeff80f9823d271c6c",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-03s.png",
+      "bytes": 148314,
+      "sha256": "0710a2f35633481e6b6983cdd39a4f475bd62f9ce7c61ef4dc1835204fa1ea6c",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-18s.png",
+      "bytes": 671669,
+      "sha256": "c7aba7a2bfc0b5654cd07401d882b978252c63a625b6510404cf802fc3314b8e",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-34s.png",
+      "bytes": 595490,
+      "sha256": "0cede1d452d2a070eb9a8fe9c9a299af808b0eaa8314d510e81fc354aab7f682",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-48s.png",
+      "bytes": 349627,
+      "sha256": "80d1ce8710cbfa1bc860c22e853c603c3de6f9c4f53ca9594b5f993e92973c6c",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-61s.png",
+      "bytes": 526517,
+      "sha256": "35bfe9c36fbcfe85fdbc1d32a8d19fa1e1af3c17d9240fc11800921e5c41f08b",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-75s.png",
+      "bytes": 683547,
+      "sha256": "cfc990d9fca6256e4ff688a1150e4c4a89c8ff2cdc3ba75de0905df6fb647f0c",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-85s.png",
+      "bytes": 130875,
+      "sha256": "e6f5ad049beb228e455f5921962c83d8a9000b0c59d93cd9898c99f8d7c1a1be",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/06-oversized-window/movie-91s.png",
+      "bytes": 172989,
+      "sha256": "8e79263eac8426d8956a06db5662d775cc0114df63eff82659decfb7fbbe3c62",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/07-native-bounds-probe/README.md",
+      "bytes": 595,
+      "sha256": "064aa092929a15245a05d78da9e1311b69b08c76e25cc2adf8513e348b1e5071",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/07-native-bounds-probe/capture-probe.mjs",
+      "bytes": 1350,
+      "sha256": "cca3db76b05f91a34d496a652001bf061dfcdd33f5ac9c10b22b0385121e458c",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/07-native-bounds-probe/probe-4s.png",
+      "bytes": 189250,
+      "sha256": "0f0c9c1acc24f0ca43695cd1f9e18e3232e73b77e83fe64c3687456cc7f60e95",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/07-native-bounds-probe/probe-native.webm",
+      "bytes": 771008,
+      "sha256": "cb88d15d257a951e7af0ff73cc2c0862a21f1fa17a73c3da3b9ad554523d1bde",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/experiments/notes.md",
+      "bytes": 3475,
+      "sha256": "82242bc5c0f29749e19baff51e059dc9d0cec27a32c8f5ef722889cdd58962c6",
+      "role": "retained experiment / consult local notes; may be failed verification"
+    },
+    {
+      "path": "docs/final/evidence/production-material/lip.png",
+      "bytes": 504674,
+      "sha256": "a60b8d3ffe8f0d683338b7674f30aab477b609568802bc5c70c554f254c62701",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-03s.png",
+      "bytes": 216925,
+      "sha256": "bc573d43f82718f403e7c5b977d1d77ceca8a71ae12f39f1849bfd07c2fff8c6",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-18s.png",
+      "bytes": 1045622,
+      "sha256": "7c9db5b838db99e3d5402485ed2b3bed62194633b51267dc3e1f75b86ab504a0",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-34s.png",
+      "bytes": 1021079,
+      "sha256": "4acc070ac3ce2a438d8ce2d82c4c8491b1ceb1910ab9edc4a36466be48da53a6",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-48s.png",
+      "bytes": 510235,
+      "sha256": "6b047430bb1600fa338dd052e261cc416c01802251a7bc7de0b48fba88ab9383",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-61s.png",
+      "bytes": 594878,
+      "sha256": "33711469855327eaea7e7eb63f3d90d28133a20f5b6db005f19f53dcfff72a23",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-75s.png",
+      "bytes": 1053281,
+      "sha256": "9f1d5e15d0b291eff49cef31a85ca8c992d29a743a97899ce4ca1df441b163f5",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-85s.png",
+      "bytes": 168483,
+      "sha256": "9d8b0a8b6e6510c9e5b6c4e5ae2e0d2a2c37437a4a7e0b647021c17e0d7ac869",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/movie-89s.png",
+      "bytes": 185506,
+      "sha256": "7d09e6576e98a43925091d79de1a5fa01c75a82d31df580a6014ca140a3e4fda",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/narrow.png",
+      "bytes": 134386,
+      "sha256": "388e462d300c16d8ec0022b2a4102b1a3e0c4de64fd867bb5ed30d2ab76322f1",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/probe.json",
+      "bytes": 12858,
+      "sha256": "1c218d1295efb6bae850712c778ad5c3b7ad7bdf0329189eff8487e92dfdea08",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/recording-check.json",
+      "bytes": 662,
+      "sha256": "c127d16748cb92852b4c919a96c81fcb522949a3f90d49beefa1adab00cf516e",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/return-B.png",
+      "bytes": 216601,
+      "sha256": "e91a8033e31a45e918cbafb2211b6f352ccd7e8f29841fbe1ae0f8ad72ac442e",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/return-climax.png",
+      "bytes": 280444,
+      "sha256": "28ac500571c2aee505d198488e7f99d9f91a5f444ecbe542e6d9d0eb837b34eb",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/reversal.png",
+      "bytes": 909408,
+      "sha256": "cd13a1453e521948ae02957b9ae70400f13b8f3fd1820edc9d42dedc059cc9fe",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/review.png",
+      "bytes": 2531209,
+      "sha256": "7766951db221edcf3adb98adb1a380b3876d0d90b193c9b1fc6e2f1e6a55b905",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-01.png",
+      "bytes": 168285,
+      "sha256": "73a033514f1b51b07f7ede2ec315c50f24fe142d3babbd2a2f790a789af72ff0",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-02.png",
+      "bytes": 184145,
+      "sha256": "aee8da9df700d53de7631f8fb79969fcc7adbba8ca38e84a7b8f7300b330b3ce",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-03.png",
+      "bytes": 182521,
+      "sha256": "c7883930d898f0bec0cdfd6a12b845c19108d3f56cf2aa66c20a3ca49c7cebe6",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-04.png",
+      "bytes": 914280,
+      "sha256": "3c17cd531c0295318241dd15c25f4387873c629a9dc67fcafdee988d72b1ffd3",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-05.png",
+      "bytes": 906062,
+      "sha256": "d9b595b19b79e68ce6b4e9be351a4bb87bc8032359e524c2cbb0527bcbe7bd3b",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-06.png",
+      "bytes": 894677,
+      "sha256": "60f3844caacd641b455d7237e25dbd118aa82f4dd70bb2cd1884103037ec8991",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-07.png",
+      "bytes": 657018,
+      "sha256": "f15be4b1350d703a4dda7e530c388f10175c436a28d84c7b08ab1eaf604cf709",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-08.png",
+      "bytes": 423799,
+      "sha256": "358db80352b06673eee82c222cff10bd34449f64ddc48df951ce738b1e0235bb",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-09.png",
+      "bytes": 342860,
+      "sha256": "21f51d9115948065b3865e81d0dafb042457acd4c07feec4ccd5ad37c762dab5",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-10.png",
+      "bytes": 252940,
+      "sha256": "33e24967b521d356c3b66ca83aee03bdef451ee661e35c2b9618652f9c39b893",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-11.png",
+      "bytes": 222546,
+      "sha256": "a1d71ba72ffd71c577adfa243a0879a3806a3768f033c690cc8b9f4fd7393606",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/stop-12.png",
+      "bytes": 195687,
+      "sha256": "fbf938dafdff495b138eea472e45838f7119dade886d04751ff107a2bedfa7f8",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "docs/final/evidence/production-material/throat.png",
+      "bytes": 906147,
+      "sha256": "43f8c5a6cd95f33d6214f8039261d67e3eb1e5cc16d40da26c9c17209dcaf002",
+      "role": "actual evidence / technical report / audit"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/construction.svg",
+      "bytes": 260166,
+      "sha256": "ef98a41b31cb1769d977877b7a13c0885891285f36a37e2ff67b1e17b2f004b7",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/B-near.png",
+      "bytes": 188295,
+      "sha256": "3b5da67066d5ce2b3b39545b3ecf87f134b3432d9f74f2593e16cbdae219588d",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/B.png",
+      "bytes": 216601,
+      "sha256": "e91a8033e31a45e918cbafb2211b6f352ccd7e8f29841fbe1ae0f8ad72ac442e",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/D-E.png",
+      "bytes": 445328,
+      "sha256": "ece162ba2718869d30be8b23630f4e5f09b84c49fb98b55b8319fe1041eec7ed",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/D.png",
+      "bytes": 686053,
+      "sha256": "a80ad8acd09191070693c61bf3dc67bd8434ef21818dc8295bb31c80dc511697",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/E.png",
+      "bytes": 183663,
+      "sha256": "b129713a27e5a1d5300b28c8f4529ab4576b5e1a39dbe513fcce2cb61ad1a15d",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/climax.png",
+      "bytes": 280444,
+      "sha256": "28ac500571c2aee505d198488e7f99d9f91a5f444ecbe542e6d9d0eb837b34eb",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/continuous-return.webm",
+      "bytes": 11422308,
+      "sha256": "6ea092fe0ef5e0c4508a69570313bb6a0b13364d2d3945408222c36df0413291",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/end.png",
+      "bytes": 156795,
+      "sha256": "86545a572345e67c5ca93f41bf3a10a50c11b5374c79d6aea1a11e4c238b6afa",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/lip.png",
+      "bytes": 504674,
+      "sha256": "a60b8d3ffe8f0d683338b7674f30aab477b609568802bc5c70c554f254c62701",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/return-B.png",
+      "bytes": 216601,
+      "sha256": "e91a8033e31a45e918cbafb2211b6f352ccd7e8f29841fbe1ae0f8ad72ac442e",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/return-climax.png",
+      "bytes": 280444,
+      "sha256": "28ac500571c2aee505d198488e7f99d9f91a5f444ecbe542e6d9d0eb837b34eb",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/reversal.png",
+      "bytes": 909408,
+      "sha256": "cd13a1453e521948ae02957b9ae70400f13b8f3fd1820edc9d42dedc059cc9fe",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-01.png",
+      "bytes": 168285,
+      "sha256": "73a033514f1b51b07f7ede2ec315c50f24fe142d3babbd2a2f790a789af72ff0",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-02.png",
+      "bytes": 184145,
+      "sha256": "aee8da9df700d53de7631f8fb79969fcc7adbba8ca38e84a7b8f7300b330b3ce",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-03.png",
+      "bytes": 182521,
+      "sha256": "c7883930d898f0bec0cdfd6a12b845c19108d3f56cf2aa66c20a3ca49c7cebe6",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-04.png",
+      "bytes": 914280,
+      "sha256": "3c17cd531c0295318241dd15c25f4387873c629a9dc67fcafdee988d72b1ffd3",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-05.png",
+      "bytes": 906062,
+      "sha256": "d9b595b19b79e68ce6b4e9be351a4bb87bc8032359e524c2cbb0527bcbe7bd3b",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-06.png",
+      "bytes": 894677,
+      "sha256": "60f3844caacd641b455d7237e25dbd118aa82f4dd70bb2cd1884103037ec8991",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-07.png",
+      "bytes": 657018,
+      "sha256": "f15be4b1350d703a4dda7e530c388f10175c436a28d84c7b08ab1eaf604cf709",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-08.png",
+      "bytes": 423799,
+      "sha256": "358db80352b06673eee82c222cff10bd34449f64ddc48df951ce738b1e0235bb",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-09.png",
+      "bytes": 342860,
+      "sha256": "21f51d9115948065b3865e81d0dafb042457acd4c07feec4ccd5ad37c762dab5",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-10.png",
+      "bytes": 252940,
+      "sha256": "33e24967b521d356c3b66ca83aee03bdef451ee661e35c2b9618652f9c39b893",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-11.png",
+      "bytes": 222546,
+      "sha256": "a1d71ba72ffd71c577adfa243a0879a3806a3768f033c690cc8b9f4fd7393606",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/stop-12.png",
+      "bytes": 195687,
+      "sha256": "fbf938dafdff495b138eea472e45838f7119dade886d04751ff107a2bedfa7f8",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/evidence/throat.png",
+      "bytes": 906147,
+      "sha256": "43f8c5a6cd95f33d6214f8039261d67e3eb1e5cc16d40da26c9c17209dcaf002",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/index.html",
+      "bytes": 7906,
+      "sha256": "d1f5d4731cf7634cb2bd4624a41b7a61a8651074f7c06201c7222f86b54ff4bb",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/material-model.js",
+      "bytes": 7336,
+      "sha256": "c17a72917f3c86036138312ff5b1769c537190163ca4f34a704eb94033aad872",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/passage.html",
+      "bytes": 2004,
+      "sha256": "6e1e43f11079432c71d267dc3a69de76cdacc42ffb362b3b5970658bda794c22",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/passage.js",
+      "bytes": 19645,
+      "sha256": "dfb74d893ec6d530b1d1acd2dc48f884cb52b06bf662e7a239838cdb0067d035",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/review.css",
+      "bytes": 2360,
+      "sha256": "7ecf14145ad95a256041607519026a14de91c9f0b0cdcde10737b2ca10313cad",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-material/stops.html",
+      "bytes": 2429,
+      "sha256": "e78ad85cc79daf79ce55d3c3afb3e90824297ea212dc58f3a6ef23c27c440043",
+      "role": "isolated runtime / review / mirrored actual evidence"
+    },
+    {
+      "path": "scripts/archive-production-material.mjs",
+      "bytes": 2840,
+      "sha256": "9e0541fbf99703b41df3c23a235f474335984734c3dc9cf7b805492877899f54",
+      "role": "construction / verification source or pass account"
+    },
+    {
+      "path": "scripts/check-production-material-delivery.mjs",
+      "bytes": 4414,
+      "sha256": "d7e330e5fedd6f7ef5a0bec8ed8bfb817230fd8c17c51d6de7c278fd1c4797ee",
+      "role": "construction / verification source or pass account"
+    },
+    {
+      "path": "scripts/check-production-material.mjs",
+      "bytes": 11494,
+      "sha256": "b65ece5da4f74c4b6794e664294d47823750c71cf60ef23247354b09142f14e8",
+      "role": "construction / verification source or pass account"
+    },
+    {
+      "path": "scripts/draw-production-material.mjs",
+      "bytes": 6177,
+      "sha256": "b84ce4962cfb88c6be09791aacd4debf7fbf70e348f392149dba750a2260616e",
+      "role": "construction / verification source or pass account"
+    },
+    {
+      "path": "scripts/record-production-material.mjs",
+      "bytes": 3451,
+      "sha256": "b52478c7a172f55cf59d606432d80e074debb5f52c813e79d94f1c99184d5eb7",
+      "role": "construction / verification source or pass account"
+    }
+  ]
+}

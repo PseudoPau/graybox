@@ -1,0 +1,3 @@
+# Capture correction failure, not final review movie
+
+The actual input/model/control checks passed, and native decoding correctly showed a moving journey. Enlarging the native window to 1600×1200, however, caused the 1280×800 emulated page to appear scaled inside a larger capture surface, with blank borders. The technically passing reports did not certify framing. Preserve this unedited capture and native frames as failure evidence. A short actual probe then confirmed native window 1280×887 for this local Chrome's 87px inset; the final movie uses that capture setting without changing artwork geometry/camera.

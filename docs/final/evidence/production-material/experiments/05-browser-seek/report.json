@@ -1,0 +1,77 @@
+{
+  "baseline": "73a698f490ac7f587c14ff1e819be07a0cad4682",
+  "preservation": [
+    {
+      "path": "graybox-mvp/public/final/index.html",
+      "sha256": "6317c6a543dbba730b8ee835615a9d00d35464713e54ae85f9748e3945a7c789"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/space-model.js",
+      "sha256": "6b2ee4745f6db4cde3e3334f3247cdefaf6ddeee01e7362902dceff8955e412e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/passage.js",
+      "sha256": "b0b2173ba95f0ba44d880e245c867c8ee8149c9ccb85ac98c762919453115835"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-bde/passage.html",
+      "sha256": "195312ea07bf41f2b759cc9846968d263bf6f574cf096221ed3aa23d3418adac"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-p01/construction.js",
+      "sha256": "8eda40b6029a51973737ba4125b0e3d66b598235075a822393f9ecca2d5699ec"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0"
+    }
+  ],
+  "videoFrames": [
+    {
+      "time": 3,
+      "path": "movie-03s.png"
+    },
+    {
+      "time": 18,
+      "path": "movie-18s.png"
+    },
+    {
+      "time": 34,
+      "path": "movie-34s.png"
+    },
+    {
+      "time": 48,
+      "path": "movie-48s.png"
+    },
+    {
+      "time": 61,
+      "path": "movie-61s.png"
+    },
+    {
+      "time": 75,
+      "path": "movie-75s.png"
+    },
+    {
+      "time": 85,
+      "path": "movie-85s.png"
+    },
+    {
+      "time": 92,
+      "path": "movie-92s.png"
+    }
+  ],
+  "consoleErrors": [],
+  "video": {
+    "duration": 94.04,
+    "width": 1280,
+    "height": 800
+  },
+  "status": "PASS",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}
