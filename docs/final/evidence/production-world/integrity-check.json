@@ -1,0 +1,350 @@
+{
+  "date": "2026-12-07",
+  "status": "PASS",
+  "baseline": "46c84ede9e2c0910a14db85b4092b6e407c73302",
+  "preexistingDirtyPatchUnchanged": true,
+  "previouslyTrackedRuntimeFilesChanged": [],
+  "unrelatedExcluded": [
+    ".gitignore",
+    "eyes/",
+    "preview-eyes.command"
+  ],
+  "mirrors": [
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/A-exterior.png",
+      "evidence": "docs/final/evidence/production-world/A-exterior.png",
+      "sha256": "3ddd5fd3e063e6b1504342ea0430c41083575210e3000e4fce0efa082695d273"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/A.png",
+      "evidence": "docs/final/evidence/production-world/A.png",
+      "sha256": "f4e826e21a9c0a40b1b7a696be0736cef890a2787b8903979ab3501974bd8de6"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/B-near.png",
+      "evidence": "docs/final/evidence/production-world/B-near.png",
+      "sha256": "c895660c504b2035d81047f841e1c4cdd01064ac2c4994f19626b7ffe71bb1f2"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/B.png",
+      "evidence": "docs/final/evidence/production-world/B.png",
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/C-B.png",
+      "evidence": "docs/final/evidence/production-world/C-B.png",
+      "sha256": "46f771bbea17250a00677c83d508449a8a9f0b37f1160c317e59201965d23ae6"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/C-far.png",
+      "evidence": "docs/final/evidence/production-world/C-far.png",
+      "sha256": "a5864fc3d4ab9002fc959e5e86cfc2d26d392c25f61d88e9a95bc4331b44301c"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/C.png",
+      "evidence": "docs/final/evidence/production-world/C.png",
+      "sha256": "0df6c7aedb658aaf61353bac4b971441dbe69b85f7bcc3cb88a8ffa2f6493e7c"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/D.png",
+      "evidence": "docs/final/evidence/production-world/D.png",
+      "sha256": "a5133287c0e941c5de9e5407c6e2fd33f002a6b7de372392a6329e22b8ccad63"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/E.png",
+      "evidence": "docs/final/evidence/production-world/E.png",
+      "sha256": "c68d1d01dde85f49f502994e7e356ed7026b14dccee7b4e6a0126ac9e8b6f597"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/F.png",
+      "evidence": "docs/final/evidence/production-world/F.png",
+      "sha256": "84e9e6fedc97786ada9502b83131654cbba7edbc75b093d8b76fb1ca2d01111c"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/Reference-Book.png",
+      "evidence": "docs/final/evidence/production-world/Reference-Book.png",
+      "sha256": "20ccb8e33ee3186a97f194ee382767a146da5f396da8c2637625da910ddfe510"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/archive-approach.png",
+      "evidence": "docs/final/evidence/production-world/archive-approach.png",
+      "sha256": "058ab27a45b86597bc0451dd96c1ddae80d6df4fb56838fe9c3de0de63bdbd32"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/continuous-world-return.webm",
+      "evidence": "docs/final/evidence/production-world/continuous-world-return.webm",
+      "sha256": "7be2a58068a21baff897fe8258bfa5ece976d113c516d68a6dd5662ca443e029"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/dwell-A-end.png",
+      "evidence": "docs/final/evidence/production-world/dwell-A-end.png",
+      "sha256": "deb4b8d8555c596b802ca48aa09328fccb0a7fcc2b074376d6aa5937d9ca8e32"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/dwell-A-start.png",
+      "evidence": "docs/final/evidence/production-world/dwell-A-start.png",
+      "sha256": "cc71028ac42b8cac28e6d695efcd408b2368eea87305666a9665c15b49053620"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/dwell-F-end.png",
+      "evidence": "docs/final/evidence/production-world/dwell-F-end.png",
+      "sha256": "73df9813853999cf3884dbb532f0474e27b3d62c67e4697d808a75a22c536b99"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/dwell-F-start.png",
+      "evidence": "docs/final/evidence/production-world/dwell-F-start.png",
+      "sha256": "983cb4a3b45934a5fd817bf53c98d87405c80796910ae8c6d94086f3ea227374"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/lip.png",
+      "evidence": "docs/final/evidence/production-world/lip.png",
+      "sha256": "64eedbf1f085b56cc86b91da020f46510e9fe95513e3730b6e8df54f0bf1b01b"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/narrow.png",
+      "evidence": "docs/final/evidence/production-world/narrow.png",
+      "sha256": "5360178226d4e276c40e0707444c3c8c87521f53c22530f8500b223d89c731a1"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/reader.png",
+      "evidence": "docs/final/evidence/production-world/reader.png",
+      "sha256": "f304fe3e3a693068c8546ede018afb10e525874a314f09023ac2d0b624bf2d10"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/return-A-exterior.png",
+      "evidence": "docs/final/evidence/production-world/return-A-exterior.png",
+      "sha256": "3ddd5fd3e063e6b1504342ea0430c41083575210e3000e4fce0efa082695d273"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/return-B.png",
+      "evidence": "docs/final/evidence/production-world/return-B.png",
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/return-F.png",
+      "evidence": "docs/final/evidence/production-world/return-F.png",
+      "sha256": "84e9e6fedc97786ada9502b83131654cbba7edbc75b093d8b76fb1ca2d01111c"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/seam.png",
+      "evidence": "docs/final/evidence/production-world/seam.png",
+      "sha256": "c5cbd73f6296720d19f87315dcca0ad1bb9b0b3b56c5ffef3b3f3a05d48afb22"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-01.png",
+      "evidence": "docs/final/evidence/production-world/stop-01.png",
+      "sha256": "ec89df0587df5885656a1a2f1d0255a20059ee39c9e95cc32f6b2858a756bcb1"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-02.png",
+      "evidence": "docs/final/evidence/production-world/stop-02.png",
+      "sha256": "eed05856513b8e014a0c769ea47ad482f501d51007f1c8bd55a2c7662af942a6"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-03.png",
+      "evidence": "docs/final/evidence/production-world/stop-03.png",
+      "sha256": "0f0224ef75f790a515a5da6393c91e39a589731074b12bee381873637f63f5bb"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-04.png",
+      "evidence": "docs/final/evidence/production-world/stop-04.png",
+      "sha256": "25abc9a1d3b2016f5ba786bf5259abcf0f3341515f91794d7ee332fecb47ec97"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-05.png",
+      "evidence": "docs/final/evidence/production-world/stop-05.png",
+      "sha256": "ce6d34b3c3d267cc030737c2dcdd1b5dabaa2fb9aeaa8456012e804716772db3"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-06.png",
+      "evidence": "docs/final/evidence/production-world/stop-06.png",
+      "sha256": "60bf0cd5ffd436fcbb9cf4777e53efc574e18d5b4fa263eb00f26ac14b8e3e02"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-07.png",
+      "evidence": "docs/final/evidence/production-world/stop-07.png",
+      "sha256": "83c59c6c60cc79f90d29362b2652deb2e32df93aba87f28f05771617d684ee3d"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-08.png",
+      "evidence": "docs/final/evidence/production-world/stop-08.png",
+      "sha256": "0308ee2ad63e435d982f9a69369fde7a647b4293d2177475bb894327c3eb0e53"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-09.png",
+      "evidence": "docs/final/evidence/production-world/stop-09.png",
+      "sha256": "ca626840a150c832e0be0b5c2b34f3e18aee3b51378df8c2e2035166cc14b9c0"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-10.png",
+      "evidence": "docs/final/evidence/production-world/stop-10.png",
+      "sha256": "6c68b9eab6c646f4f79aaed050ad96ecf54159bb6b1f81a304b79f02d8a849ab"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-11.png",
+      "evidence": "docs/final/evidence/production-world/stop-11.png",
+      "sha256": "9385198c99e95ac2af9c179cc318c0f86424caac7c74136929a715df2db069a1"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/stop-12.png",
+      "evidence": "docs/final/evidence/production-world/stop-12.png",
+      "sha256": "8f345f6a2a1fe0883dae1cfa822829594e44dc835bb9a21fa2ed882a65fd9058"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/terrain.png",
+      "evidence": "docs/final/evidence/production-world/terrain.png",
+      "sha256": "df6fb8a172d5c2f78a7cd8dd09febd2272cb2d80c2ebeb1b31fce1d769f1a4d1"
+    },
+    {
+      "runtime": "graybox-mvp/public/final/studies/production-world/evidence/throat.png",
+      "evidence": "docs/final/evidence/production-world/throat.png",
+      "sha256": "81df235b0f45ee4fbcb981edb552c23c22bb9d9cebce4a43b7fad4c34caa2fcc"
+    }
+  ],
+  "newMarkdownLinks": [
+    {
+      "from": "DESIGN.md",
+      "to": "docs/final/evidence/production-world/author-request.md"
+    },
+    {
+      "from": "DESIGN.md",
+      "to": "docs/final/WHOLE-WORLD-ENRICHMENT.md"
+    },
+    {
+      "from": "DESIGN.md",
+      "to": "docs/final/PRODUCTION-PLAN.md"
+    },
+    {
+      "from": "DECISIONS.md",
+      "to": "docs/final/evidence/production-world/author-request.md"
+    },
+    {
+      "from": "DECISIONS.md",
+      "to": "docs/final/WHOLE-WORLD-ENRICHMENT.md"
+    },
+    {
+      "from": "STATUS.md",
+      "to": "docs/final/WHOLE-WORLD-ENRICHMENT.md"
+    },
+    {
+      "from": "STATUS.md",
+      "to": "docs/final/evidence/production-world/README.md"
+    },
+    {
+      "from": "STATUS.md",
+      "to": "docs/final/evidence/production-world/author-request.md"
+    },
+    {
+      "from": "STATUS.md",
+      "to": "docs/final/evidence/production-world/PERFORMANCE.md"
+    },
+    {
+      "from": "README.md",
+      "to": "docs/final/WHOLE-WORLD-ENRICHMENT.md"
+    },
+    {
+      "from": "README.md",
+      "to": "STATUS.md"
+    },
+    {
+      "from": "docs/final/PHASE-B-VISUAL-DIRECTION.md",
+      "to": "evidence/production-world/author-request.md"
+    },
+    {
+      "from": "docs/final/PHASE-B-VISUAL-DIRECTION.md",
+      "to": "WHOLE-WORLD-ENRICHMENT.md"
+    },
+    {
+      "from": "docs/final/PRODUCTION-PLAN.md",
+      "to": "WHOLE-WORLD-ENRICHMENT.md"
+    },
+    {
+      "from": "docs/final/PRODUCTION-PLAN.md",
+      "to": "evidence/production-continuum/author-request.md"
+    },
+    {
+      "from": "docs/final/PRODUCTION-PLAN.md",
+      "to": "CONTINUOUS-WORLD-PRODUCTION.md"
+    },
+    {
+      "from": "docs/final/WHOLE-WORLD-ENRICHMENT.md",
+      "to": "evidence/production-world/author-request.md"
+    },
+    {
+      "from": "docs/final/WHOLE-WORLD-ENRICHMENT.md",
+      "to": "evidence/production-world/source-inventory.json"
+    },
+    {
+      "from": "docs/final/WHOLE-WORLD-ENRICHMENT.md",
+      "to": "evidence/production-world/PERFORMANCE.md"
+    },
+    {
+      "from": "docs/final/evidence/production-world/README.md",
+      "to": "../../WHOLE-WORLD-ENRICHMENT.md"
+    },
+    {
+      "from": "docs/final/evidence/production-world/README.md",
+      "to": "author-request.md"
+    }
+  ],
+  "sources": [
+    {
+      "id": "origin",
+      "original": "graybox-mvp/public/final/archive/square-study.png",
+      "sha256": "f33d57ced55794af975be0f9cfd381f3129c57a79341b83f539c9eddeae6fff1"
+    },
+    {
+      "id": "chamberworks",
+      "original": "graybox-mvp/public/exhibition/assets/reference-chamberworks.jpg",
+      "sha256": "336fcdf7887428500a0bb378425ccb13b890f9ceab7fe6efd5a6475ee97fd0b2"
+    },
+    {
+      "id": "malevich",
+      "original": "graybox-mvp/public/exhibition/assets/reference-malevich.jpg",
+      "sha256": "54dbc47d24f8668b74bcf19b26af3071e2114d736198e7f13da6612410e2a870"
+    },
+    {
+      "id": "event",
+      "original": "graybox-mvp/public/exhibition/assets/event-coordinate-map.png",
+      "sha256": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f"
+    },
+    {
+      "id": "manual",
+      "original": "graybox-mvp/public/exhibition/assets/manual-page-9.png",
+      "sha256": "4215e6f2c6830ff57e198ad6c69f3fb986803b6068e1a2a2ecf82e05995c4d65"
+    },
+    {
+      "id": "material",
+      "original": "graybox-mvp/public/final/studies/production-material/construction.svg",
+      "sha256": "ef98a41b31cb1769d977877b7a13c0885891285f36a37e2ff67b1e17b2f004b7"
+    },
+    {
+      "id": "failure",
+      "original": "graybox-mvp/public/final/studies/production-continuum/assets/failure-symmetric-leaf.png",
+      "sha256": "dedbde9f33818c6d08a8e2cc2e1b32d6fbe5b13cc8f6320c56ad4e39ec9c136c"
+    },
+    {
+      "id": "storyboard",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "id": "ef",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    },
+    {
+      "id": "continuum",
+      "original": "graybox-mvp/public/final/studies/production-continuum/construction.svg",
+      "sha256": "b6b9a6589f204bdfd2d44357f5bddfe1c256c030a54b55056a64121b39f80072"
+    }
+  ],
+  "constructionReproducible": true,
+  "sourcePageReproducible": true,
+  "reports": {
+    "check": "PASS",
+    "recording-check": "PASS",
+    "delivery-check": "PASS"
+  },
+  "visualReview": "Actual named/non-key views, nine native movie frames including same-scale motion and original reading, and construction inspected. No art acceptance."
+}

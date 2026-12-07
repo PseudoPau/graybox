@@ -8,6 +8,10 @@
 
 [真实图稿与缺件索引](evidence/relational-phase-b/README.md) · [provenance manifest](evidence/relational-phase-b/manifest.json) · [Phase A 技术候选](PHASE-A-CONSTRUCTION.md) · [空间宪章 v1.0 与 D024 适用说明](DESIGN-CONSTITUTION.md)。
 
+## 2026-12-07 完整世界空间／运动／内容制作 / D031（当前适用）
+
+[作者最新指令及同轮黑面补充](evidence/production-world/author-request.md) 直接推进完整作品，不增研究或审批阶段，不回到 BDE 反复优化。丰富 B→C→A 的组织层级、地貌与多中心运动肖像；独立世界时钟、实际来源 Artifact、全段光色／深度／穿帮／性能；Reference Book 组织完整创作阅读。黑面可局部拉伸与图像融合，采用前后叠层的近距显露缝隙，不是圆弧切口。保留 D030 数据及全部历史，正常推送开发分支。D031 为档案决策号，不是新的研究阶段；不表示艺术验收或发布。[实际制作与证据](WHOLE-WORLD-ENRICHMENT.md)。
+
 ## 2026-12-07 局部修正后继续完整世界 / D030（当前适用）
 
 [作者最新直接指令](evidence/production-continuum/author-request.md) 保留 D028 节奏／组织和 D029 几何继承／数据转写；缩小右下剥离、消除规则圆角／重复卷曲并排查渲染，仅调整 D 的少数宽大均质面，E 留待 E→F 后整体评价。完成后继续 A→C→B、E→F 和 Reference Book，**BDE 的完美程度不再是完整世界制作前置条件**。此指令取代 D029 的自评暂停建议和更早局部范围／P0.1 等待限制，授权当前连续生产，不意味着艺术验收或发布。现有图稿、D024/D025 原文及历史不变。[实际构造、全段实机与问题](CONTINUOUS-WORLD-PRODUCTION.md)。以下条目保留各历史阶段的范围，不作为对 D030 的重复门槛。

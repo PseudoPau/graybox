@@ -1,0 +1,752 @@
+{
+  "date": "2026-12-07",
+  "decision": "D031 (production archive number, not a research stage)",
+  "authority": "docs/final/evidence/production-world/author-request.md",
+  "scope": "Complete world enrichment and in-turn overlapping black-surface/image amendment; not art acceptance, main merge or release",
+  "baseline": "46c84ede9e2c0910a14db85b4092b6e407c73302",
+  "preserved": [
+    {
+      "path": "graybox-mvp/public/final/index.html",
+      "sha256": "6317c6a543dbba730b8ee835615a9d00d35464713e54ae85f9748e3945a7c789"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/world-model.js",
+      "sha256": "98dec1d814efb8fcf810e98fd3d7fe46031382ed440e9849f68b023cb76f9410"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/world-scene.js",
+      "sha256": "c95cf4da757b7f37797819ed6bea7879f87f13667a0335acd992bf7a6f1cdf29"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/passage.js",
+      "sha256": "99225d101d494ab40770622a8017976b436ca949f9af885b510c47713c371e5e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/material-model.js",
+      "sha256": "b298d8fcd96e34e5fe6ccc3dc5e143c33d812e262c76076243754d079a07a5f1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    }
+  ],
+  "rawSources": [
+    {
+      "id": "origin",
+      "original": "graybox-mvp/public/final/archive/square-study.png",
+      "sha256": "f33d57ced55794af975be0f9cfd381f3129c57a79341b83f539c9eddeae6fff1"
+    },
+    {
+      "id": "chamberworks",
+      "original": "graybox-mvp/public/exhibition/assets/reference-chamberworks.jpg",
+      "sha256": "336fcdf7887428500a0bb378425ccb13b890f9ceab7fe6efd5a6475ee97fd0b2"
+    },
+    {
+      "id": "malevich",
+      "original": "graybox-mvp/public/exhibition/assets/reference-malevich.jpg",
+      "sha256": "54dbc47d24f8668b74bcf19b26af3071e2114d736198e7f13da6612410e2a870"
+    },
+    {
+      "id": "event",
+      "original": "graybox-mvp/public/exhibition/assets/event-coordinate-map.png",
+      "sha256": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f"
+    },
+    {
+      "id": "manual",
+      "original": "graybox-mvp/public/exhibition/assets/manual-page-9.png",
+      "sha256": "4215e6f2c6830ff57e198ad6c69f3fb986803b6068e1a2a2ecf82e05995c4d65"
+    },
+    {
+      "id": "material",
+      "original": "graybox-mvp/public/final/studies/production-material/construction.svg",
+      "sha256": "ef98a41b31cb1769d977877b7a13c0885891285f36a37e2ff67b1e17b2f004b7"
+    },
+    {
+      "id": "failure",
+      "original": "graybox-mvp/public/final/studies/production-continuum/assets/failure-symmetric-leaf.png",
+      "sha256": "dedbde9f33818c6d08a8e2cc2e1b32d6fbe5b13cc8f6320c56ad4e39ec9c136c"
+    },
+    {
+      "id": "storyboard",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "id": "ef",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    },
+    {
+      "id": "continuum",
+      "original": "graybox-mvp/public/final/studies/production-continuum/construction.svg",
+      "sha256": "b6b9a6589f204bdfd2d44357f5bddfe1c256c030a54b55056a64121b39f80072"
+    }
+  ],
+  "video": {
+    "duration": 401.16,
+    "width": 1280,
+    "height": 800
+  },
+  "activeJourneySeconds": 397.394,
+  "finalRecordedExponent": -6,
+  "items": [
+    {
+      "path": "docs/final/evidence/production-world/A-exterior.png",
+      "bytes": 177302,
+      "sha256": "3ddd5fd3e063e6b1504342ea0430c41083575210e3000e4fce0efa082695d273"
+    },
+    {
+      "path": "docs/final/evidence/production-world/A.png",
+      "bytes": 367639,
+      "sha256": "f4e826e21a9c0a40b1b7a696be0736cef890a2787b8903979ab3501974bd8de6"
+    },
+    {
+      "path": "docs/final/evidence/production-world/B-near.png",
+      "bytes": 157263,
+      "sha256": "c895660c504b2035d81047f841e1c4cdd01064ac2c4994f19626b7ffe71bb1f2"
+    },
+    {
+      "path": "docs/final/evidence/production-world/B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "docs/final/evidence/production-world/C-B.png",
+      "bytes": 227026,
+      "sha256": "46f771bbea17250a00677c83d508449a8a9f0b37f1160c317e59201965d23ae6"
+    },
+    {
+      "path": "docs/final/evidence/production-world/C-far.png",
+      "bytes": 326921,
+      "sha256": "a5864fc3d4ab9002fc959e5e86cfc2d26d392c25f61d88e9a95bc4331b44301c"
+    },
+    {
+      "path": "docs/final/evidence/production-world/C.png",
+      "bytes": 156651,
+      "sha256": "0df6c7aedb658aaf61353bac4b971441dbe69b85f7bcc3cb88a8ffa2f6493e7c"
+    },
+    {
+      "path": "docs/final/evidence/production-world/D.png",
+      "bytes": 708241,
+      "sha256": "a5133287c0e941c5de9e5407c6e2fd33f002a6b7de372392a6329e22b8ccad63"
+    },
+    {
+      "path": "docs/final/evidence/production-world/E.png",
+      "bytes": 173841,
+      "sha256": "c68d1d01dde85f49f502994e7e356ed7026b14dccee7b4e6a0126ac9e8b6f597"
+    },
+    {
+      "path": "docs/final/evidence/production-world/F.png",
+      "bytes": 167756,
+      "sha256": "84e9e6fedc97786ada9502b83131654cbba7edbc75b093d8b76fb1ca2d01111c"
+    },
+    {
+      "path": "docs/final/evidence/production-world/PERFORMANCE.md",
+      "bytes": 2396,
+      "sha256": "b358b18585ed4a4b51bebe4b9898faf47d6081eedb6e89223c1f03359de010c6"
+    },
+    {
+      "path": "docs/final/evidence/production-world/README.md",
+      "bytes": 3345,
+      "sha256": "f32a5862e0cb30669b0eb2586a5a21edecd49ea15e8f441b552b78c78930abcc"
+    },
+    {
+      "path": "docs/final/evidence/production-world/Reference-Book.png",
+      "bytes": 189405,
+      "sha256": "20ccb8e33ee3186a97f194ee382767a146da5f396da8c2637625da910ddfe510"
+    },
+    {
+      "path": "docs/final/evidence/production-world/all-stops.png",
+      "bytes": 575466,
+      "sha256": "c8d3b7f277d85e52c0641a83735efc2ab3b2d9be9a2e5e6c2a7df1d0c9f35fe4"
+    },
+    {
+      "path": "docs/final/evidence/production-world/archive-approach.png",
+      "bytes": 57960,
+      "sha256": "058ab27a45b86597bc0451dd96c1ddae80d6df4fb56838fe9c3de0de63bdbd32"
+    },
+    {
+      "path": "docs/final/evidence/production-world/author-request.md",
+      "bytes": 6845,
+      "sha256": "a278f65fc865bccf8ec1c5a35c93dc77eab63be5abd0e795abb63915cb1ab7ce"
+    },
+    {
+      "path": "docs/final/evidence/production-world/check.json",
+      "bytes": 14499,
+      "sha256": "183511ea978317ff6ab59a39db0c4fbf63d57ac0ba88b58df368f6461d64486c"
+    },
+    {
+      "path": "docs/final/evidence/production-world/construction-render.png",
+      "bytes": 201871,
+      "sha256": "d2e86ac55cf685b6179445a814b95845f95d48230d6ceb85a70f899e9886dc3c"
+    },
+    {
+      "path": "docs/final/evidence/production-world/construction.svg",
+      "bytes": 76367,
+      "sha256": "1a2b84cbd41152319bd02f6b19409819035bf37445dd65a4e9d8d931e14c5fc7"
+    },
+    {
+      "path": "docs/final/evidence/production-world/continuous-world-return.webm",
+      "bytes": 44878855,
+      "sha256": "7be2a58068a21baff897fe8258bfa5ece976d113c516d68a6dd5662ca443e029"
+    },
+    {
+      "path": "docs/final/evidence/production-world/delivery-check.json",
+      "bytes": 7075,
+      "sha256": "ae8552ca72711bfde1f66de0ca1fe5a24290a403d1a5776c75ed36cfa26d87e8"
+    },
+    {
+      "path": "docs/final/evidence/production-world/dwell-A-end.png",
+      "bytes": 253168,
+      "sha256": "deb4b8d8555c596b802ca48aa09328fccb0a7fcc2b074376d6aa5937d9ca8e32"
+    },
+    {
+      "path": "docs/final/evidence/production-world/dwell-A-start.png",
+      "bytes": 271300,
+      "sha256": "cc71028ac42b8cac28e6d695efcd408b2368eea87305666a9665c15b49053620"
+    },
+    {
+      "path": "docs/final/evidence/production-world/dwell-F-end.png",
+      "bytes": 415804,
+      "sha256": "73df9813853999cf3884dbb532f0474e27b3d62c67e4697d808a75a22c536b99"
+    },
+    {
+      "path": "docs/final/evidence/production-world/dwell-F-start.png",
+      "bytes": 571623,
+      "sha256": "983cb4a3b45934a5fd817bf53c98d87405c80796910ae8c6d94086f3ea227374"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/01-terrain-cut-and-ribbons/A-exterior.png",
+      "bytes": 61902,
+      "sha256": "8f4ab3202870212289905a6baf115456c50074e20dd4b3862d40ffb2c0bab2f0"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/01-terrain-cut-and-ribbons/A.png",
+      "bytes": 208322,
+      "sha256": "c44eeb52f05ec1f095fd05fc9bd2afce171048b1dc197dee34e79320fe8fe006"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/01-terrain-cut-and-ribbons/B.png",
+      "bytes": 380483,
+      "sha256": "ebfd67bbaa6d9d6f81f7cae6981e37411182757aa8f2b7c6d05da1dca0843015"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/01-terrain-cut-and-ribbons/C.png",
+      "bytes": 159429,
+      "sha256": "73fbcaa4f7ff77a644330aa392c5aee41efeb7953cdc60e3a49a91c011743f21"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/01-terrain-cut-and-ribbons/check.json",
+      "bytes": 5354,
+      "sha256": "fdacff03ec2c3603bf59e65d172c563bd6dea31a21b9aac8288d968240f72670"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/01-terrain-cut-and-ribbons/world-model.js",
+      "bytes": 6569,
+      "sha256": "0238ddfa2371cd152bd3b3aa1cf9e1205fbd2c2785fb98f7023b74b873308d9f"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/01-terrain-cut-and-ribbons/world-scene.js",
+      "bytes": 14760,
+      "sha256": "199fe29ecde616559ca774044f822413cb2b9c2cf614004683a0277c43c29672"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/02-pbr-overdraw/D.png",
+      "bytes": 706465,
+      "sha256": "8a1e26b68fb3bd7d1778654c16fec242cf27ef05c6bb7ebfa5e841d1694ca0d6"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/02-pbr-overdraw/check.json",
+      "bytes": 11730,
+      "sha256": "9eb30b2ba23fa08e2e3f2a171a056b4e7c41475ccf2200ff2b91c3a901d93422"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/02-pbr-overdraw/passage.js",
+      "bytes": 27387,
+      "sha256": "5d31b8d5c66de0c6741d036e7690460039bb46174ed2de2a9894dadacf5c840a"
+    },
+    {
+      "path": "docs/final/evidence/production-world/experiments/03-source-narrow-overflow/delivery-check.json",
+      "bytes": 7355,
+      "sha256": "91dd0ac91601ed6194a4916d105393f957f4eaa834f7352048b435ba5ec0545a"
+    },
+    {
+      "path": "docs/final/evidence/production-world/integrity-check.json",
+      "bytes": 14797,
+      "sha256": "e05eb776731f7a4ecf89ac3c80c7170c1f87a3f399d0205cfc53b80ba16ce204"
+    },
+    {
+      "path": "docs/final/evidence/production-world/lip.png",
+      "bytes": 14838,
+      "sha256": "64eedbf1f085b56cc86b91da020f46510e9fe95513e3730b6e8df54f0bf1b01b"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-00.png",
+      "bytes": 247357,
+      "sha256": "5a8aa9b10c758c4bc414cf90a5feb30894b705056fd9021b8bd27ec4369cc10a"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-02.png",
+      "bytes": 628683,
+      "sha256": "1bae9690be4e6c5ba31e911e1dccc803e118175c2ba09738f3703d1981a4ccf6"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-04.png",
+      "bytes": 271559,
+      "sha256": "4d47e8a28ea10583c785ef071d129cb746b1ccc72d42889b86a548cd2d77bc43"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-06.png",
+      "bytes": 243093,
+      "sha256": "49ad2b5190fc532da4948245043616e51cf6fe7eb4abc6d31d326b56db8923b1"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-07.png",
+      "bytes": 281139,
+      "sha256": "599818e3fa4c2214eabeb665dbceabd08b17301cc8c559047123741328e72ed2"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-08.png",
+      "bytes": 15519,
+      "sha256": "c61ee9c7e3a240a377a9a02c7cfe24c40c0748a4375a1b54d1030979ba54c5a4"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-09.png",
+      "bytes": 646875,
+      "sha256": "27273b2d7b1a93eef5cc3d58961439328c2a6b51aaf7a0af8fe372322fd9f3ce"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-10.png",
+      "bytes": 452516,
+      "sha256": "4034ed2cba835d25098c56d028599bbac37b9eda5d48cc0d695283fd05a9e636"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-11.png",
+      "bytes": 569273,
+      "sha256": "a44289528bbce56d2032c472e504baefa0021ac034b37ab463f32fc779ae3808"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-12.png",
+      "bytes": 155973,
+      "sha256": "98816aa283d12ba11d59d144936c07f74f2a82d18dba9ca4a0e967193f1e9969"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-13.png",
+      "bytes": 184844,
+      "sha256": "341aa14df4bb552708fdc90890462609d75ddadd18dfc971df3f4923350bc1ca"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-19.png",
+      "bytes": 248179,
+      "sha256": "4d26977e26901ef5b889b1f55fc31716e16b02695b4e8c6c8912e2f8b43bd8d7"
+    },
+    {
+      "path": "docs/final/evidence/production-world/movie-reader.png",
+      "bytes": 250491,
+      "sha256": "af633de2894a96e0fef296bea7fad23fc15ec03d1746711e8b2fa38f84ee8587"
+    },
+    {
+      "path": "docs/final/evidence/production-world/narrow.png",
+      "bytes": 188827,
+      "sha256": "5360178226d4e276c40e0707444c3c8c87521f53c22530f8500b223d89c731a1"
+    },
+    {
+      "path": "docs/final/evidence/production-world/reader.png",
+      "bytes": 671025,
+      "sha256": "f304fe3e3a693068c8546ede018afb10e525874a314f09023ac2d0b624bf2d10"
+    },
+    {
+      "path": "docs/final/evidence/production-world/recording-check.json",
+      "bytes": 5899,
+      "sha256": "68ecd464f1a12d8b937f25c73bebc8e494e9797e6efa63b56221ca71ab149630"
+    },
+    {
+      "path": "docs/final/evidence/production-world/return-A-exterior.png",
+      "bytes": 177302,
+      "sha256": "3ddd5fd3e063e6b1504342ea0430c41083575210e3000e4fce0efa082695d273"
+    },
+    {
+      "path": "docs/final/evidence/production-world/return-B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "docs/final/evidence/production-world/return-F.png",
+      "bytes": 167756,
+      "sha256": "84e9e6fedc97786ada9502b83131654cbba7edbc75b093d8b76fb1ca2d01111c"
+    },
+    {
+      "path": "docs/final/evidence/production-world/review.png",
+      "bytes": 2255960,
+      "sha256": "665b42461e7cfe7e1d051d57d4e21854b978ca2e7c5e13e7dd04d02ccd72d87a"
+    },
+    {
+      "path": "docs/final/evidence/production-world/seam.png",
+      "bytes": 9894,
+      "sha256": "c5cbd73f6296720d19f87315dcca0ad1bb9b0b3b56c5ffef3b3f3a05d48afb22"
+    },
+    {
+      "path": "docs/final/evidence/production-world/source-inventory.json",
+      "bytes": 9097,
+      "sha256": "1b64c0497cebf3df782aa0cf97262588fff7eec86a101949bdc5f3c917651390"
+    },
+    {
+      "path": "docs/final/evidence/production-world/sources.png",
+      "bytes": 4875458,
+      "sha256": "828adae545e505620840e87af77644ae5988d68a6bb4713599b52fd9e524e6bc"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-01.png",
+      "bytes": 283804,
+      "sha256": "ec89df0587df5885656a1a2f1d0255a20059ee39c9e95cc32f6b2858a756bcb1"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-02.png",
+      "bytes": 482682,
+      "sha256": "eed05856513b8e014a0c769ea47ad482f501d51007f1c8bd55a2c7662af942a6"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-03.png",
+      "bytes": 403250,
+      "sha256": "0f0224ef75f790a515a5da6393c91e39a589731074b12bee381873637f63f5bb"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-04.png",
+      "bytes": 160130,
+      "sha256": "25abc9a1d3b2016f5ba786bf5259abcf0f3341515f91794d7ee332fecb47ec97"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-05.png",
+      "bytes": 147781,
+      "sha256": "ce6d34b3c3d267cc030737c2dcdd1b5dabaa2fb9aeaa8456012e804716772db3"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-06.png",
+      "bytes": 316258,
+      "sha256": "60bf0cd5ffd436fcbb9cf4777e53efc574e18d5b4fa263eb00f26ac14b8e3e02"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-07.png",
+      "bytes": 368001,
+      "sha256": "83c59c6c60cc79f90d29362b2652deb2e32df93aba87f28f05771617d684ee3d"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-08.png",
+      "bytes": 859103,
+      "sha256": "0308ee2ad63e435d982f9a69369fde7a647b4293d2177475bb894327c3eb0e53"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-09.png",
+      "bytes": 646401,
+      "sha256": "ca626840a150c832e0be0b5c2b34f3e18aee3b51378df8c2e2035166cc14b9c0"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-10.png",
+      "bytes": 186939,
+      "sha256": "6c68b9eab6c646f4f79aaed050ad96ecf54159bb6b1f81a304b79f02d8a849ab"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-11.png",
+      "bytes": 98037,
+      "sha256": "9385198c99e95ac2af9c179cc318c0f86424caac7c74136929a715df2db069a1"
+    },
+    {
+      "path": "docs/final/evidence/production-world/stop-12.png",
+      "bytes": 107121,
+      "sha256": "8f345f6a2a1fe0883dae1cfa822829594e44dc835bb9a21fa2ed882a65fd9058"
+    },
+    {
+      "path": "docs/final/evidence/production-world/terrain.png",
+      "bytes": 483461,
+      "sha256": "df6fb8a172d5c2f78a7cd8dd09febd2272cb2d80c2ebeb1b31fce1d769f1a4d1"
+    },
+    {
+      "path": "docs/final/evidence/production-world/throat.png",
+      "bytes": 709049,
+      "sha256": "81df235b0f45ee4fbcb981edb552c23c22bb9d9cebce4a43b7fad4c34caa2fcc"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/construction.svg",
+      "bytes": 76367,
+      "sha256": "1a2b84cbd41152319bd02f6b19409819035bf37445dd65a4e9d8d931e14c5fc7"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/decisions.json",
+      "bytes": 30276,
+      "sha256": "ac1c45f0ac92a4c4efa502dca715ba84d2e38d0104ea3e3fa00c63f1b902fd40"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/A-exterior.png",
+      "bytes": 177302,
+      "sha256": "3ddd5fd3e063e6b1504342ea0430c41083575210e3000e4fce0efa082695d273"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/A.png",
+      "bytes": 367639,
+      "sha256": "f4e826e21a9c0a40b1b7a696be0736cef890a2787b8903979ab3501974bd8de6"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/B-near.png",
+      "bytes": 157263,
+      "sha256": "c895660c504b2035d81047f841e1c4cdd01064ac2c4994f19626b7ffe71bb1f2"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/C-B.png",
+      "bytes": 227026,
+      "sha256": "46f771bbea17250a00677c83d508449a8a9f0b37f1160c317e59201965d23ae6"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/C-far.png",
+      "bytes": 326921,
+      "sha256": "a5864fc3d4ab9002fc959e5e86cfc2d26d392c25f61d88e9a95bc4331b44301c"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/C.png",
+      "bytes": 156651,
+      "sha256": "0df6c7aedb658aaf61353bac4b971441dbe69b85f7bcc3cb88a8ffa2f6493e7c"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/D.png",
+      "bytes": 708241,
+      "sha256": "a5133287c0e941c5de9e5407c6e2fd33f002a6b7de372392a6329e22b8ccad63"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/E.png",
+      "bytes": 173841,
+      "sha256": "c68d1d01dde85f49f502994e7e356ed7026b14dccee7b4e6a0126ac9e8b6f597"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/F.png",
+      "bytes": 167756,
+      "sha256": "84e9e6fedc97786ada9502b83131654cbba7edbc75b093d8b76fb1ca2d01111c"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/Reference-Book.png",
+      "bytes": 189405,
+      "sha256": "20ccb8e33ee3186a97f194ee382767a146da5f396da8c2637625da910ddfe510"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/archive-approach.png",
+      "bytes": 57960,
+      "sha256": "058ab27a45b86597bc0451dd96c1ddae80d6df4fb56838fe9c3de0de63bdbd32"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/continuous-world-return.webm",
+      "bytes": 44878855,
+      "sha256": "7be2a58068a21baff897fe8258bfa5ece976d113c516d68a6dd5662ca443e029"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/dwell-A-end.png",
+      "bytes": 253168,
+      "sha256": "deb4b8d8555c596b802ca48aa09328fccb0a7fcc2b074376d6aa5937d9ca8e32"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/dwell-A-start.png",
+      "bytes": 271300,
+      "sha256": "cc71028ac42b8cac28e6d695efcd408b2368eea87305666a9665c15b49053620"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/dwell-F-end.png",
+      "bytes": 415804,
+      "sha256": "73df9813853999cf3884dbb532f0474e27b3d62c67e4697d808a75a22c536b99"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/dwell-F-start.png",
+      "bytes": 571623,
+      "sha256": "983cb4a3b45934a5fd817bf53c98d87405c80796910ae8c6d94086f3ea227374"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/lip.png",
+      "bytes": 14838,
+      "sha256": "64eedbf1f085b56cc86b91da020f46510e9fe95513e3730b6e8df54f0bf1b01b"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/narrow.png",
+      "bytes": 188827,
+      "sha256": "5360178226d4e276c40e0707444c3c8c87521f53c22530f8500b223d89c731a1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/reader.png",
+      "bytes": 671025,
+      "sha256": "f304fe3e3a693068c8546ede018afb10e525874a314f09023ac2d0b624bf2d10"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/return-A-exterior.png",
+      "bytes": 177302,
+      "sha256": "3ddd5fd3e063e6b1504342ea0430c41083575210e3000e4fce0efa082695d273"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/return-B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/return-F.png",
+      "bytes": 167756,
+      "sha256": "84e9e6fedc97786ada9502b83131654cbba7edbc75b093d8b76fb1ca2d01111c"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/seam.png",
+      "bytes": 9894,
+      "sha256": "c5cbd73f6296720d19f87315dcca0ad1bb9b0b3b56c5ffef3b3f3a05d48afb22"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-01.png",
+      "bytes": 283804,
+      "sha256": "ec89df0587df5885656a1a2f1d0255a20059ee39c9e95cc32f6b2858a756bcb1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-02.png",
+      "bytes": 482682,
+      "sha256": "eed05856513b8e014a0c769ea47ad482f501d51007f1c8bd55a2c7662af942a6"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-03.png",
+      "bytes": 403250,
+      "sha256": "0f0224ef75f790a515a5da6393c91e39a589731074b12bee381873637f63f5bb"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-04.png",
+      "bytes": 160130,
+      "sha256": "25abc9a1d3b2016f5ba786bf5259abcf0f3341515f91794d7ee332fecb47ec97"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-05.png",
+      "bytes": 147781,
+      "sha256": "ce6d34b3c3d267cc030737c2dcdd1b5dabaa2fb9aeaa8456012e804716772db3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-06.png",
+      "bytes": 316258,
+      "sha256": "60bf0cd5ffd436fcbb9cf4777e53efc574e18d5b4fa263eb00f26ac14b8e3e02"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-07.png",
+      "bytes": 368001,
+      "sha256": "83c59c6c60cc79f90d29362b2652deb2e32df93aba87f28f05771617d684ee3d"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-08.png",
+      "bytes": 859103,
+      "sha256": "0308ee2ad63e435d982f9a69369fde7a647b4293d2177475bb894327c3eb0e53"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-09.png",
+      "bytes": 646401,
+      "sha256": "ca626840a150c832e0be0b5c2b34f3e18aee3b51378df8c2e2035166cc14b9c0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-10.png",
+      "bytes": 186939,
+      "sha256": "6c68b9eab6c646f4f79aaed050ad96ecf54159bb6b1f81a304b79f02d8a849ab"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-11.png",
+      "bytes": 98037,
+      "sha256": "9385198c99e95ac2af9c179cc318c0f86424caac7c74136929a715df2db069a1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/stop-12.png",
+      "bytes": 107121,
+      "sha256": "8f345f6a2a1fe0883dae1cfa822829594e44dc835bb9a21fa2ed882a65fd9058"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/terrain.png",
+      "bytes": 483461,
+      "sha256": "df6fb8a172d5c2f78a7cd8dd09febd2272cb2d80c2ebeb1b31fce1d769f1a4d1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/evidence/throat.png",
+      "bytes": 709049,
+      "sha256": "81df235b0f45ee4fbcb981edb552c23c22bb9d9cebce4a43b7fad4c34caa2fcc"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/index.html",
+      "bytes": 8916,
+      "sha256": "71318e807e4f99c8d8c9062f19924db69d6ac3c6e0debf5fd218293918991aef"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/material-model.js",
+      "bytes": 130,
+      "sha256": "240a81a5f7d160f362f518bae408af6bb1f65656034e93eb03cc77b0e639d106"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/passage.js",
+      "bytes": 28518,
+      "sha256": "dded9d78c3734d400dfb5d1770d02a247ec2a9f202e993f13f6422211e6ebd6b"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/review.css",
+      "bytes": 2596,
+      "sha256": "e55ecca417dc2968c432fa1d2767a3275571dd147ccac36740132f962f55cbce"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/sources.html",
+      "bytes": 41803,
+      "sha256": "f2ae3aa72127eb140ea9991937e9741e210a3a0c8aa9d64346f12b7780b0ed8d"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/sources.js",
+      "bytes": 8577,
+      "sha256": "746700f910cc8b4d850381ebc72805b84f5ed67f3dc140464d151314c5cfcba3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/stops.html",
+      "bytes": 1925,
+      "sha256": "3d2766bff8a1b249bc99f243c1417a994dac93e9e43cfc934cb0acc9b848c0df"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/world-model.js",
+      "bytes": 6665,
+      "sha256": "808d80d70c83ef17fe45b6f8c093e066d26b40b3024f3028c20de32f8a631508"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/world-scene.js",
+      "bytes": 21150,
+      "sha256": "1a2c06e20909c192584dea284dbc7550036ed330a8664b943a7c579a4b414ad5"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-world/world.html",
+      "bytes": 3074,
+      "sha256": "23a7bf2cd37ccf4cba6b88b1e5e49ccce72c7c99cce6dfc214dd19c66949fc9a"
+    },
+    {
+      "path": "scripts/build-production-world-sources.mjs",
+      "bytes": 3632,
+      "sha256": "f523e7252cb3dbc956aad435364427248d22dae45fbc5f29e9a4f85c48d4cdee"
+    },
+    {
+      "path": "scripts/check-production-world-delivery.mjs",
+      "bytes": 7250,
+      "sha256": "4cb3161d4c314f557f0545e935f0bde7bb4cfeb8ab1665e58b27af439af612e5"
+    },
+    {
+      "path": "scripts/check-production-world.mjs",
+      "bytes": 12271,
+      "sha256": "f157ac99fe0f563edaac1a1e1f48d3a6e175b285efac29a5c1652951d76abf40"
+    },
+    {
+      "path": "scripts/draw-production-world.mjs",
+      "bytes": 4569,
+      "sha256": "921b46c04d0c42dcd831181c2223bf4e7b5547184ee63e2ced60d30530cab27f"
+    },
+    {
+      "path": "scripts/record-production-world.mjs",
+      "bytes": 4017,
+      "sha256": "a8e00cc2d2477e665e125d4caecf715fe3908967c6341a37d86413379f2a1511"
+    }
+  ]
+}

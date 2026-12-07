@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-07",
+  "status": "FAIL",
+  "preserved": [
+    {
+      "path": "graybox-mvp/public/final/index.html",
+      "sha256": "6317c6a543dbba730b8ee835615a9d00d35464713e54ae85f9748e3945a7c789"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/world-model.js",
+      "sha256": "98dec1d814efb8fcf810e98fd3d7fe46031382ed440e9849f68b023cb76f9410"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/world-scene.js",
+      "sha256": "c95cf4da757b7f37797819ed6bea7879f87f13667a0335acd992bf7a6f1cdf29"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/passage.js",
+      "sha256": "99225d101d494ab40770622a8017976b436ca949f9af885b510c47713c371e5e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/material-model.js",
+      "sha256": "b298d8fcd96e34e5fe6ccc3dc5e143c33d812e262c76076243754d079a07a5f1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    }
+  ],
+  "sources": [
+    {
+      "id": "origin",
+      "original": "graybox-mvp/public/final/archive/square-study.png",
+      "sha256": "f33d57ced55794af975be0f9cfd381f3129c57a79341b83f539c9eddeae6fff1"
+    },
+    {
+      "id": "chamberworks",
+      "original": "graybox-mvp/public/exhibition/assets/reference-chamberworks.jpg",
+      "sha256": "336fcdf7887428500a0bb378425ccb13b890f9ceab7fe6efd5a6475ee97fd0b2"
+    },
+    {
+      "id": "malevich",
+      "original": "graybox-mvp/public/exhibition/assets/reference-malevich.jpg",
+      "sha256": "54dbc47d24f8668b74bcf19b26af3071e2114d736198e7f13da6612410e2a870"
+    },
+    {
+      "id": "event",
+      "original": "graybox-mvp/public/exhibition/assets/event-coordinate-map.png",
+      "sha256": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f"
+    },
+    {
+      "id": "manual",
+      "original": "graybox-mvp/public/exhibition/assets/manual-page-9.png",
+      "sha256": "4215e6f2c6830ff57e198ad6c69f3fb986803b6068e1a2a2ecf82e05995c4d65"
+    },
+    {
+      "id": "material",
+      "original": "graybox-mvp/public/final/studies/production-material/construction.svg",
+      "sha256": "ef98a41b31cb1769d977877b7a13c0885891285f36a37e2ff67b1e17b2f004b7"
+    },
+    {
+      "id": "failure",
+      "original": "graybox-mvp/public/final/studies/production-continuum/assets/failure-symmetric-leaf.png",
+      "sha256": "dedbde9f33818c6d08a8e2cc2e1b32d6fbe5b13cc8f6320c56ad4e39ec9c136c"
+    },
+    {
+      "id": "storyboard",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "id": "ef",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    },
+    {
+      "id": "continuum",
+      "original": "graybox-mvp/public/final/studies/production-continuum/construction.svg",
+      "sha256": "b6b9a6589f204bdfd2d44357f5bddfe1c256c030a54b55056a64121b39f80072"
+    }
+  ],
+  "frames": [
+    {
+      "id": "movie-00",
+      "time": 22.54000000000002,
+      "station": 0,
+      "exponent": -1.6060761904761907,
+      "sha256": "5a8aa9b10c758c4bc414cf90a5feb30894b705056fd9021b8bd27ec4369cc10a"
+    },
+    {
+      "id": "movie-02",
+      "time": 57.39600000000002,
+      "station": 2,
+      "exponent": -4.40077142857146,
+      "sha256": "1bae9690be4e6c5ba31e911e1dccc803e118175c2ba09738f3703d1981a4ccf6"
+    },
+    {
+      "id": "movie-04",
+      "time": 81.35400000000001,
+      "station": 4,
+      "exponent": -6,
+      "sha256": "4d47e8a28ea10583c785ef071d129cb746b1ccc72d42889b86a548cd2d77bc43"
+    },
+    {
+      "id": "movie-06",
+      "time": 142.06400000000002,
+      "station": 6,
+      "exponent": -1.3929523809523818,
+      "sha256": "49ad2b5190fc532da4948245043616e51cf6fe7eb4abc6d31d326b56db8923b1"
+    },
+    {
+      "id": "movie-07",
+      "time": 159.77700000000002,
+      "station": 7,
+      "exponent": 0.006819047619054058,
+      "sha256": "599818e3fa4c2214eabeb665dbceabd08b17301cc8c559047123741328e72ed2"
+    },
+    {
+      "id": "movie-08",
+      "time": 172.44500000000002,
+      "station": 8,
+      "exponent": 0.8828380952380963,
+      "sha256": "c61ee9c7e3a240a377a9a02c7cfe24c40c0748a4375a1b54d1030979ba54c5a4"
+    },
+    {
+      "id": "movie-09",
+      "time": 189.69400000000002,
+      "station": 9,
+      "exponent": 2.1222952380952305,
+      "sha256": "27273b2d7b1a93eef5cc3d58961439328c2a6b51aaf7a0af8fe372322fd9f3ce"
+    },
+    {
+      "id": "movie-10",
+      "time": 211.06000000000003,
+      "station": 10,
+      "exponent": 3.7348285714285554,
+      "sha256": "4034ed2cba835d25098c56d028599bbac37b9eda5d48cc0d695283fd05a9e636"
+    },
+    {
+      "id": "movie-11",
+      "time": 224.83100000000002,
+      "station": 11,
+      "exponent": 4.6553999999999505,
+      "sha256": "a44289528bbce56d2032c472e504baefa0021ac034b37ab463f32fc779ae3808"
+    },
+    {
+      "id": "movie-12",
+      "time": 241.91600000000003,
+      "station": 12,
+      "exponent": 5.5077523809522795,
+      "sha256": "98816aa283d12ba11d59d144936c07f74f2a82d18dba9ca4a0e967193f1e9969"
+    },
+    {
+      "id": "movie-13",
+      "time": 251.20100000000002,
+      "station": 13,
+      "exponent": 6,
+      "sha256": "341aa14df4bb552708fdc90890462609d75ddadd18dfc971df3f4923350bc1ca"
+    },
+    {
+      "id": "movie-19",
+      "time": 397.16,
+      "station": 19,
+      "exponent": -6,
+      "sha256": "4d26977e26901ef5b889b1f55fc31716e16b02695b4e8c6c8912e2f8b43bd8d7"
+    },
+    {
+      "id": "dwell-A-start",
+      "time": 80.15400000000001,
+      "sha256": "cc71028ac42b8cac28e6d695efcd408b2368eea87305666a9665c15b49053620"
+    },
+    {
+      "id": "dwell-A-end",
+      "time": 88.55400000000002,
+      "sha256": "deb4b8d8555c596b802ca48aa09328fccb0a7fcc2b074376d6aa5937d9ca8e32"
+    },
+    {
+      "id": "dwell-F-start",
+      "time": 223.63100000000003,
+      "sha256": "983cb4a3b45934a5fd817bf53c98d87405c80796910ae8c6d94086f3ea227374"
+    },
+    {
+      "id": "dwell-F-end",
+      "time": 230.031,
+      "sha256": "73df9813853999cf3884dbb532f0474e27b3d62c67e4697d808a75a22c536b99"
+    },
+    {
+      "id": "movie-reader",
+      "time": 257.91900000000004,
+      "sha256": "af633de2894a96e0fef296bea7fad23fc15ec03d1746711e8b2fa38f84ee8587"
+    }
+  ],
+  "errors": [],
+  "video": {
+    "duration": 401.16,
+    "width": 1280,
+    "height": 800
+  },
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))\n\n    at file:///Users/zhwei/Documents/dev/graybox/scripts/check-production-world-delivery.mjs:24:455",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}
