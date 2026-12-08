@@ -1,6 +1,9 @@
 # Graybox Final Edition — status
 
 Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+## Deep F cavity — 2026-12-08
+
+- Flight view only: e=5/6 climate anchors move from cream to grey (bg `#b9c0c2`→`#9ba3a7`, fog `#b3babc`→`#99a1a5`, ambient 1.02→0.92), and the archive sits inside an inward-facing faceted shell (radius 30, z −58…−104) with a 6.4×40 light slit in the far wall and a floor at y −15. `world.html` keeps the previous light field. Candidate for author review; no art acceptance claimed.
 
 ## Flight HUD telemetry and movement cost — 2026-12-08
 
