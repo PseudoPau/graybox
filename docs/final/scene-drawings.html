@@ -1,0 +1,418 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox / 19 个场景抽象图纸</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}
+body{margin:0;padding:46px 40px 70px;background:#eae9e2;color:#22261f;font:14px/1.7 Inter,"Segoe UI","Microsoft Yahei",sans-serif}
+header{max-width:1200px;margin:0 auto 30px}
+.eyebrow{font-size:9px;letter-spacing:.22em;color:#6a6f63;margin:0 0 12px}
+h1{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:30px;margin:0 0 10px}
+header p{max-width:52em;color:#5c6157;margin:0 0 6px}
+.legend{font:9px ui-monospace,monospace;color:#8a9084;margin-top:10px;letter-spacing:.04em}
+.grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 18px}
+.panel{margin:0;background:#f5f3ec;border:1px solid #d6d4c8}
+.draw{border-bottom:1px solid #e0ddd0}
+.draw svg{display:block;width:100%;height:auto}
+figcaption{padding:10px 12px 12px}
+h3{font-family:Georgia,"Songti SC",serif;font-weight:400;font-size:14px;margin:0 0 3px}
+figcaption p{margin:0;font-size:11px;line-height:1.6;color:#4d5347}
+figcaption .w{font-size:9px;color:#8a9084;letter-spacing:.08em;margin-top:4px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){body{padding:26px 14px 44px}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<header>
+<p class="eyebrow">GRAYBOX · NINETEEN STATES · DRAWING SET</p>
+<h1>19 个场景 · 抽象图纸</h1>
+<p>一套图纸语言：一条基准线、三级线宽（细 / 中 / 强调）、剖切填充、投影射线、尺寸线与角标。每格选一种图纸类型——平面、剖面、轴测、场、记号——像一套施工图那样分工。</p>
+<p class="legend">INK #22261f · ACCENT #b05a33 · HATCH 45° · DIM 6pt · SCALE NOTE 每格右下</p>
+</header>
+<main class="grid">
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="已知世界的边界">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="40,60 120,44 230,52 330,70 344,176 244,196 120,190 36,172" fill="none" stroke="#22261f" stroke-width="1.2"/>
+   <polygon points="150,92 196,92 196,138 150,138" fill="none" stroke="#22261f" stroke-width="1.4"/>
+   <line x1="173" y1="115" x2="89.8615612366939" y2="66.99999999999997" stroke="#4d5347" stroke-width="0.5" stroke-dasharray="2 5"/><line x1="173" y1="115" x2="125.00000000000003" y2="31.861561236693888" stroke="#4d5347" stroke-width="0.5" stroke-dasharray="2 5"/><line x1="173" y1="115" x2="173" y2="19" stroke="#4d5347" stroke-width="0.5" stroke-dasharray="2 5"/><line x1="173" y1="115" x2="221" y2="31.861561236693888" stroke="#4d5347" stroke-width="0.5" stroke-dasharray="2 5"/><line x1="173" y1="115" x2="256.1384387633061" y2="67" stroke="#4d5347" stroke-width="0.5" stroke-dasharray="2 5"/>
+   <line x1="36" y1="208" x2="344" y2="208" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="36" y1="205" x2="36" y2="211" stroke="#8a9084" stroke-width="0.5"/><line x1="344" y1="205" x2="344" y2="211" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="190" y="204" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">extent · 10⁹</text>
+   <text x="150" y="84" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">1 unit</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">01 · 10⁹</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">PLAN / 边界</text>
+  </svg></div>
+  <figcaption><h3>已知世界的边界</h3><p>边界是唯一的线；方块只是坐标原点。</p><p class="w">Extent</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="人造宇宙">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="60,200 60,90 90,56 120,46 190,46 220,54 250,86 250,200" fill="url(#hatch)" stroke="#22261f" stroke-width="1.1"/>
+   <polygon points="120,200 120,60 190,60 190,200" fill="#f5f3ec" stroke="none" stroke-width="0.8"/>
+   <circle cx="155" cy="74" r="12" fill="none" stroke="#b05a33" stroke-width="1.4"/>
+   <line x1="155" y1="74" x2="94.18881681795692" y2="13.188816817956912" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="4 5"/><line x1="155" y1="74" x2="112.00000000000003" y2="-0.4781847254617304" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="4 5"/><line x1="155" y1="74" x2="132.74156212118322" y2="-9.069621060859873" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="4 5"/><line x1="155" y1="74" x2="155" y2="-12" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="4 5"/><line x1="155" y1="74" x2="177.25843787881678" y2="-9.069621060859873" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="4 5"/><line x1="155" y1="74" x2="198" y2="-0.4781847254617304" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="4 5"/><line x1="155" y1="74" x2="215.8111831820431" y2="13.18881681795692" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="4 5"/>
+   <line x1="40" y1="200" x2="330" y2="200" stroke="#22261f" stroke-width="1.2"/>
+   <text x="40" y="214" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">section a–a · light admitted through one aperture</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">02 · 10⁸</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">SECTION / 穹顶</text>
+  </svg></div>
+  <figcaption><h3>人造宇宙</h3><p>光只从一个孔进来，其余是围合。</p><p class="w">Extent</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="组织的外部">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="70,60 88,64 88,194 70,190" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="108,60 126,64 126,194 108,190" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="146,60 164,64 164,194 146,190" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="184,60 202,64 202,194 184,190" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="246,60 264,64 264,194 246,190" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="284,60 302,64 302,194 284,190" fill="none" stroke="#22261f" stroke-width="1"/>
+   <polygon points="208,52 224,56 224,196 208,192" fill="none" stroke="none" stroke-width="0.8"/>
+   <line x1="216" y1="40" x2="216" y2="206" stroke="#b05a33" stroke-width="1.6" stroke-dasharray="6 4"/>
+   <line x1="70" y1="214" x2="302" y2="214" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="70" y1="211" x2="70" y2="217" stroke="#8a9084" stroke-width="0.5"/><line x1="302" y1="211" x2="302" y2="217" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="186" y="210" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">six bays · one gap</text>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">elevation</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">03 · 10⁷</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">ELEVATION / 阵列</text>
+  </svg></div>
+  <figcaption><h3>组织的外部</h3><p>节奏由重复给出，外部由那条缝给出。</p><p class="w">Extent</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="巨构">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="70,176 250,164 286,174 106,186" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="70,176 70,179 250,167 250,164" fill="#4d5347" stroke="none" stroke-width="0.8"/><polygon points="80,140 260,128 296,138 116,150" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="80,140 80,143 260,131 260,128" fill="#4d5347" stroke="none" stroke-width="0.8"/><polygon points="90,104 270,92 306,102 126,114" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="90,104 90,107 270,95 270,92" fill="#4d5347" stroke="none" stroke-width="0.8"/><polygon points="100,68 280,56 316,66 136,78" fill="none" stroke="#22261f" stroke-width="1"/><polygon points="100,68 100,71 280,59 280,56" fill="#4d5347" stroke="none" stroke-width="0.8"/>
+   <line x1="90" y1="176" x2="102" y2="122" stroke="#8a9084" stroke-width="0.6" stroke-dasharray="3 3"/><line x1="140" y1="176" x2="152" y2="122" stroke="#8a9084" stroke-width="0.6" stroke-dasharray="3 3"/><line x1="190" y1="176" x2="202" y2="122" stroke="#8a9084" stroke-width="0.6" stroke-dasharray="3 3"/><line x1="240" y1="176" x2="252" y2="122" stroke="#8a9084" stroke-width="0.6" stroke-dasharray="3 3"/>
+   <line x1="286" y1="70" x2="286" y2="176" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="286" y1="67" x2="286" y2="73" stroke="#8a9084" stroke-width="0.5"/><line x1="286" y1="173" x2="286" y2="179" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="286" y="119" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">n plates</text>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">exploded axonometric</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">04 · 10⁶</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">AXONOMETRIC / 层叠</text>
+  </svg></div>
+  <figcaption><h3>巨构</h3><p>层叠本身是剖面，柱网只是它落地的理由。</p><p class="w">Organization</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="空间的编织">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polyline points="70,196 110,120 190,92 280,120 300,190" fill="none" stroke="#4d5347" stroke-width="0.6"/><polyline points="70,196 116,116 190,95 280,125 300,190" fill="none" stroke="#4d5347" stroke-width="0.6"/><polyline points="70,196 122,112 190,98 280,130 300,190" fill="none" stroke="#22261f" stroke-width="1.1"/><polyline points="70,196 128,108 190,101 280,135 300,190" fill="none" stroke="#4d5347" stroke-width="0.6"/><polyline points="70,196 134,104 190,104 280,140 300,190" fill="none" stroke="#4d5347" stroke-width="0.6"/><polyline points="70,196 140,100 190,107 280,145 300,190" fill="none" stroke="#4d5347" stroke-width="0.6"/>
+   <polyline points="70,120 150,96 230,100 300,126" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="70,128 150,102 230,107 300,135" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="70,136 150,108 230,114 300,144" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="70,144 150,114 230,121 300,153" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="70,152 150,120 230,128 300,162" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="70,160 150,126 230,135 300,171" fill="none" stroke="#c3c6bb" stroke-width="0.55"/>
+   <line x1="70" y1="196" x2="70" y2="100" stroke="#22261f" stroke-width="1.4"/><line x1="300" y1="190" x2="300" y2="96" stroke="#22261f" stroke-width="1.4"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">net / tension lines</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">05 · 10⁵</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">FORCE / 索网</text>
+  </svg></div>
+  <figcaption><h3>空间的编织</h3><p>力被画成线，空间是这些线之间的空隙。</p><p class="w">Organization</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="建筑的切面">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="60,200 60,60 300,60 300,200" fill="none" stroke="none" stroke-width="0.8"/>
+   <polygon points="60,200 300,200 300,60 60,60" fill="url(#hatch)" stroke="none" stroke-width="0.8"/>
+   <polygon points="118,200 118,60 242,60 242,200" fill="#f5f3ec" stroke="#22261f" stroke-width="1"/>
+   <line x1="118" y1="110" x2="242" y2="110" stroke="#22261f" stroke-width="1.1"/><line x1="118" y1="150" x2="242" y2="150" stroke="#22261f" stroke-width="1.1"/><line x1="118" y1="190" x2="242" y2="190" stroke="#22261f" stroke-width="1.1"/>
+   <line x1="130" y1="60" x2="130" y2="200" stroke="#22261f" stroke-width="1.1"/><line x1="230" y1="60" x2="230" y2="200" stroke="#22261f" stroke-width="1.1"/>
+   <line x1="242" y1="200" x2="242" y2="60" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="242" y1="197" x2="242" y2="203" stroke="#8a9084" stroke-width="0.5"/><line x1="242" y1="57" x2="242" y2="63" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="242" y="126" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">h</text>
+   <text x="124" y="104" fill="#8a9084" font-size="7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">A</text><text x="124" y="144" fill="#8a9084" font-size="7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">B</text><text x="124" y="184" fill="#8a9084" font-size="7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">C</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">06 · 10⁴</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">SECTION / 构造</text>
+  </svg></div>
+  <figcaption><h3>建筑的切面</h3><p>一张剖面同时说清结构、材料与光。</p><p class="w">Organization</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="材料地貌">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polyline points="205.92837345134814,132 206.05383627347211,133.31038713758227 206.01521872586858,134.66058425300665 205.6385672453814,136.0161781224548 204.71550975586936,137.26752218166453 203.14759511803467,138.25487282787483 201.0404658610942,138.8450888338784 198.68578441148807,139.01811146940952 196.43368182947543,138.90894756119818 194.52368834614228,138.77111284946758 192.96912763386453,138.8701798139183 191.5622294878837,139.35711285572023 190,140.18641692247712 188.06261342201427,141.1238654819576 185.74609449327076,141.8429907186605 183.2767235870385,142.06348356184796 181.0012093508902,141.663544818779 179.21596322325,140.71349881645025 178.03116068755767,139.42068037371425 177.3426672610942,138.0216340639631 176.92122561241686,136.68164102627173 176.5610208214378,135.45129661293026 176.19793259834427,134.29291674477523 175.92931080276293,133.1485136528672 175.92837345134814,132 176.3104904322578,130.8825999622893 177.0374439371965,129.84655001409976 177.9221812700428,128.89826628046413 178.7347476423362,127.96752218166452 179.34699490929762,126.93191024831263 179.82726242549776,125.69290270380863 180.42294154122646,124.26173933999256 181.43368182947543,122.8008750508076 183.04318537518958,121.58695354475765 185.20455628078892,120.90395944494165 187.64644372128217,120.91623843416737 190,121.58641692247713 191.9783991886158,122.68299106040473 193.5106658463464,123.87677034968384 194.7572265579912,124.87932425713804 196.0012093508902,125.55547230838845 197.47880609351162,125.95712668703327 199.2443641231541,126.26849424364445 201.14326746983124,126.69867148440088 202.90198772595002,127.38164102627174 204.2774067967764,128.33338477093957 205.1757073870163,129.47888250586834 205.67265664397723,130.72072647757423 205.92837345134814,132" fill="none" stroke="#c3c6bb" stroke-width="0.6"/><polyline points="226.1809536375023,132 223.4652052468557,134.7315822688745 219.5849725261013,136.91490708780879 215.57336231037442,138.56755677275157 212.20934133081053,139.949992901438 209.7451768253879,141.39362437753286 207.90834655416847,143.10317486358446 206.14523190286369,145.0453430370547 203.95105404963056,146.98163934852178 201.1018074271754,148.61732311567553 197.68035333661172,149.77135070083597 193.9205269334339,150.46320231878178 190,150.86583127771922 185.93209294469844,151.15726948220419 181.6302450602505,151.36653742286836 177.09627118851253,151.31446140316405 172.5924812959757,150.6934382340269 168.65659289064723,149.2454672064285 165.91069980832924,146.93536611883587 164.74727264171952,144.0138015176916 165.0661696860809,140.92524325907516 166.22855907393765,138.10480100181005 167.2853827145388,135.77354528197324 167.38790061439363,133.8457024030819 166.1809536375023,132 163.97851356442706,129.87600791828856 161.6294229487572,127.28683860999503 160.14059035969723,124.33173308877025 160.2478171037442,121.349992901438 162.14397640791378,118.74769921840846 165.48193968297562,116.79880260344488 169.61954616234044,115.53259877822076 173.95105404963056,114.76549432774067 178.14080148526998,114.24900450625567 182.15121063046047,113.83890996288262 186.08895540023082,113.58145347567601 190,113.66583127771925 193.7636644779015,114.27552063909845 197.15938776640172,115.434096684915 200.05727713041793,116.94614279374419 202.5924812959757,118.47729321324579 205.18227863117048,119.73272294759454 208.3371066795221,120.6309938586963 212.34847305919362,121.3678763585672 217.02769391314723,122.32524325907517 221.66133102461484,123.8689773178287 225.2409322918829,126.14547680415947 226.87459229682224,128.99012805249598 226.1809536375023,132" fill="none" stroke="#4d5347" stroke-width="1"/><polyline points="237.02195985154717,132 235.71875212209943,135.73177250014112 232.768707013602,139.10510111348313 228.4444953054125,141.87302343953618 223.54049638191327,144.0060610612078 219.01875246453693,145.8054605925825 215.51654572388878,147.82025834881105 212.99608193611442,150.58082802214938 210.74668457100674,154.2792732946652 207.75481369362413,158.57562545026406 203.24843216897278,162.6551696246466 197.1203602303927,165.53239341253564 190,166.46242658462802 182.93799011490086,165.25760018988547 176.8826104706736,162.35195379539323 172.23799625758448,158.58638760451396 168.7401992677203,154.83029411680107 165.70114847451322,151.6334655001277 162.46149442456405,149.0738734567703 158.7818799310913,146.85179374656158 154.95065992781255,144.54616247386963 151.5626947433789,141.87117694578762 149.12221019829877,138.79096587475573 147.72503472635117,135.4506749534917 147.02195985154717,132 146.48871459845648,128.44841097426226 145.83538264758587,124.66299839676249 145.2953373793967,120.51928791356418 145.5982100413138,116.1060610612078 147.61695183832575,111.8365728538959 151.8769354170995,108.3636999586017 158.20755332532954,106.31171163389845 165.7466845710067,105.9550557634935 173.313304780766,107.02314753613423 179.95471810974593,108.75650851771658 185.37300293058803,110.20977014787701 190,110.66242658462801 194.6853474147055,109.93497692522682 200.17632452990046,108.45329268846324 206.67950517044258,107.03390969038415 213.74019926772027,106.50607658562939 220.48967708529807,107.36434911187676 226.1011047313533,109.61731506656093 230.18368055730247,112.88290600787495 232.892946268412,116.64616247386961 234.71185266939472,120.51744141981558 236.0555345643149,124.34886315803506 236.95507224999412,128.1673134276128 237.02195985154717,132" fill="none" stroke="#c3c6bb" stroke-width="0.6"/><polyline points="237.98577646125165,132 236.29420282191046,135.77874340369962 236.86851837725874,139.78619662277043 238.59094450096327,144.47875749690675 239.78650675901957,149.82143690918525 239.0153039103609,155.31867461893458 235.64522934156236,160.30004219176865 229.94888448568827,164.27868792463985 222.74783822280142,167.16697017676165 214.8719098676853,169.22858331730598 206.77317259443575,170.8109660424648 198.50151010091227,172.03673579429477 190,172.65747873076577 181.469605074728,172.17276504881877 173.51165342739762,170.15191522788888 166.90744258523654,166.56522648637286 162.1430059402586,161.91483201572225 158.97814409660498,157.06565123007545 156.368994197186,152.8512235977447 152.8669130899479,149.66579623449178 147.33687261666878,147.2715722091273 139.6297030461149,144.93571728621683 130.83243206215957,141.82941926917593 122.92543641984717,137.47493096834526 117.98577646125166,132 117.32081945705323,126.06759470252778 120.95741922257051,120.5300596671429 127.72540059960883,116.00711012894408 135.86345830488693,112.62143690918526 143.81290307541266,110.02682430068576 150.79241559917665,107.69129767148952 156.8975130046418,105.25319940697196 162.7478382228014,102.73468013519943 168.9498979838745,100.49194609846626 175.71488718213328,98.94608456655811 182.83836703450606,98.27323810808328 190,98.25747873076577 197.1327481411342,98.40926736260728 204.5699388397001,98.2870337519822 212.8294544690473,97.8285892675331 222.1430059402586,97.48254197416003 232.02951557765147,98.04016271240755 241.22180793957168,100.24247907746556 248.0693139248961,104.37394591624295 251.2599210708014,110.07157220912728 250.49524694746935,116.46406991825411 246.7435312168477,122.57328231354838 241.89881978470441,127.76378226717341 237.98577646125167,132" fill="none" stroke="#c3c6bb" stroke-width="0.6"/><polyline points="256.75703536937857,132 254.63854374675125,137.2760919492966 253.02873126310962,142.47086853798325 252.67684649560067,148.0961919164577 253.27174240996337,154.64857365774319 253.4439372201206,162.18299205663766 251.3736786043105,170.05168073467252 245.70112582922036,177.0064946954056 236.24954909363026,181.66607269153764 224.16245032035135,183.13477955011933 211.37319571426946,181.45482844197556 199.69179560318992,177.6422277138252 190,173.2682072519892 181.9764981927159,169.7856190477043 174.47075535638595,167.93267660814337 166.2823780664641,167.5008308142916 156.88960553499552,167.55630899266177 146.72383142423277,166.96713257492172 136.86928602631093,164.94104266368723 128.40833907165583,161.301785072156 121.83206759203232,156.401199958021 116.87832511758388,150.77855345263436 112.88435303561353,144.81110670330477 109.41592891211339,138.57763841917793 106.75703536937854,132 105.92181454067969,125.1371560728318 108.13985731974937,118.40069734344885 114.09491661890763,112.50663270650438 123.36793184229758,108.14857365774319 134.4409361764353,105.56817915882664 145.30766142632837,104.29075008432359 154.38691147791226,103.22463404832072 161.24954909363024,101.12571013958484 166.75993546558783,97.21398302656971 172.55033894889135,91.6237265970922 180.11286677018217,85.43785560606085 189.99999999999997,80.26820725198918 201.5554270257236,77.58124693993994 213.29361212176403,78.10157476326002 223.68489292122757,81.58003429074193 231.8896055349955,87.01594644070897 238.03804577554087,93.18527192783687 242.93530320429306,99.18011201333829 247.4113401153411,104.68697217434497 251.7358781596981,109.901199958021 255.4602549942769,115.18899424268098 257.77322697897375,120.74093550877035 258.13265811818496,126.43870254271313 256.75703536937857,132" fill="none" stroke="#c3c6bb" stroke-width="0.6"/><polyline points="279.8397418355386,132 287.49622011760755,139.95808494796438 290.26339015546347,148.65660654198905 287.348305624932,157.00025284761048 279.64972764549833,164.09076252112115 269.08972508555064,169.62636192858733 257.59509120146566,173.9089565449087 246.2985160220246,177.48918581058996 235.346746564186,180.69657878441413 224.31534224040212,183.36363007323692 212.87249375430542,184.92401144785924 201.21713916828276,184.82563120170624 190,182.9945637525674 179.79877277996297,180.04132843909292 170.53190240644335,177.04667619443492 161.26154401886498,175.01607751861738 150.60849911468011,174.30141017025645 137.61343488678276,174.32833052795644 122.56516696299576,173.80959648294262 107.27589928881694,171.35538971982777 94.55528484009697,166.16511983398425 87.07480811580095,158.43246644073886 86.17195551932633,149.2487972155855 91.21029265097194,140.06366525922502 99.8397418355386,132 109.03614507032165,125.39136189620663 116.39674142343117,119.77240110854777 121.04998977290033,114.29278179566647 123.76515496429936,108.29076252112115 126.28612383312827,101.68858645121414 130.31587058788708,94.99583976449 136.72145880045485,88.95095303408812 145.34674656418593,84.04814372207079 155.4323244146859,80.25867424497733 166.2850656358517,77.12668923399923 177.72242456867343,74.180384672389 189.99999999999997,71.39456375256738 203.2934873795722,69.39608190977566 217.11933052489704,69.2493539805749 230.14456184458118,71.91112169035779 240.60849911468011,77.65297510791311 247.19049210835243,85.7900977514546 249.84438757657432,94.8964797025239 250.07950054123927,103.41761424245453 250.43985752129595,110.36511983398421 253.37312396783256,115.72499538879481 260.03860425135866,120.36459178214419 269.6703676982578,125.49694220746726 279.8397418355386,132" fill="none" stroke="#c3c6bb" stroke-width="0.6"/>
+   <polyline points="40,196 110,150 190,128 268,146 330,184" fill="none" stroke="#b05a33" stroke-width="1.6"/>
+   <line x1="40" y1="206" x2="350" y2="206" stroke="#22261f" stroke-width="1"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">contours at 10 m</text>
+   <text x="280" y="108" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">ridge</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">07 · 10³</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">CONTOUR / 等值</text>
+  </svg></div>
+  <figcaption><h3>材料地貌</h3><p>地形不是山，是一组等值线被拉起来。</p><p class="w">Terrain</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="峡谷与切层">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="30,200 30,70 120,54 150,200" fill="url(#hatch)" stroke="#22261f" stroke-width="1"/>
+   <polygon points="350,200 350,64 260,50 228,200" fill="url(#hatch)" stroke="#22261f" stroke-width="1"/>
+   <line x1="30" y1="96" x2="150" y2="88" stroke="#4d5347" stroke-width="0.7"/><line x1="30" y1="122" x2="147" y2="114" stroke="#b05a33" stroke-width="1.2"/><line x1="30" y1="148" x2="144" y2="140" stroke="#4d5347" stroke-width="0.7"/><line x1="30" y1="174" x2="141" y2="166" stroke="#4d5347" stroke-width="0.7"/>
+   <line x1="350" y1="92" x2="228" y2="86" stroke="#4d5347" stroke-width="0.7"/><line x1="350" y1="118" x2="232" y2="112" stroke="#b05a33" stroke-width="1.2"/><line x1="350" y1="144" x2="236" y2="138" stroke="#4d5347" stroke-width="0.7"/><line x1="350" y1="170" x2="240" y2="164" stroke="#4d5347" stroke-width="0.7"/>
+   <line x1="150" y1="200" x2="228" y2="200" stroke="none" stroke-width="0.8"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">strata · passage</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">08 · 10²</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">SECTION / 层理</text>
+  </svg></div>
+  <figcaption><h3>峡谷与切层</h3><p>两壁之间是通道，层理是它的刻度。</p><p class="w">Terrain</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="场所的外部">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="60,160 190,120 330,152 200,200" fill="#f5f3ec" stroke="#22261f" stroke-width="1"/>
+   <polygon points="60,160 60,166 200,206 200,200" fill="#4d5347" stroke="none" stroke-width="0.8"/>
+   <polygon points="178,138 196,133 196,165 178,170" fill="#22261f" stroke="none" stroke-width="0.8"/>
+   <circle cx="178" cy="138" r="2" fill="none" stroke="#22261f" stroke-width="0.8"/><circle cx="196" cy="133" r="2" fill="none" stroke="#22261f" stroke-width="0.8"/>
+   <line x1="60" y1="214" x2="330" y2="214" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="60" y1="211" x2="60" y2="217" stroke="#8a9084" stroke-width="0.5"/><line x1="330" y1="211" x2="330" y2="217" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="195" y="210" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">site</text>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">platform + one object</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">09 · 10¹</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">AXONOMETRIC / 场地</text>
+  </svg></div>
+  <figcaption><h3>场所的外部</h3><p>台地给出场地，方块给出人。</p><p class="w">Terrain</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="黑色方块">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="140,66 240,66 240,186 140,186" fill="#1b1f1a" stroke="#22261f" stroke-width="1.2"/>
+   <line x1="140" y1="200" x2="240" y2="200" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="140" y1="197" x2="140" y2="203" stroke="#8a9084" stroke-width="0.5"/><line x1="240" y1="197" x2="240" y2="203" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="190" y="196" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">1 : 1</text>
+   <line x1="258" y1="66" x2="258" y2="186" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="258" y1="63" x2="258" y2="69" stroke="#8a9084" stroke-width="0.5"/><line x1="258" y1="183" x2="258" y2="189" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="258" y="122" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">h</text>
+   <line x1="120" y1="66" x2="140" y2="66" stroke="#8a9084" stroke-width="0.5" stroke-dasharray="3 4"/><line x1="120" y1="186" x2="140" y2="186" stroke="#8a9084" stroke-width="0.5" stroke-dasharray="3 4"/>
+   <text x="120" y="58" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">front elevation</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">10 · 10⁰</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">ELEVATION / 正投影</text>
+  </svg></div>
+  <figcaption><h3>黑色方块</h3><p>只有一条边要准，其余全给它。</p><p class="w">Object</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="表面成为空间">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="40,200 40,40 170,40 170,200" fill="#1b1f1a" stroke="#22261f" stroke-width="1"/>
+   <polygon points="170,40 206,40 206,200 170,200" fill="none" stroke="none" stroke-width="0.8"/>
+   <polygon points="206,40 350,40 350,200 206,200" fill="url(#hatch)" stroke="none" stroke-width="0.8"/>
+   <polygon points="96,40 104,40 104,200 96,200" fill="none" stroke="none" stroke-width="0.8"/>
+   <line x1="100" y1="120" x2="40.00000000000003" y2="16.07695154586736" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 5"/><line x1="100" y1="120" x2="62.91796067500632" y2="5.873218044581563" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 5"/><line x1="100" y1="120" x2="87.45658440788159" y2="0.6573725558071857" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 5"/><line x1="100" y1="120" x2="112.54341559211841" y2="0.6573725558071999" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 5"/><line x1="100" y1="120" x2="137.0820393249937" y2="5.873218044581577" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 5"/><line x1="100" y1="120" x2="160" y2="16.07695154586736" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 5"/>
+   <text x="40" y="216" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">slit · light</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">11 · 10⁻¹</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">SECTION / 光</text>
+  </svg></div>
+  <figcaption><h3>表面成为空间</h3><p>墙先成立，缝才把墙变成入口。</p><p class="w">Object</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="印迹与纤维">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polyline points="50,70 60,92 54,116 64,140" fill="none" stroke="#b05a33" stroke-width="1"/><polyline points="73,70 83,92 77,116 87,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="96,70 106,92 100,116 110,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="119,70 129,92 123,116 133,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="142,70 152,92 146,116 156,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="165,70 175,92 169,116 179,140" fill="none" stroke="#b05a33" stroke-width="1"/><polyline points="188,70 198,92 192,116 202,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="211,70 221,92 215,116 225,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="234,70 244,92 238,116 248,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="257,70 267,92 261,116 271,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="280,70 290,92 284,116 294,140" fill="none" stroke="#b05a33" stroke-width="1"/><polyline points="303,70 313,92 307,116 317,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="326,70 336,92 330,116 340,140" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="50,150 60,172 54,196 64,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="73,150 83,172 77,196 87,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="96,150 106,172 100,196 110,220" fill="none" stroke="#b05a33" stroke-width="1"/><polyline points="119,150 129,172 123,196 133,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="142,150 152,172 146,196 156,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="165,150 175,172 169,196 179,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="188,150 198,172 192,196 202,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="211,150 221,172 215,196 225,220" fill="none" stroke="#b05a33" stroke-width="1"/><polyline points="234,150 244,172 238,196 248,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="257,150 267,172 261,196 271,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="280,150 290,172 284,196 294,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="303,150 313,172 307,196 317,220" fill="none" stroke="#c3c6bb" stroke-width="0.55"/><polyline points="326,150 336,172 330,196 340,220" fill="none" stroke="#b05a33" stroke-width="1"/>
+   <polygon points="60,120 140,96 210,128 150,168" fill="none" stroke="#22261f" stroke-width="0.8" stroke-dasharray="4 3"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">fibres + ink</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">12 · 10⁻²</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">MACRO / 纤维</text>
+  </svg></div>
+  <figcaption><h3>印迹与纤维</h3><p>没有面，只有方向和墨停下的地方。</p><p class="w">Object</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="材料内部">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="70,180 250,166 292,176 112,190" fill="none" stroke="#22261f" stroke-width="0.9"/><polygon points="70,180 112,190 112,193 70,183" fill="#4d5347" stroke="none" stroke-width="0.8"/><polygon points="77,154 257,140 299,150 119,164" fill="none" stroke="#22261f" stroke-width="0.9"/><polygon points="77,154 119,164 119,167 77,157" fill="#4d5347" stroke="none" stroke-width="0.8"/><polygon points="84,128 264,114 306,124 126,138" fill="none" stroke="#b05a33" stroke-width="1.2"/><polygon points="84,128 126,138 126,141 84,131" fill="#4d5347" stroke="none" stroke-width="0.8"/><polygon points="91,102 271,88 313,98 133,112" fill="none" stroke="#22261f" stroke-width="0.9"/><polygon points="91,102 133,112 133,115 91,105" fill="#4d5347" stroke="none" stroke-width="0.8"/><polygon points="98,76 278,62 320,72 140,86" fill="none" stroke="#22261f" stroke-width="0.9"/><polygon points="98,76 140,86 140,89 98,79" fill="#4d5347" stroke="none" stroke-width="0.8"/>
+   <line x1="70" y1="180" x2="70" y2="76" stroke="#8a9084" stroke-width="0.5" stroke-dasharray="2 4"/>
+   <line x1="300" y1="76" x2="300" y2="150" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="300" y1="73" x2="300" y2="79" stroke="#8a9084" stroke-width="0.5"/><line x1="300" y1="147" x2="300" y2="153" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="300" y="109" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">five laminae</text>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">layer stack</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">13 · 10⁻³</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">AXONOMETRIC / 分解</text>
+  </svg></div>
+  <figcaption><h3>材料内部</h3><p>厚度就是内容；缝在层与层之间。</p><p class="w">Matter</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="纤维的断面">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <circle cx="110" cy="132" r="38" fill="none" stroke="#22261f" stroke-width="1"/><circle cx="110" cy="132" r="23.56" fill="none" stroke="#4d5347" stroke-width="0.8"/><circle cx="110" cy="132" r="10.64" fill="none" stroke="#4d5347" stroke-width="0.8"/><circle cx="110" cy="132" r="3.8000000000000003" fill="#22261f" stroke="none" stroke-width="0.8"/><circle cx="202" cy="132" r="30" fill="none" stroke="#22261f" stroke-width="1"/><circle cx="202" cy="132" r="18.6" fill="none" stroke="#4d5347" stroke-width="0.8"/><circle cx="202" cy="132" r="8.4" fill="none" stroke="#4d5347" stroke-width="0.8"/><circle cx="202" cy="132" r="3" fill="#22261f" stroke="none" stroke-width="0.8"/><circle cx="294" cy="132" r="22" fill="none" stroke="#22261f" stroke-width="1"/><circle cx="294" cy="132" r="13.64" fill="none" stroke="#4d5347" stroke-width="0.8"/><circle cx="294" cy="132" r="6.16" fill="none" stroke="#4d5347" stroke-width="0.8"/><circle cx="294" cy="132" r="2.2" fill="#b05a33" stroke="none" stroke-width="0.8"/>
+   <line x1="362" y1="132" x2="380" y2="132" stroke="#8a9084" stroke-width="0.5"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">cross sections · 3 samples</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">14 · 10⁻⁴</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">SECTION / 断面</text>
+  </svg></div>
+  <figcaption><h3>纤维的断面</h3><p>同一断口，三种年轮。</p><p class="w">Matter</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="晶体与颗粒">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="150,196 188,108 232,128 226,196" fill="#f5f3ec" stroke="#22261f" stroke-width="1.2"/>
+   <polygon points="188,108 232,128 214,76 176,84" fill="#e8e5d8" stroke="#22261f" stroke-width="1"/>
+   <polygon points="226,196 232,128 214,76 208,150" fill="#dcd9c9" stroke="#22261f" stroke-width="1"/>
+   <line x1="188" y1="108" x2="214" y2="76" stroke="#4d5347" stroke-width="0.6" stroke-dasharray="3 4"/>
+   <line x1="226" y1="196" x2="214" y2="76" stroke="#4d5347" stroke-width="0.6" stroke-dasharray="3 4"/>
+   <polygon points="262,196 276,132 292,196" fill="none" stroke="#b05a33" stroke-width="1.2"/>
+   <circle cx="96" cy="178" r="2.2" fill="#4d5347" stroke="none" stroke-width="0.8"/><circle cx="112" cy="186" r="2.2" fill="#4d5347" stroke="none" stroke-width="0.8"/><circle cx="310" cy="178" r="2.2" fill="#4d5347" stroke="none" stroke-width="0.8"/><circle cx="328" cy="186" r="2.2" fill="#4d5347" stroke="none" stroke-width="0.8"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">facets + growth axes</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">15 · 10⁻⁵</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">AXONOMETRIC / 晶体</text>
+  </svg></div>
+  <figcaption><h3>晶体与颗粒</h3><p>斜面决定反光，生长方向决定它像什么。</p><p class="w">Matter</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="表征与符号">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <line x1="50" y1="200" x2="340" y2="200" stroke="#4d5347" stroke-width="0.8"/><line x1="50" y1="200" x2="50" y2="60" stroke="#4d5347" stroke-width="0.8"/>
+   <polygon points="50,200 110,150 230,170" fill="none" stroke="none" stroke-width="0.8"/>
+   <line x1="50" y1="200" x2="110" y2="150" stroke="#b05a33" stroke-width="1.2"/><line x1="110" y1="150" x2="230" y2="170" stroke="#4d5347" stroke-width="0.8"/><line x1="230" y1="170" x2="50" y2="200" stroke="#4d5347" stroke-width="0.8"/>
+   <circle cx="110" cy="150" r="2.6" fill="#b05a33" stroke="none" stroke-width="0.8"/><circle cx="230" cy="170" r="2.6" fill="#b05a33" stroke="none" stroke-width="0.8"/>
+   <line x1="50" y1="216" x2="110" y2="216" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="50" y1="213" x2="50" y2="219" stroke="#8a9084" stroke-width="0.5"/><line x1="110" y1="213" x2="110" y2="219" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="80" y="212" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">u</text><line x1="110" y1="216" x2="230" y2="216" stroke="#8a9084" stroke-width="0.5"/>
+  <line x1="110" y1="213" x2="110" y2="219" stroke="#8a9084" stroke-width="0.5"/><line x1="230" y1="213" x2="230" y2="219" stroke="#8a9084" stroke-width="0.5"/>
+  <text x="170" y="212" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="middle">t</text>
+   <text x="244" y="150" fill="#22261f" font-size="7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">p = sectionPoint(t,u)</text>
+   <text x="244" y="164" fill="#22261f" font-size="7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">r = o + λ(p − o)</text>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">construction</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">16 · 10⁻⁶</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">NOTATION / 构造</text>
+  </svg></div>
+  <figcaption><h3>表征与符号</h3><p>公式不是注释，是这张图的尺寸线。</p><p class="w">Rules</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="残余的痕迹">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <line x1="50" y1="80" x2="330" y2="76" stroke="#4d5347" stroke-width="0.7"/><line x1="50" y1="102" x2="330" y2="98" stroke="#c3c6bb" stroke-width="0.7" stroke-dasharray="2 6"/><line x1="50" y1="124" x2="330" y2="120" stroke="#4d5347" stroke-width="0.7"/><line x1="50" y1="146" x2="330" y2="142" stroke="#c3c6bb" stroke-width="0.7" stroke-dasharray="2 6"/><line x1="50" y1="168" x2="330" y2="164" stroke="#4d5347" stroke-width="0.7"/><line x1="50" y1="190" x2="330" y2="186" stroke="#c3c6bb" stroke-width="0.7" stroke-dasharray="2 6"/>
+   <line x1="90" y1="70" x2="96" y2="200" stroke="#c3c6bb" stroke-width="0.6" stroke-dasharray="1 5"/><line x1="152" y1="70" x2="158" y2="200" stroke="#c3c6bb" stroke-width="0.6" stroke-dasharray="1 5"/><line x1="214" y1="70" x2="220" y2="200" stroke="#c3c6bb" stroke-width="0.6" stroke-dasharray="1 5"/><line x1="276" y1="70" x2="282" y2="200" stroke="#c3c6bb" stroke-width="0.6" stroke-dasharray="1 5"/>
+   <text x="120" y="122" fill="#4d5347" font-size="7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">t = 4.62</text>
+   <circle cx="96" cy="100" r="2" fill="#b05a33" stroke="none" stroke-width="0.8"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">grid decays outward</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">17 · 10⁻⁷</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">TRACE / 残迹</text>
+  </svg></div>
+  <figcaption><h3>残余的痕迹</h3><p>规则退成淡线，只剩走向和几个编号。</p><p class="w">Rules</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="最后的表面">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <polygon points="70,70 310,60 310,200 70,210" fill="#f5f3ec" stroke="#22261f" stroke-width="1"/>
+   <polygon points="70,210 310,200 344,186 104,196" fill="#e3e0d2" stroke="none" stroke-width="0.8"/>
+   <line x1="330" y1="40" x2="296.25734184842025" y2="-106.15550971778529" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 6"/><line x1="330" y1="40" x2="313.019517934814" y2="-109.03577835148812" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 6"/><line x1="330" y1="40" x2="330" y2="-110" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 6"/><line x1="330" y1="40" x2="346.98048206518604" y2="-109.03577835148812" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 6"/><line x1="330" y1="40" x2="363.74265815157975" y2="-106.15550971778529" stroke="#b05a33" stroke-width="0.5" stroke-dasharray="5 6"/>
+   <line x1="190" y1="66" x2="190" y2="194" stroke="#8a9084" stroke-width="0.5" stroke-dasharray="2 4"/>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">one plane · raking light</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">18 · 10⁻⁸</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">ELEVATION / 单面</text>
+  </svg></div>
+  <figcaption><h3>最后的表面</h3><p>光落在面上，面之后什么都没有。</p><p class="w">Rules</p></figcaption>
+</figure>
+
+<figure class="panel">
+  <div class="draw"><svg viewBox="0 0 380 250" role="img" aria-label="留言处">
+    <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#22261f" stroke-width=".55"/>
+    </pattern></defs>
+    <rect width="380" height="250" fill="#f5f3ec"/>
+    <g stroke-linecap="square">
+    <line x1="50" y1="80" x2="330" y2="80" stroke="#c3c6bb" stroke-width="0.5"/><line x1="50" y1="97" x2="330" y2="97" stroke="#c3c6bb" stroke-width="0.5"/><line x1="50" y1="114" x2="330" y2="114" stroke="#c3c6bb" stroke-width="0.5"/><line x1="50" y1="131" x2="330" y2="131" stroke="#c3c6bb" stroke-width="0.5"/><line x1="50" y1="148" x2="330" y2="148" stroke="#c3c6bb" stroke-width="0.5"/><line x1="50" y1="165" x2="330" y2="165" stroke="#c3c6bb" stroke-width="0.5"/><line x1="50" y1="182" x2="330" y2="182" stroke="#c3c6bb" stroke-width="0.5"/>
+   <line x1="60" y1="70" x2="60" y2="196" stroke="#c3c6bb" stroke-width="0.5" stroke-dasharray="2 5"/><line x1="160" y1="70" x2="160" y2="196" stroke="#c3c6bb" stroke-width="0.5" stroke-dasharray="2 5"/><line x1="260" y1="70" x2="260" y2="196" stroke="#c3c6bb" stroke-width="0.5" stroke-dasharray="2 5"/>
+   <polyline points="70,118 86,110 100,120 118,112 136,124" fill="none" stroke="#22261f" stroke-width="1.1"/>
+   <polyline points="170,152 186,146 198,154 216,148" fill="none" stroke="#4d5347" stroke-width="0.9"/>
+   <polyline points="262,96 278,90 292,98" fill="none" stroke="#b05a33" stroke-width="1.2"/>
+   <text x="70" y="190" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">2019.11</text>
+   <text x="40" y="44" fill="#8a9084" font-size="6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="0.06em" text-anchor="start">ledger · entries</text>
+    </g>
+    <text x="14" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" letter-spacing=".1em">19 · 10⁻⁹</text>
+    <text x="366" y="230" fill="#8a9084" font-size="6.5" font-family="ui-monospace, monospace" text-anchor="end">NOTATION / 记号</text>
+  </svg></div>
+  <figcaption><h3>留言处</h3><p>表格退成线，字迹才是内容。</p><p class="w">Human</p></figcaption>
+</figure>
+</main></body></html>
