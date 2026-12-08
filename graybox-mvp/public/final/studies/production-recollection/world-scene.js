@@ -1,4 +1,4 @@
-import {space,sectionPoint,restSectionPoint,leafPoint,material,hostPoint,bandPoint} from './material-model.js';
+import {space,sectionPoint,restSectionPoint,leafPoint,material,hostPoint,bandPoint,smooth} from './material-model.js';
 import {terrainPoint,terrainHeight,ridges,districts,districtPoint,bearingRelay,systems,orbitPoint,motionAngle,separation,generatedPoint,ruleDepths,ruleText,blackWarp,liquifyUV,brushes,overlapPoint} from './world-model.js';
 import {records} from './sources.js';
 import {recognition,crestPoint,sectionTerrain,liftedTerrain,unfoldAt,eventRegistration,eventTargets,eventPaper,registrationPose,sea,seaHeight,columns,paperRoutes,paperPose,foldedPaper} from './recollection-model.js';
@@ -215,8 +215,9 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
    for(const z of [21,-1])liveLine([[-15,-3.23,z],[15,-3.23,z]],pencil);
    for(const x of [-15,15])liveLine([[x,-3.23,-1],[x,-3.23,21]],pencil);
    const staging=createStaging({THREE,materials});
-   staging.group.scale.setScalar(2.2);
-   staging.group.position.set(0,-3.2,10);
+   staging.group.scale.setScalar(1.9);
+   staging.group.position.set(13.5,-4.6,13);
+   staging.group.rotation.y=-.55;
    scene.add(staging.group);
    const satin=new THREE.MeshStandardMaterial({color:0x638b9f,roughness:.26,metalness:.28,side:THREE.DoubleSide});
    materials.push(satin);
@@ -259,7 +260,7 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   for(const a of eventRegistration.anchors){const p=generatedPoint(a.k,a.u,-4.6);line(Array.from({length:33},(_,i)=>generatedPoint(a.k,a.u-.035+i*.07/32,-4.6)),rose);line([sectionPoint(space.sections[a.k],a.u),p],ochre);}
   for(const p of targets)line(Array.from({length:49},(_,i)=>[p[0]+.028*Math.cos(i/48*Math.PI*2),p[1]+.028*Math.sin(i/48*Math.PI*2),p[2]]),rose);
   line([targets[1],targets[0],targets[2]],rose);
-  motions.push({id:'event-registration',region:'E',update:(t,e)=>{const p=registrationPose(e);paper.g.position.fromArray(p.shift);paper.g.rotation.set(0,p.turn,0);}});probes.push({id:'event-registration',object:paper.g});
+  motions.push({id:'event-registration',region:'E',update:(t,e)=>{const p=registrationPose(e),side=42*smooth((e-3.55)/1.1);paper.g.position.set(p.shift[0]+side,p.shift[1]+side*.16,p.shift[2]);paper.g.rotation.set(0,p.turn-side*.006,0);}});probes.push({id:'event-registration',object:paper.g});
  });
  scope('F',()=>{
   // Exact E-plane continuation, with strips and marks from those same samples.
@@ -352,10 +353,26 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
     const x=(u-.5)*80,y=(v-.5)*60;
     return !(Math.abs(x)<3.2&&Math.abs(y)<20);
    });
-   const floorMaterial=new THREE.MeshLambertMaterial({color:0x565f64,side:THREE.DoubleSide});materials.push(floorMaterial);
-   mesh(1,1,(u,v)=>[(u-.5)*54,-15,(v-.5)*48-82],floorMaterial);
+   // Water on the cavity floor: the way out of the hole is a passage, and a
+   // paper boat keeps drifting toward the light.
+   const waterMaterial=new THREE.MeshLambertMaterial({color:0x4e5f66,side:THREE.DoubleSide,transparent:true,opacity:.94});materials.push(waterMaterial);
+   mesh(1,1,(u,v)=>[(u-.5)*54,-15,(v-.5)*48-82],waterMaterial);
+   for(const [x,z,len] of [[-13,-96,9],[-4,-88,6],[7,-99,11],[-8,-74,7],[12,-79,8],[2,-66,5]]){
+    liveLine(Array.from({length:7},(_,i)=>[x+len*(i/6-.5)*.35, -14.94, z+(i%2?Math.sin(i)*.22:.12)]),pencil);
+   }
    liveLine([[0,-14.9,-60],[0,-14.9,-104]],pencil);
    liveLine([[-26,-14.9,-82],[26,-14.9,-82]],pencil);
+   const boatShape=new THREE.BufferGeometry();
+   boatShape.setAttribute('position',new THREE.Float32BufferAttribute([0,0,-1.1,0,0,1.1,0,.55,0,.9,0,0,-.9,0,0].flat(),3));
+   boatShape.setIndex([0,1,2,3,1,0,4,0,1]);boatShape.computeVertexNormals();
+   const boatMaterial=new THREE.MeshLambertMaterial({color:0xe9e3d6,side:THREE.DoubleSide});materials.push(boatMaterial);
+   const boat=new THREE.Mesh(boatShape,boatMaterial);boat.scale.setScalar(2.4);boat.position.set(3,-14.72,-80);scene.add(boat);
+   motions.push({id:'archive-boat',region:'F',update:(t,e)=>{
+     const cycle=(t*.5)%1,travel=cycle<.5?cycle*2:2-cycle*2;
+     boat.position.set(3+1.6*Math.sin(t*.31),-14.72,-96+travel*38);
+     boat.rotation.set(.04*Math.sin(t*.9),.1*Math.sin(t*.42),.03*Math.sin(t*.7));
+     boat.visible=e>4.7;
+   }});
    for(const z of [-62,-74,-86,-98]){
     liveLine(Array.from({length:49},(_,i)=>{const a=i/48*Math.PI*2;return [Math.cos(a)*30,Math.sin(a)*30,z];}),pencil);
    }
@@ -364,9 +381,9 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
     liveLine([[Math.cos(a)*30,Math.sin(a)*30,-58],[Math.cos(a)*30,Math.sin(a)*30,-104]],pencil);
    }
    const fleet=[
-    {id:'failure',type:'boat',center:[-2.1,-2.7,-68],size:3.2,turn:.32,period:87},
-    {id:'storyboard',type:'plane',center:[2.6,3.7,-75],size:4.4,turn:-.30,period:113},
-    {id:'entry',type:'boat',center:[3.6,-5.0,-84],size:4.8,turn:.18,period:143},
+    {id:'failure',type:'boat',center:[-18.5,-2.7,-70],size:3.2,turn:1.22,period:87},
+    {id:'storyboard',type:'plane',center:[17.5,3.7,-76],size:4.4,turn:-1.30,period:113},
+    {id:'entry',type:'boat',center:[-17.0,-5.0,-86],size:4.8,turn:1.18,period:143},
    ];
    for(const [i,swatch] of fleet.entries()){
     const {id,type,center,size,turn,period}=swatch;
