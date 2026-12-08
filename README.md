@@ -76,7 +76,7 @@ python3 scripts/sync-spark.py --check
 
 历史展厅、尺度试航和原型仍可运行，见 [graybox-mvp/README.md](graybox-mvp/README.md) 与[探索索引](explorations/README.md)。不删除原图、实验、失败证据、旧路由或留言数据；这些材料服务创作溯源与最终档案。
 
-Spark 维护写作原稿，Graybox 使用可离线运行的固定快照。更新文章后在本仓库执行：
+Spark 维护写作原稿，Graybox 使用可离线运行的固定快照。 [在线阅读与来源索引](docs/SPARK-INDEX.md)列出当前 Spark 文集、短内容和图像出处。更新文章后在本仓库执行：
 
 ```sh
 python3 scripts/sync-spark.py --source ../spark/exports/graybox
