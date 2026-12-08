@@ -38,10 +38,23 @@
           <p>按住 <kbd>Shift</kbd> 加速</p>
           <p>滚轮也能前后移动。</p>
           <p><kbd>H</kbd> 隐藏或恢复界面</p>
+          <p><kbd>P</kbd> 性能读数</p>
         </details>
       </div>
     </div>
-    <output class="flight-debug" hidden aria-label="帧率"></output>
+    <aside class="telemetry" id="telemetry" hidden aria-label="性能读数">
+      <p class="telemetry-head"><span>TELEMETRY</span><span class="telemetry-dot" aria-hidden="true"></span></p>
+      <div class="telemetry-rows">
+        <p><span>帧率</span><b id="t-fps">--</b></p>
+        <p><span>帧时</span><b id="t-ms">--</b></p>
+        <p><span>P95</span><b id="t-p95">--</b></p>
+        <p><span>绘制</span><b id="t-calls">--</b></p>
+        <p><span>三角</span><b id="t-tris">--</b></p>
+        <p><span>渲染</span><b id="t-scale">--</b></p>
+      </div>
+      <canvas class="telemetry-graph" id="t-graph" width="248" height="34" aria-hidden="true"></canvas>
+      <p class="telemetry-foot"><span id="t-position">e 0.00</span><span id="t-mode">巡航</span></p>
+    </aside>
   </div>
   <input hidden id="position" type="range" min="-6" max="6" value="0" step=".001">
   <div hidden id="readout"></div>

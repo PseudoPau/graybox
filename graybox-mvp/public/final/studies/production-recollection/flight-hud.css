@@ -61,7 +61,29 @@ canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; }
 .flight-help[open] { padding: 10px 14px; position: absolute; bottom: 54px; right: 0; width: max-content; max-width: calc(100vw - 32px); background: #142027ee; border: 1px solid #f4f0dd6e; }
 .flight-help[open] summary { border: 0; width: auto; height: auto; justify-content: start; }
 .flight-help p { margin: 6px 0; }
-.flight-debug { position: absolute; top: 20px; right: 24px; font: 12px ui-monospace, monospace; }
+.telemetry {
+  position: absolute; left: 24px; top: max(58px, calc(env(safe-area-inset-top) + 46px));
+  width: 214px; padding: 9px 11px 8px; pointer-events: none;
+  border: 1px solid #f4f0dd3a; background: #131d20c4; backdrop-filter: blur(6px);
+  font: 10px/1.45 ui-monospace, monospace; letter-spacing: .05em; color: #cfc9b4;
+  text-shadow: none; transition: opacity .25s ease;
+}
+.telemetry[hidden] { display: none; }
+.telemetry-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 7px; font-size: 9px; letter-spacing: .2em; color: #93a4a7; }
+.telemetry-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 7px var(--signal); transition: background .2s ease, box-shadow .2s ease; }
+.telemetry[data-state="low"] .telemetry-dot { background: #e0795f; box-shadow: 0 0 7px #e0795f; }
+.telemetry-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 14px; margin: 0; }
+.telemetry-rows p { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; margin: 0; }
+.telemetry-rows span { color: #8b9a9c; letter-spacing: .12em; }
+.telemetry-rows b { font-weight: 500; color: #f1ebd7; font-variant-numeric: tabular-nums; }
+.telemetry-graph { display: block; width: 100%; height: 28px; margin: 7px 0 5px; }
+.telemetry-foot { display: flex; justify-content: space-between; margin: 0; color: #8b9a9c; letter-spacing: .08em; }
+.telemetry-foot span:last-child { color: #b9b29c; }
+.clean .telemetry { opacity: 0; }
+@media (max-width: 600px), (pointer: coarse) {
+  .telemetry { left: 12px; width: 186px; padding: 8px 10px 7px; }
+  .telemetry-graph { height: 22px; }
+}
 .key-hint { margin: 0 0 6px; word-spacing: .35em; }
 .key-hint kbd { border: 1px solid #f4f0dd8c; padding: 2px 5px; }
 .key-hint kbd:nth-child(2) { margin-left: 8px; }
