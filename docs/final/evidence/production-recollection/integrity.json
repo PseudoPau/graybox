@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-08",
+  "status": "PASS",
+  "artifacts": 159,
+  "mirrors": [
+    "graybox-mvp/public/final/studies/production-recollection/evidence/A-exterior.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/A.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/B-near.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/B.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/C-B.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/C-far.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/C.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/D.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/E-alignment-dwell.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/E.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/EF-media.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/F-extraction.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/F-unfold.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/F.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/Reference-Book.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/archive-approach.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/continuous-world-return.webm",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-A-end.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-A-start.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-E-end.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-E-start.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-F-end.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-F-start.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/ending-reader.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/lip.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/narrow.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/reader.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/return-A-exterior.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/return-B.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/return-F.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/seam.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-01.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-02.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-03.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-04.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-05.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-06.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-07.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-08.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-09.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-10.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-11.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/stop-12.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/terrain.png",
+    "graybox-mvp/public/final/studies/production-recollection/evidence/throat.png"
+  ],
+  "documentationLinks": [
+    {
+      "file": "DECISIONS.md",
+      "target": "docs/final/evidence/production-recollection/author-request.md"
+    },
+    {
+      "file": "DECISIONS.md",
+      "target": "docs/final/RECOGNITION-AND-ENDING.md"
+    },
+    {
+      "file": "DESIGN.md",
+      "target": "docs/final/evidence/production-recollection/author-request.md"
+    },
+    {
+      "file": "DESIGN.md",
+      "target": "docs/final/RECOGNITION-AND-ENDING.md"
+    },
+    {
+      "file": "STATUS.md",
+      "target": "docs/final/RECOGNITION-AND-ENDING.md"
+    },
+    {
+      "file": "STATUS.md",
+      "target": "docs/final/evidence/production-recollection/author-request.md"
+    },
+    {
+      "file": "STATUS.md",
+      "target": "docs/final/evidence/production-recollection/PERFORMANCE.md"
+    },
+    {
+      "file": "docs/final/PHASE-B-VISUAL-DIRECTION.md",
+      "target": "evidence/production-recollection/author-request.md"
+    },
+    {
+      "file": "docs/final/PHASE-B-VISUAL-DIRECTION.md",
+      "target": "RECOGNITION-AND-ENDING.md"
+    },
+    {
+      "file": "docs/final/PRODUCTION-PLAN.md",
+      "target": "evidence/production-recollection/author-request.md"
+    },
+    {
+      "file": "docs/final/PRODUCTION-PLAN.md",
+      "target": "RECOGNITION-AND-ENDING.md"
+    }
+  ],
+  "htmlLinks": [
+    {
+      "file": "index.html",
+      "target": "review.css"
+    },
+    {
+      "file": "index.html",
+      "target": "world.html"
+    },
+    {
+      "file": "index.html",
+      "target": "sources.html"
+    },
+    {
+      "file": "index.html",
+      "target": "world.html"
+    },
+    {
+      "file": "index.html",
+      "target": "sources.html"
+    },
+    {
+      "file": "index.html",
+      "target": "../production-world/index.html"
+    },
+    {
+      "file": "index.html",
+      "target": "stops.html"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/EF-media.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/continuous-world-return.webm"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/dwell-A-start.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/dwell-A-end.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/dwell-F-start.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/dwell-F-end.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/dwell-E-start.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/dwell-E-end.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/E.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/EF-media.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/F.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/F-extraction.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/F-unfold.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/Reference-Book.png"
+    },
+    {
+      "file": "index.html",
+      "target": "../production-world/evidence/F.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/F.png"
+    },
+    {
+      "file": "index.html",
+      "target": "../production-world/evidence/E.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/E.png"
+    },
+    {
+      "file": "index.html",
+      "target": "../production-world/evidence/Reference-Book.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/Reference-Book.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/A-exterior.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/terrain.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/C.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/B.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/lip.png"
+    },
+    {
+      "file": "index.html",
+      "target": "evidence/D.png"
+    },
+    {
+      "file": "index.html",
+      "target": "construction.svg"
+    },
+    {
+      "file": "index.html",
+      "target": "entry-construction.svg"
+    },
+    {
+      "file": "index.html",
+      "target": "sources.html"
+    },
+    {
+      "file": "index.html",
+      "target": "world.html"
+    },
+    {
+      "file": "index.html",
+      "target": "sources.html"
+    },
+    {
+      "file": "index.html",
+      "target": "../production-world/world.html"
+    },
+    {
+      "file": "index.html",
+      "target": "../production-continuum/world.html"
+    },
+    {
+      "file": "world.html",
+      "target": "index.html"
+    },
+    {
+      "file": "world.html",
+      "target": "passage.js"
+    },
+    {
+      "file": "stops.html",
+      "target": "review.css"
+    },
+    {
+      "file": "stops.html",
+      "target": "index.html"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-01.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-02.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-03.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-04.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-05.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-06.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-07.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-08.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-09.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-10.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-11.png"
+    },
+    {
+      "file": "stops.html",
+      "target": "evidence/stop-12.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "review.css"
+    },
+    {
+      "file": "sources.html",
+      "target": "world.html"
+    },
+    {
+      "file": "sources.html",
+      "target": "index.html"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/production-continuum/assets/failure-symmetric-leaf.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/production-continuum/assets/failure-symmetric-leaf.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/relational-phase-b/assets/targets/storyboard-v1.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/relational-phase-b/assets/targets/storyboard-v1.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "./entry-construction.svg"
+    },
+    {
+      "file": "sources.html",
+      "target": "./entry-construction.svg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/archive/square-study.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/archive/square-study.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/reference-chamberworks.jpg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/reference-chamberworks.jpg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/reference-malevich.jpg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/reference-malevich.jpg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/manual-page-9.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/manual-page-9.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/event-coordinate-map.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../exhibition/assets/event-coordinate-map.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/production-material/construction.svg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/production-material/construction.svg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/relational-phase-b/assets/sources/author-ef.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/relational-phase-b/assets/sources/author-ef.png"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/production-continuum/construction.svg"
+    },
+    {
+      "file": "sources.html",
+      "target": "../../../final/studies/production-continuum/construction.svg"
+    },
+    {
+      "file": "sources.html",
+      "target": "world.html"
+    }
+  ],
+  "excludedConcurrentFiles": [
+    "graybox-mvp/public/final/studies/production-recollection/flight-hud.css",
+    "graybox-mvp/public/final/studies/production-recollection/flight-hud.js",
+    "graybox-mvp/public/final/studies/production-recollection/hud-world.html"
+  ],
+  "preservedFiles": 90,
+  "preexistingDirty": "Original .gitignore diff exactly preserved; eyes/, preview-eyes.command and the separately recorded concurrent HUD files remain excluded from this delivery."
+}

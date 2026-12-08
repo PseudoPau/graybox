@@ -1,0 +1,534 @@
+{
+  "date": "2026-12-08",
+  "baseline": "7a4c793f2c277c44140b68027f6d40b43e6caa67",
+  "views": [
+    {
+      "id": "A-exterior",
+      "exponent": -6,
+      "camera": [
+        0,
+        0,
+        80000
+      ],
+      "geometry": 296,
+      "textures": 12,
+      "triangles": 139188,
+      "calls": 146,
+      "visibleByScope": {
+        "A": 59,
+        "C": 82
+      },
+      "fog": [
+        66000,
+        220000
+      ]
+    },
+    {
+      "id": "A",
+      "exponent": -5.2,
+      "camera": [
+        0,
+        0,
+        41292.61936494721
+      ],
+      "geometry": 317,
+      "textures": 12,
+      "triangles": 142144,
+      "calls": 167,
+      "visibleByScope": {
+        "A": 59,
+        "C": 103
+      },
+      "fog": [
+        46202.66666666667,
+        154008.8888888889
+      ]
+    },
+    {
+      "id": "terrain",
+      "exponent": -4.2,
+      "camera": [
+        0,
+        0,
+        12330.835188589177
+      ],
+      "geometry": 340,
+      "textures": 12,
+      "triangles": 138144,
+      "calls": 176,
+      "visibleByScope": {
+        "B": 1,
+        "A": 59,
+        "C": 130
+      },
+      "fog": [
+        28829.141760000002,
+        96097.1392
+      ]
+    },
+    {
+      "id": "C-far",
+      "exponent": -3,
+      "camera": [
+        0,
+        0,
+        1649.9999999999998
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 240940,
+      "calls": 201,
+      "visibleByScope": {
+        "B": 19,
+        "D": 33,
+        "A": 59,
+        "C": 145,
+        "E": 3
+      },
+      "fog": [
+        10909.92,
+        36366.4
+      ]
+    },
+    {
+      "id": "C",
+      "exponent": -2,
+      "camera": [
+        0,
+        0,
+        270.00000000000006
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 418572,
+      "calls": 206,
+      "visibleByScope": {
+        "B": 35,
+        "D": 72,
+        "other": 7,
+        "E": 13,
+        "A": 59,
+        "C": 145
+      },
+      "fog": [
+        540,
+        1800
+      ]
+    },
+    {
+      "id": "C-B",
+      "exponent": -0.8,
+      "camera": [
+        0,
+        0,
+        34.343257946526144
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 425660,
+      "calls": 197,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145
+      },
+      "fog": [
+        193.57919999999996,
+        645.2639999999999
+      ]
+    },
+    {
+      "id": "B",
+      "exponent": 0,
+      "camera": [
+        0,
+        0,
+        9
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 422660,
+      "calls": 181,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145
+      },
+      "fog": [
+        5.3999999999999995,
+        18
+      ]
+    },
+    {
+      "id": "B-near",
+      "exponent": 0.48,
+      "camera": [
+        0,
+        0,
+        3.4689361702127663
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 422156,
+      "calls": 177,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145
+      },
+      "fog": [
+        4.652764444444444,
+        15.509214814814815
+      ]
+    },
+    {
+      "id": "seam",
+      "exponent": 0.8,
+      "camera": [
+        0,
+        0,
+        1.0042553191489358
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 417776,
+      "calls": 169,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145
+      },
+      "fog": [
+        3.6235390946502055,
+        12.078463648834019
+      ]
+    },
+    {
+      "id": "lip",
+      "exponent": 0.88,
+      "camera": [
+        0,
+        0,
+        0.3880851063829791
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 417488,
+      "calls": 166,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145
+      },
+      "fog": [
+        3.3409883127572018,
+        11.136627709190673
+      ]
+    },
+    {
+      "id": "throat",
+      "exponent": 1.26,
+      "camera": [
+        0,
+        0,
+        -0.07511111111111113
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 315636,
+      "calls": 141,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25
+      },
+      "fog": [
+        2.0601600000000007,
+        6.867200000000002
+      ]
+    },
+    {
+      "id": "D",
+      "exponent": 2.12,
+      "camera": [
+        0,
+        0,
+        -0.6101538461538463
+      ],
+      "geometry": 355,
+      "textures": 12,
+      "triangles": 303324,
+      "calls": 130,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25
+      },
+      "fog": [
+        1.2850149073885608,
+        4.283383024628536
+      ]
+    },
+    {
+      "id": "E",
+      "exponent": 3.75,
+      "camera": [
+        0,
+        0,
+        -2.16
+      ],
+      "geometry": 488,
+      "textures": 17,
+      "triangles": 112296,
+      "calls": 200,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 172
+      },
+      "fog": [
+        3.3444444444444446,
+        11.148148148148149
+      ]
+    },
+    {
+      "id": "EF-media",
+      "exponent": 4.45,
+      "camera": [
+        0,
+        0,
+        -4.737298327202113
+      ],
+      "geometry": 527,
+      "textures": 30,
+      "triangles": 88652,
+      "calls": 203,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 172
+      },
+      "fog": [
+        8.748755555555556,
+        29.16251851851852
+      ]
+    },
+    {
+      "id": "F",
+      "exponent": 4.75,
+      "camera": [
+        0,
+        0,
+        -7.43427422231438
+      ],
+      "geometry": 527,
+      "textures": 30,
+      "triangles": 84736,
+      "calls": 176,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 172
+      },
+      "fog": [
+        10.755555555555556,
+        35.851851851851855
+      ]
+    },
+    {
+      "id": "F-extraction",
+      "exponent": 5.025,
+      "camera": [
+        0,
+        0,
+        -11.357697189019055
+      ],
+      "geometry": 527,
+      "textures": 30,
+      "triangles": 77056,
+      "calls": 75,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 172,
+        "Archive": 25
+      },
+      "fog": [
+        11.425996875000001,
+        38.086656250000004
+      ]
+    },
+    {
+      "id": "F-unfold",
+      "exponent": 5.17,
+      "camera": [
+        0,
+        0,
+        -14.242651800130748
+      ],
+      "geometry": 527,
+      "textures": 30,
+      "triangles": 62720,
+      "calls": 53,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 172,
+        "Archive": 25
+      },
+      "fog": [
+        12.483923399999998,
+        41.613077999999994
+      ]
+    },
+    {
+      "id": "archive-approach",
+      "exponent": 5.5,
+      "camera": [
+        0,
+        0,
+        -23.962387540341222
+      ],
+      "geometry": 552,
+      "textures": 37,
+      "triangles": 67072,
+      "calls": 43,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 172,
+        "Archive": 25
+      },
+      "fog": [
+        18.45,
+        61.5
+      ]
+    },
+    {
+      "id": "Reference-Book",
+      "exponent": 6,
+      "camera": [
+        0,
+        0,
+        -53.14961506170117
+      ],
+      "geometry": 552,
+      "textures": 37,
+      "triangles": 13632,
+      "calls": 36,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 169,
+        "Archive": 25
+      },
+      "fog": [
+        25.5,
+        85
+      ]
+    }
+  ],
+  "errors": [],
+  "performance": [],
+  "model": "PASS: D028 4001 exact cameras, full-axis 12001 monotone samples, D030 kernel/reference/actual/event projections unchanged, 303 E/F plane samples, 14 exact B-bearing relays, 808 fixed inherited lip samples, deterministic orbital recurrence, finite terrain, real perspective seam clear path",
+  "formulaSampling": "Uploaded moving glyph vertex agrees with analytic section/projection within 0.0003 world units",
+  "recollection": "PASS: same terrain uploaded vertices within 2e-6; actual image feature interpolation matches three section projections in x/y within 2e-6 (0.004 depth separation); time-independent registration plateau; navigation stop leaves clock active; bounded, periodic folded-paper paths",
+  "stops": [
+    {
+      "id": "stop-01",
+      "exponent": -5.5505,
+      "motionTime": 30.742
+    },
+    {
+      "id": "stop-02",
+      "exponent": -4.3589,
+      "motionTime": 63.97
+    },
+    {
+      "id": "stop-03",
+      "exponent": -3.9101,
+      "motionTime": 79.612
+    },
+    {
+      "id": "stop-04",
+      "exponent": -2.0793,
+      "motionTime": 12.99
+    },
+    {
+      "id": "stop-05",
+      "exponent": -1.7051,
+      "motionTime": 51.192
+    },
+    {
+      "id": "stop-06",
+      "exponent": -0.5883,
+      "motionTime": 99.945
+    },
+    {
+      "id": "stop-07",
+      "exponent": 0.1664,
+      "motionTime": 2.948
+    },
+    {
+      "id": "stop-08",
+      "exponent": 1.8976,
+      "motionTime": 97.055
+    },
+    {
+      "id": "stop-09",
+      "exponent": 2.2336,
+      "motionTime": 102.135
+    },
+    {
+      "id": "stop-10",
+      "exponent": 3.2512,
+      "motionTime": 17.531
+    },
+    {
+      "id": "stop-11",
+      "exponent": 4.3182,
+      "motionTime": 85.744
+    },
+    {
+      "id": "stop-12",
+      "exponent": 5.8989,
+      "motionTime": 86.937
+    }
+  ],
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(after.geometry<=550&&after.textures<=48)\n\n    at file:///Users/zhwei/Documents/dev/graybox/scripts/check-production-recollection.mjs:65:365",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": true
+  }
+}

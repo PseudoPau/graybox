@@ -1,0 +1,732 @@
+{
+  "date": "2026-12-08",
+  "baseline": "46c84ede9e2c0910a14db85b4092b6e407c73302",
+  "views": [
+    {
+      "id": "A-exterior",
+      "exponent": -6,
+      "camera": [
+        0,
+        0,
+        80000
+      ],
+      "geometry": 310,
+      "textures": 14,
+      "triangles": 144948,
+      "calls": 150,
+      "visibleByScope": {
+        "A": 59,
+        "C": 82,
+        "Archive": 3,
+        "F": 1
+      },
+      "fog": [
+        66000,
+        220000
+      ]
+    },
+    {
+      "id": "A",
+      "exponent": -5.2,
+      "camera": [
+        0,
+        0,
+        41292.61936494721
+      ],
+      "geometry": 332,
+      "textures": 14,
+      "triangles": 147904,
+      "calls": 174,
+      "visibleByScope": {
+        "A": 59,
+        "C": 103,
+        "Archive": 4,
+        "F": 3
+      },
+      "fog": [
+        46202.66666666667,
+        154008.8888888889
+      ]
+    },
+    {
+      "id": "terrain",
+      "exponent": -4.2,
+      "camera": [
+        0,
+        0,
+        12330.835188589177
+      ],
+      "geometry": 383,
+      "textures": 15,
+      "triangles": 147872,
+      "calls": 215,
+      "visibleByScope": {
+        "B": 1,
+        "A": 59,
+        "C": 130,
+        "F": 12,
+        "Archive": 23
+      },
+      "fog": [
+        28829.141760000002,
+        96097.1392
+      ]
+    },
+    {
+      "id": "C-far",
+      "exponent": -3,
+      "camera": [
+        0,
+        0,
+        1649.9999999999998
+      ],
+      "geometry": 509,
+      "textures": 36,
+      "triangles": 339192,
+      "calls": 387,
+      "visibleByScope": {
+        "B": 19,
+        "D": 33,
+        "A": 59,
+        "C": 145,
+        "E": 3,
+        "F": 59,
+        "Archive": 95
+      },
+      "fog": [
+        10909.92,
+        36366.4
+      ]
+    },
+    {
+      "id": "C",
+      "exponent": -2,
+      "camera": [
+        0,
+        0,
+        270.00000000000006
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 530840,
+      "calls": 406,
+      "visibleByScope": {
+        "B": 35,
+        "D": 72,
+        "other": 7,
+        "E": 13,
+        "A": 59,
+        "C": 145,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        540,
+        1800
+      ]
+    },
+    {
+      "id": "C-B",
+      "exponent": -0.8,
+      "camera": [
+        0,
+        0,
+        34.343257946526144
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 537928,
+      "calls": 397,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        193.57919999999996,
+        645.2639999999999
+      ]
+    },
+    {
+      "id": "B",
+      "exponent": 0,
+      "camera": [
+        0,
+        0,
+        9
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 425732,
+      "calls": 194,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        5.3999999999999995,
+        18
+      ]
+    },
+    {
+      "id": "B-near",
+      "exponent": 0.48,
+      "camera": [
+        0,
+        0,
+        3.4689361702127663
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 441932,
+      "calls": 210,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        4.652764444444444,
+        15.509214814814815
+      ]
+    },
+    {
+      "id": "seam",
+      "exponent": 0.8,
+      "camera": [
+        0,
+        0,
+        1.0042553191489358
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 433520,
+      "calls": 198,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        3.6235390946502055,
+        12.078463648834019
+      ]
+    },
+    {
+      "id": "lip",
+      "exponent": 0.88,
+      "camera": [
+        0,
+        0,
+        0.3880851063829791
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 429392,
+      "calls": 192,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "A": 59,
+        "C": 145,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        3.3409883127572018,
+        11.136627709190673
+      ]
+    },
+    {
+      "id": "throat",
+      "exponent": 1.26,
+      "camera": [
+        0,
+        0,
+        -0.07511111111111113
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 318324,
+      "calls": 150,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        2.0601600000000007,
+        6.867200000000002
+      ]
+    },
+    {
+      "id": "D",
+      "exponent": 2.12,
+      "camera": [
+        0,
+        0,
+        -0.6101538461538463
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 304668,
+      "calls": 136,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        1.2850149073885608,
+        4.283383024628536
+      ]
+    },
+    {
+      "id": "E",
+      "exponent": 3.73,
+      "camera": [
+        0,
+        0,
+        -2.1328
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 113448,
+      "calls": 95,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        3.2509123555555552,
+        10.836374518518518
+      ]
+    },
+    {
+      "id": "F",
+      "exponent": 4.75,
+      "camera": [
+        0,
+        0,
+        -7.43427422231438
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 86464,
+      "calls": 83,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        10.755555555555556,
+        35.851851851851855
+      ]
+    },
+    {
+      "id": "F-unfold",
+      "exponent": 5.06,
+      "camera": [
+        0,
+        0,
+        -11.993626224895895
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 82816,
+      "calls": 65,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        11.546188799999998,
+        38.48729599999999
+      ]
+    },
+    {
+      "id": "archive-approach",
+      "exponent": 5.5,
+      "camera": [
+        0,
+        0,
+        -23.962387540341222
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 79864,
+      "calls": 52,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        18.45,
+        61.5
+      ]
+    },
+    {
+      "id": "Reference-Book",
+      "exponent": 6,
+      "camera": [
+        0,
+        0,
+        -53.14961506170117
+      ],
+      "geometry": 522,
+      "textures": 37,
+      "triangles": 30348,
+      "calls": 117,
+      "visibleByScope": {
+        "B": 39,
+        "D": 80,
+        "other": 7,
+        "E": 25,
+        "F": 64,
+        "Archive": 103
+      },
+      "fog": [
+        25.5,
+        85
+      ]
+    }
+  ],
+  "errors": [],
+  "performance": [
+    {
+      "exponent": -6,
+      "viewport": [
+        1440,
+        960
+      ],
+      "renderSize": [
+        1440,
+        960
+      ],
+      "pixelRatio": 1,
+      "frameIntervalMs": {
+        "samples": 80,
+        "p50": 16.69999999999709,
+        "p95": 33.400000000001455,
+        "max": 50
+      },
+      "javascriptDrawMs": {
+        "samples": 80,
+        "p50": 2.399999976158142,
+        "p95": 4.399999976158142,
+        "max": 5.699999988079071
+      },
+      "triangles": 144948,
+      "calls": 150
+    }
+  ],
+  "model": "PASS: D028 4001 exact cameras, full-axis 12001 monotone samples, D030 kernel/reference/actual/event projections unchanged, 303 E/F plane samples, 14 exact B-bearing relays, 808 fixed inherited lip samples, deterministic orbital recurrence, finite terrain, real perspective seam clear path",
+  "formulaSampling": "Uploaded moving glyph vertex agrees with analytic section/projection within 0.0003 world units",
+  "recollection": "PASS: same terrain uploaded vertices within 2e-6; actual image feature interpolation matches three section projections in x/y within 2e-6 (0.004 depth separation); time-independent registration plateau; navigation stop leaves clock active; bounded, periodic folded-paper paths",
+  "stops": [
+    {
+      "id": "stop-01",
+      "exponent": -5.5505,
+      "motionTime": 30.742
+    },
+    {
+      "id": "stop-02",
+      "exponent": -4.3589,
+      "motionTime": 63.97
+    },
+    {
+      "id": "stop-03",
+      "exponent": -3.9101,
+      "motionTime": 79.612
+    },
+    {
+      "id": "stop-04",
+      "exponent": -2.0793,
+      "motionTime": 12.99
+    },
+    {
+      "id": "stop-05",
+      "exponent": -1.7051,
+      "motionTime": 51.192
+    },
+    {
+      "id": "stop-06",
+      "exponent": -0.5883,
+      "motionTime": 99.945
+    },
+    {
+      "id": "stop-07",
+      "exponent": 0.1664,
+      "motionTime": 2.948
+    },
+    {
+      "id": "stop-08",
+      "exponent": 1.8976,
+      "motionTime": 97.055
+    },
+    {
+      "id": "stop-09",
+      "exponent": 2.2336,
+      "motionTime": 102.135
+    },
+    {
+      "id": "stop-10",
+      "exponent": 3.2512,
+      "motionTime": 17.531
+    },
+    {
+      "id": "stop-11",
+      "exponent": 4.3182,
+      "motionTime": 85.744
+    },
+    {
+      "id": "stop-12",
+      "exponent": 5.8989,
+      "motionTime": 86.937
+    }
+  ],
+  "resources": {
+    "geometry": 522,
+    "textures": 37,
+    "motionCount": 42,
+    "sourceReady": 10,
+    "textureDimensions": [
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 96,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 736,
+        "mipmaps": true
+      },
+      {
+        "width": 440,
+        "height": 440,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 683,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 705,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 683,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 1024,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 666,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 683,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 512,
+        "mipmaps": true
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "mipmaps": true
+      }
+    ],
+    "rgba8WithMipEstimateBytes": 49944234.666666664,
+    "caches": {
+      "rest": 28433,
+      "section": 28433,
+      "limit": 32768
+    }
+  },
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(s.triangles<600000&&s.drawCalls<380)\n\n    at file:///Users/zhwei/Documents/dev/graybox/scripts/check-production-recollection.mjs:66:323",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": true
+  }
+}

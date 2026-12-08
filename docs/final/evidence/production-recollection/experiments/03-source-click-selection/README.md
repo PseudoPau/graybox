@@ -1,0 +1,5 @@
+# Actual source-selection failure and immediate reverse check
+
+The second continuous recording did reach e 6 and dwell there. Its automation then selected the first record-6 media instance in the snapshot, which belongs to D and is behind the viewer (projected z > 1), instead of the terminal instance in front. The assertion stopped that recording. Its raw uncut partial movie, final screenshot and actual FAIL report are retained here; it is not presented as a complete returned journey.
+
+The corrected selector requires the intended record, visible/unclipped state and projected z < 1. A focused actual 3D click then succeeded. The follow-on immediate S after closing the reader exposed a delayed-close-event input race. `close-key-race-failed.json` preserves that result. Navigation keys are now ignored while the modal is open; button/cancel handlers clear input immediately, while delayed `close` only resets the clock and cannot erase a newly pressed key. The focused check then passed with real click, original decode, close and immediate reverse; final evidence is `../../ending-reader-check.json` / `../../ending-reader.png`.

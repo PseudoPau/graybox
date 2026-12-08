@@ -1,0 +1,800 @@
+{
+  "date": "2026-12-08",
+  "artifacts": [
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/construction.svg",
+      "bytes": 30623,
+      "sha256": "65c763caca7afb1cd55e5cffa4e30b1262b65023a1a92e13ed42668e12f637f2"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/decisions.json",
+      "bytes": 35371,
+      "sha256": "eea6c7d4514b92a10842f3d85f6b26824e2c3b2e1a6ae69d0c5591c031af42ad"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/entry-construction.svg",
+      "bytes": 14218,
+      "sha256": "21e46e8c7d2087e022291afbd4f1ba545877bae0899651394d818a97c471bbea"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/A-exterior.png",
+      "bytes": 177413,
+      "sha256": "a0bcff33533d50221d4d837e6857f27b987b2ba22e6d9308ea485d5ddb347615"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/A.png",
+      "bytes": 367878,
+      "sha256": "85c177e4783621c2a22b51aadd2beab10513c734e1d2b9cf2a8b1d5761c69e92"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/B-near.png",
+      "bytes": 157263,
+      "sha256": "c895660c504b2035d81047f841e1c4cdd01064ac2c4994f19626b7ffe71bb1f2"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/C-B.png",
+      "bytes": 227026,
+      "sha256": "46f771bbea17250a00677c83d508449a8a9f0b37f1160c317e59201965d23ae6"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/C-far.png",
+      "bytes": 326861,
+      "sha256": "e2003e751a98b712bf2e63b8cc7174db8e864e599e5b46b6215fc08e642d5b66"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/C.png",
+      "bytes": 155599,
+      "sha256": "97e6859d7f11e0776d089b245797ef700b19aeace4f8c03ad0856f066f45774d"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/D.png",
+      "bytes": 708241,
+      "sha256": "a5133287c0e941c5de9e5407c6e2fd33f002a6b7de372392a6329e22b8ccad63"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/E-alignment-dwell.png",
+      "bytes": 241363,
+      "sha256": "dc3bd0d042d68345ad8dfbaf2b8bb0591261aa351f128245910c4c58f0825eb1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/E.png",
+      "bytes": 241363,
+      "sha256": "dc3bd0d042d68345ad8dfbaf2b8bb0591261aa351f128245910c4c58f0825eb1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/EF-media.png",
+      "bytes": 160460,
+      "sha256": "a4ea252410caec46a47f6a4469bb6974299074c7812d697a965de57ad9c868c8"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/F-extraction.png",
+      "bytes": 252330,
+      "sha256": "2df43c5bacbf5fc1a581c22faa936a3994560eb79b2f796749e6f8cdd4a90aa5"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/F-unfold.png",
+      "bytes": 111795,
+      "sha256": "b0c1b95e835cd521c8f868238fb8d02e8403d54fcbccaa39d9f1e6cfc7669e51"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/F.png",
+      "bytes": 258916,
+      "sha256": "082dccd793d9a16603b6c1fb184d02165eda23394e19f4f1850faa95c9dab83d"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/Reference-Book.png",
+      "bytes": 87172,
+      "sha256": "3dbad3d6bd0f1fd7eb12e6d8935a693f4f4a9b60c84b1f6220bd5859aa26a951"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/archive-approach.png",
+      "bytes": 41513,
+      "sha256": "67074f70ff548a004c633360353c26ee2e89b69ac0a39ea9ed80f4e87710d65d"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/continuous-world-return.webm",
+      "bytes": 47957686,
+      "sha256": "fef015cac8dbeefc409b202bec25d77aaa684b8624e4291f5164f92702a302cf"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-A-end.png",
+      "bytes": 260778,
+      "sha256": "a63156d71347e4380b4af667261cb27beacd5275aca89b37c6c9702d9754e9a6"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-A-start.png",
+      "bytes": 271567,
+      "sha256": "0e02e06d8d3d76348a9ba910c21a7d2bf11c26f843d38338bfb2ec4791e73e00"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-E-end.png",
+      "bytes": 580288,
+      "sha256": "c804bba0b5a31b03a5e677025f3bee79cdf0f2b648e3f4d0f7cdc3ce4bb54101"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-E-start.png",
+      "bytes": 597101,
+      "sha256": "5dbe1303eb6f8aa3641d91e44ebfe8a4529278ca590a50c00fe9f4131257d1e1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-F-end.png",
+      "bytes": 484596,
+      "sha256": "10c920adc8b90f50621dc308572751ac8c38079bebdb11b0cefd8c49069486b1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/dwell-F-start.png",
+      "bytes": 508524,
+      "sha256": "b8d7d4c9d89431e63796bb8dd4cfa6a849ff1cd902e9e1c8e98c571c433b2108"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/ending-reader.png",
+      "bytes": 97982,
+      "sha256": "996fb98130e2e4a0c6008ae10eea7d028f3aeb8e90ec988744d601c3f2b756f3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/lip.png",
+      "bytes": 14838,
+      "sha256": "64eedbf1f085b56cc86b91da020f46510e9fe95513e3730b6e8df54f0bf1b01b"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/narrow.png",
+      "bytes": 188468,
+      "sha256": "02960f163487c074cbd32481c4361bc11e125fb0dea1fbeac17af4d0cff245f0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/reader.png",
+      "bytes": 668654,
+      "sha256": "d50c0500665841bc483e77d9dc4e25708d4627a92d3463cd97b30021939f636c"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/return-A-exterior.png",
+      "bytes": 177413,
+      "sha256": "a0bcff33533d50221d4d837e6857f27b987b2ba22e6d9308ea485d5ddb347615"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/return-B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/return-F.png",
+      "bytes": 258916,
+      "sha256": "082dccd793d9a16603b6c1fb184d02165eda23394e19f4f1850faa95c9dab83d"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/seam.png",
+      "bytes": 9894,
+      "sha256": "c5cbd73f6296720d19f87315dcca0ad1bb9b0b3b56c5ffef3b3f3a05d48afb22"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-01.png",
+      "bytes": 284106,
+      "sha256": "abc81784139499552fab200c4c3ce725d5210e0d31ef4e99b3fc6da283c178d5"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-02.png",
+      "bytes": 482601,
+      "sha256": "d32fea7dd36153e98e7b5e8b16b4adeb504d7f79d6b0e0ba8d9d7d5c5b1a66bf"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-03.png",
+      "bytes": 403250,
+      "sha256": "045a264dd3bb329a7bc57717bfcb7ace589cd8c5f102abb76ec019616e51d1dc"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-04.png",
+      "bytes": 159179,
+      "sha256": "1d5071eb06762e9be09dc59dbd2877f624479929f3bc45b241b53046ef9f3bec"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-05.png",
+      "bytes": 145791,
+      "sha256": "cdc6a67a147ee5f1c05633175553e4cae865670bfa79bd832b0d842386e2d5b7"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-06.png",
+      "bytes": 316258,
+      "sha256": "60bf0cd5ffd436fcbb9cf4777e53efc574e18d5b4fa263eb00f26ac14b8e3e02"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-07.png",
+      "bytes": 368001,
+      "sha256": "83c59c6c60cc79f90d29362b2652deb2e32df93aba87f28f05771617d684ee3d"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-08.png",
+      "bytes": 859103,
+      "sha256": "0308ee2ad63e435d982f9a69369fde7a647b4293d2177475bb894327c3eb0e53"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-09.png",
+      "bytes": 646401,
+      "sha256": "ca626840a150c832e0be0b5c2b34f3e18aee3b51378df8c2e2035166cc14b9c0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-10.png",
+      "bytes": 191784,
+      "sha256": "34d96fc497a6de2a1d24d13d5efc49951377fe4b0d6697362bcd4bf20b97d678"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-11.png",
+      "bytes": 273247,
+      "sha256": "440fa9961b0cd10f4f90a3a82e63a2f9fe66d2f8b13c47751a4dadbf1df7ab74"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/stop-12.png",
+      "bytes": 58204,
+      "sha256": "9f399c5b51401c35a48706f2e4937932b629cbdb3c27d6359ee3cdb3c78870e8"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/terrain.png",
+      "bytes": 483553,
+      "sha256": "fc7d8011abc0bb44fa293d6351c96ad612262e2c30d10cc3de094d2fadafcb48"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/evidence/throat.png",
+      "bytes": 708193,
+      "sha256": "a275633fd12fa10e6b5d0c911c48f61691aad765f3c79867ccb78e114a5be95f"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/index.html",
+      "bytes": 8659,
+      "sha256": "61dcf1b5fbf4cc8ae2d40f0b3627b9c568d8d0a1b5e425e2521f9f8d5134cbba"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/material-model.js",
+      "bytes": 130,
+      "sha256": "240a81a5f7d160f362f518bae408af6bb1f65656034e93eb03cc77b0e639d106"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/passage.js",
+      "bytes": 28912,
+      "sha256": "b54a3ff7a4c8950d7cdad73cd2d6165662713a4e8f592611c43012d33aa390d9"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/recollection-model.js",
+      "bytes": 3713,
+      "sha256": "0dd8f6188f6f3b5ac831e3a3c5444dabc7ab47cb613c191275ed961b5a2d7f1e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/review.css",
+      "bytes": 2596,
+      "sha256": "e55ecca417dc2968c432fa1d2767a3275571dd147ccac36740132f962f55cbce"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/sources.html",
+      "bytes": 48127,
+      "sha256": "93d22ffa46ab197252a8842ad20cb54e0e7fa9e3ad4a1fd355e1951753fcb58a"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/sources.js",
+      "bytes": 9608,
+      "sha256": "c5445cd0a980d402a75a8ac9f5a0ab68adfbdd0f85b00b6f64a072f71de60419"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/stops.html",
+      "bytes": 2065,
+      "sha256": "47f7d3460d08e720d2015ff97fc081bfe7083e91a653656b8917603fe93614b3"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/world-model.js",
+      "bytes": 6665,
+      "sha256": "808d80d70c83ef17fe45b6f8c093e066d26b40b3024f3028c20de32f8a631508"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/world-scene.js",
+      "bytes": 29524,
+      "sha256": "f31787ef8baa0b34b507b2fb8a36c505be5df7f02a805019d60eb8f0818bdbc7"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-recollection/world.html",
+      "bytes": 3074,
+      "sha256": "23a7bf2cd37ccf4cba6b88b1e5e49ccce72c7c99cce6dfc214dd19c66949fc9a"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/A-exterior.png",
+      "bytes": 177413,
+      "sha256": "a0bcff33533d50221d4d837e6857f27b987b2ba22e6d9308ea485d5ddb347615"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/A.png",
+      "bytes": 367878,
+      "sha256": "85c177e4783621c2a22b51aadd2beab10513c734e1d2b9cf2a8b1d5761c69e92"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/B-near.png",
+      "bytes": 157263,
+      "sha256": "c895660c504b2035d81047f841e1c4cdd01064ac2c4994f19626b7ffe71bb1f2"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/C-B.png",
+      "bytes": 227026,
+      "sha256": "46f771bbea17250a00677c83d508449a8a9f0b37f1160c317e59201965d23ae6"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/C-far.png",
+      "bytes": 326861,
+      "sha256": "e2003e751a98b712bf2e63b8cc7174db8e864e599e5b46b6215fc08e642d5b66"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/C.png",
+      "bytes": 155599,
+      "sha256": "97e6859d7f11e0776d089b245797ef700b19aeace4f8c03ad0856f066f45774d"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/D.png",
+      "bytes": 708241,
+      "sha256": "a5133287c0e941c5de9e5407c6e2fd33f002a6b7de372392a6329e22b8ccad63"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/E-alignment-dwell.png",
+      "bytes": 241363,
+      "sha256": "dc3bd0d042d68345ad8dfbaf2b8bb0591261aa351f128245910c4c58f0825eb1"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/E.png",
+      "bytes": 241363,
+      "sha256": "dc3bd0d042d68345ad8dfbaf2b8bb0591261aa351f128245910c4c58f0825eb1"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/EF-media.png",
+      "bytes": 160460,
+      "sha256": "a4ea252410caec46a47f6a4469bb6974299074c7812d697a965de57ad9c868c8"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/F-extraction.png",
+      "bytes": 252330,
+      "sha256": "2df43c5bacbf5fc1a581c22faa936a3994560eb79b2f796749e6f8cdd4a90aa5"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/F-unfold.png",
+      "bytes": 111795,
+      "sha256": "b0c1b95e835cd521c8f868238fb8d02e8403d54fcbccaa39d9f1e6cfc7669e51"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/F.png",
+      "bytes": 258916,
+      "sha256": "082dccd793d9a16603b6c1fb184d02165eda23394e19f4f1850faa95c9dab83d"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/PERFORMANCE.md",
+      "bytes": 1204,
+      "sha256": "53677b84c10a89a181cea824b21ae9e7e435a3b01db067f630b8e3339ae551d5"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/README.md",
+      "bytes": 3623,
+      "sha256": "7e5a69a07fe9e4ee4ffb1ffe83a83527d6bec90b79f9dffbd9f439715479a132"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/Reference-Book.png",
+      "bytes": 87172,
+      "sha256": "3dbad3d6bd0f1fd7eb12e6d8935a693f4f4a9b60c84b1f6220bd5859aa26a951"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/all-stops.png",
+      "bytes": 574723,
+      "sha256": "0f03e7d0678d4c414ba845f014e9ffa6a4cb3d9957df194a5480a198a02079fa"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/archive-approach.png",
+      "bytes": 41513,
+      "sha256": "67074f70ff548a004c633360353c26ee2e89b69ac0a39ea9ed80f4e87710d65d"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/author-request.md",
+      "bytes": 4159,
+      "sha256": "97980b3ce54c89d64ab129ad160e6fb1692b1f8e2de86543418ab8daec698264"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/baseline-sha256.json",
+      "bytes": 12956,
+      "sha256": "1980b8d9c0cd7c5d12b1f55e6b60a03def49ac16b3a273c45d399f538cc9bd59"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/check.json",
+      "bytes": 15102,
+      "sha256": "26b77738ef344c351c28bd1d705b579dfb0886d58af08aa9d435b9f341acbf99"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/concurrent-work.json",
+      "bytes": 521,
+      "sha256": "324e46050624b1eb69e74e2496e8197ef1c80ebf59ec458f79c6b0ecf6dfac77"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/construction-render.png",
+      "bytes": 132577,
+      "sha256": "5214eef6af7f2666e6e390c6a841ed40c343aea8cdfd86cbff961ef985fa6a44"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/continuous-world-return.webm",
+      "bytes": 47957686,
+      "sha256": "fef015cac8dbeefc409b202bec25d77aaa684b8624e4291f5164f92702a302cf"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/delivery-check.json",
+      "bytes": 8468,
+      "sha256": "cad4880bbf27b95742822322ff7bc4df2f15bdccf27ba815f9f50b6a501874b8"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/dwell-A-end.png",
+      "bytes": 260778,
+      "sha256": "a63156d71347e4380b4af667261cb27beacd5275aca89b37c6c9702d9754e9a6"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/dwell-A-start.png",
+      "bytes": 271567,
+      "sha256": "0e02e06d8d3d76348a9ba910c21a7d2bf11c26f843d38338bfb2ec4791e73e00"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/dwell-E-end.png",
+      "bytes": 580288,
+      "sha256": "c804bba0b5a31b03a5e677025f3bee79cdf0f2b648e3f4d0f7cdc3ce4bb54101"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/dwell-E-start.png",
+      "bytes": 597101,
+      "sha256": "5dbe1303eb6f8aa3641d91e44ebfe8a4529278ca590a50c00fe9f4131257d1e1"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/dwell-F-end.png",
+      "bytes": 484596,
+      "sha256": "10c920adc8b90f50621dc308572751ac8c38079bebdb11b0cefd8c49069486b1"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/dwell-F-start.png",
+      "bytes": 508524,
+      "sha256": "b8d7d4c9d89431e63796bb8dd4cfa6a849ff1cd902e9e1c8e98c571c433b2108"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/ending-reader-check.json",
+      "bytes": 513,
+      "sha256": "e3e809f8d43aae7a6df2fb9a1c6188f8c2e67d2dca514f58749920cb3edf1161"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/ending-reader.png",
+      "bytes": 97982,
+      "sha256": "996fb98130e2e4a0c6008ae10eea7d028f3aeb8e90ec988744d601c3f2b756f3"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/01-first-integration/E-align.png",
+      "bytes": 306935,
+      "sha256": "ebd7563d622c6d54e1aa6b1c9a9278827d7562fd3b3bae913d1d71eb79ab4949"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/01-first-integration/F-unfold.png",
+      "bytes": 284422,
+      "sha256": "587580f0f3758320a94a2154453023605c08bc1513fa6c583299a823893f0d37"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/01-first-integration/README.md",
+      "bytes": 1055,
+      "sha256": "b4b7a944ce6b0b655020ada9837acad2a89896298447fd10f00245a9706b76bf"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/01-first-integration/archive-solid-scene.js.txt",
+      "bytes": 2827,
+      "sha256": "6699f9e9ee0f4b92cd26366da3ed23801f4c8cc936e551e0cc23e926e8e774fc"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/01-first-integration/ending.png",
+      "bytes": 238980,
+      "sha256": "e6649242a6a9711deba4c1178b608aae7cded4b7d9b677f79f03d759622d05ef"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/01-first-integration/geometry-budget-failed.json",
+      "bytes": 10178,
+      "sha256": "194c69668475bc719f184476aacbdac868afb6e5077443749191db496bff5538"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/01-first-integration/performance-failed.json",
+      "bytes": 13734,
+      "sha256": "1ea7bee6acf6394b444dc8801ac54765029c53b76ea710936d0d587cd8cd23cd"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/02-recording-interruption/README.md",
+      "bytes": 795,
+      "sha256": "244e0aef63714a673743035b01beab9ca31fa0893cdeb38db14fd3a6fa12cc4b"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/02-recording-interruption/recording-check.json",
+      "bytes": 4408,
+      "sha256": "56557e91f91e3fef39d8d0b55d20966187118836b4f29b22fc05cf7735046e95"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/03-source-click-selection/README.md",
+      "bytes": 1136,
+      "sha256": "570a43012a09c17922f38eff372a5361268e6a1ce7a8b0705722b29791df79ac"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/03-source-click-selection/close-key-race-failed.json",
+      "bytes": 777,
+      "sha256": "3a05d62bbb8a44589316072becf56f856aedd71d5d658adda1c3a4bea9e28a72"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/03-source-click-selection/recording-check.json",
+      "bytes": 5277,
+      "sha256": "96e26c3c9a93a7a9a241c6cafeebdbc080cab99093d5a4d489eea71bcaf00116"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/03-source-click-selection/recording-failure.png",
+      "bytes": 64262,
+      "sha256": "d835b00b8a241f56f6c3c79a4418db91374a28a0f1e180dcf94a7d9dc1463d0f"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/03-source-click-selection/recording-failure.webm",
+      "bytes": 29660256,
+      "sha256": "98747717d236668ec44baa0b290a60258c88dcf18698f00f8ed8e869ee6934d1"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/04-intermediate-views/E-after.png",
+      "bytes": 296939,
+      "sha256": "6518aa6ba5fb72e783a566147fc22c87f76d87fd9f15156f709bc40d1e039ae8"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/04-intermediate-views/E-align.png",
+      "bytes": 253818,
+      "sha256": "d2363c8341a021dd8b40d6f0c3927d186b786f3b4b5ff4aa53a5408c36a38422"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/04-intermediate-views/E-before.png",
+      "bytes": 189996,
+      "sha256": "906c95507fdc879ce4ca9b602b11cd783a5395b5ef521d64c42b39761afaf846"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/04-intermediate-views/F-recognize.png",
+      "bytes": 264200,
+      "sha256": "294177a3d051be149d1a75d9c1759b28504bbaeb38636ac2afd5416650316bd0"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/04-intermediate-views/README.md",
+      "bytes": 414,
+      "sha256": "082457e01f318c746c4b3567dea69ea69b7aa34504aa768e5ecd35cc11cf7fd3"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/04-intermediate-views/ending.png",
+      "bytes": 114599,
+      "sha256": "67474ec60aba82fbb86843c01ddbf369b2d139e75cc205851d5fea9fe25986f4"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/experiments/04-intermediate-views/sea-approach.png",
+      "bytes": 45301,
+      "sha256": "8a88ccb57de2af6245bad4d2c971260ad3c3f4104a35d1c08b9eb744f5801ce7"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/lip.png",
+      "bytes": 14838,
+      "sha256": "64eedbf1f085b56cc86b91da020f46510e9fe95513e3730b6e8df54f0bf1b01b"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/model-and-preservation.json",
+      "bytes": 10433,
+      "sha256": "8add31caafdcf5ce3b39ebb4d4b8c0550c3e621b81f26e93797c4977da6219b7"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-00.png",
+      "bytes": 248912,
+      "sha256": "a276dc0ee45d3e813ec7daa9c8d4b6a5a6a2f71e0a205770b8fb1ce30a0eb9cc"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-02.png",
+      "bytes": 615388,
+      "sha256": "50be8a95ddbad22b23219e3816072f590828d95d1221911c16f559ad36d8a5e4"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-04.png",
+      "bytes": 270711,
+      "sha256": "9557debfd88def95f7b04e84c12746431344e488f979a5561cc07b1cc50e806c"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-06.png",
+      "bytes": 239394,
+      "sha256": "be99c6401bd7b78f38aea27208f0c5e7b6e028ad0a9b865f1b0acd173009e5d1"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-07.png",
+      "bytes": 266170,
+      "sha256": "e1439815da383ce70b1b855464bebfaec018ac5334c13fd72eef5f59ec8e17e5"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-08.png",
+      "bytes": 409104,
+      "sha256": "3bd7f130fb0d82df2cc907b7c85ee9d98480e98394da16b72d6e4d38ef1d03e6"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-09.png",
+      "bytes": 1036689,
+      "sha256": "a1ee4d0c7a60eab785d65160728bf1a80b33edbe09f339ea6e7ad9ea8582dbf3"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-10.png",
+      "bytes": 624194,
+      "sha256": "0af957a45247c4b60b1fdeaeb88ce792ce8d4a2c88ee8a9e45dc3fe7252bfd38"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-11.png",
+      "bytes": 510273,
+      "sha256": "e61e350e618ceef1c675de87a07ce7af9f2c2559f8358836f1b060654e2651b4"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-12.png",
+      "bytes": 555299,
+      "sha256": "1e2c077bde460b3b827ea3083a950fb99ddba25d38706f40cb99e907ab355475"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-13.png",
+      "bytes": 420820,
+      "sha256": "767b2dd5e967ea9c843e628311c2b7e14f6ee72dfdafff795b0be6d2a89f86cc"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-14.png",
+      "bytes": 364261,
+      "sha256": "b410de0ba18690f3eaf17910188d67fda3caa43b60295811eda4757e1f8cdf1e"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-15.png",
+      "bytes": 139072,
+      "sha256": "beb26d6f84bc0d1dd500fb3dc563d32a590371b37e65906c5eac00ad0041165e"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-16.png",
+      "bytes": 119787,
+      "sha256": "a3f3d960dced2f9eb023b34c349c177ff8c603a050989ebdf80552b08da268d2"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-20.png",
+      "bytes": 452424,
+      "sha256": "b6156205a9a63e8ebaebd0771f9b5122d1950c15a5136ea78b4058855816d0e1"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-25.png",
+      "bytes": 254526,
+      "sha256": "51c8c008f18d3e15d081a89594c2b6a7fee14a5ad2f772a5820418c7d1174f36"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/movie-reader.png",
+      "bytes": 123856,
+      "sha256": "39d4929c48577221396a68a590ca747380614f56f2d0329f48829a1cecdd8a06"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/narrow.png",
+      "bytes": 188468,
+      "sha256": "02960f163487c074cbd32481c4361bc11e125fb0dea1fbeac17af4d0cff245f0"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/preexisting-dirty.json",
+      "bytes": 264,
+      "sha256": "1f1ef5c0ee544b982b51d8979c1b19faa337f20c9a8fb26fb2e4019de7d9512e"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/reader.png",
+      "bytes": 668654,
+      "sha256": "d50c0500665841bc483e77d9dc4e25708d4627a92d3463cd97b30021939f636c"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/recording-check.json",
+      "bytes": 7560,
+      "sha256": "ef62d46d83a154c727083617c07cf5030375d33af41f0f60d2a9f0fe7d0e5038"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/reproducibility.json",
+      "bytes": 543,
+      "sha256": "a78c283e70c4058fdd8fdc3f215b0d13c92f8816066b3cdf566655f504503e9d"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/return-A-exterior.png",
+      "bytes": 177413,
+      "sha256": "a0bcff33533d50221d4d837e6857f27b987b2ba22e6d9308ea485d5ddb347615"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/return-B.png",
+      "bytes": 398318,
+      "sha256": "5af2abedab5b11ff21531de088741e0d61592c2d283949f908e76f993ea4e0b3"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/return-F.png",
+      "bytes": 258916,
+      "sha256": "082dccd793d9a16603b6c1fb184d02165eda23394e19f4f1850faa95c9dab83d"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/review.png",
+      "bytes": 2858511,
+      "sha256": "0fef85039b34d9f7077b0c397a82612b1532ee53779ab22dc6923dab931e6d67"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/seam.png",
+      "bytes": 9894,
+      "sha256": "c5cbd73f6296720d19f87315dcca0ad1bb9b0b3b56c5ffef3b3f3a05d48afb22"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/source-inventory.json",
+      "bytes": 9662,
+      "sha256": "e9db176aefea51a7d77e3b0c8a849ea1d868695c4499f0ed366323601e38d3e5"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/sources.png",
+      "bytes": 5019532,
+      "sha256": "fff30c407165df6e01ce874fcc2b9602b8e717807b988a6d15090bd9a23a3337"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-01.png",
+      "bytes": 284106,
+      "sha256": "abc81784139499552fab200c4c3ce725d5210e0d31ef4e99b3fc6da283c178d5"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-02.png",
+      "bytes": 482601,
+      "sha256": "d32fea7dd36153e98e7b5e8b16b4adeb504d7f79d6b0e0ba8d9d7d5c5b1a66bf"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-03.png",
+      "bytes": 403250,
+      "sha256": "045a264dd3bb329a7bc57717bfcb7ace589cd8c5f102abb76ec019616e51d1dc"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-04.png",
+      "bytes": 159179,
+      "sha256": "1d5071eb06762e9be09dc59dbd2877f624479929f3bc45b241b53046ef9f3bec"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-05.png",
+      "bytes": 145791,
+      "sha256": "cdc6a67a147ee5f1c05633175553e4cae865670bfa79bd832b0d842386e2d5b7"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-06.png",
+      "bytes": 316258,
+      "sha256": "60bf0cd5ffd436fcbb9cf4777e53efc574e18d5b4fa263eb00f26ac14b8e3e02"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-07.png",
+      "bytes": 368001,
+      "sha256": "83c59c6c60cc79f90d29362b2652deb2e32df93aba87f28f05771617d684ee3d"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-08.png",
+      "bytes": 859103,
+      "sha256": "0308ee2ad63e435d982f9a69369fde7a647b4293d2177475bb894327c3eb0e53"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-09.png",
+      "bytes": 646401,
+      "sha256": "ca626840a150c832e0be0b5c2b34f3e18aee3b51378df8c2e2035166cc14b9c0"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-10.png",
+      "bytes": 191784,
+      "sha256": "34d96fc497a6de2a1d24d13d5efc49951377fe4b0d6697362bcd4bf20b97d678"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-11.png",
+      "bytes": 273247,
+      "sha256": "440fa9961b0cd10f4f90a3a82e63a2f9fe66d2f8b13c47751a4dadbf1df7ab74"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/stop-12.png",
+      "bytes": 58204,
+      "sha256": "9f399c5b51401c35a48706f2e4937932b629cbdb3c27d6359ee3cdb3c78870e8"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/terrain.png",
+      "bytes": 483553,
+      "sha256": "fc7d8011abc0bb44fa293d6351c96ad612262e2c30d10cc3de094d2fadafcb48"
+    },
+    {
+      "path": "docs/final/evidence/production-recollection/throat.png",
+      "bytes": 708193,
+      "sha256": "a275633fd12fa10e6b5d0c911c48f61691aad765f3c79867ccb78e114a5be95f"
+    }
+  ]
+}

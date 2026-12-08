@@ -1,0 +1,27 @@
+{
+  "errors": [],
+  "centers": [
+    {
+      "record": 6,
+      "visible": true,
+      "clipped": false,
+      "x": 642.846289462335,
+      "y": 407.74720944687937,
+      "z": 1.000012371312077
+    },
+    {
+      "record": 6,
+      "visible": true,
+      "clipped": false,
+      "x": 408.25455588198747,
+      "y": 275.28449107061175,
+      "z": 0.9999844174754878
+    }
+  ],
+  "title": "对称剥离试验 / D029",
+  "position": 6,
+  "status": "PASS",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

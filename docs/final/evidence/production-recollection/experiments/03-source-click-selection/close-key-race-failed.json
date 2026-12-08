@@ -1,0 +1,28 @@
+{
+  "errors": [],
+  "centers": [
+    {
+      "record": 6,
+      "visible": true,
+      "clipped": false,
+      "x": 642.846289462335,
+      "y": 407.74720944687937,
+      "z": 1.000012371312077
+    },
+    {
+      "record": 6,
+      "visible": true,
+      "clipped": false,
+      "x": 408.25455588198747,
+      "y": 275.28449107061175,
+      "z": 0.9999844174754878
+    }
+  ],
+  "title": "07 / 技术通过不代表形态成立",
+  "position": 6,
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await p.evaluate(()=>world.position<6))\n\n    at file:///Users/zhwei/Documents/dev/graybox/scripts/check-production-recollection-ending.mjs:2:1119",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

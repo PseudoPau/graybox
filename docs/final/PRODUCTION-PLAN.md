@@ -1,5 +1,8 @@
 # Graybox / Production — sequence and retained P0.1 package
 
+2026-12-08 / D032 当前直接制作：[作者指令与补充](evidence/production-recollection/author-request.md) → [同函数采样、稳定配准、E→F 轻媒介及终点](RECOGNITION-AND-ENDING.md)。深 F 不保留实体地形／建筑，不在场景加解说标题。保留所有历史；不新增研究或审批阶段，正常开发分支推送。以下早期阶段门槛保留为历史，服从后续明确作者修订。
+
+
 2026-12-07 · Asia/Shanghai · D027 · `codex/final-edition-slice`
 
 **D031 / current production:** directly enrich the complete D030 world in one production pass: B→C→A/A portrait, independent cross-scale motion, actual-source dynamic artifacts, distributed media and full Reference Book reading, atmosphere/depth/leak/performance. The in-turn black-surface amendment authorizes bounded liquify-like image/material fusion and an approach-disclosed overlap seam. No new research/admission/approval stage or BDE loop. [Actual production and evidence](WHOLE-WORLD-ENRICHMENT.md). D031 is a decision/archive number, not an additional phase.

@@ -1,0 +1,254 @@
+{
+  "date": "2026-12-08",
+  "status": "PASS",
+  "preserved": [
+    {
+      "path": "graybox-mvp/public/final/index.html",
+      "sha256": "6317c6a543dbba730b8ee835615a9d00d35464713e54ae85f9748e3945a7c789"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/world-model.js",
+      "sha256": "98dec1d814efb8fcf810e98fd3d7fe46031382ed440e9849f68b023cb76f9410"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/world-scene.js",
+      "sha256": "c95cf4da757b7f37797819ed6bea7879f87f13667a0335acd992bf7a6f1cdf29"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/passage.js",
+      "sha256": "99225d101d494ab40770622a8017976b436ca949f9af885b510c47713c371e5e"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/production-continuum/material-model.js",
+      "sha256": "b298d8fcd96e34e5fe6ccc3dc5e143c33d812e262c76076243754d079a07a5f1"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/scroll-v2.png",
+      "sha256": "0e77299f0983e4ec052a2f20aa32da5f6cf30dea89820bd2497da0faaa49f3e0"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "path": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    }
+  ],
+  "sources": [
+    {
+      "id": "origin",
+      "original": "graybox-mvp/public/final/archive/square-study.png",
+      "sha256": "f33d57ced55794af975be0f9cfd381f3129c57a79341b83f539c9eddeae6fff1"
+    },
+    {
+      "id": "chamberworks",
+      "original": "graybox-mvp/public/exhibition/assets/reference-chamberworks.jpg",
+      "sha256": "336fcdf7887428500a0bb378425ccb13b890f9ceab7fe6efd5a6475ee97fd0b2"
+    },
+    {
+      "id": "malevich",
+      "original": "graybox-mvp/public/exhibition/assets/reference-malevich.jpg",
+      "sha256": "54dbc47d24f8668b74bcf19b26af3071e2114d736198e7f13da6612410e2a870"
+    },
+    {
+      "id": "event",
+      "original": "graybox-mvp/public/exhibition/assets/event-coordinate-map.png",
+      "sha256": "efc2e6034afefbca9e28e0da9efe97964ba55bdfa79b1c8714e586907bfb4d8f"
+    },
+    {
+      "id": "manual",
+      "original": "graybox-mvp/public/exhibition/assets/manual-page-9.png",
+      "sha256": "4215e6f2c6830ff57e198ad6c69f3fb986803b6068e1a2a2ecf82e05995c4d65"
+    },
+    {
+      "id": "material",
+      "original": "graybox-mvp/public/final/studies/production-material/construction.svg",
+      "sha256": "ef98a41b31cb1769d977877b7a13c0885891285f36a37e2ff67b1e17b2f004b7"
+    },
+    {
+      "id": "failure",
+      "original": "graybox-mvp/public/final/studies/production-continuum/assets/failure-symmetric-leaf.png",
+      "sha256": "dedbde9f33818c6d08a8e2cc2e1b32d6fbe5b13cc8f6320c56ad4e39ec9c136c"
+    },
+    {
+      "id": "storyboard",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/targets/storyboard-v1.png",
+      "sha256": "249ede8105bd51ebdea29850fa0f3a4cc66ccefdfa2b41c80b01424ac2653645"
+    },
+    {
+      "id": "ef",
+      "original": "graybox-mvp/public/final/studies/relational-phase-b/assets/sources/author-ef.png",
+      "sha256": "6f0ffb1b65379c70b0a62df5237d1d1800039fae2a714bf8366dc11c1896c182"
+    },
+    {
+      "id": "continuum",
+      "original": "graybox-mvp/public/final/studies/production-continuum/construction.svg",
+      "sha256": "b6b9a6589f204bdfd2d44357f5bddfe1c256c030a54b55056a64121b39f80072"
+    },
+    {
+      "id": "entry",
+      "original": "graybox-mvp/public/final/studies/production-recollection/entry-construction.svg",
+      "sha256": "21e46e8c7d2087e022291afbd4f1ba545877bae0899651394d818a97c471bbea"
+    }
+  ],
+  "frames": [
+    {
+      "id": "movie-00",
+      "time": 29.02100000000004,
+      "station": 0,
+      "exponent": -1.6204857142857185,
+      "sha256": "a276dc0ee45d3e813ec7daa9c8d4b6a5a6a2f71e0a205770b8fb1ce30a0eb9cc"
+    },
+    {
+      "id": "movie-02",
+      "time": 62.67200000000004,
+      "station": 2,
+      "exponent": -4.412276190476262,
+      "sha256": "50be8a95ddbad22b23219e3816072f590828d95d1221911c16f559ad36d8a5e4"
+    },
+    {
+      "id": "movie-04",
+      "time": 86.26600000000003,
+      "station": 4,
+      "exponent": -6,
+      "sha256": "9557debfd88def95f7b04e84c12746431344e488f979a5561cc07b1cc50e806c"
+    },
+    {
+      "id": "movie-06",
+      "time": 145.38400000000004,
+      "station": 6,
+      "exponent": -1.3734571428571256,
+      "sha256": "be99c6401bd7b78f38aea27208f0c5e7b6e028ad0a9b865f1b0acd173009e5d1"
+    },
+    {
+      "id": "movie-07",
+      "time": 164.30000000000004,
+      "station": 7,
+      "exponent": 0.031190476190484692,
+      "sha256": "e1439815da383ce70b1b855464bebfaec018ac5334c13fd72eef5f59ec8e17e5"
+    },
+    {
+      "id": "movie-08",
+      "time": 176.64500000000004,
+      "station": 8,
+      "exponent": 0.908952380952388,
+      "sha256": "3bd7f130fb0d82df2cc907b7c85ee9d98480e98394da16b72d6e4d38ef1d03e6"
+    },
+    {
+      "id": "movie-09",
+      "time": 193.76400000000004,
+      "station": 9,
+      "exponent": 2.1246190476190674,
+      "sha256": "a1ee4d0c7a60eab785d65160728bf1a80b33edbe09f339ea6e7ad9ea8582dbf3"
+    },
+    {
+      "id": "movie-10",
+      "time": 218.30300000000003,
+      "station": 10,
+      "exponent": 3.7608285714285676,
+      "sha256": "0af957a45247c4b60b1fdeaeb88ce792ce8d4a2c88ee8a9e45dc3fe7252bfd38"
+    },
+    {
+      "id": "movie-11",
+      "time": 234.38300000000004,
+      "station": 11,
+      "exponent": 4.4702095238095145,
+      "sha256": "e61e350e618ceef1c675de87a07ce7af9f2c2559f8358836f1b060654e2651b4"
+    },
+    {
+      "id": "movie-12",
+      "time": 242.81000000000003,
+      "station": 12,
+      "exponent": 4.793980952380934,
+      "sha256": "1e2c077bde460b3b827ea3083a950fb99ddba25d38706f40cb99e907ab355475"
+    },
+    {
+      "id": "movie-13",
+      "time": 252.40600000000003,
+      "station": 13,
+      "exponent": 5.038390476190447,
+      "sha256": "767b2dd5e967ea9c843e628311c2b7e14f6ee72dfdafff795b0be6d2a89f86cc"
+    },
+    {
+      "id": "movie-14",
+      "time": 258.211,
+      "station": 14,
+      "exponent": 5.209809523809485,
+      "sha256": "b410de0ba18690f3eaf17910188d67fda3caa43b60295811eda4757e1f8cdf1e"
+    },
+    {
+      "id": "movie-15",
+      "time": 266.05800000000005,
+      "station": 15,
+      "exponent": 5.525676190476141,
+      "sha256": "beb26d6f84bc0d1dd500fb3dc563d32a590371b37e65906c5eac00ad0041165e"
+    },
+    {
+      "id": "movie-16",
+      "time": 274.75600000000003,
+      "station": 16,
+      "exponent": 6,
+      "sha256": "a3f3d960dced2f9eb023b34c349c177ff8c603a050989ebdf80552b08da268d2"
+    },
+    {
+      "id": "movie-20",
+      "time": 317.552,
+      "station": 20,
+      "exponent": 3.711619047619051,
+      "sha256": "b6156205a9a63e8ebaebd0771f9b5122d1950c15a5136ea78b4058855816d0e1"
+    },
+    {
+      "id": "movie-25",
+      "time": 433.48,
+      "station": 25,
+      "exponent": -6,
+      "sha256": "51c8c008f18d3e15d081a89594c2b6a7fee14a5ad2f772a5820418c7d1174f36"
+    },
+    {
+      "id": "dwell-A-start",
+      "time": 85.06600000000003,
+      "sha256": "0e02e06d8d3d76348a9ba910c21a7d2bf11c26f843d38338bfb2ec4791e73e00"
+    },
+    {
+      "id": "dwell-A-end",
+      "time": 93.46600000000004,
+      "sha256": "a63156d71347e4380b4af667261cb27beacd5275aca89b37c6c9702d9754e9a6"
+    },
+    {
+      "id": "dwell-F-start",
+      "time": 233.18300000000005,
+      "sha256": "b8d7d4c9d89431e63796bb8dd4cfa6a849ff1cd902e9e1c8e98c571c433b2108"
+    },
+    {
+      "id": "dwell-F-end",
+      "time": 236.58300000000003,
+      "sha256": "10c920adc8b90f50621dc308572751ac8c38079bebdb11b0cefd8c49069486b1"
+    },
+    {
+      "id": "dwell-E-start",
+      "time": 217.10300000000004,
+      "sha256": "5dbe1303eb6f8aa3641d91e44ebfe8a4529278ca590a50c00fe9f4131257d1e1"
+    },
+    {
+      "id": "dwell-E-end",
+      "time": 223.50300000000001,
+      "sha256": "c804bba0b5a31b03a5e677025f3bee79cdf0f2b648e3f4d0f7cdc3ce4bb54101"
+    },
+    {
+      "id": "movie-reader",
+      "time": 281.41800000000006,
+      "sha256": "39d4929c48577221396a68a590ca747380614f56f2d0329f48829a1cecdd8a06"
+    }
+  ],
+  "errors": [],
+  "baselineFiles": 90,
+  "video": {
+    "duration": 437.48,
+    "width": 1280,
+    "height": 800
+  },
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-08",
+  "stops": [
+    {
+      "key": "s",
+      "target": -1.6,
+      "position": -1.6075142857142808,
+      "arriveSeconds": 17.829,
+      "endSeconds": 19.829,
+      "dwellMilliseconds": 2000,
+      "motionBefore": 16.111300000047745,
+      "motionAfter": 18.111100000047713
+    },
+    {
+      "key": "s",
+      "target": -3.2,
+      "position": -3.2086476190476088,
+      "arriveSeconds": 37.774,
+      "endSeconds": 39.774,
+      "dwellMilliseconds": 2000,
+      "motionBefore": 34.97300000004771,
+      "motionAfter": 36.973000000047776
+    },
+    {
+      "key": "s",
+      "target": -4.4,
+      "position": -4.406752380952369,
+      "arriveSeconds": 54.025,
+      "endSeconds": 56.525,
+      "dwellMilliseconds": 2500,
+      "motionBefore": 49.60310000004716,
+      "motionAfter": 51.536400000047124
+    },
+    {
+      "key": "s",
+      "target": -5.25,
+      "position": -5.258914285714278,
+      "arriveSeconds": 67.206,
+      "endSeconds": 70.706,
+      "dwellMilliseconds": 3500,
+      "motionBefore": 60.53410000004667,
+      "motionAfter": 63.88340000004668
+    },
+    {
+      "key": "s",
+      "target": -6,
+      "position": -6,
+      "arriveSeconds": 80.195,
+      "endSeconds": 90.195,
+      "dwellMilliseconds": 10000,
+      "motionBefore": 71.74870000004627,
+      "motionAfter": 81.6650000000482
+    },
+    {
+      "key": "w",
+      "target": -3.2,
+      "position": -3.192923809523805,
+      "arriveSeconds": 120.11,
+      "endSeconds": 121.61,
+      "dwellMilliseconds": 1500,
+      "motionBefore": 111.1893000000468,
+      "motionAfter": 112.68920000004711
+    },
+    {
+      "key": "w",
+      "target": -1.4,
+      "position": -1.395057142857132,
+      "arriveSeconds": 140.639,
+      "endSeconds": 142.139,
+      "dwellMilliseconds": 1500,
+      "motionBefore": 131.61680000004728,
+      "motionAfter": 133.11670000004762
+    },
+    {
+      "key": "w",
+      "target": 0,
+      "position": 0.006133333333341533,
+      "arriveSeconds": 156.907,
+      "endSeconds": 160.407,
+      "dwellMilliseconds": 3500,
+      "motionBefore": 147.87910000005107,
+      "motionAfter": 151.37900000005186
+    },
+    {
+      "key": "w",
+      "target": 0.88,
+      "position": 0.8883904761904843,
+      "arriveSeconds": 169.724,
+      "endSeconds": 172.224,
+      "dwellMilliseconds": 2500,
+      "motionBefore": 160.69270000005406,
+      "motionAfter": 163.1588000000546
+    },
+    {
+      "key": "w",
+      "target": 2.12,
+      "position": 2.1244476190476216,
+      "arriveSeconds": 185.294,
+      "endSeconds": 189.294,
+      "dwellMilliseconds": 4000,
+      "motionBefore": 176.23740000005768,
+      "motionAfter": 180.18720000005857
+    },
+    {
+      "key": "w",
+      "target": 3.75,
+      "position": 3.7588571428571416,
+      "arriveSeconds": 206.57,
+      "endSeconds": 214.57,
+      "dwellMilliseconds": 8000,
+      "motionBefore": 197.39850000006254,
+      "motionAfter": 205.34790000006439
+    },
+    {
+      "key": "w",
+      "target": 4.45,
+      "position": 4.457190476190469,
+      "arriveSeconds": 223.711,
+      "endSeconds": 228.711,
+      "dwellMilliseconds": 5000,
+      "motionBefore": 212.74710000006604,
+      "motionAfter": 217.4799000000671
+    },
+    {
+      "key": "w",
+      "target": 4.75,
+      "position": 4.758695238095236,
+      "arriveSeconds": 232.322,
+      "endSeconds": 239.322,
+      "dwellMilliseconds": 7000,
+      "motionBefore": 220.6957000000679,
+      "motionAfter": 227.69540000006947
+    },
+    {
+      "key": "w",
+      "target": 5.025,
+      "position": 5.031619047619048,
+      "arriveSeconds": 242.439,
+      "endSeconds": 246.439,
+      "dwellMilliseconds": 4000,
+      "motionBefore": 230.62780000007018,
+      "motionAfter": 233.61100000007087
+    }
+  ],
+  "errors": [],
+  "input": "Uninterrupted real keyboard S: B→C→terrain→A/exterior; W: complete A→C→B→D→E alignment→E/F light media→early terrain result→data-only F/Reference Book; real source click/read/close; S: complete F→A return. No position/time setter, seek, cuts or navigation autoplay.",
+  "status": "FAIL",
+  "failure": "page.waitForFunction: Timeout 95000ms exceeded.\n    at travel (/Users/zhwei/Documents/dev/graybox/scripts/record-production-recollection.mjs:10:81)\n    at async file:///Users/zhwei/Documents/dev/graybox/scripts/record-production-recollection.mjs:12:160",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

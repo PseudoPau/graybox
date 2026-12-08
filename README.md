@@ -12,7 +12,7 @@ F 末端是非具象 **Reference Book**，用真实原稿、图稿、失败、�
 
 ## 当前阶段
 
-截至 2026-12-07，当前版本为 **D031 / Whole World Enrichment**。向外从承托进入错位构造群、连续地形与多中心轨道，向内保留 D030 材料与数据继承，增加真实来源的图像、Diagram、公式及生成样本运动。世界运动独立于航行：松开停止尺度，世界继续；阅读原件时稳定冻结。
+截至 2026-12-08，当前版本为 **D032 / Recognition & Ending**。F 的初段使用 A 的同一地形，随后转为截线与参数；E 有可停留的三点配准；E→F 加入轻薄的纸状物、坐标与环形媒介，深处 F 转向数据，终点聚焦入口演变。D031 的完整世界成果继续保留。向外从承托进入错位构造群、连续地形与多中心轨道，向内保留 D030 材料与数据继承，增加真实来源的图像、Diagram、公式及生成样本运动。世界运动独立于航行：松开停止尺度，世界继续；阅读原件时稳定冻结。
 
 黑面按作者后续要求改为前后叠合窄缝，逼近才显露深度；外缘可拉伸，并与邻近真实图像发生有边界的液化式融合／局部 UV 干扰。完整通路、源图与创作路径、关键／非关键画面、双向实机及实际性能证据见[本轮制作记录](docs/final/WHOLE-WORLD-ENRICHMENT.md)和 [STATUS.md](STATUS.md)。
 
@@ -30,9 +30,12 @@ node scripts/preview-final.mjs
 
 | 审查入口（相对本地服务） | 用途 |
 | --- | --- |
-| [D031 最新完整世界](http://127.0.0.1:4350/final/studies/production-world/world.html) | 双向航行、独立世界运动、真实资料与稳定原件阅读 |
-| [本轮审查／对照／录屏](http://127.0.0.1:4350/final/studies/production-world/index.html) | A/C/B/D/E/F 实机、构造、性能与 D030 比较 |
-| [创作路径与原始资料](http://127.0.0.1:4350/final/studies/production-world/sources.html) | 十份来源、署名／版权及真实设计决策 |
+| [D032 最新完整世界](http://127.0.0.1:4350/final/studies/production-recollection/world.html) | 生成对应、稳定配准、E→F 轻媒介与进入故事 |
+| [D032 审查与录屏](http://127.0.0.1:4350/final/studies/production-recollection/index.html) | 实机停留／往返、D031 对照、技术与来源 |
+| [D031 保留完整世界](http://127.0.0.1:4350/final/studies/production-world/world.html) | 双向航行、独立世界运动、真实资料与稳定原件阅读 |
+| [D031 审查／对照／录屏](http://127.0.0.1:4350/final/studies/production-world/index.html) | A/C/B/D/E/F 实机、构造、性能与 D030 比较 |
+| [D032 原始资料](http://127.0.0.1:4350/final/studies/production-recollection/sources.html) | 十一份来源、署名／版权及实际决策 |
+| [D031 原始资料](http://127.0.0.1:4350/final/studies/production-world/sources.html) | 十份来源、署名／版权及真实设计决策 |
 | [D030 保留制作审查](http://127.0.0.1:4350/final/studies/production-continuum/index.html) | 局部修正、全段构造、录屏、对照与停留 |
 | [完整连续候选](http://127.0.0.1:4350/final/studies/production-continuum/world.html) | 从 B 出发，S 退至 A，W 深入至 F／Reference Book |
 | `/final/studies/production-continuum/passage.html` | 本轮修正后的 BDE 独立对照 |

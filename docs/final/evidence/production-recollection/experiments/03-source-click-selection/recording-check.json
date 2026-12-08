@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-08",
+  "stops": [
+    {
+      "key": "s",
+      "target": -1.6,
+      "position": -1.6108190476190494,
+      "arriveSeconds": 17.871,
+      "endSeconds": 19.871,
+      "dwellMilliseconds": 2000,
+      "motionBefore": 16.172751999964294,
+      "motionAfter": 18.022651999964307
+    },
+    {
+      "key": "s",
+      "target": -3.2,
+      "position": -3.2073523809523996,
+      "arriveSeconds": 38.912,
+      "endSeconds": 40.912,
+      "dwellMilliseconds": 2000,
+      "motionBefore": 34.786251999964385,
+      "motionAfter": 36.81945199996443
+    },
+    {
+      "key": "s",
+      "target": -4.4,
+      "position": -4.416819047619092,
+      "arriveSeconds": 53.892,
+      "endSeconds": 56.392,
+      "dwellMilliseconds": 2500,
+      "motionBefore": 49.5354519999646,
+      "motionAfter": 52.05215199996476
+    },
+    {
+      "key": "s",
+      "target": -5.25,
+      "position": -5.2596285714286175,
+      "arriveSeconds": 65.271,
+      "endSeconds": 68.771,
+      "dwellMilliseconds": 3500,
+      "motionBefore": 60.91835199996493,
+      "motionAfter": 64.43485199996522
+    },
+    {
+      "key": "s",
+      "target": -6,
+      "position": -6,
+      "arriveSeconds": 76.8,
+      "endSeconds": 86.8,
+      "dwellMilliseconds": 10000,
+      "motionBefore": 72.43425199996541,
+      "motionAfter": 82.4005519999675
+    },
+    {
+      "key": "w",
+      "target": -3.2,
+      "position": -3.1922190476190337,
+      "arriveSeconds": 116.57,
+      "endSeconds": 118.07,
+      "dwellMilliseconds": 1500,
+      "motionBefore": 111.93225199996779,
+      "motionAfter": 113.44885199996813
+    },
+    {
+      "key": "w",
+      "target": -1.4,
+      "position": -1.3589523809523634,
+      "arriveSeconds": 137.355,
+      "endSeconds": 138.855,
+      "dwellMilliseconds": 1500,
+      "motionBefore": 132.73145199996924,
+      "motionAfter": 134.23135199996958
+    },
+    {
+      "key": "w",
+      "target": 0,
+      "position": 0.020352380952399548,
+      "arriveSeconds": 153.694,
+      "endSeconds": 157.194,
+      "dwellMilliseconds": 3500,
+      "motionBefore": 148.7640519999729,
+      "motionAfter": 151.82985199997358
+    },
+    {
+      "key": "w",
+      "target": 0.88,
+      "position": 0.8884190476190641,
+      "arriveSeconds": 167.296,
+      "endSeconds": 169.796,
+      "dwellMilliseconds": 2500,
+      "motionBefore": 160.9445519999757,
+      "motionAfter": 162.99415199997614
+    },
+    {
+      "key": "w",
+      "target": 2.12,
+      "position": 2.1405904761904875,
+      "arriveSeconds": 184.843,
+      "endSeconds": 188.843,
+      "dwellMilliseconds": 4000,
+      "motionBefore": 176.14195199997917,
+      "motionAfter": 179.70795199998
+    },
+    {
+      "key": "w",
+      "target": 3.75,
+      "position": 3.754600000000007,
+      "arriveSeconds": 206.348,
+      "endSeconds": 214.348,
+      "dwellMilliseconds": 8000,
+      "motionBefore": 196.7050519999839,
+      "motionAfter": 204.07065199998564
+    },
+    {
+      "key": "w",
+      "target": 4.45,
+      "position": 4.486199999999993,
+      "arriveSeconds": 222.392,
+      "endSeconds": 227.392,
+      "dwellMilliseconds": 5000,
+      "motionBefore": 211.78585199998741,
+      "motionAfter": 216.5518519999885
+    },
+    {
+      "key": "w",
+      "target": 4.75,
+      "position": 4.768685714285694,
+      "arriveSeconds": 230.432,
+      "endSeconds": 237.432,
+      "dwellMilliseconds": 7000,
+      "motionBefore": 219.56795199998916,
+      "motionAfter": 225.88395199999053
+    },
+    {
+      "key": "w",
+      "target": 5.025,
+      "position": 5.04324761904759,
+      "arriveSeconds": 240.465,
+      "endSeconds": 244.465,
+      "dwellMilliseconds": 4000,
+      "motionBefore": 228.8168519999912,
+      "motionAfter": 232.36615199999198
+    },
+    {
+      "key": "w",
+      "target": 5.17,
+      "position": 5.1987809523809165,
+      "arriveSeconds": 246.253,
+      "endSeconds": 251.253,
+      "dwellMilliseconds": 5000,
+      "motionBefore": 234.04925199999238,
+      "motionAfter": 238.71555199999344
+    },
+    {
+      "key": "w",
+      "target": 5.5,
+      "position": 5.508209523809487,
+      "arriveSeconds": 255.739,
+      "endSeconds": 258.739,
+      "dwellMilliseconds": 3000,
+      "motionBefore": 242.0145519999942,
+      "motionAfter": 244.9645519999949
+    },
+    {
+      "key": "w",
+      "target": 6,
+      "position": 6,
+      "arriveSeconds": 266.887,
+      "endSeconds": 272.887,
+      "dwellMilliseconds": 6000,
+      "motionBefore": 250.1968519999962,
+      "motionAfter": 256.19655199999755
+    }
+  ],
+  "errors": [],
+  "input": "Uninterrupted real keyboard S: B→C→terrain→A/exterior; W: complete A→C→B→D→E alignment→E/F light media→early terrain result→data-only F/Reference Book; real source click/read/close; S: complete F→A return. No position/time setter, seek, cuts or navigation autoplay.",
+  "status": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await p.locator('#reader').evaluate(d=>d.open))\n\n    at file:///Users/zhwei/Documents/dev/graybox/scripts/record-production-recollection.mjs:22:131",
+  "last": {
+    "e": 6,
+    "t": 256.2965519999976,
+    "hidden": false,
+    "focus": true,
+    "reading": false
+  },
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

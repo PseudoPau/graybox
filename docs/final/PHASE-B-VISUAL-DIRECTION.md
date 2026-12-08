@@ -8,6 +8,10 @@
 
 [真实图稿与缺件索引](evidence/relational-phase-b/README.md) · [provenance manifest](evidence/relational-phase-b/manifest.json) · [Phase A 技术候选](PHASE-A-CONSTRUCTION.md) · [空间宪章 v1.0 与 D024 适用说明](DESIGN-CONSTITUTION.md)。
 
+## 2026-12-08 完整世界接续 / D032（当前适用）
+
+[作者直接要求与同轮补充](evidence/production-recollection/author-request.md)：F 初段展示同一实际地形，继续深入只留下截线与参数；深 F 不保留实体山脊或建筑。E 的原事件图与实际投影建立可停留的配准。纸船、纸飞机、坐标与环形要素放在 E→F，以轻薄媒介组织，不照搬参考空间。终点集中失败试验、保留分镜与当前入口构造。删除画面内生硬解说标签；来源由阅读器承接。[实际制作与证据](RECOGNITION-AND-ENDING.md)。保留 D031/D030 及全部历史；正常推送开发分支，不新增研究／审批阶段，不代表艺术验收或发布。
+
 ## 2026-12-07 完整世界空间／运动／内容制作 / D031（当前适用）
 
 [作者最新指令及同轮黑面补充](evidence/production-world/author-request.md) 直接推进完整作品，不增研究或审批阶段，不回到 BDE 反复优化。丰富 B→C→A 的组织层级、地貌与多中心运动肖像；独立世界时钟、实际来源 Artifact、全段光色／深度／穿帮／性能；Reference Book 组织完整创作阅读。黑面可局部拉伸与图像融合，采用前后叠层的近距显露缝隙，不是圆弧切口。保留 D030 数据及全部历史，正常推送开发分支。D031 为档案决策号，不是新的研究阶段；不表示艺术验收或发布。[实际制作与证据](WHOLE-WORLD-ENRICHMENT.md)。

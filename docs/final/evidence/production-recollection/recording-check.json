@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-08",
+  "stops": [
+    {
+      "key": "s",
+      "target": -1.6,
+      "position": -1.6204857142857185,
+      "arriveSeconds": 17.477,
+      "endSeconds": 19.477,
+      "dwellMilliseconds": 2000,
+      "motionBefore": 16.181220000023863,
+      "motionAfter": 18.13122000002384
+    },
+    {
+      "key": "s",
+      "target": -3.2,
+      "position": -3.237742857142906,
+      "arriveSeconds": 36.508,
+      "endSeconds": 38.508,
+      "dwellMilliseconds": 2000,
+      "motionBefore": 35.162420000024014,
+      "motionAfter": 37.11232000002404
+    },
+    {
+      "key": "s",
+      "target": -4.4,
+      "position": -4.412276190476262,
+      "arriveSeconds": 50.878,
+      "endSeconds": 53.378,
+      "dwellMilliseconds": 2500,
+      "motionBefore": 49.47822000002408,
+      "motionAfter": 51.977920000024085
+    },
+    {
+      "key": "s",
+      "target": -5.25,
+      "position": -5.258257142857211,
+      "arriveSeconds": 62.315,
+      "endSeconds": 65.815,
+      "dwellMilliseconds": 3500,
+      "motionBefore": 60.894020000024085,
+      "motionAfter": 64.41042000002423
+    },
+    {
+      "key": "s",
+      "target": -6,
+      "position": -6,
+      "arriveSeconds": 73.722,
+      "endSeconds": 83.722,
+      "dwellMilliseconds": 10000,
+      "motionBefore": 72.31012000002394,
+      "motionAfter": 82.25962000002454
+    },
+    {
+      "key": "w",
+      "target": -3.2,
+      "position": -3.17325714285713,
+      "arriveSeconds": 113.451,
+      "endSeconds": 114.951,
+      "dwellMilliseconds": 1500,
+      "motionBefore": 111.97372000002346,
+      "motionAfter": 113.4735200000235
+    },
+    {
+      "key": "w",
+      "target": -1.4,
+      "position": -1.3734571428571256,
+      "arriveSeconds": 134.09,
+      "endSeconds": 135.59,
+      "dwellMilliseconds": 1500,
+      "motionBefore": 132.40462000002395,
+      "motionAfter": 133.8712200000243
+    },
+    {
+      "key": "w",
+      "target": 0,
+      "position": 0.031190476190484692,
+      "arriveSeconds": 152.006,
+      "endSeconds": 155.506,
+      "dwellMilliseconds": 3500,
+      "motionBefore": 148.63662000002762,
+      "motionAfter": 152.15312000002842
+    },
+    {
+      "key": "w",
+      "target": 0.88,
+      "position": 0.908952380952388,
+      "arriveSeconds": 164.851,
+      "endSeconds": 167.351,
+      "dwellMilliseconds": 2500,
+      "motionBefore": 161.40292000003052,
+      "motionAfter": 163.75262000003107
+    },
+    {
+      "key": "w",
+      "target": 2.12,
+      "position": 2.1246190476190674,
+      "arriveSeconds": 181.22,
+      "endSeconds": 185.22,
+      "dwellMilliseconds": 4000,
+      "motionBefore": 176.5171200000342,
+      "motionAfter": 179.850020000035
+    },
+    {
+      "key": "w",
+      "target": 3.75,
+      "position": 3.7608285714285676,
+      "arriveSeconds": 205.759,
+      "endSeconds": 213.759,
+      "dwellMilliseconds": 8000,
+      "motionBefore": 197.13022000003883,
+      "motionAfter": 204.12902000004027
+    },
+    {
+      "key": "w",
+      "target": 4.45,
+      "position": 4.4702095238095145,
+      "arriveSeconds": 221.839,
+      "endSeconds": 226.839,
+      "dwellMilliseconds": 5000,
+      "motionBefore": 211.62762000004207,
+      "motionAfter": 216.46032000004325
+    },
+    {
+      "key": "w",
+      "target": 4.75,
+      "position": 4.793980952380934,
+      "arriveSeconds": 230.266,
+      "endSeconds": 237.266,
+      "dwellMilliseconds": 7000,
+      "motionBefore": 219.8932200000441,
+      "motionAfter": 226.7425200000456
+    },
+    {
+      "key": "w",
+      "target": 5.025,
+      "position": 5.038390476190447,
+      "arriveSeconds": 239.862,
+      "endSeconds": 243.862,
+      "dwellMilliseconds": 4000,
+      "motionBefore": 229.30882000004618,
+      "motionAfter": 233.12432000004708
+    },
+    {
+      "key": "w",
+      "target": 5.17,
+      "position": 5.209809523809485,
+      "arriveSeconds": 245.667,
+      "endSeconds": 250.667,
+      "dwellMilliseconds": 5000,
+      "motionBefore": 234.9576200000475,
+      "motionAfter": 239.57352000004863
+    },
+    {
+      "key": "w",
+      "target": 5.5,
+      "position": 5.525676190476141,
+      "arriveSeconds": 254.014,
+      "endSeconds": 257.014,
+      "dwellMilliseconds": 3000,
+      "motionBefore": 242.90682000004938,
+      "motionAfter": 245.62302000004988
+    },
+    {
+      "key": "w",
+      "target": 6,
+      "position": 6,
+      "arriveSeconds": 262.212,
+      "endSeconds": 268.212,
+      "dwellMilliseconds": 6000,
+      "motionBefore": 250.7386200000509,
+      "motionAfter": 256.17112000005216
+    },
+    {
+      "key": "s",
+      "target": 5.17,
+      "position": 5.144619047619044,
+      "arriveSeconds": 283.321,
+      "endSeconds": 285.121,
+      "dwellMilliseconds": 1800,
+      "motionBefore": 265.19032000009014,
+      "motionAfter": 266.85702000009053
+    },
+    {
+      "key": "s",
+      "target": 4.75,
+      "position": 4.73995238095237,
+      "arriveSeconds": 289.776,
+      "endSeconds": 291.976,
+      "dwellMilliseconds": 2200,
+      "motionBefore": 271.13922000009165,
+      "motionAfter": 273.20522000009225
+    },
+    {
+      "key": "s",
+      "target": 4.45,
+      "position": 4.440047619047621,
+      "arriveSeconds": 295.379,
+      "endSeconds": 296.979,
+      "dwellMilliseconds": 1600,
+      "motionBefore": 276.3542200000929,
+      "motionAfter": 277.7709200000932
+    },
+    {
+      "key": "s",
+      "target": 3.75,
+      "position": 3.711619047619051,
+      "arriveSeconds": 305.008,
+      "endSeconds": 309.008,
+      "dwellMilliseconds": 4000,
+      "motionBefore": 285.43612000009506,
+      "motionAfter": 289.0518200000959
+    },
+    {
+      "key": "s",
+      "target": 2.12,
+      "position": 2.094552380952418,
+      "arriveSeconds": 327.857,
+      "endSeconds": 328.507,
+      "dwellMilliseconds": 650,
+      "motionBefore": 306.0310200000997,
+      "motionAfter": 306.49742000009985
+    },
+    {
+      "key": "s",
+      "target": 0,
+      "position": -0.030552380952355098,
+      "arriveSeconds": 354.328,
+      "endSeconds": 355.828,
+      "dwellMilliseconds": 1500,
+      "motionBefore": 328.84432000010514,
+      "motionAfter": 330.2611200001054
+    },
+    {
+      "key": "s",
+      "target": -2.4,
+      "position": -2.407933333333318,
+      "arriveSeconds": 381.043,
+      "endSeconds": 381.693,
+      "dwellMilliseconds": 650,
+      "motionBefore": 355.2736200001114,
+      "motionAfter": 355.9069200001116
+    },
+    {
+      "key": "s",
+      "target": -4.2,
+      "position": -4.241047619047561,
+      "arriveSeconds": 401.441,
+      "endSeconds": 402.091,
+      "dwellMilliseconds": 650,
+      "motionBefore": 375.20462000011594,
+      "motionAfter": 375.8546200001161
+    },
+    {
+      "key": "s",
+      "target": -6,
+      "position": -6,
+      "arriveSeconds": 420.936,
+      "endSeconds": 426.936,
+      "dwellMilliseconds": 6000,
+      "motionBefore": 394.4846200001203,
+      "motionAfter": 400.4510200001217
+    }
+  ],
+  "errors": [],
+  "input": "Uninterrupted real keyboard S: B→C→terrain→A/exterior; W: complete A→C→B→D→E alignment→E/F light media→early terrain result→data-only F/Reference Book; real source click/read/close; S: complete F→A return. No position/time setter, seek, cuts or navigation autoplay.",
+  "reading": {
+    "position": 6,
+    "motionTime": 256.17112000005216,
+    "endSeconds": 273.374,
+    "duration": 5,
+    "action": "Actual source-media raycast click; stable original/credit/rights reading, then real close button."
+  },
+  "journeySeconds": 426.936,
+  "returned": -6,
+  "status": "PASS",
+  "cleanup": {
+    "forcedOwnedProcessCleanup": false
+  }
+}

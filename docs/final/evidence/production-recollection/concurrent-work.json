@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-08",
+  "files": [
+    "graybox-mvp/public/final/studies/production-recollection/flight-hud.css",
+    "graybox-mvp/public/final/studies/production-recollection/flight-hud.js",
+    "graybox-mvp/public/final/studies/production-recollection/hud-world.html"
+  ],
+  "observation": "Files appeared during this turn; not created or requested by this task. Preserved in working tree, excluded from this unpublished delivery commit and artifact manifest. No interpretation as a Creative Direction decision."
+}

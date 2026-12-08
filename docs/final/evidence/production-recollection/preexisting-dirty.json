@@ -1,0 +1,8 @@
+{
+  "gitignoreDiffSha256": "cc4ec1f82cc5859e486abf707f960da263b28304e3371b03bd7801fdbf56231e",
+  "excludedUntracked": [
+    "eyes/",
+    "preview-eyes.command"
+  ],
+  "scope": "Preexisting dirty work from before this task; excluded from the development commit."
+}

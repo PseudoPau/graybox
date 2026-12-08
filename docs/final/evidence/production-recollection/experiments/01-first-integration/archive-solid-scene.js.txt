@@ -1,0 +1,19 @@
+ scope('Archive',()=>{
+  // A connected sea of unequal folded slopes, below a clear navigation axis.
+  const water=new THREE.MeshLambertMaterial({color:0x78948f,side:THREE.DoubleSide});materials.push(water);
+  mesh(80,36,(u,v)=>{const x=sea.xs[0]+u*(sea.xs.at(-1)-sea.xs[0]),z=-57-v*93;return [x,seaHeight(x,z),z];},water);
+  for(const x of sea.xs)line(sea.zs.map(z=>[x,seaHeight(x,z)+.015,z]),pencil);
+  for(const z of sea.zs)line(sea.xs.map(x=>[x,seaHeight(x,z)+.015,z]),pale);
+  for(const [x,z,w,h] of columns){const y=seaHeight(x,z);box([x,y+h/2,z,w,h,w],deep);line([[x,y,z],[x,y+h,z]],ochre);}
+  // A surviving framework holds a bank of stranded folded sheets at its toe.
+  for(const x of [-28,-20,-12]){const z=-115,y=seaHeight(x,z);box([x,y+8,z,.25,16,.25],stone);}
+  for(const y of [-2,3,8])box([-20,y,-115,17,.20,.25],stone);
+  for(const x of [-28,-12])box([x,5,-124,.20,.20,18],stone);
+  function folded(type,parent,size){const sheet=own(parent,mesh(12,12,(u,v)=>foldedPaper(type,u,v).map(x=>x*size),chalk));for(const u of [0,.5,1])own(parent,liveLine(Array.from({length:25},(_,i)=>foldedPaper(type,u,i/24).map(x=>x*size)),graphite));return sheet;}
+  for(const route of paperRoutes){const g=groupAt([0,0,0]);folded(route.type,g,route.size);motions.push({id:'paper-'+route.id,region:'Archive',update:t=>{const p=paperPose(route,t);g.position.fromArray(p.position);g.rotation.set(p.rock,p.turn,p.rock*.35);}});probes.push({id:'paper-'+route.id,object:g});}
+  // Two restrained contacts retain a free edge; they do not pass through posts.
+  for(const [i,c] of columns.slice(0,3).entries()){const [x,z,w]=c,type=i%2?'plane':'boat',g=groupAt([0,0,0]),turn=-.4+i*.9;folded(type,g,.95);g.rotation.y=turn;let tip=[-Infinity,0,0];for(let a=0;a<=24;a++)for(let b=0;b<=24;b++){const p=foldedPaper(type,a/24,b/24).map(x=>x*.95),q=[p[0]*Math.cos(turn)+p[2]*Math.sin(turn),p[1],-p[0]*Math.sin(turn)+p[2]*Math.cos(turn)];if(q[0]>tip[0])tip=q;}g.position.set(x-w/2-tip[0]-.008,seaHeight(x,z)+.52,z-tip[2]);motions.push({id:'paper-contact-'+i,region:'Archive',update:t=>g.rotation.x=.018*Math.sin(t*.12+i)});}
+  for(let i=0;i<9;i++){const x=-27+i*1.55,z=-113+(i%3)*1.1,g=groupAt([x,seaHeight(x,z)+.38+(i%3)*.25,z]);folded(i%3?'plane':'boat',g,.7+(i%2)*.18);g.rotation.set(.08*(i%3),-.5+i*.31,-.1*(i%2));}
+  // A remote slit illuminates from behind the resisting frame, not a new portal.
+  const glow=new THREE.MeshBasicMaterial({color:0xffefca,fog:false,side:THREE.DoubleSide});materials.push(glow);box([-17,1,-128,1.0,22,.12],glow);box([-21,1,-129,6.8,25,.6],deep);box([-11.5,1,-129,8,25,.6],deep);
+  const beam=new THREE.MeshBasicMaterial({color:0xffefd3,transparent:true,opacity:.09,side:THREE.DoubleSide,depthWrite:false});materials.push(beam);for(const y of [-4,2,7])mesh(1,1,(u,v)=>[-17+(u-.5)*(.9+v*10),y-v*2,-128+v*40],beam);

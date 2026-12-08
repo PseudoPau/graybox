@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "files": {
+    "entry-construction.svg": "21e46e8c7d2087e022291afbd4f1ba545877bae0899651394d818a97c471bbea",
+    "construction.svg": "65c763caca7afb1cd55e5cffa4e30b1262b65023a1a92e13ed42668e12f637f2",
+    "sources.html": "93d22ffa46ab197252a8842ad20cb54e0e7fa9e3ad4a1fd355e1951753fcb58a",
+    "decisions.json": "eea6c7d4514b92a10842f3d85f6b26824e2c3b2e1a6ae69d0c5591c031af42ad"
+  },
+  "commands": [
+    "node scripts/draw-production-recollection.mjs",
+    "node scripts/build-production-recollection-sources.mjs"
+  ]
+}
