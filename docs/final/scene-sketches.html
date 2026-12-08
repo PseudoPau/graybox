@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox / 19 个场景线框</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 48px 40px 72px; background: #ecebe4; color: #2a2e28;
+         font: 14px/1.7 Inter, "Segoe UI", "Microsoft Yahei", sans-serif; }
+  header { max-width: 1180px; margin: 0 auto 34px; }
+  .eyebrow { font-size: 9px; letter-spacing: .22em; color: #6a6f63; margin: 0 0 12px; }
+  h1 { font-family: Georgia, "Songti SC", serif; font-weight: 400; font-size: 30px; margin: 0 0 10px; }
+  header p { max-width: 46em; color: #5c6157; margin: 0; }
+  .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px 18px; }
+  .panel { margin: 0; background: #f4f2ec; border: 1px solid #d6d4c8; }
+  .panel svg { display: block; width: 100%; height: auto; border-bottom: 1px solid #e2dfd2; }
+  figcaption { padding: 10px 12px 12px; }
+  h3 { font-family: Georgia, "Songti SC", serif; font-weight: 400; font-size: 14px; margin: 0 0 4px; }
+  p { margin: 0; }
+  .read { font-size: 12px; line-height: 1.65; color: #3d4238; }
+  .meta { font-size: 10px; color: #7a7f73; margin-top: 5px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { body { padding: 28px 16px 48px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <p class="eyebrow">GRAYBOX · NINETEEN STATES · WIREFRAMES</p>
+  <h1>19 个场景线框</h1>
+  <p>每一格只回答一个问题：站在这个尺度上，第一眼该看到什么。图是构图线框，不是效果图；尺寸和机位是建议值。</p>
+</header>
+<main class="grid">
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="已知世界的边界">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <line x1="20" y1="120" x2="340" y2="120" stroke="#b9bdb2" stroke-width="0.8"/>
+    <polyline points="20 120 60 96 120 88 200 92 280 86 340 100" fill="none" stroke="#2a2e28" stroke-width="1.2"/>
+    <rect x="178" y="92" width="6" height="6" fill="#1b1f1c" stroke="none" stroke-width="1"/>
+    <circle cx="178" cy="95" r="26" fill="none" stroke="#8d9288" stroke-width="0.7"/>
+    <text x="24" y="24" fill="#8d9288" font-size="10" font-family="Georgia, Songti SC, serif">边界</text>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">01 · 10⁹</text>
+  </svg>
+  <figcaption>
+    <h3>已知世界的边界</h3>
+    <p class="read">一个闭合的边界，远处只有一个方块。</p>
+    <p class="meta">Extent · 相机在边界外 80000，俯角 0°</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="人造宇宙">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <polyline points="30 190 40 90 90 40 180 24 270 40 320 90 330 190" fill="none" stroke="#2a2e28" stroke-width="1.2"/>
+    <line x1="60" y1="150" x2="300" y2="150" stroke="#b9bdb2" stroke-width="1"/>
+    <rect x="176" y="140" width="8" height="10" fill="#1b1f1c" stroke="none" stroke-width="1"/>
+    <circle cx="80" cy="60" r="1.6" fill="#2a2e28" stroke="none" stroke-width="1"/>
+    <circle cx="300" cy="44" r="1.6" fill="#2a2e28" stroke="none" stroke-width="1"/>
+    <circle cx="44" cy="120" r="1.4" fill="#2a2e28" stroke="none" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">02 · 10⁸</text>
+  </svg>
+  <figcaption>
+    <h3>人造宇宙</h3>
+    <p class="read">穹顶罩住一片场，方块是唯一的人造物。</p>
+    <p class="meta">Extent · 相机在 40000，仰角 +4°</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="组织的外部">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="20" y="40" width="22" height="160" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <rect x="64" y="30" width="18" height="170" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <rect x="104" y="50" width="20" height="150" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <rect x="236" y="44" width="20" height="156" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <rect x="280" y="34" width="18" height="166" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <line x1="180" y1="210" x2="180" y2="70" stroke="#b8623c" stroke-width="1.2"/>
+    <rect x="170" y="110" width="20" height="26" fill="none" stroke="none" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">03 · 10⁷</text>
+  </svg>
+  <figcaption>
+    <h3>组织的外部</h3>
+    <p class="read">一排竖向构件把画面切成条；中间留一道缝。</p>
+    <p class="meta">Extent · 相机在 9500，正对</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="巨构">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="50" y="150" width="260" height="10" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <rect x="50" y="116" width="260" height="10" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <rect x="50" y="82" width="260" height="10" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <line x1="80" y1="210" x2="80" y2="70" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="140" y1="210" x2="140" y2="70" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="220" y1="210" x2="220" y2="70" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="280" y1="210" x2="280" y2="70" stroke="#2a2e28" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">04 · 10⁶</text>
+  </svg>
+  <figcaption>
+    <h3>巨构</h3>
+    <p class="read">层层楼板叠起，人只能从柱网间看过去。</p>
+    <p class="meta">Organization · 相机 1650，略俯</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="空间的编织">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <polyline points="40 190 130 40 320 60 250 200 40 190" fill="none" stroke="#2a2e28" stroke-width="1.2"/>
+    <line x1="50" y1="60" x2="270" y2="190" stroke="#8d9288" stroke-width="1"/>
+    <line x1="80" y1="50" x2="300" y2="175" stroke="#8d9288" stroke-width="1"/>
+    <line x1="110" y1="45" x2="320" y2="150" stroke="#8d9288" stroke-width="1"/>
+    <line x1="40" y1="120" x2="250" y2="30" stroke="#b8623c" stroke-width="0.9"/>
+    <line x1="70" y1="170" x2="290" y2="80" stroke="#b8623c" stroke-width="0.9"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">05 · 10⁵</text>
+  </svg>
+  <figcaption>
+    <h3>空间的编织</h3>
+    <p class="read">两组斜线互相穿过，形成编织面。</p>
+    <p class="meta">Organization · 相机 900，正对</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="建筑的切面">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="60" y="70" width="120" height="120" fill="#e2e6da" stroke="none" stroke-width="1"/>
+    <line x1="60" y1="110" x2="180" y2="110" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="60" y1="150" x2="180" y2="150" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="180" y1="70" x2="180" y2="190" stroke="#b8623c" stroke-width="1.4"/>
+    <polyline points="180 70 240 86 240 174 180 190" fill="none" stroke="#8d9288" stroke-width="1.2"/>
+    <text x="64" y="62" fill="#8d9288" font-size="9" font-family="Georgia, Songti SC, serif">A</text>
+    <text x="64" y="106" fill="#8d9288" font-size="9" font-family="Georgia, Songti SC, serif">B</text>
+    <text x="64" y="146" fill="#8d9288" font-size="9" font-family="Georgia, Songti SC, serif">C</text>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">06 · 10⁴</text>
+  </svg>
+  <figcaption>
+    <h3>建筑的切面</h3>
+    <p class="read">一个切面露出三层，切口用亮边标出。</p>
+    <p class="meta">Organization · 相机 500，正对切面</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="材料地貌">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <polyline points="20 180 70 120 120 96 180 88 240 104 300 132 340 170" fill="none" stroke="#2a2e28" stroke-width="1.2"/>
+    <line x1="20" y1="150" x2="340" y2="150" stroke="#b9bdb2" stroke-width="1"/>
+    <polyline points="120 96 140 130 160 96" fill="none" stroke="#8d9288" stroke-width="1.2"/>
+    <line x1="40" y1="60" x2="320" y2="44" stroke="#b8623c" stroke-width="0.7"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">07 · 10³</text>
+  </svg>
+  <figcaption>
+    <h3>材料地貌</h3>
+    <p class="read">一条主脊，两处褶皱，地平压得很低。</p>
+    <p class="meta">Terrain · 相机 900，俯角 −3°</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="峡谷与切层">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <polyline points="20 210 40 60 90 44 120 210" fill="#e2e6da" stroke="undefined" stroke-width="1.2"/>
+    <polyline points="340 210 320 54 270 40 240 210" fill="#e2e6da" stroke="undefined" stroke-width="1.2"/>
+    <line x1="40" y1="80" x2="120" y2="70" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="40" y1="110" x2="120" y2="104" stroke="#b8623c" stroke-width="0.8"/>
+    <line x1="40" y1="140" x2="120" y2="138" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="320" y1="74" x2="240" y2="64" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="320" y1="104" x2="240" y2="98" stroke="#b8623c" stroke-width="0.8"/>
+    <line x1="320" y1="136" x2="240" y2="132" stroke="#2a2e28" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">08 · 10²</text>
+  </svg>
+  <figcaption>
+    <h3>峡谷与切层</h3>
+    <p class="read">两壁夹一条通道，壁上是分层色带。</p>
+    <p class="meta">Terrain · 相机沿通道，俯角 0°</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="场所的外部">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <polyline points="40 170 120 140 240 140 320 170 200 200 40 170" fill="#e2e6da" stroke="undefined" stroke-width="1.2"/>
+    <rect x="176" y="112" width="16" height="30" fill="#1b1f1c" stroke="none" stroke-width="1"/>
+    <line x1="20" y1="200" x2="340" y2="200" stroke="#b9bdb2" stroke-width="1"/>
+    <circle cx="184" cy="127" r="40" fill="none" stroke="#8d9288" stroke-width="0.6"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">09 · 10¹</text>
+  </svg>
+  <figcaption>
+    <h3>场所的外部</h3>
+    <p class="read">一块台地，方块在台上，只占画面一小块。</p>
+    <p class="meta">Terrain · 相机 270，俯角 −5°</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="黑色方块">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="130" y="60" width="100" height="100" fill="#1b1f1c" stroke="none" stroke-width="1"/>
+    <line x1="20" y1="180" x2="340" y2="180" stroke="#b9bdb2" stroke-width="1"/>
+    <line x1="130" y1="60" x2="230" y2="60" stroke="#b8623c" stroke-width="0.9"/>
+    <line x1="230" y1="60" x2="230" y2="160" stroke="#b8623c" stroke-width="0.9"/>
+    <text x="20" y="30" fill="#8d9288" font-size="9" font-family="Georgia, Songti SC, serif">正面 / front</text>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">10 · 10⁰</text>
+  </svg>
+  <figcaption>
+    <h3>黑色方块</h3>
+    <p class="read">方块正面占画面四分之一，边缘清楚。</p>
+    <p class="meta">Object · 相机 9，正对</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="表面成为空间">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="0" y="0" width="360" height="220" fill="#1b1f1c" stroke="none" stroke-width="1"/>
+    <polyline points="150 20 190 20 210 200 160 200" fill="#f4f2ec" stroke="undefined" stroke-width="1.2"/>
+    <line x1="172" y1="20" x2="184" y2="200" stroke="#b8623c" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">11 · 10⁻¹</text>
+  </svg>
+  <figcaption>
+    <h3>表面成为空间</h3>
+    <p class="read">黑面撑满画面，中间一条缝透出后面。</p>
+    <p class="meta">Object · 相机 3，贴面</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="印迹与纤维">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="0" y="0" width="360" height="220" fill="#1b1f1c" stroke="none" stroke-width="1"/>
+    <line x1="90" y1="210" x2="120" y2="30" stroke="#b8623c" stroke-width="0.8"/>
+    <line x1="150" y1="210" x2="140" y2="40" stroke="#8d9288" stroke-width="0.7"/>
+    <line x1="210" y1="205" x2="250" y2="50" stroke="#8d9288" stroke-width="0.7"/>
+    <line x1="260" y1="200" x2="300" y2="80" stroke="#b8623c" stroke-width="0.6"/>
+    <circle cx="140" cy="90" r="3" fill="#f4f2ec" stroke="none" stroke-width="1"/>
+    <circle cx="250" cy="60" r="2" fill="#f4f2ec" stroke="none" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">12 · 10⁻²</text>
+  </svg>
+  <figcaption>
+    <h3>印迹与纤维</h3>
+    <p class="read">画面几乎全是黑，只有几束纤维和墨迹。</p>
+    <p class="meta">Object · 相机 1.3，微距</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="材料内部">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <polyline points="20 70 340 40 340 54 20 84" fill="#e2e6da" stroke="undefined" stroke-width="1.2"/>
+    <polyline points="20 104 340 74 340 88 20 118" fill="#e2e6da" stroke="undefined" stroke-width="1.2"/>
+    <polyline points="20 138 340 108 340 122 20 152" fill="#e2e6da" stroke="undefined" stroke-width="1.2"/>
+    <line x1="20" y1="60" x2="340" y2="30" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="20" y1="96" x2="340" y2="66" stroke="#2a2e28" stroke-width="1"/>
+    <line x1="20" y1="130" x2="340" y2="100" stroke="#b8623c" stroke-width="0.9"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">13 · 10⁻³</text>
+  </svg>
+  <figcaption>
+    <h3>材料内部</h3>
+    <p class="read">四层薄片之间的空隙，光从侧面进来。</p>
+    <p class="meta">Matter · 相机在层间，俯角 +10°</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="纤维的断面">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <circle cx="80" cy="120" r="34" fill="none" stroke="#2a2e28" stroke-width="1"/>
+    <circle cx="80" cy="120" r="22" fill="none" stroke="#8d9288" stroke-width="1"/>
+    <circle cx="80" cy="120" r="10" fill="none" stroke="#8d9288" stroke-width="1"/>
+    <circle cx="176" cy="116" r="28" fill="none" stroke="#2a2e28" stroke-width="1"/>
+    <circle cx="176" cy="116" r="14" fill="none" stroke="#8d9288" stroke-width="1"/>
+    <circle cx="262" cy="124" r="20" fill="none" stroke="#2a2e28" stroke-width="1"/>
+    <circle cx="262" cy="124" r="8" fill="#b8623c" stroke="none" stroke-width="1"/>
+    <line x1="20" y1="190" x2="340" y2="190" stroke="#b9bdb2" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">14 · 10⁻⁴</text>
+  </svg>
+  <figcaption>
+    <h3>纤维的断面</h3>
+    <p class="read">一排断口，粗细不同，像年轮。</p>
+    <p class="meta">Matter · 相机 0.5，正对断面</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="晶体与颗粒">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <line x1="20" y1="190" x2="340" y2="190" stroke="#b9bdb2" stroke-width="1"/>
+    <polyline points="96 190 112 92 128 190 96 190" fill="#e2e6da" stroke="#2a2e28" stroke-width="1.2"/>
+    <polyline points="140 190 162 58 184 190 140 190" fill="#e2e6da" stroke="#2a2e28" stroke-width="1.2"/>
+    <polyline points="196 190 210 118 224 190 196 190" fill="#e2e6da" stroke="#2a2e28" stroke-width="1.2"/>
+    <polyline points="232 190 254 84 276 190 232 190" fill="#e2e6da" stroke="#2a2e28" stroke-width="1.2"/>
+    <circle cx="70" cy="172" r="2.6" fill="#b8623c" stroke="none" stroke-width="1"/>
+    <circle cx="300" cy="176" r="2.4" fill="#b8623c" stroke="none" stroke-width="1"/>
+    <circle cx="290" cy="150" r="1.8" fill="#8d9288" stroke="none" stroke-width="1"/>
+    <circle cx="60" cy="146" r="1.8" fill="#8d9288" stroke="none" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">15 · 10⁻⁵</text>
+  </svg>
+  <figcaption>
+    <h3>晶体与颗粒</h3>
+    <p class="read">两簇晶体从断口长出来，颗粒散在周围。</p>
+    <p class="meta">Matter · 相机 0.3，略俯</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="表征与符号">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <line x1="40" y1="150" x2="320" y2="150" stroke="#b9bdb2" stroke-width="1"/>
+    <line x1="40" y1="150" x2="40" y2="60" stroke="#b9bdb2" stroke-width="1"/>
+    <line x1="40" y1="150" x2="100" y2="110" stroke="#b8623c" stroke-width="1"/>
+    <text x="108" y="106" fill="#2a2e28" font-size="10" font-family="Georgia, Songti SC, serif">p = sectionPoint(t,u)</text>
+    <text x="60" y="190" fill="#2a2e28" font-size="10" font-family="Georgia, Songti SC, serif">r = o + λ(p − o)</text>
+    <line x1="200" y1="150" x2="240" y2="90" stroke="#8d9288" stroke-width="0.8"/>
+    <line x1="240" y1="90" x2="280" y2="90" stroke="#8d9288" stroke-width="0.8"/>
+    <circle cx="240" cy="90" r="3" fill="#b8623c" stroke="none" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">16 · 10⁻⁶</text>
+  </svg>
+  <figcaption>
+    <h3>表征与符号</h3>
+    <p class="read">公式和坐标线直接立在空间里，不贴在任何面上。</p>
+    <p class="meta">Rules · 相机 0.2，正对</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="残余的痕迹">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <line x1="20" y1="70" x2="340" y2="60" stroke="#8d9288" stroke-width="0.4"/>
+    <line x1="20" y1="110" x2="340" y2="104" stroke="#8d9288" stroke-width="0.4"/>
+    <line x1="20" y1="150" x2="340" y2="148" stroke="#8d9288" stroke-width="0.3"/>
+    <line x1="120" y1="40" x2="140" y2="190" stroke="#8d9288" stroke-width="0.35"/>
+    <text x="150" y="120" fill="#8d9288" font-size="9" font-family="Georgia, Songti SC, serif">t = 4.62</text>
+    <circle cx="120" cy="76" r="2.4" fill="#b8623c" stroke="none" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">17 · 10⁻⁷</text>
+  </svg>
+  <figcaption>
+    <h3>残余的痕迹</h3>
+    <p class="read">规则退成淡线，只剩走向和几处编号。</p>
+    <p class="meta">Rules · 相机 0.1</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="最后的表面">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="0" y="0" width="360" height="220" fill="#f4f2ec" stroke="none" stroke-width="1"/>
+    <polyline points="60 80 300 60 310 150 70 176" fill="#fbfaf4" stroke="#2a2e28" stroke-width="1.2"/>
+    <line x1="60" y1="80" x2="300" y2="60" stroke="#8d9288" stroke-width="1"/>
+    <line x1="70" y1="176" x2="310" y2="150" stroke="#8d9288" stroke-width="1"/>
+    <circle cx="190" cy="118" r="46" fill="none" stroke="#b8623c" stroke-width="0.5"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">18 · 10⁻⁸</text>
+  </svg>
+  <figcaption>
+    <h3>最后的表面</h3>
+    <p class="read">只剩一层薄面，光从面后透出来。</p>
+    <p class="meta">Rules · 相机 0.05</p>
+  </figcaption>
+</figure>
+
+<figure class="panel">
+  <svg viewBox="0 0 360 220" role="img" aria-label="留言处">
+    <rect width="360" height="220" fill="#f4f2ec"/>
+    <rect x="20" y="30" width="320" height="170" fill="#f4f2ec" stroke="none" stroke-width="1"/>
+    <line x1="20" y1="30" x2="340" y2="30" stroke="#2a2e28" stroke-width="1"/>
+    <text x="46" y="74" fill="#2a2e28" font-size="12" font-family="Georgia, Songti SC, serif">来过。</text>
+    <text x="46" y="108" fill="#8d9288" font-size="9" font-family="Georgia, Songti SC, serif">这里的风是从上面下来的</text>
+    <text x="46" y="140" fill="#8d9288" font-size="9" font-family="Georgia, Songti SC, serif">2019.11</text>
+    <line x1="46" y1="156" x2="180" y2="156" stroke="#b8623c" stroke-width="0.8"/>
+    <text x="220" y="70" fill="#8d9288" font-size="11" font-family="Georgia, Songti SC, serif">再次</text>
+    <line x1="220" y1="120" x2="300" y2="128" stroke="#8d9288" stroke-width="1"/>
+    <text x="14" y="208" fill="#8d9288" font-size="9" font-family="ui-monospace, monospace">19 · 10⁻⁹</text>
+  </svg>
+  <figcaption>
+    <h3>留言处</h3>
+    <p class="read">一面墙，上面是访客留下的字与痕。</p>
+    <p class="meta">Human · 相机 0.02，正对墙面</p>
+  </figcaption>
+</figure>
+</main>
+</body>
+</html>
