@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graybox</title>
+  <link rel="stylesheet" href="flight-hud.css">
+</head>
+<body>
+  <canvas aria-label="Graybox 航行视野"></canvas>
+  <div class="hud">
+    <a class="wordmark" href="index.html">GRAYBOX</a>
+    <div class="viewfinder" data-state="rest">
+      <div class="range-ring" aria-hidden="true"></div>
+      <div class="focus-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="center-point" aria-hidden="true"></div>
+      <div class="magnification" aria-label="相对倍率 1.00 倍">
+        <span id="multiplier">1.00</span><sup id="power" hidden></sup><span class="times">×</span>
+      </div>
+    </div>
+    <div class="scale" aria-hidden="true">
+      <span>外</span>
+      <div class="scale-track"><i class="origin"></i><i class="scale-marker"></i></div>
+      <span>内</span>
+    </div>
+    <div class="controls">
+      <p class="key-hint"><kbd>S</kbd> 往外 <kbd>W</kbd> 往里</p>
+      <div class="touch-controls">
+        <button type="button" data-direction="-1">往外</button>
+        <button type="button" data-direction="1">往里</button>
+      </div>
+      <button id="stop" hidden>停止</button>
+      <div class="flight-options">
+        <button id="motion" type="button" aria-pressed="false">暂停运动</button>
+        <details class="flight-help">
+          <summary aria-label="操作帮助">?</summary>
+          <p><kbd>W</kbd> 往里　<kbd>S</kbd> 往外</p>
+          <p>按住 <kbd>Shift</kbd> 加速</p>
+          <p>滚轮也能前后移动。</p>
+          <p><kbd>H</kbd> 隐藏或恢复界面</p>
+        </details>
+      </div>
+    </div>
+    <output class="flight-debug" hidden aria-label="帧率"></output>
+  </div>
+  <input hidden id="position" type="range" min="-6" max="6" value="0" step=".001">
+  <div hidden id="readout"></div>
+  <script type="module" src="flight-hud.js"></script>
+</body>
+</html>

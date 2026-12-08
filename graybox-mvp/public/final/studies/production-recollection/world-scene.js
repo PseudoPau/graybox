@@ -1,12 +1,13 @@
-import {space,sectionPoint,leafPoint,material,hostPoint,bandPoint} from './material-model.js';
+import {space,sectionPoint,restSectionPoint,leafPoint,material,hostPoint,bandPoint} from './material-model.js';
 import {terrainPoint,terrainHeight,ridges,districts,districtPoint,bearingRelay,systems,orbitPoint,motionAngle,separation,generatedPoint,ruleDepths,ruleText,blackWarp,liquifyUV,brushes,overlapPoint} from './world-model.js';
 import {records} from './sources.js';
 import {recognition,crestPoint,sectionTerrain,liftedTerrain,unfoldAt,eventRegistration,eventTargets,eventPaper,registrationPose,sea,seaHeight,columns,paperRoutes,paperPose,foldedPaper} from './recollection-model.js';
-export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,palette,withScope,scopeMaterial}){
+import {eventProgress,sectionEvents} from './flight-style.js';
+export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,palette,withScope,scopeMaterial,flightView=false}){
  const {chalk,olive,cut,deep,stone,graphite,pencil,ochre,pale}=palette,readables=[],textures=[],motions=[],probes=[],textureCache=new Map(),inkCache=new Map();let disposed=false,ready=0,eventObject=null,terrainObject=null;
  const at=id=>records.findIndex(r=>r.id===id),scope=(id,fn)=>withScope(id,fn),vec=p=>new THREE.Vector3(...p);
  const lineMat=color=>{const m=new THREE.LineBasicMaterial({color});materials.push(m);return m;};
- const fieldInk=lineMat(0xbbc9c3),fieldFine=lineMat(0x65868c),fieldWarm=lineMat(0xc48868);
+ const fieldInk=lineMat(flightView?0x829faa:0xbbc9c3),fieldFine=lineMat(flightView?0x6e8898:0x65868c),fieldWarm=lineMat(flightView?0xb44c69:0xc48868);
  function groupAt(p){const g=new THREE.Group();g.position.fromArray(p);scene.add(g);return g;}
  function own(parent,o){parent.add(o);return o;}
  function liveLine(points,m,parent=null){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(points.flat(),3));geometries.push(g);const o=new THREE.Line(g,scopeMaterial(m));o.userData.scope=o.material.userData.scope;(parent||scene).add(o);return o;}
@@ -45,15 +46,35 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
  scope('A',()=>{
   const groundMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,side:THREE.DoubleSide,vertexColors:true});materials.push(groundMat);const ground=mesh(200,200,(u,v)=>terrainPoint(u,v),groundMat,(u,v)=>{const p=terrainPoint(u,v);return Math.hypot(p[0],p[2])>8;});
   const positions=ground.geometry.attributes.position,colors=ground.geometry.attributes.color;
-  for(let i=0;i<positions.count;i++){const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i),relative=y+.42*z+.16*Math.hypot(x,z),q=Math.max(0,Math.min(1,relative/6500)),c=new THREE.Color(0x395b60).lerp(new THREE.Color(0x81958a),Math.min(1,q*1.5));if(q>.50)c.lerp(new THREE.Color(0xcbd0bc),(q-.50)*1.6);colors.setXYZ(i,c.r,c.g,c.b);}colors.needsUpdate=true;
+  const terrainLow=new THREE.Color(flightView?0x84acbc:0x395b60);
+  const terrainMid=new THREE.Color(flightView?0xd2e1e1:0x81958a);
+  const terrainHigh=new THREE.Color(flightView?0xcbdada:0xcbd0bc);
+  const basinColor=new THREE.Color(0x789eaa),ridgeColor=new THREE.Color(0xc3a78e);
+  const terrainColor=new THREE.Color();
+  for(let i=0;i<positions.count;i++){
+   const x=positions.getX(i),y=positions.getY(i),z=positions.getZ(i);
+   const relative=y+.42*z+.16*Math.hypot(x,z),q=Math.max(0,Math.min(1,relative/6500));
+   terrainColor.copy(terrainLow).lerp(terrainMid,Math.min(1,q*1.5));
+   if(q>.50)terrainColor.lerp(terrainHigh,(q-.50)*1.6);
+   if(flightView){
+    const basin=Math.exp(-(((x+2000)/4300)**2)-(((z+3000)/5400)**2));
+    terrainColor.lerp(basinColor,.85*basin);
+    const flank=1-Math.min(1,Math.abs(relative-2900)/2400);
+    if(x<0)terrainColor.lerp(ridgeColor,flank*Math.min(1,-x/5000)*.58);
+   }
+   colors.setXYZ(i,terrainColor.r,terrainColor.g,terrainColor.b);
+  }
+  colors.needsUpdate=true;
   // Elevation sections are computed from this actual ground, not a decorative grid.
   const cells=72,grid=Array.from({length:cells+1},(_,j)=>Array.from({length:cells+1},(_,i)=>terrainPoint(i/cells,j/cells)));
   for(const h of [-7000,-4000,-2000,0,2000,4000,6500])for(let j=0;j<cells;j++)for(let i=0;i<cells;i++)for(const tri of [[grid[j][i],grid[j+1][i],grid[j][i+1]],[grid[j][i+1],grid[j+1][i],grid[j+1][i+1]]]){const hits=[];for(let k=0;k<3;k++){const a=tri[k],b=tri[(k+1)%3];if((a[1]<h)===(b[1]<h))continue;const t=(h-a[1])/(b[1]-a[1]);hits.push([a[0]+(b[0]-a[0])*t,h+22,a[2]+(b[2]-a[2])*t]);}if(hits.length===2)line(hits,h===0?fieldWarm:fieldInk);}
 
   for(const edge of [0,1])mesh(130,12,(q,t)=>{const p=terrainPoint(edge,q);return [p[0]*(1-.10*t),p[1]-t*(1800+Math.hypot(p[0],p[2])*.18),p[2]];},deep);
   for(const edge of [0,1])mesh(130,12,(q,t)=>{const p=terrainPoint(q,edge);return [p[0],p[1]-t*(1600+Math.hypot(p[0],p[2])*.18),p[2]*(1-.12*t)];},deep);
-  for(const v of [.04,.10,.17,.25,.34,.44,.57,.69,.78,.87,.94])line(Array.from({length:181},(_,i)=>terrainPoint(i/180,v)),fieldFine);
-  for(const u of [.06,.13,.23,.37,.55,.69,.84,.93])line(Array.from({length:181},(_,i)=>terrainPoint(u,i/180)),fieldFine);
+  if(!flightView){
+   for(const v of [.04,.10,.17,.25,.34,.44,.57,.69,.78,.87,.94])line(Array.from({length:181},(_,i)=>terrainPoint(i/180,v)),fieldFine);
+   for(const u of [.06,.13,.23,.37,.55,.69,.84,.93])line(Array.from({length:181},(_,i)=>terrainPoint(u,i/180)),fieldFine);
+  }
   for(let k=0;k<ridges.length;k++){
    const r=ridges[k];for(const shift of [-.13,0,.16]){const pts=[];for(let j=1;j<r.path.length;j++)for(let i=0;i<=30;i++){const q=i/30,x=r.path[j-1][0]*(1-q)+r.path[j][0]*q+shift*4500,z=r.path[j-1][1]*(1-q)+r.path[j][1]*q;pts.push([x,terrainHeight(x,z)+55,z]);}line(pts,k===1?fieldWarm:fieldInk);}
   }
@@ -65,31 +86,79 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   // section projections. Distinct centers and unequal extents preserve voids.
   for(let k=0;k<ridges.length;k++){
    const r=ridges[k],anchor=r.path[1],size=[700,950,480][k],h=terrainHeight(...anchor);
-   for(let j=0;j<6;j++){
+   for(let j=0;j<(flightView?[4,2,2][k]:6);j++){
     const turn=(k===1?-.6:.3)+j*.17,c=Math.cos(turn),d=Math.sin(turn),cx=anchor[0]+(j-2.5)*size*.65,cz=anchor[1]+Math.sin(j*.7)*size;
     mesh(24,6,(u,v)=>{const a=(u-.5)*size*3,b=(v-.5)*size*.75,x=cx+a*c-b*d,z=cz+a*d+b*c;return [x,terrainHeight(x,z)+size*(.15+j*.16)+size*.25*Math.sin(u*Math.PI),z];},j%3?stone:deep);
     const p=[cx,terrainHeight(cx,cz),cz],q=[cx+size*.4,h+size*(1+j*.19),cz-size*.4];line([p,q],fieldWarm);
    }
    const path=r.path;for(let j=0;j<4;j++)line(Array.from({length:101},(_,i)=>{const t=i/100*(path.length-1),n=Math.min(path.length-2,Math.floor(t)),q=t-n,x=path[n][0]*(1-q)+path[n+1][0]*q,z=path[n][1]*(1-q)+path[n+1][1]*q;return [x+j*size*.25,terrainHeight(x,z)+size*(1.5+j*.55),z-j*size*.36];}),j===2?fieldWarm:fieldInk);
   }
+  if(flightView){
+   const edgeInk=lineMat(0x573f45);
+   // A single sheet runs from the flank to the first construction, narrowing
+   // and lifting off the terrain where it spans between supports.
+   const stations=[
+    [-11600,5000,1580,80],[-8200,6200,1900,420],[-5400,5100,1300,580],
+    [-2600,3000,690,230],[-780,980,235,78],[-200,305,61,23],
+    [-55,82,17,5.4],[-17,25,5.2,1.25],[-5.6,10.8,1.15,.22],
+   ];
+   const center=new THREE.CatmullRomCurve3(stations.map(([x,z])=>new THREE.Vector3(x,0,z)));
+   const surface=new THREE.MeshStandardMaterial({
+    color:0xa54f64,roughness:.68,metalness:.08,side:THREE.DoubleSide,vertexColors:true,
+   });
+   const edge=new THREE.MeshStandardMaterial({color:0x573f45,roughness:.93,side:THREE.DoubleSide});
+   const support=new THREE.MeshStandardMaterial({color:0x4e6871,roughness:.92});
+   materials.push(surface,edge,support);
+   function strip(u,v,bottom=0){
+    const at=u*(stations.length-1),i=Math.min(stations.length-2,Math.floor(at)),t=at-i;
+    const p=center.getPoint(u),dir=center.getTangent(u);
+    const width=THREE.MathUtils.lerp(stations[i][2],stations[i+1][2],t);
+    const lift=THREE.MathUtils.lerp(stations[i][3],stations[i+1][3],t);
+    const side=(v-.5)*width,x=p.x+dir.z*side,z=p.z-dir.x*side;
+    return [x,terrainHeight(x,z)+lift*(.82+.18*Math.sin(v*Math.PI)-bottom*.18),z];
+   }
+   const sheet=mesh(192,10,strip,surface);
+   sheet.castShadow=true;
+   ground.receiveShadow=true;
+   const vertexColors=sheet.geometry.attributes.color,uv=sheet.geometry.attributes.uv;
+   for(let i=0;i<uv.count;i++){
+    const v=uv.getY(i),u=uv.getX(i);
+    const panel=Math.floor(u*24),tone=(panel%6===4?.81:1)*(v>.74?.78:1);
+    vertexColors.setXYZ(i,tone,tone,tone);
+   }
+   vertexColors.needsUpdate=true;
+   for(const v of [0,1])mesh(192,1,(u,t)=>strip(u,v,t),edge);
+   for(const v of [.16,.72])line(Array.from({length:193},(_,i)=>{
+    const [x,y,z]=strip(i/192,v);
+    return [x,y+Math.max(.01,Math.hypot(x,z)*.0015),z];
+   }),edgeInk);
+   for(const i of [1,3,5,7,8]){
+    const [x,top,z]=strip(i/(stations.length-1),.68,1),base=terrainHeight(x,z),post=Math.max(.06,stations[i][2]*.045);
+    const pier=box([x,(base+top)/2,z,post,top-base,post],support);
+    pier.castShadow=false;
+    pier.receiveShadow=false;
+   }
+  }
   // Atmospheric horizon sheets have their own translucent material. The opaque
   // landscape never fades; these shallow media accumulate distance/light.
   const haze=new THREE.MeshBasicMaterial({color:0xc4d7d4,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false});materials.push(haze);haze.onBeforeCompile=s=>{s.vertexShader='varying vec2 atmosphereUV;\n'+s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\natmosphereUV=uv;');s.fragmentShader='varying vec2 atmosphereUV;\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.a*=pow(max(0.,sin(atmosphereUV.x*3.14159)*sin(atmosphereUV.y*3.14159)),2.);');};
   for(const shift of [-1600,900,2700])mesh(100,8,(u,v)=>{const x=(u-.5)*60000,z=-15000+v*9000;return [x,terrainHeight(x,z)+shift+2200,z];},haze);
   // Actual multiple-center orbital trajectories and their source-related bodies.
-  systems.forEach((s,k)=>{
+  systems.forEach((system,k)=>{
+   const s=flightView&&k===0?{...system,center:[-10200,-1400,-4900],incline:.79,turn:-.47}:system;
    for(const [lo,hi] of [[0,.61],[.68,.91]])line(Array.from({length:121},(_,i)=>orbitPoint(s,(lo+(hi-lo)*i/120)*s.period)),k===1?fieldWarm:fieldInk);
    const g=groupAt(orbitPoint(s,0));
    const body=(u,v)=>{const a=u*Math.PI*2,b=v*Math.PI,r=s.body*(1+.07*Math.cos(a*3)*Math.sin(b));return [Math.cos(a)*Math.sin(b)*r,Math.cos(b)*r*.66+.12*r*Math.sin(a)*Math.sin(b),Math.sin(a)*Math.sin(b)*r*.86];};
    own(g,mesh(40,26,body,k%2?stone:deep));for(const v of [.22,.47,.73]){const o=liveLine(Array.from({length:81},(_,i)=>body(i/80,v)),fieldFine,g);}
    for(let j=0;j<2;j++)own(g,mesh(20,12,(u,v)=>{const p=body(u,v);return [p[0]*.22+s.body*(1.2+j*.4),p[1]*.22+s.body*(.5-j*.7),p[2]*.22];},j?cut:stone));
 
-   const tether=liveLine(Array.from({length:41},(_,i)=>{const a=orbitPoint(s,0),b=s.center,q=i/40;return a.map((x,j)=>x+(b[j]-x)*q+(j===1?3200*4*q*(1-q):0));}),fieldWarm);
-   motions.push({id:s.id,region:'A',update:t=>{const a=orbitPoint(s,t);g.position.fromArray(a);g.rotation.set(.2*Math.sin(motionAngle(t,67,k)),motionAngle(t,83+k*17),.21*Math.sin(motionAngle(t,97,k)));alterLine(tether,Array.from({length:41},(_,i)=>{const q=i/40;return a.map((x,j)=>x+(s.center[j]-x)*q+(j===1?3200*4*q*(1-q):0));}));}});
+   const tetherPoints=a=>Array.from({length:41},(_,i)=>{const q=i/40;return a.map((x,j)=>x+(s.center[j]-x)*q+(j===1?3200*4*q*(1-q):0));});
+   const tether=(!flightView||k===0)?liveLine(tetherPoints(orbitPoint(s,0)),fieldWarm):null;
+   motions.push({id:s.id,region:'A',update:t=>{const a=orbitPoint(s,t);g.position.fromArray(a);g.rotation.set(.2*Math.sin(motionAngle(t,67,k)),motionAngle(t,83+k*17),.21*Math.sin(motionAngle(t,97,k)));if(tether)alterLine(tether,tetherPoints(a));}});
    probes.push({id:s.id,object:g});
   });
   // Two distinct attraction centers share measured correspondence curves.
-  for(let k=0;k<3;k++)for(const offset of [-.20,0,.14]){
+  for(let k=0;k<3;k++)for(const offset of flightView?[0]:[-.20,0,.14]){
    const a=systems[k].center,b=systems[(k+1)%systems.length].center;
    line(Array.from({length:81},(_,i)=>{const q=i/80;return a.map((x,j)=>x+(b[j]-x)*q+(j===1?(1500+offset*6000)*4*q*(1-q):j===2?offset*9000*4*q*(1-q):0));}),fieldFine);
   }
@@ -120,6 +189,13 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
  scope('B',()=>{
   image('malevich',[-3.85,2.5,.20],2.7,{turn:-.31,bend:.42,liquid:true,fragment:true,caption:false});
   image('origin',[1.18,1.35,-.08],2.0,{turn:.41,bend:.5,liquid:true,fragment:true,caption:false});
+  if(flightView){
+   const satin=new THREE.MeshStandardMaterial({color:0x638b9f,roughness:.26,metalness:.28,side:THREE.DoubleSide});
+   materials.push(satin);
+   const path=(u,v)=>[-2.92+.43*u+.16*v, -.861+.006*Math.sin(u*Math.PI),4.44+1.55*v];
+   mesh(4,12,path,satin).receiveShadow=true;
+   line(Array.from({length:25},(_,i)=>path(1,i/24).map((x,j)=>j===1?x+.003:x)),fieldWarm);
+  }
  });
  scope('D',()=>{
   const a=hostPoint(1,1,.48,.16),b=bandPoint(1,.53,.55,true);
@@ -127,6 +203,28 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   image('failure',[b[0]-.08,b[1]-.07,b[2]-.03],.15,{turn:-.31,bend:.30,period:43,radii:[.06,.022],incline:-.5,phase:3.3});
  });
  scope('E',()=>{
+  if(flightView){
+   for(const event of sectionEvents){
+    const {id,section,u,span,depth,color}=event,mark=lineMat(color),station=space.sections[section];
+    const profile=Array.from({length:49},(_,i)=>u+span*(i/48-.5));
+    const rest=profile.map(v=>restSectionPoint(station,v)),moved=profile.map(v=>sectionPoint(station,v));
+    const projected=profile.map(v=>generatedPoint(section,v,depth));
+    const sectionLine=liveLine(rest,mark),trace=liveLine(projected,mark);
+    const tethers=[0,12,24,36,48].map(i=>liveLine([rest[i],rest[i]],mark));
+    const ray=liveLine([moved[24],moved[24]],mark);
+    motions.push({id:'scene-'+id,region:'E',update:(t,e)=>{
+     const q=eventProgress(event,e);
+     alterLine(sectionLine,rest.map((p,i)=>p.map((x,j)=>x+(moved[i][j]-x)*q)));
+     tethers.forEach((o,j)=>{const i=j*12;alterLine(o,[rest[i],rest[i].map((x,k)=>x+(moved[i][k]-x)*q)]);o.geometry.setDrawRange(0,q>0?2:0);});
+     alterLine(ray,[moved[24],moved[24].map((x,j)=>x+(projected[24][j]-x)*q)]);
+     trace.geometry.setDrawRange(0,Math.floor(q*profile.length));
+     if(e<event.start)sectionLine.geometry.setDrawRange(0,0);
+     else sectionLine.geometry.setDrawRange(0,profile.length);
+     ray.geometry.setDrawRange(0,q>0?2:0);
+    }});
+    probes.push({id:'scene-'+id,object:trace});
+   }
+  }
   const crop=eventRegistration.crop,paper=image('event',[0,0,0],1,{caption:false,uvRect:crop,point:(u,v)=>{const p=eventPaper(crop[0]+u*(crop[2]-crop[0]),crop[1]+v*(crop[3]-crop[1]));return [p[0],p[1],p[2]-.004];}}),targets=eventTargets();
   eventObject=paper.o;const rose=lineMat(0xa14866);
   // The same measured 3D points also belong to the actual E section curves.
@@ -156,6 +254,7 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   }
   ink('leafPoint(layer,x,q)',q=>[(q-.5)*1.7,-1.22,0],.14,'#365851',g);
   motions.push({id:'generated-laminate-spin',region:'F',update:t=>g.rotation.y=.40*Math.sin(motionAngle(t,83))});probes.push({id:'generated-laminate',object:g});
+  if(!flightView){
   const terrainResult=groupAt(recognition.center),terrainMat=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,side:THREE.DoubleSide});materials.push(terrainMat);
   const sample=own(terrainResult,mesh(160,160,(u,v)=>terrainPoint(u,v),terrainMat));tintTerrain(sample);sample.scale.setScalar(recognition.scale);terrainObject=sample;const erase=new THREE.Plane(new THREE.Vector3(0,1,0),20);sample.material.clippingPlanes=[...(sample.material.clippingPlanes||[]),erase];motions.push({id:"terrain-to-data",region:"F",update:(t,e)=>erase.constant=4-10*Math.max(0,Math.min(1,(e-4.85)/.25))});
   own(terrainResult,liveLine(Array.from({length:181},(_,i)=>crestPoint(i/180).map(x=>x*recognition.scale)),ochre));
@@ -167,6 +266,7 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
    motions.push({id:'terrain-section-'+row,region:'F',update:(t,e)=>{const unfold=unfoldAt(e);alterLine(cut,Array.from({length:129},(_,i)=>liftedTerrain(row,i/128,e)));alterLine(walls,[liftedTerrain(row,0,4.7),liftedTerrain(row,0,e),liftedTerrain(row,1,e),liftedTerrain(row,1,4.7)]);for(let v=0;v<2;v++)for(let i=0;i<=48;i++){const p=liftedTerrain(row,.16+i/48*.74+.012*unfold*Math.sin(t*.11+row),e);pos.setXYZ(v*49+i,p[0],p[1]+.17+(v-.5)*.16,p[2]);}pos.needsUpdate=true;formula.geometry.computeBoundingSphere();}});
   }
   probes.push({id:'terrain-generator-sample',object:terrainResult},{id:'terrain-same-vertices',object:sample});
+  }
   const p=generatedPoint(0,.36,-15);image('ef',[p[0]-1.1,p[1]+.8,p[2]],2.3,{turn:-.32,bend:.22,period:73,radii:[.65,.23],incline:-.7,phase:1.2,fragment:true});
   const q=generatedPoint(2,.35,-26);image('continuum',[q[0]+1.4,q[1]-.4,q[2]],3.8,{turn:.31,bend:.27,period:101,radii:[.7,.3],incline:.45,phase:3.1,fragment:true});
   // A live Diagram unfolds along actual source/projection pairs. Its lines and
@@ -185,7 +285,15 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   for(const y of [-2,3,8])liveLine([[-28.5,y,-115],[-11.5,y,-115]],pencil,field);
   for(const x of [-28,-12])liveLine([[x,5,-115],[x,5,-133]],pencil,field);
   function folded(type,parent,size){const sheet=own(parent,mesh(12,12,(u,v)=>foldedPaper(type,u,v).map(x=>x*size),chalk)),pts=[];for(const u of [0,.5,1])for(let i=1;i<=24;i++)pts.push(...foldedPaper(type,u,(i-1)/24).map(x=>x*size),...foldedPaper(type,u,i/24).map(x=>x*size));const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));geometries.push(geometry);const lines=new THREE.LineSegments(geometry,scopeMaterial(graphite));lines.userData.scope='F';parent.add(lines);return sheet;}
-  for(const route of paperRoutes){const g=groupAt([0,0,0]);folded(route.type,g,route.size);motions.push({id:'paper-'+route.id,region:'F',update:t=>{const p=paperPose(route,t);g.position.fromArray(p.position);g.rotation.set(p.rock,p.turn,p.rock*.35);}});probes.push({id:'paper-'+route.id,object:g});}
+  for(const [index,route] of paperRoutes.entries()){
+   const g=groupAt([0,0,0]);
+   if(flightView){
+    const media=image(['material','event','continuum','ef'][index],[0,0,0],1,{point:(u,v)=>foldedPaper(route.type,u,v).map(p=>p*route.size)});
+    g.add(media.g);
+   }else folded(route.type,g,route.size);
+   motions.push({id:'paper-'+route.id,region:'F',update:t=>{const p=paperPose(route,t);g.position.fromArray(p.position);g.rotation.set(p.rock,p.turn,p.rock*.35);}});
+   probes.push({id:'paper-'+route.id,object:g});
+  }
   // Two restrained contacts retain a free edge; they do not pass through posts.
   for(const [i,c] of columns.slice(0,3).entries()){const [x,z,w]=c,type=i%2?'plane':'boat',g=groupAt([0,0,0]),turn=-.4+i*.9;folded(type,g,.95);g.rotation.y=turn;let tip=[-Infinity,0,0];for(let a=0;a<=24;a++)for(let b=0;b<=24;b++){const p=foldedPaper(type,a/24,b/24).map(x=>x*.95),q=[p[0]*Math.cos(turn)+p[2]*Math.sin(turn),p[1],-p[0]*Math.sin(turn)+p[2]*Math.cos(turn)];if(q[0]>tip[0])tip=q;}g.position.set(x-w/2-tip[0]-.008,seaHeight(x,z)+.52,z-tip[2]);motions.push({id:'paper-contact-'+i,region:'F',update:t=>g.rotation.x=.018*Math.sin(t*.12+i)});}
   for(let i=0;i<9;i++){const x=-27+i*1.55,z=-113+(i%3)*1.1,g=groupAt([x,seaHeight(x,z)+.38+(i%3)*.25,z]);folded(i%3?'plane':'boat',g,.7+(i%2)*.18);g.rotation.set(.08*(i%3),-.5+i*.31,-.1*(i%2));}
@@ -206,6 +314,43 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   probes.push({id:'EF-folded-media',object:field});
  });
  scope('Archive',()=>{
+  if(flightView){
+   const fleet=[
+    {id:'failure',type:'boat',center:[-2.1,-2.7,-68],size:3.2,turn:.32,period:87},
+    {id:'storyboard',type:'plane',center:[2.6,3.7,-75],size:4.4,turn:-.30,period:113},
+    {id:'entry',type:'boat',center:[3.6,-5.0,-84],size:4.8,turn:.18,period:143},
+   ];
+   for(const [i,swatch] of fleet.entries()){
+    const {id,type,center,size,turn,period}=swatch;
+    const {g}=image(id,center,1,{point:(u,v)=>{
+     const [x,y,z]=foldedPaper(type,u,v);
+     return [x*size,(.56*z+.72*y)*size,(-.83*z+.68*y)*size];
+    }});
+    motions.push({id:'archive-'+id,region:'F',update:t=>{
+     const phase=motionAngle(t,period,i*1.6);
+     g.position.set(center[0]+.45*Math.sin(phase),center[1]+.22*Math.cos(phase),center[2]+.4*Math.sin(phase+.3));
+     g.rotation.set(.09*Math.sin(phase),turn+.13*Math.sin(phase),.08*Math.cos(phase));
+    }});
+    probes.push({id:'archive-'+id,object:g});
+   }
+   // Real creation records inherit their sequence from the actual seam.
+   const lines=[
+    ['最早的开口太像拱门。',-.45,.85,-69,6.5],
+    ['这段穿越的分镜留了下来。',2.15,8.3,-76,8.5],
+    ['现在，两层黑面前后叠着。',4.3,-.55,-85,9],
+    ['靠近一点，缝才露出来。',4.3,-1.8,-85,9],
+   ];
+   for(const [text,x,y,z,width] of lines){
+    ink(text,q=>[x+(q-.5)*width,y+.38*Math.sin(q*Math.PI),z-3*q],width*.11,'#263c53');
+   }
+   const entry=groupAt([3.6,-2.65,-83]);entry.rotation.y=-.42;entry.scale.setScalar(2.5);
+   for(const back of [true,false])for(const side of [-1,1]){
+    for(const u of [0,1])liveLine(Array.from({length:49},(_,i)=>overlapPoint(side,u,i/48,back)),ochre,entry);
+    for(const v of [0,1])liveLine(Array.from({length:49},(_,i)=>overlapPoint(side,i/48,v,back)),graphite,entry);
+   }
+   probes.push({id:'ending-actual-entry',object:entry});
+   return;
+  }
   // The ending is one documented change in the construction, not an index wall.
   image('failure',[-6.0,3.2,-73],5.8,{turn:.38,bend:.55,caption:false,fragment:true});
   image('storyboard',[3.3,5.8,-82],6.8,{turn:-.40,bend:.60,caption:false,fragment:true});

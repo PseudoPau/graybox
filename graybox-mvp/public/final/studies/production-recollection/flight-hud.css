@@ -1,0 +1,77 @@
+:root {
+  color-scheme: dark;
+  --ink: #f4f0dd;
+  --signal: #f5d180;
+  --outline: #131d20;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; background: #172328; color: var(--ink); font: 13px/1.5 system-ui, sans-serif; }
+canvas { display: block; width: 100vw; height: 100dvh; touch-action: none; }
+.hud { position: fixed; inset: 0; pointer-events: none; text-shadow: 0 1px 4px var(--outline), 0 0 12px var(--outline); }
+.clean .hud { display: none; }
+.wordmark, .scale, .controls { position: absolute; }
+.wordmark { top: max(20px, env(safe-area-inset-top)); left: 24px; pointer-events: auto; color: inherit; text-decoration: none; letter-spacing: .22em; font-weight: 650; }
+.viewfinder {
+  --focus-size: clamp(90px, 17vmin, 160px);
+  position: absolute; left: 50%; top: 50%; width: var(--focus-size); aspect-ratio: 1;
+  transform: translate(-50%, -50%); color: var(--ink);
+}
+.range-ring {
+  position: absolute; inset: -30%; border: 1px solid currentColor; border-radius: 50%;
+  opacity: .43; filter: drop-shadow(0 0 1px var(--outline));
+  mask-image: conic-gradient(from -25deg, #000 0deg 50deg, transparent 50deg 105deg, #000 105deg 155deg, transparent 155deg 205deg, #000 205deg 255deg, transparent 255deg 310deg, #000 310deg 360deg);
+}
+.focus-frame { position: absolute; inset: 0; transition: transform .24s ease, color .24s ease; filter: drop-shadow(0 0 1px var(--outline)); }
+.focus-frame i { position: absolute; width: 16%; height: 16%; border: solid currentColor; border-width: 1px 0 0 1px; }
+.focus-frame i:nth-child(1) { top: 0; left: 0; }
+.focus-frame i:nth-child(2) { top: 0; right: 0; rotate: 90deg; }
+.focus-frame i:nth-child(3) { bottom: 0; right: 0; rotate: 180deg; }
+.focus-frame i:nth-child(4) { bottom: 0; left: 0; rotate: 270deg; }
+.viewfinder[data-state="moving"] .focus-frame { transform: scale(1.14); }
+.viewfinder[data-state="settled"] .focus-frame { color: var(--signal); }
+.viewfinder[data-boost="true"] .range-ring { opacity: .85; color: var(--signal); transform: scale(1.08); }
+.center-point { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; translate: -50% -50%; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 1px #131d2070; }
+.magnification {
+  position: absolute; top: calc(100% + 24px); left: 50%; translate: -50% 0;
+  display: flex; align-items: baseline; gap: .05em; white-space: nowrap;
+  font: 550 clamp(36px, 6vmin, 68px)/1 ui-monospace, monospace; letter-spacing: -.075em;
+  text-shadow: 0 2px 3px #10191d, 0 0 18px #10191dad;
+}
+.magnification sup { align-self: flex-start; margin-top: .05em; font-size: .44em; letter-spacing: 0; }
+.times { font-size: .52em; color: var(--signal); margin-left: .19em; }
+.scale {
+  top: 50%; right: 24px; translate: 0 -50%; display: grid; justify-items: center; gap: 8px;
+  font-size: 12px;
+}
+.scale-track {
+  position: relative; width: 12px; height: clamp(108px, 23vh, 230px);
+  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px calc(100% / 18)) right center / 5px 100% no-repeat;
+  filter: drop-shadow(0 0 1px var(--outline));
+}
+.origin, .scale-marker { position: absolute; right: 0; height: 1px; width: 10px; background: currentColor; top: 50%; }
+.scale-marker { top: var(--position, 50%); height: 3px; translate: 0 -50%; width: 15px; background: var(--signal); }
+.controls { inset: auto 24px max(20px, env(safe-area-inset-bottom)); display: flex; align-items: end; justify-content: space-between; gap: 8px; }
+.controls button, dialog button { color: inherit; font: inherit; cursor: pointer; }
+.controls button { pointer-events: auto; padding: 9px 12px; background: #142027d1; border: 1px solid #f4f0dd6e; border-radius: 2px; touch-action: none; }
+.controls button:focus-visible, a:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+.flight-options { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.flight-help { position: relative; pointer-events: auto; }
+.flight-help summary { display: grid; place-items: center; list-style: none; width: 39px; height: 39px; cursor: pointer; border: 1px solid #f4f0dd6e; background: #142027d1; }
+.flight-help summary::-webkit-details-marker { display: none; }
+.flight-help[open] { padding: 10px 14px; position: absolute; bottom: 54px; right: 0; width: max-content; max-width: calc(100vw - 32px); background: #142027ee; border: 1px solid #f4f0dd6e; }
+.flight-help[open] summary { border: 0; width: auto; height: auto; justify-content: start; }
+.flight-help p { margin: 6px 0; }
+.flight-debug { position: absolute; top: 20px; right: 24px; font: 12px ui-monospace, monospace; }
+.key-hint { margin: 0 0 6px; word-spacing: .35em; }
+.key-hint kbd { border: 1px solid #f4f0dd8c; padding: 2px 5px; }
+.key-hint kbd:nth-child(2) { margin-left: 8px; }
+.touch-controls { display: none; }
+@media (max-width: 600px), (pointer: coarse) {
+  .wordmark { left: 16px; }
+  .scale { right: 13px; }
+  .controls { inset-inline: 12px; }
+  .touch-controls { display: flex; gap: 8px; }
+  .touch-controls button { min-width: 64px; min-height: 46px; }
+  .key-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .focus-frame { transition: none; } }
