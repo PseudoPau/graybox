@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Graybox · 尺度试航</title>
+  <link rel="stylesheet" href="experience.css">
+</head>
+<body>
+<div id="graybox-scale-probe">
+  <header class="gp-header">
+    <div class="gp-name">GRAYBOX <span>尺度试航 · 几何稿</span></div>
+    <div class="gp-actions">
+      <button type="button" data-action="tour">播放一遍</button>
+      <button type="button" data-action="pause">暂停</button>
+      <button type="button" data-action="home">回到 1</button>
+    </div>
+  </header>
+  <div class="gp-body">
+    <div class="gp-scene">
+      <canvas role="img" aria-label="连续尺度空间：接近对象 A，穿过组成，再退回整体与外部关系。"></canvas>
+      <div class="gp-frame" aria-hidden="true"></div>
+      <div class="gp-readout gp-scale"><span class="gp-label">相对观察尺度</span><div data-scale>1</div><span data-motion>停留</span></div>
+      <div class="gp-readout gp-location"><span class="gp-label">正在面对</span><div data-location>整体 A</div><span data-depth>日常观看基准</span></div>
+      <div class="gp-question"><span class="gp-label">此刻的问题</span><div data-question>谁决定这个整体的边界？</div></div>
+      <div class="gp-clock"><span class="gp-label">在这里</span><div data-clock>00:00</div></div>
+    </div>
+    <aside class="gp-card">
+      <div class="gp-label" data-card-label>01 / 整体</div>
+      <h2 data-card-title>一个可以接近的东西</h2>
+      <p data-card-body>A 的边界让它暂时成为一个整体。内部的小记号，仍然属于它。</p>
+      <button type="button" data-action="read">停下来读</button>
+    </aside>
+    <div class="gp-reader" role="dialog" aria-modal="true" aria-labelledby="gp-reader-title" hidden>
+      <article class="gp-paper">
+        <header><span>GRAYBOX / 场景文字草稿</span><button type="button" data-action="close">返回航行</button></header>
+        <h2 id="gp-reader-title"></h2>
+        <div data-reader-body></div>
+        <footer>关闭后，仍在刚才的尺度与位置。</footer>
+      </article>
+    </div>
+  </div>
+  <div class="gp-console">
+    <div class="gp-flight" aria-label="航行控制">
+      <button type="button" data-hold="in">加速</button>
+      <button type="button" data-hold="brake">减速</button>
+      <button type="button" data-hold="out">倒退</button>
+      <button type="button" data-hold="left">左转</button>
+      <button type="button" data-hold="right">右转</button>
+    </div>
+    <div class="gp-axis-labels"><span>趋向更小</span><label for="gp-scale-range">尺度位置 <output data-position>1</output></label><span>趋向更大</span></div>
+    <input id="gp-scale-range" type="range" min="-4" max="4" step="0.001" value="0" aria-label="沿尺度轴移动">
+    <div class="gp-bottom"><span>按住按钮航行 · W 靠近 / S 减速 / X 退远 / A D 转向</span><span data-status role="status" aria-live="polite">可先播放一遍，也可手动靠近。</span></div>
+  </div>
+</div>
+<script src="experience.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Graybox / Material Studies</title><link rel="stylesheet" href="lab.css"><script type="importmap">{"imports":{"three":"../exhibition/vendor/three.module.js","three/addons/controls/OrbitControls.js":"../exhibition/vendor/OrbitControls.js"}}</script></head>
+<body class="play">
+<canvas id="world-view" aria-label="可接近与改动的抽象材料场"></canvas>
+<header><a class="wordmark" href="../exhibition/index.html">GRAYBOX<span>一个仍在形成的世界</span></a><div class="study-label">MATERIAL STUDIES <span>001 / G1 视觉实验 · 静音</span></div><button id="compare" aria-label="切换视觉样片">比较另一种组织 ↗</button></header>
+<main>
+  <div class="intro"><span class="eyebrow" id="variant-label"></span><h1 id="study-title"></h1><p id="study-copy"></p></div>
+  <nav id="nodes" aria-label="已知认知节点"></nav>
+  <p class="place"><span id="node-label">方块</span><small id="node-note">同一物质 / 接近，直到表面成为环境</small></p>
+  <div id="fallback" role="alert" hidden>此设备未能启动 WebGL2。可返回<a href="../scale-probe/index.html">尺度几何稿</a>；本次没有显示材料样片。</div>
+</main>
+<section class="instruments" aria-label="实验操作">
+  <div class="travel"><div class="instrument-heading"><label for="travel">接近同一物质</label><output id="travel-value">整体</output></div><input id="travel" type="range" min="0" max="1" step="0.001" value="0"><div class="ends"><span>方块</span><span>表面</span><span>材料</span></div></div>
+  <div class="parameter"><div class="instrument-heading"><label for="world">世界 / 聚集</label><output id="world-value">30</output></div><input id="world" type="range" min="0" max="100" value="30"></div>
+  <div class="parameter"><div class="instrument-heading"><label for="eye">观察者 / 遗漏</label><output id="eye-value">0</output></div><input id="eye" type="range" min="0" max="100" value="0"></div>
+  <div class="actions"><button id="demo">播放 36 秒对照</button><button id="pause">暂停</button><button id="tick">时间 +1</button><button id="read">阅读作者原文 ↗</button></div>
+  <details><summary>实验记录 <span id="facts"></span></summary><div class="record-top"><span>本机试验 · 末尾 80 条 · 非持久历史账本</span><button id="reset">重置本地实验</button></div><pre id="history" role="log"></pre></details>
+</section>
+<footer><span>拖动转向 · W / S 接近与退远 · Esc 暂停</span><span id="status" role="status">正在准备材料场…</span></footer>
+<dialog id="reader" aria-labelledby="reader-title"><div class="reader-head"><span>GRAYBOX / 固定 Spark 快照 · 原文只读</span><button id="close-reader" aria-label="关闭原文，回到刚才的位置">返回物质场 ↙</button></div><article><small id="reader-source"></small><h2 id="reader-title"></h2><div id="reader-body"></div></article></dialog>
+<script type="module" src="app.js"></script>
+</body></html>
