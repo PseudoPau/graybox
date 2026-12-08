@@ -4,7 +4,7 @@ Studio 是这套创作系统的工厂／加工台：人与模型在这里选择�
 
 ## 与 Spark、Graybox 的关系
 
-- [Spark](https://github.com/PseudoPau/Spark) 维护写作原稿；Studio 只选取带版本来源的材料，不反向编辑文章。
+- [Spark 出版物](https://pseudopau.github.io/Spark/editorial-preview/)维护写作原稿；Studio 只选取带版本来源的材料，不反向编辑文章。[文集目录](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [原稿档案](https://github.com/PseudoPau/Spark/tree/main/writings/graybox) · [配图与引用](https://github.com/PseudoPau/Spark/blob/main/docs/FIGURE-SOURCES.md)。
 - [Graybox](https://github.com/PseudoPau/graybox) 维护产物场、发现与体验；Studio 负责生产规则、执行和周期调度，并提供产物、状态与生长关系。Studio 也可以独立处理其他创作任务。
 - [总架构](https://github.com/PseudoPau/graybox/blob/main/ARCHITECTURE.md) 记录数据归属与依赖。当前没有周期孵化调度，也没有自动向 Graybox 发布产物。
 
