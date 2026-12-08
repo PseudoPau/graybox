@@ -2,6 +2,12 @@
 
 Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## Flight HUD telemetry and movement cost — 2026-12-08
+
+- `hud-world.html` gains a TELEMETRY readout (frame rate, frame time, P95, draw calls, triangles, render scale and a 64-frame trace; `P` toggles it, `?debug=0|1` forces). Render scale adapts between 0.7 and 1.0 and only lowers when JavaScript is not the bottleneck; `?dpr=` pins a scale for review.
+- Movement cost: the per-frame vertex rebuild now skips invisible dynamic geometry and updates on alternating frames, with a full pass on stop and on `setPosition`. Measured `draw()` p50 32 ms → 11 ms while flying; idle 3–4 ms. Time-independent snapshot fields (camera, section centres, ribbon centres, geometry cache, visibility counts) are unchanged by the change.
+- `docs/final/SCENE-BUILDING-PROPOSAL.md` records the reference-by-scale reading (A surface, B staging, D→E tower, F shell, unification) as a proposal only; no author art decision is claimed.
+
 ## D032 / E→F media, registration and the creation ending
 
 - Independent [viewfinder UI preview](http://127.0.0.1:4350/final/studies/production-recollection/hud-world.html). Author direction calls for a larger multiplier and camera/radar-like focus. This candidate uses the live scale coordinate for relative magnification, an edge scale, and settle feedback on the central brackets. The navigation runtime is shared directly with D032. JavaScript syntax, simulated HUD state transitions and `git diff --check` pass. Browser review remains pending because the local listener was denied in this session.
