@@ -8,6 +8,8 @@ Graybox 是一个可以航行的市场／展厅：在航行中发现 Studio 产�
 
 当前完成情况、待办与执行顺序见 **[ROADMAP.md](ROADMAP.md)**。
 
+[在线展览](https://pseudopau.github.io/graybox/) · [在 Spark 阅读文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [Atlas](https://pseudopau.github.io/Atlas/)
+
 ## 当前能运行什么
 
 - `graybox-mvp/public/exhibition/`：已有三维展厅、八切片阅读、原作与资料档案。
