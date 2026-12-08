@@ -389,6 +389,36 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   for(const o of [...scene.children])if(!before.has(o)&&o!==field)field.add(o);
   probes.push({id:'EF-folded-media',object:field});
  });
+ // Light beats: one object and one field per decade in the thin stretches,
+ // so a full zoom passes through more than the six heavy scenes.
+ scope('C',()=>{
+  if(!flightView)return;
+  const rulerMat=new THREE.MeshLambertMaterial({color:0xd8cdb0,side:THREE.DoubleSide});materials.push(rulerMat);
+  const ruler=new THREE.Mesh(new THREE.BoxGeometry(40,1.4,.5),rulerMat);
+  ruler.position.set(-42,-70,806);ruler.rotation.set(.04,.34,.02);scene.add(ruler);
+  for(let i=-9;i<=9;i++)liveLine([[-42+i*2.15,-70.8,806.4],[-42+i*2.15,-70.8,806.9]],graphite);
+  const towerMat=new THREE.MeshLambertMaterial({color:0xdfe6e0,side:THREE.DoubleSide});materials.push(towerMat);
+  const tower=new THREE.Group();tower.position.set(36,-30,5320);scene.add(tower);
+  for(let i=0;i<3;i++){
+   const leg=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,150,6),towerMat);
+   const a=i/3*Math.PI*2;leg.position.set(Math.cos(a)*11,75,Math.sin(a)*11);leg.rotation.set(Math.cos(a)*.06,0,-Math.sin(a)*.06);tower.add(leg);
+  }
+  for(const y of [48,96,144]){const ring=new THREE.Mesh(new THREE.TorusGeometry(11.4,.35,6,26),towerMat);ring.rotation.x=Math.PI/2;ring.position.y=y;tower.add(ring);}
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(6,6,6),towerMat);cap.position.y=158;tower.add(cap);
+  const moonMat=new THREE.MeshBasicMaterial({color:0xf1ece0,side:THREE.DoubleSide,transparent:true,opacity:.9});materials.push(moonMat);
+  const moons=[];
+  for(let i=0;i<3;i++){
+   const moon=new THREE.Mesh(new THREE.CircleGeometry(950,60,0,Math.PI*2*(i===1?1:.72)),moonMat);
+   moon.position.set(-3200+i*3200,1150,20500);moon.rotation.y=-.12+i*.12;scene.add(moon);moons.push(moon);
+  }
+  motions.push({id:'light-beats',region:'A/C',update:(t,e)=>{
+   ruler.visible=Math.abs(e+2.67)<.4;
+   tower.visible=Math.abs(e+3.33)<.4;
+   tower.rotation.y=Math.sin(t*.1)*.2;
+   for(const [i,moon] of moons.entries()){moon.visible=Math.abs(e+4.67)<.45;moon.rotation.z=Math.sin(t*.05+i)*.04;}
+  }});
+ });
+
  scope('Archive',()=>{
   if(flightView){
    // The archive sits inside a grey cavity instead of on open paper: a shell
