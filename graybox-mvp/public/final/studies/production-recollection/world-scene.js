@@ -216,7 +216,8 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
      const bubble=new THREE.Mesh(new THREE.SphereGeometry(size*.035,8,6),growthMat);
      bubble.visible=false;scene.add(bubble);bubbles.push(bubble);
     }
-    motions.push({id:'specimen-bubbles-'+k,region:'A/C',update:t=>{
+    motions.push({id:'specimen-bubbles-'+k,region:'all',update:(t,e)=>{
+     if(e>=-.55){bubbles.forEach(b=>{b.visible=false;});return;}
      bubbles.forEach((bubble,i)=>{
       const phase=(t*.22+i*.2)%1;
       bubble.visible=phase<.86;
@@ -227,14 +228,16 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
    }else if(kind===1){
     const thread=new THREE.Mesh(new THREE.CylinderGeometry(size*.014,size*.03,size*.9,6),growthMat);
     thread.visible=false;scene.add(thread);
-    motions.push({id:'specimen-liquid-'+k,region:'A/C',update:t=>{
+    motions.push({id:'specimen-liquid-'+k,region:'all',update:(t,e)=>{
+     if(e>=-.55){thread.visible=false;return;}
      const drop=.45+.55*Math.abs(Math.sin(t*.35));
      thread.visible=true;
      thread.position.set(body.position.x+size*.3,body.position.y-size*.35-drop*size*.2,body.position.z-size*.1);
      thread.scale.y=drop;
     }});
    }else{
-    motions.push({id:'specimen-gravity-'+k,region:'A/C',update:t=>{
+    motions.push({id:'specimen-gravity-'+k,region:'all',update:(t,e)=>{
+     if(e>=-.55)return;
      body.position.y=root[1]+size*.1+Math.sin(t*.28+k)*size*.12;
      body.rotation.y=d.turn+k*.41+Math.sin(t*.19+k)*.06;
     }});
@@ -395,21 +398,21 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   if(!flightView)return;
   const rulerMat=new THREE.MeshLambertMaterial({color:0xd8cdb0,side:THREE.DoubleSide});materials.push(rulerMat);
   const ruler=new THREE.Mesh(new THREE.BoxGeometry(40,1.4,.5),rulerMat);
-  ruler.position.set(-42,-70,806);ruler.rotation.set(.04,.34,.02);scene.add(ruler);
-  for(let i=-9;i<=9;i++)liveLine([[-42+i*2.15,-70.8,806.4],[-42+i*2.15,-70.8,806.9]],graphite);
+  ruler.position.set(-26,-26,786);ruler.rotation.set(.04,.34,.02);scene.add(ruler);
+  for(let i=-9;i<=9;i++)liveLine([[-26+i*2.15,-26.6,786.4],[-26+i*2.15,-26.6,786.9]],graphite);
   const towerMat=new THREE.MeshLambertMaterial({color:0xdfe6e0,side:THREE.DoubleSide});materials.push(towerMat);
-  const tower=new THREE.Group();tower.position.set(36,-30,5320);scene.add(tower);
+  const tower=new THREE.Group();tower.position.set(22,0,2790);scene.add(tower);
   for(let i=0;i<3;i++){
-   const leg=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,150,6),towerMat);
-   const a=i/3*Math.PI*2;leg.position.set(Math.cos(a)*11,75,Math.sin(a)*11);leg.rotation.set(Math.cos(a)*.06,0,-Math.sin(a)*.06);tower.add(leg);
+   const leg=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,62,6),towerMat);
+   const a=i/3*Math.PI*2;leg.position.set(Math.cos(a)*6,31,Math.sin(a)*6);leg.rotation.set(Math.cos(a)*.06,0,-Math.sin(a)*.06);tower.add(leg);
   }
-  for(const y of [48,96,144]){const ring=new THREE.Mesh(new THREE.TorusGeometry(11.4,.35,6,26),towerMat);ring.rotation.x=Math.PI/2;ring.position.y=y;tower.add(ring);}
-  const cap=new THREE.Mesh(new THREE.BoxGeometry(6,6,6),towerMat);cap.position.y=158;tower.add(cap);
+  for(const y of [20,40,60]){const ring=new THREE.Mesh(new THREE.TorusGeometry(6.2,.2,6,26),towerMat);ring.rotation.x=Math.PI/2;ring.position.y=y;tower.add(ring);}
+  const cap=new THREE.Mesh(new THREE.BoxGeometry(3,3,3),towerMat);cap.position.y=66;tower.add(cap);
   const moonMat=new THREE.MeshBasicMaterial({color:0xf1ece0,side:THREE.DoubleSide,transparent:true,opacity:.9});materials.push(moonMat);
   const moons=[];
   for(let i=0;i<3;i++){
-   const moon=new THREE.Mesh(new THREE.CircleGeometry(950,60,0,Math.PI*2*(i===1?1:.72)),moonMat);
-   moon.position.set(-3200+i*3200,1150,20500);moon.rotation.y=-.12+i*.12;scene.add(moon);moons.push(moon);
+   const moon=new THREE.Mesh(new THREE.CircleGeometry(520,60,0,Math.PI*2*(i===1?1:.72)),moonMat);
+   moon.position.set(-1500+i*1500,620,19800);moon.rotation.y=-.12+i*.12;scene.add(moon);moons.push(moon);
   }
   motions.push({id:'light-beats',region:'A/C',update:(t,e)=>{
    ruler.visible=Math.abs(e+2.67)<.4;
