@@ -174,25 +174,72 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
     for(const u of [.08,.42,.83]){const a=districtPoint(k,u,.10,level),b=districtPoint(k,u,.10,level+1);mesh(1,8,(q,v)=>[a[0]+(b[0]-a[0])*v+(q-.5)*d.size*.07,a[1]+(b[1]-a[1])*v,a[2]+(b[2]-a[2])*v],olive);}
     for(const v of [.10,.90])line(Array.from({length:31},(_,i)=>districtPoint(k,i/30,v,level)),graphite);
    }
-   // Each neighborhood is a different building type, not the same three
-   // masses rotated: a tower, a courtyard, a wall with doors and a hall.
-   const turn=d.turn+k*.37,type=k%4,site=(u,v)=>{const p=districtPoint(k,u,v,0);return [p[0],terrainHeight(p[0],p[2]),p[2]];};
-   const mass=(p,w,h,dep,mat,rot=0,lean=0)=>{const o=box([p[0],p[1]+h*.5,p[2],w,h,dep],mat);o.rotation.y=turn+rot;o.rotation.z=d.lean*.12+lean;o.castShadow=false;o.receiveShadow=false;return o;};
-   if(type===0){
-    const p=site(.5,.4);mass(p,d.size*.52,d.size*2.8,d.size*.5,deep);
-    mass(site(.5,.4),d.size*.72,d.size*.10,d.size*.72,stone,.02,d.size*.02);
-    for(const s of [-1,1])mass(site(.5+s*.2,.4),d.size*.10,d.size*1.9,d.size*.10,stone,0,s*.02);
-   }else if(type===1){
-    for(const [u,v] of [[.18,.18],[.82,.18],[.18,.82],[.82,.82]])mass(site(u,v),d.size*.42,d.size*.55,d.size*.42,stone);
-    const p=site(.5,.5);mass(p,d.size*1.05,d.size*.08,d.size*1.05,deep,.0);
-   }else if(type===2){
-    for(const [u,v,rot] of [[.5,.22,0],[.5,.5,0],[.5,.78,0]])mass(site(u,v),d.size*.86,d.size*1.15,d.size*.07,deep,rot);
-    const p=site(.5,.5);mass(p,d.size*1.0,d.size*.06,d.size*.62,stone,0);
-   }else{
-    const p=site(.5,.45);mass(p,d.size*1.15,d.size*.62,d.size*.9,deep);
-    for(const [u,v] of [[.22,.18],[.78,.18],[.22,.72],[.78,.72]])mass(site(u,v),d.size*.09,d.size*.95,d.size*.09,stone);
-    mass(site(.5,.45),d.size*1.3,d.size*.07,d.size*1.02,stone,0,d.size*.01);
+   // Seven specimens, not seven neighborhoods: each district is a broken
+   // mineral body with shards, new growth, a foreign inclusion and one motion.
+   const site=(u,v)=>{const p=districtPoint(k,u,v,0);return [p[0],terrainHeight(p[0],p[2]),p[2]];};
+   const crystalMat=new THREE.MeshLambertMaterial({color:0xdfe6e0,side:THREE.DoubleSide,flatShading:true});
+   const growthMat=new THREE.MeshLambertMaterial({color:0xa4bdb6,flatShading:true});
+   const foreignMat=new THREE.MeshLambertMaterial({color:0xb15e37,flatShading:true});
+   materials.push(crystalMat,growthMat,foreignMat);
+   const root=site(.5,.45),body=new THREE.Group(),size=d.size;
+   body.position.set(root[0],root[1]+size*.1,root[2]);
+   body.rotation.y=d.turn+k*.41;
+   const core=new THREE.Mesh(new THREE.IcosahedronGeometry(size*.78,0),crystalMat);
+   core.scale.set(1,2.05,.88);
+   core.rotation.set(.24,.31,.12);
+   core.castShadow=true;
+   body.add(core);
+   for(let i=0;i<3;i++){
+    const shard=new THREE.Mesh(new THREE.TetrahedronGeometry(size*(.3+i*.07),0),crystalMat);
+    const a=i*2.1+k*.8;
+    shard.position.set(Math.cos(a)*size*1.1,size*(.35+i*.5),Math.sin(a)*size*1.1);
+    shard.rotation.set(a,a*.7,.2*i);
+    shard.castShadow=true;
+    body.add(shard);
    }
+   for(let i=0;i<(4+k%3);i++){
+    const needle=new THREE.Mesh(new THREE.ConeGeometry(size*.1,size*(1.1+i*.28),5),growthMat);
+    const a=i*1.57+.4;
+    needle.position.set(Math.cos(a)*size*.62,size*1.05,Math.sin(a)*size*.62);
+    needle.rotation.set(Math.cos(a)*.45,0,Math.sin(a)*.45);
+    body.add(needle);
+   }
+   const inclusion=new THREE.Mesh(new THREE.OctahedronGeometry(size*.26,0),foreignMat);
+   inclusion.position.set(size*.34,size*.75,size*.4);
+   inclusion.rotation.set(.4,.6,.2);
+   body.add(inclusion);
+   scene.add(body);
+   const kind=k%3;
+   if(kind===0){
+    const bubbles=[];
+    for(let i=0;i<5;i++){
+     const bubble=new THREE.Mesh(new THREE.SphereGeometry(size*.035,8,6),growthMat);
+     bubble.visible=false;scene.add(bubble);bubbles.push(bubble);
+    }
+    motions.push({id:'specimen-bubbles-'+k,region:'A/C',update:t=>{
+     bubbles.forEach((bubble,i)=>{
+      const phase=(t*.22+i*.2)%1;
+      bubble.visible=phase<.86;
+      bubble.position.set(body.position.x+Math.cos(i*1.7)*size*.22,body.position.y+size*(.3+phase*.9),body.position.z+Math.sin(i*1.7)*size*.22);
+      bubble.scale.setScalar(.6+phase*.5);
+     });
+    }});
+   }else if(kind===1){
+    const thread=new THREE.Mesh(new THREE.CylinderGeometry(size*.014,size*.03,size*.9,6),growthMat);
+    thread.visible=false;scene.add(thread);
+    motions.push({id:'specimen-liquid-'+k,region:'A/C',update:t=>{
+     const drop=.45+.55*Math.abs(Math.sin(t*.35));
+     thread.visible=true;
+     thread.position.set(body.position.x+size*.3,body.position.y-size*.35-drop*size*.2,body.position.z-size*.1);
+     thread.scale.y=drop;
+    }});
+   }else{
+    motions.push({id:'specimen-gravity-'+k,region:'A/C',update:t=>{
+     body.position.y=root[1]+size*.1+Math.sin(t*.28+k)*size*.12;
+     body.rotation.y=d.turn+k*.41+Math.sin(t*.19+k)*.06;
+    }});
+   }
+   probes.push({id:'specimen-'+k,object:body});
    const a=districtPoint(k,.10,.10,0),b=districtPoint(k,.90,.90,d.levels);line([a,b],ochre);
   }
   for(let k=0;k<7;k++)for(const v of [0,1])line(Array.from({length:49},(_,i)=>bearingRelay(k,i/48,v)),pencil);
