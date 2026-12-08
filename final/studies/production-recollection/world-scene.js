@@ -3,6 +3,7 @@ import {terrainPoint,terrainHeight,ridges,districts,districtPoint,bearingRelay,s
 import {records} from './sources.js';
 import {recognition,crestPoint,sectionTerrain,liftedTerrain,unfoldAt,eventRegistration,eventTargets,eventPaper,registrationPose,sea,seaHeight,columns,paperRoutes,paperPose,foldedPaper} from './recollection-model.js';
 import {eventProgress,sectionEvents} from './flight-style.js';
+import {createStaging} from '../production-staging/staging-scene.js';
 export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,palette,withScope,scopeMaterial,flightView=false}){
  const {chalk,olive,cut,deep,stone,graphite,pencil,ochre,pale}=palette,readables=[],textures=[],motions=[],probes=[],textureCache=new Map(),inkCache=new Map();let disposed=false,ready=0,eventObject=null,terrainObject=null;
  const at=id=>records.findIndex(r=>r.id===id),scope=(id,fn)=>withScope(id,fn),vec=p=>new THREE.Vector3(...p);
@@ -208,6 +209,15 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
   image('malevich',[-3.85,2.5,.20],2.7,{turn:-.31,bend:.42,liquid:true,fragment:true,caption:false});
   image('origin',[1.18,1.35,-.08],2.0,{turn:.41,bend:.5,liquid:true,fragment:true,caption:false});
   if(flightView){
+   // The B staging table sits beside the approach, at a distance where the
+   // specimen, the wall sheet and the components stay readable.
+   box([0,-3.42,10,30,.36,22],stone);
+   for(const z of [21,-1])liveLine([[-15,-3.23,z],[15,-3.23,z]],pencil);
+   for(const x of [-15,15])liveLine([[x,-3.23,-1],[x,-3.23,21]],pencil);
+   const staging=createStaging({THREE,materials});
+   staging.group.scale.setScalar(2.2);
+   staging.group.position.set(0,-3.2,10);
+   scene.add(staging.group);
    const satin=new THREE.MeshStandardMaterial({color:0x638b9f,roughness:.26,metalness:.28,side:THREE.DoubleSide});
    materials.push(satin);
    const path=(u,v)=>[-2.92+.43*u+.16*v, -.861+.006*Math.sin(u*Math.PI),4.44+1.55*v];

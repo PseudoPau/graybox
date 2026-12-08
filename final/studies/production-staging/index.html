@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox / B 展台原型</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; overflow: hidden; background: #e9e3d6; color: #2a2e28; font: 13px/1.6 Inter, "Segoe UI", "Microsoft Yahei", sans-serif; }
+  canvas { display: block; width: 100vw; height: 100dvh; }
+  .panel { position: fixed; left: 24px; top: 22px; max-width: 300px; pointer-events: none; }
+  .eyebrow { font-size: 9px; letter-spacing: .2em; color: #6a6f63; margin: 0 0 10px; }
+  h1 { font-family: Georgia, "Songti SC", serif; font-weight: 400; font-size: 22px; margin: 0 0 8px; letter-spacing: .02em; }
+  p { font-size: 12px; line-height: 1.85; color: #5c6157; margin: 0 0 6px; }
+  .hint { position: fixed; left: 24px; bottom: 20px; font-size: 10px; letter-spacing: .12em; color: #70766a; }
+  .counts { position: fixed; right: 24px; top: 22px; font: 10px/1.7 ui-monospace, monospace; color: #70766a; text-align: right; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <p class="eyebrow">B / 10⁻³ … 10³ · STAGING STUDY</p>
+  <h1>展台原型 01</h1>
+  <p>黑面样本、失败开口、折纸与墙图放在同一张台面上；构件按可读距离摆放，不是复制。</p>
+</div>
+<div class="counts" id="counts"></div>
+<p class="hint">拖动环视 · 滚轮靠近</p>
+<script type="importmap">{"imports":{"three":"../../../exhibition/vendor/three.module.js"}}</script>
+<script type="module" src="staging.js"></script>
+</body>
+</html>
