@@ -315,6 +315,26 @@ export function extendWorld({THREE,scene,mesh,line,box,materials,geometries,pale
  });
  scope('Archive',()=>{
   if(flightView){
+   // The archive sits inside a grey cavity instead of on open paper: a shell
+   // opens toward the incoming flight and closes behind the records.
+   const shellMaterial=new THREE.MeshLambertMaterial({color:0x6d767c,side:THREE.BackSide,flatShading:true});materials.push(shellMaterial);
+   mesh(32,10,(u,v)=>{const a=u*Math.PI*2,z=-58-46*v;return [Math.cos(a)*(30+1.4*Math.sin(a*3+z*.09)),Math.sin(a)*(30+1.4*Math.sin(a*3+z*.09)),z];},shellMaterial);
+   const capMaterial=new THREE.MeshLambertMaterial({color:0x646d73,side:THREE.DoubleSide,flatShading:true});materials.push(capMaterial);
+   mesh(80,60,(u,v)=>[(u-.5)*80,(v-.5)*60,-104],capMaterial,(u,v)=>{
+    const x=(u-.5)*80,y=(v-.5)*60;
+    return !(Math.abs(x)<3.2&&Math.abs(y)<20);
+   });
+   const floorMaterial=new THREE.MeshLambertMaterial({color:0x565f64,side:THREE.DoubleSide});materials.push(floorMaterial);
+   mesh(1,1,(u,v)=>[(u-.5)*54,-15,(v-.5)*48-82],floorMaterial);
+   liveLine([[0,-14.9,-60],[0,-14.9,-104]],pencil);
+   liveLine([[-26,-14.9,-82],[26,-14.9,-82]],pencil);
+   for(const z of [-62,-74,-86,-98]){
+    liveLine(Array.from({length:49},(_,i)=>{const a=i/48*Math.PI*2;return [Math.cos(a)*30,Math.sin(a)*30,z];}),pencil);
+   }
+   for(let k=0;k<10;k++){
+    const a=k/10*Math.PI*2;
+    liveLine([[Math.cos(a)*30,Math.sin(a)*30,-58],[Math.cos(a)*30,Math.sin(a)*30,-104]],pencil);
+   }
    const fleet=[
     {id:'failure',type:'boat',center:[-2.1,-2.7,-68],size:3.2,turn:.32,period:87},
     {id:'storyboard',type:'plane',center:[2.6,3.7,-75],size:4.4,turn:-.30,period:113},
