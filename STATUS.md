@@ -20,6 +20,13 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Fusion, first step — 2026-12-09
 
+### Terrain: scale finding — 2026-12-09
+
+- Per the review's water intent (one water level; wide water → staggered wall gap → wide again; a folded plate lodged in the gap with braces back to the wall feet) I built a cut channel with water, staggered walls, plate and growth. Placed at 10 units it disappears at C (the world's terrain there is hundreds of units); scaled to 9× at z 130 it still sits inside the world's own C shell.
+- Conclusion: terrain cannot be added as a separate model at these bands. It has to be **cut into the world's existing terrain** using the section/clipping machinery the world already has, with water added at the cut level. The draft gorge is kept in `installations.js` but not mounted until that cut exists.
+- Open decision: which terrain to cut (C slope or B floor) and whether the channel runs along the flight axis or across it.
+
+
 - Criticised correctly: the three installations were pasted objects with their own materials and no structural link to the world. First fix applied to the letter: it is no longer a floating sheet but a **flap torn from the black face**, its root on the face's bottom edge (vertex colours dark at the root to paper at the tip, stamp on the flap). Flying W now goes under that flap and out; the portal and path follow the flap.
 - Still not fused: hill (a terrain patch at 10^6) and grey (walls standing at 10^2) remain additions. The rule they must follow: each scene is a modification of existing world geometry — torn, folded or cut — never an object placed beside it.
 

@@ -94,39 +94,73 @@ export function installScenes(scene, THREE_) {
     return {g, growth, craft, H};
   })();
 
-  // ── grey: walls, folded plate, braces and growth, at 10^2 ─────────────────
+  // ── gorge: terrain cut by water, walls with a staggered gap, a folded
+  // plate lodged in the gap — built where the outward flight passes (e≈-0.35).
   const grey = (() => {
     const g = new THREE.Group();
-    g.position.set(1.3, -.35, -5.6);
-    g.scale.setScalar(.32);
-    const wallMat = new THREE.MeshStandardMaterial({color: '#8b8f88', roughness: .92});
-    const wall = (x, z, w, d) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, 7.2, d), wallMat);
-      m.position.set(x, 3.2, z);
-      g.add(m);
+    g.position.set(0, -4, 130);
+    g.scale.setScalar(9);
+    const earth = new THREE.MeshStandardMaterial({color: '#8d8a72', roughness: .97, flatShading: true});
+    const wallMat = new THREE.MeshStandardMaterial({color: '#9a978a', roughness: .93});
+
+    // Two banks, cut by the channel; tops are irregular so the cut reads.
+    for (const side of [-1, 1]) {
+      const bank = new THREE.Mesh(new THREE.BoxGeometry(5.4, 1.8, 11), earth);
+      bank.position.set(side * 4.6, .1, 0);
+      bank.rotation.z = side * .02;
+      g.add(bank);
+      for (let i = 0; i < 6; i++) {
+        const block = new THREE.Mesh(new THREE.BoxGeometry(.9 + i * .12, .5, 1.4), earth);
+        block.position.set(side * (2.6 + (i % 3) * .9), .9 + (i % 2) * .2, -4 + i * 1.6);
+        block.rotation.set(0, .2 * i, side * .05);
+        g.add(block);
+      }
+    }
+
+    // One water level through the whole cut.
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 12), new THREE.MeshStandardMaterial({
+      color: '#5f7f7c', roughness: .28, metalness: .18, transparent: true, opacity: .82,
+    }));
+    water.rotation.x = -Math.PI / 2;
+    water.position.set(0, -.18, 0);
+    g.add(water);
+
+    // Walls along the cut, staggered so the channel narrows to one gap.
+    const wall = (x, z, len) => {
+      const w = new THREE.Mesh(new THREE.BoxGeometry(.35, 1.5, len), wallMat);
+      w.position.set(x, .75, z);
+      g.add(w);
     };
-    wall(9.2, 7.6, 20, 3.2);
-    wall(-9.2, -7.6, 20, 3.2);
-    wall(2.4, 4.4, 1.2, 5.6);
-    wall(-2.4, -4.4, 1.2, 5.6);
-    const plateMat = new THREE.MeshStandardMaterial({color: '#c9bda2', roughness: .9, side: THREE.DoubleSide, flatShading: true});
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(11, .18, 3), plateMat);
-    plate.position.set(0, 8.2, 0);
-    plate.rotation.set(.04, .2, .08);
-    g.add(plate);
-    for (const [x, z] of [[2.4, 5.6], [-2.4, -5.6]]) {
-      const brace = new THREE.Mesh(new THREE.CylinderGeometry(.1, .1, 8.6, 6), new THREE.MeshStandardMaterial({color: '#6f6a58'}));
-      brace.position.set(x * .6, 4.2, z * .6);
-      brace.rotation.set(z > 0 ? -.9 : .9, 0, 0);
+    wall(-2.15, 2.6, 6.4);
+    wall(2.15, -2.6, 6.4);
+    wall(-2.15, -3.2, 2.2);
+    wall(2.15, 3.2, 2.2);
+
+    // The folded plate in the gap, braced back to both walls.
+    const fold = new THREE.Mesh(new THREE.BoxGeometry(4.9, .14, 3.1), new THREE.MeshStandardMaterial({
+      color: '#c2b393', roughness: .9, side: THREE.DoubleSide, flatShading: true,
+    }));
+    fold.position.set(0, 1.35, .2);
+    fold.rotation.set(.05, .12, .06);
+    g.add(fold);
+    for (const [x, z] of [[-2.15, 1.4], [2.15, -1.4]]) {
+      const brace = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 2.1, 6), new THREE.MeshStandardMaterial({color: '#5e5a49'}));
+      brace.position.set(x * .55, .75, z * .55);
+      brace.rotation.set(z > 0 ? .7 : -.7, 0, x > 0 ? -.5 : .5);
       g.add(brace);
     }
+
     const growth = createWoods({
-      seed: 21, budget: 8, scale: 1.4,
-      anchors: [{p: [3.2, 9.4, 4.6], n: [-.6, .7, -.3]}, {p: [-3.2, 9.0, -4.6], n: [.6, .7, .3]}],
-      feet: [[6.4, .2, 5.6], [-6.4, .2, -5.6]],
+      seed: 31, budget: 9, scale: .8,
+      anchors: [
+        {p: [-2.1, 1.3, 4.2], n: [.4, .7, -.2]},
+        {p: [2.1, 1.2, -4.0], n: [-.4, .7, .2]},
+      ],
+      feet: [[-3.4, .2, 4.8], [3.4, .2, -4.8], [-3.0, .2, -2.0]],
     });
     g.add(growth.group);
-    group.add(g);
+    // Draft: not mounted until the cut is made in the world's own terrain.
+    if (false) group.add(g);
     return {g, growth};
   })();
 
