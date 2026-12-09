@@ -199,7 +199,11 @@ for(const tie of [samples[1],samples[31],samples[58],tearTies[20],tearTies[78],t
 }
 const extension=isWorld?extendWorld({THREE,scene,mesh,line,box,materials,geometries,palette:{chalk,olive,cut,deep,stone,graphite,pencil,ochre,pale},withScope,scopeMaterial,flightView}):null;
 const installations=installScenes(scene,THREE);
-const subspaces=attachSubspaces({camera,installations});
+const subspaces=attachSubspaces({camera,installations,onExit:(s,dir)=>{
+ const target=dir==='in'?s.exit-.9:s.portal+.9;let lo=0,hi=4;
+ for(let k=0;k<40;k++){const m=(lo+hi)/2;if(worldCamera(m)[2]>target)lo=m;else hi=m;}
+ exponent=(lo+hi)/2;yaw=0;pitch=0;
+}});
 for(const [m,p] of strokes){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geometries.push(g);const o=new THREE.LineSegments(g,m);o.userData.scope=m.userData.scope;scene.add(o);}
 for(const [m,lines] of movingStrokes){
  const size=lines.reduce((n,l)=>n+l.count*6,0),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(size),3));geometries.push(g);const o=new THREE.LineSegments(g,m);o.userData.scope=m.userData.scope;scene.add(o);dynamic.push({g,lines});

@@ -4,20 +4,20 @@ import * as THREE from '../../../exhibition/vendor/three.module.js';
 // flight passes: walk in with W, the camera leaves the world axis and follows
 // the subspace's own path, then S or Esc puts you back where you were.
 
-export function attachSubspaces({camera, installations}) {
+export function attachSubspaces({camera, installations, onExit}) {
   const list = [
     {
       id: 'letter',
       name: '湿信',
-      anchor: [1.5, -.15, 6.0],
-      radius: 4.6,
-      speed: .55,
-      path: [[2.9, .75, 8.4], [2.4, .45, 7.4], [2.0, .22, 6.7], [1.75, .12, 6.25]],
-      look: p => {
-        if (p < .35) return [1.6, .12, 6.0];
-        if (p < .75) return [1.5, .14, 6.0];
-        return [1.35, .12, 5.85];
-      },
+      anchor: [0, 0, 4.6],
+      radius: 1.25,
+      portal: 6.4,
+      exit: 3.2,
+      enterExponent: .36,
+      exitExponent: .62,
+      speed: .5,
+      path: [[0, .45, 6.4], [0, .3, 5.6], [0, .16, 4.6], [0, .12, 3.9], [0, .1, 3.2]],
+      look: p => [0, .18 + (p < .5 ? .06 : -.02), 4.6 - (p - .5) * 1.2],
     },
     {
       id: 'grey',
@@ -66,7 +66,7 @@ export function attachSubspaces({camera, installations}) {
   function enter(s) {
     active = s;
     progress = 0;
-    prompt.textContent = `${s.name} · W/S 前进后退 · S 到起点再按一次退出`;
+    prompt.textContent = `${s.name} · W 穿过 · S 退回`;
   }
 
   function exit() {
@@ -74,12 +74,25 @@ export function attachSubspaces({camera, installations}) {
     progress = 0;
   }
 
+  let wasBeforePortal = null;
+  function maybeEnter() {
+    if (active) return;
+    for (const s of list) {
+      const z = camera.position.z;
+      if (Math.abs(camera.position.x) < s.radius && Math.abs(camera.position.y) < s.radius) {
+        if (z <= s.portal && z >= s.exit) { enter(s); progress = Math.max(0, Math.min(1, (s.portal - z) / (s.portal - s.exit))); return; }
+      }
+    }
+  }
+
   function update(dt) {
+    if (!active) maybeEnter();
     if (active) {
       const input = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
       progress = Math.max(0, Math.min(1, progress + input * dt * active.speed + wheel * dt));
       wheel *= Math.exp(-dt * 9);
-      if (progress <= .001 && input < 0) { exit(); return; }
+      if (progress <= .001 && input < 0) { const s = active; exit(); if (onExit) onExit(s, 'out'); return; }
+      if (progress >= .999) { const s = active; exit(); if (onExit) onExit(s, 'in'); return; }
       const curve = curves[list.indexOf(active)];
       curve.getPoint(progress, position);
       const look = active.look(progress);
@@ -87,7 +100,7 @@ export function attachSubspaces({camera, installations}) {
     } else {
       const near = nearest();
       if (near) {
-        prompt.textContent = `按 E 进入 ${near.name}`;
+        prompt.textContent = `前方 ${near.name}`;
         prompt.style.opacity = near && camera.position.distanceTo(new THREE.Vector3(...near.anchor)) < near.radius ? '1' : '0';
       } else {
         prompt.style.opacity = '0';
@@ -108,14 +121,7 @@ export function attachSubspaces({camera, installations}) {
     }
     if (!down) return;
     if (key === 'escape') exit();
-    if (key === 'e') {
-      if (active) exit();
-      else {
-        const near = nearest();
-        if (near) enter(near);
-      }
-    }
-    if (key === 's' && active && progress < .02) exit();
+
   }
   addEventListener('keydown', e => onKey(e, true));
   addEventListener('keyup', e => onKey(e, false));

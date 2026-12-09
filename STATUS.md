@@ -16,6 +16,13 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Enterable subspaces, first mechanism — 2026-12-09
 
+### Fly-through entry, no key — 2026-12-09
+
+- Entry is now automatic: the letter sits on the world axis at 10^0 (z 4.6) and the subspace is a portal between z 6.4 and 3.2. Flying W crosses the portal, the camera follows the place's path, and crossing the far end hands control back to the world (exponent remapped so the camera continues from where it left). S backs out through the portal the same way. No key, no cut.
+- Traced with real input: enter at e 0.22, progress 0.15 → 0.90 while inside, exit to e 0.65, then flight continues to 0.69. No console errors.
+- Still shallow: the sheet is 1.2 units, so the interior reads as passing through a sheet rather than standing in a place. Next step is either a larger letter at that band or a scale handoff into the slice's own paper space.
+
+
 - Decision recorded: the three sections are **subspaces inside the continuous world** — you walk into them, not open them as pages.
 - `subspaces.js` adds an enter/exit mechanism to the world (mounted by `passage.js`): a prompt appears inside a place's radius, `E` enters, the camera leaves the world axis and follows that place's own path, `W/S` move along it, `S` at the start or `E` returns to the world exactly where you were. Flight `W` stays flight; entering is a separate key.
 - Working end to end for the letter subspace (enter at 10^0, walk to the fold, return to the world with no error). Grey (10^2) and hill (10^6) are wired with paths but their framing is not solved yet.

@@ -133,8 +133,8 @@ export function installScenes(scene, THREE_) {
   // ── letter: the wet sheet with its lifted fold, at 10^0 ───────────────────
   const letter = (() => {
     const g = new THREE.Group();
-    g.position.set(1.5, -.15, 6.0);
-    g.rotation.set(0, -.9, 0);
+    g.position.set(0, -.05, 4.6);
+    g.rotation.set(0, 0, 0);
     const geo = new THREE.PlaneGeometry(1.2, .86, 24, 18);
     geo.rotateX(-Math.PI / 2);
     const pos = geo.attributes.position;
