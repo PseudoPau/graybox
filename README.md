@@ -1,57 +1,56 @@
 # Graybox
 
-Graybox 是一个可以航行的市场／展厅：在航行中发现 Studio 产生的成功品、失败品、半成品和被放下的版本，接近它们、体验、追溯，并把一些东西带回加工。
+**An ongoing world-building experiment and a personal toolkit for 3D creation.**
 
-当前分工：**Spark 是原材料，Studio 是工厂／加工台，Graybox 是市场／展厅。** Studio 使用即时的 ASCII／terminal console 表达，Graybox 保留航行器体验。
+Graybox 是我的 World Building 实验地，一个持续长大的开放世界，也是我长期从事三维空间创作与工具设计过程中不断积累、发展的一套重要 Toolkit。
 
-新架构见 **[ARCHITECTURE.md](ARCHITECTURE.md)**；各阶段的方案、代码分支和运行方式见 **[探索索引](explorations/README.md)**。
+我在这里尝试创造一种可以被进入、观察和逐渐认识的世界。文字、图像、材料、空间和规则彼此联系；当观察的尺度发生变化，一张图可以成为一处地貌，一道折痕可以成为一个房间，物质的内部又可能显露出生成它的关系和规则。
 
-当前完成情况、待办与执行顺序见 **[ROADMAP.md](ROADMAP.md)**。
+世界的生长也包含创造它的过程。新的空间、材料、算法和创作工具不断进入 Graybox，曾经的实验、失败与设计判断也作为创作的地层留在其中。它既是作品，也是我研究观看、表达、生成与工具如何共同塑造世界的场所。
 
-[在线展览](https://pseudopau.github.io/graybox/) · [在 Spark 阅读文集](https://pseudopau.github.io/Spark/editorial-preview/#contents) · [Atlas](https://pseudopau.github.io/Atlas/)
+## The World
 
-## 当前能运行什么
+当前开发中的世界沿一条可逆的尺度轴展开，从 +9 到 −9，在十九个尺度点之间前进、停留与折返。相邻空间通过真实的构造、材料、表征或生成关系延续。黑方块是其中的原初物质，而不是通向另一张地图的传送门。
 
-- `graybox-mvp/public/exhibition/`：已有三维展厅、八切片阅读、原作与资料档案。
-- `graybox-mvp/public/scale-probe/`：连续尺度几何试航，支持接近、穿越、反向返回、远离和固定阅读；没有模型调用。
-- `explorations/`：既有设计、页面、场景、尺度与概念的保存版本。
+世界持续生长是项目的长期方向；当前实现仍处于实验阶段。“开放”指创作与世界的演化保持开放，不代表已实现自由漫游或完整的自主生成。
 
-全状态产物自动更新、航行中发现真实产物、Studio console 与周期生产尚未实现。已有展厅继续可用。
+[连续长卷](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/graybox-mvp/public/final/studies/continuous-scroll/continuous-scroll.html) · [航行分镜](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/graybox-mvp/public/final/studies/continuous-scroll/flight-storyboard.html) · [场景参考](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/SCENE-REFERENCES.md)
 
-```sh
-node graybox-mvp/server.mjs
-```
+![Graybox continuous world — visual study](https://raw.githubusercontent.com/PseudoPau/graybox/2322c8cf71550bc7be09e0411941bf3a548ccdac/graybox-mvp/public/final/studies/continuous-scroll/continuous-scroll.jpg)
 
-打开 `http://127.0.0.1:4320/` 进入展厅，或 `/scale-probe/index.html` 查看尺度试航。需要 Node，无额外 npm 依赖；内容构建需要 Python 3。当前线上展览：[pseudopau.github.io/graybox](https://pseudopau.github.io/graybox/)。本轮推送源码，不更换线上展览。
+*连续尺度的视觉试画，作为后续空间构建的艺术方向，并非实时渲染。*
 
-## 与 Spark、Studio 的关系
+## Building the World
 
-| 部分 | 维护什么 |
-|---|---|
-| [Spark](https://github.com/PseudoPau/Spark) | 写作原稿、作者配图、目录、修订与内容导出 |
-| [Studio](https://github.com/PseudoPau/graybox/tree/codex/explore-studio) | 选材料、设条件、模型生成、修改、候选比较、版本与导出 |
-| Graybox | 产物与尝试索引、分支关系、航行发现、作品体验和策展内容 |
+Graybox 以网页为运行环境，探索程序化构造、精制资产与艺术编排的协作方式。生成器、算法、材质和可执行 Skill 从实际创作需求中产生；必要时借助 Blender 等 DCC 或 AI 生产资产，再进入网页中的世界。这些能力既服务于当前世界，也逐渐成为我在其他 3D 创作、空间设计与工具研发中可以复用的个人技术资产。Graybox 是它们的试验场：在真实的创作问题中发现、构建、验证工具，再用新的工具打开下一轮创作。
 
-Spark 是正文唯一来源。Graybox 使用经过校验、随仓库提交的内容快照；启动时不需要 Spark 或 Studio 服务。Studio 目前保存为本仓库的独立探索分支，本地工程仍独立。
+创作过程中的图稿、实验、失败与判断通过 Evidence Map 和 Reference Book 保留。旧版本和分支作为历史材料存在，不要求所有实验都进入当前世界。
 
-## 修改写作并同步
+## Explore
 
-在同级 `spark/` 中修改 `writings/graybox/`，也可运行 `node server.mjs` 打开 `http://127.0.0.1:4340/` 编辑。保存会更新 Spark 导出包。随后在 Graybox 运行：
+[在线展览（早期版本）](https://pseudopau.github.io/graybox/) · [当前开发分支](https://github.com/PseudoPau/graybox/tree/codex/world-building-system) · [Spark](https://github.com/PseudoPau/Spark) · [Atlas](https://pseudopau.github.io/Atlas/)
 
-```sh
-python3 scripts/sync-spark.py --source ../spark/exports/graybox
-python3 scripts/sync-spark.py --check
-```
+目前正在研究纸质地貌、材料与构造生成，将程序化几何、材质、精制资产和空间编排沉淀为可复用的 Toolkit。首个研究是 Paper Geology；新几何内核已经提交，视觉实验与验收仍在进行。
 
-`content/spark/graybox/` 是固定快照；`GRAYBOX.md`、根目录原作坐标图与展厅 `content.json` 是生成输出，不直接编辑。展厅资料分组和说明继续在 `graybox-mvp/content/` 与 `exhibits.json` 维护。
+- [World Building System · 生产计划、架构与协作协议](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/WORLD-BUILDING-SYSTEM.md)
+- [Study 001 · Paper Geology](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/STUDY-001-PAPER-GEOLOGY.md)
+- [当前开发状态](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/STATUS.md)
+- [开发版本 README](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/README.md)
 
-单独克隆本仓库后，`python3 scripts/sync-spark.py` 可以离线重建。旧的两个正文构建脚本保留兼容入口，读取固定快照。原正文编辑 URL 显示迁移说明，不再修改文章。
+## Run locally
 
-## 验证
+当前研究版本位于 `codex/world-building-system`。如需在独立目录体验：
 
 ```sh
-python3 -m unittest discover -s tests -p 'test_*.py'
-python3 scripts/sync-spark.py --check
+git clone --branch codex/world-building-system https://github.com/PseudoPau/graybox.git graybox-study
+cd graybox-study
+node scripts/preview-final.mjs
 ```
 
-已有浏览器检查保留在 `graybox-mvp/tests/`，需要本机浏览器和 Playwright。历史方案保留在探索分支，原始文集仍可在历史提交找到。
+需要 Node。打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)。更多研究入口、测试与限制见[开发版本 README](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/README.md)。新版本尚未正式发布；线上展览仍为早期作品。
+
+## Archive
+
+历史展厅、尺度试航、Studio 探索与写作同步流程仍然保留。main 的既有实现可用 `node graybox-mvp/server.mjs` 在本地 4320 端口运行。此前的项目定位与完整操作说明见[历史 README（2026-12-09 更新前）](https://github.com/PseudoPau/graybox/blob/d7148a4988e356c547ffdfd6b66fd8065f44d88b/README.md)及[探索索引](explorations/README.md)。
+
+Graybox 的创作仍在继续。
