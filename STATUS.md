@@ -2,6 +2,12 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D054 / storyboard construction and perception — 2026-12-09
+
+- Author asks for credible spatial behavior and object construction; identifies net tied to steel frame as implausible. [24-frame annotated redline](docs/final/D054-STORYBOARD-CONSTRUCTION-REDLINE.md) reviews actual original sheets and proposes alternatives; no original images changed.
+- D053 D1 is delivered (DSH reports PASS, not independently rerun). D2 authored scene construction on hold until author reviews revised storyboard and spatial design. ChatGPT owns design; independent approved generator/material research may continue without Study 002 integration.
+- Next: corrected visual keyframes and consistent spatial plan/section, then author review, executable layout and DSH handoff. Textual redline only; new artwork and 3D verification pending.
+
 ## D052 / Composite Space parallel making — 2026-12-09
 
 - [Review and next implementation plan](docs/final/D052-COMPOSITE-SPACE-MAKING.md). D051 reviewed: full-axis W/S round trip passes stated tolerance, DCC evidence bound and side UV issue identified, integration fixture useful but not authored art.
