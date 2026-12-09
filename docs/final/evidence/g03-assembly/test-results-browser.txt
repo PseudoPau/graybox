@@ -2,35 +2,43 @@
 
 command: PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/graybox/eyes/node_modules/playwright node graybox-mvp/tests/g03-assembly-browser.mjs
 page: http://127.0.0.1:4362/final/studies/g03-assembly/index.html
-browser: undefined 158.0.8127.108
+browser: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome 158.0.8127.108
 viewport: 1440x960 @1x
+format: 1440x960 JPEG q92 screenshots; video = CDP JPEG screencast resampled to 30 fps and transcoded to VP8 CRF32
 
 result: PASS
-screenshots: 9
-video: {"file":"g03-assembly-params.webm","frames":423,"seconds":15.2,"source":"actual Chrome CDP JPEG screencast; timestamps resampled to 30 fps; not a GPU frame-rate measurement"}
+screenshots: 12
+video: {"file":"g03-assembly-params.webm","frames":157,"seconds":14.98,"source":"actual Chrome CDP JPEG screencast; timestamps resampled to 30 fps; not a GPU frame-rate measurement"}
 console/page errors: []
 
 checks:
-- screenshot 01-pipe-assembly-far.png (pipe-assembly, camera far)
-- screenshot 02-pipe-assembly-near.png (pipe-assembly, camera near)
-- screenshot 03-lattice-tower-far.png (lattice-tower, camera far)
-- screenshot 04-lattice-tower-near.png (lattice-tower, camera near)
-- screenshot 05-cantilever-platform-far.png (cantilever-platform, camera far)
-- screenshot 06-cantilever-platform-near.png (cantilever-platform, camera near)
-- screenshot 07-lattice-tower-anchors.png (lattice-tower, camera far)
-- screenshot 09-lattice-tower-anchors-near.png (lattice-tower, camera near)
-- screenshot 08-lab-ui-stats.png (lattice-tower, camera far)
+- screenshot 01-pipe-assembly-far.jpg (pipe-assembly, camera far)
+- screenshot 02-pipe-assembly-near.jpg (pipe-assembly, camera near)
+- screenshot 03-pipe-assembly-context.jpg (pipe-assembly, camera context)
+- screenshot 04-lattice-tower-far.jpg (lattice-tower, camera far)
+- screenshot 05-lattice-tower-near.jpg (lattice-tower, camera near)
+- screenshot 06-lattice-tower-context.jpg (lattice-tower, camera context)
+- screenshot 07-cantilever-platform-far.jpg (cantilever-platform, camera far)
+- screenshot 08-cantilever-platform-near.jpg (cantilever-platform, camera near)
+- screenshot 09-cantilever-platform-context.jpg (cantilever-platform, camera context)
+- screenshot 10-lattice-tower-anchors.jpg (lattice-tower, camera far)
+- screenshot 11-lattice-tower-anchors-near.jpg (lattice-tower, camera near)
+- screenshot 12-lab-ui-stats.jpg (lattice-tower, camera far)
 - parameter propagation: elbow node + incident member + rendered construction follow keySway; invalid span rejected; same hash on return
 - reload with same seed/params reproduces the same construction hash
-- screencast: 15.2s, 423 captured frames, 148 parameter samples
+- screencast: 14.98s, 157 captured frames, 136 parameter samples
 
 shots:
-- shots/01-pipe-assembly-far.png | pipe-assembly | far | cam [9.675,6.327,13.578] | fov 34 | kernel tris 13520 | rendered tris 13520 | calls 133
-- shots/02-pipe-assembly-near.png | pipe-assembly | near | cam [5.483,3.025,4.092] | fov 40 | kernel tris 13520 | rendered tris 13520 | calls 123
-- shots/03-lattice-tower-far.png | lattice-tower | far | cam [13.178,9.962,17.395] | fov 34 | kernel tris 21340 | rendered tris 21340 | calls 254
-- shots/04-lattice-tower-near.png | lattice-tower | near | cam [5.105,9.055,1.574] | fov 40 | kernel tris 21340 | rendered tris 21340 | calls 102
-- shots/05-cantilever-platform-far.png | cantilever-platform | far | cam [12.325,5.258,4.864] | fov 34 | kernel tris 9776 | rendered tris 9776 | calls 208
-- shots/06-cantilever-platform-near.png | cantilever-platform | near | cam [1.923,3.673,6.299] | fov 40 | kernel tris 9776 | rendered tris 9776 | calls 203
-- shots/07-lattice-tower-anchors.png | lattice-tower | far | cam [13.178,9.962,17.395] | fov 34 | kernel tris 21340 | rendered tris 21340 | calls 275
-- shots/09-lattice-tower-anchors-near.png | lattice-tower | near | cam [5.105,9.055,1.574] | fov 40 | kernel tris 21340 | rendered tris 21340 | calls 111
-- shots/08-lab-ui-stats.png | lattice-tower | far | cam [13.178,9.962,17.395] | fov 34 | kernel tris 21340 | rendered tris 21340 | calls 254
+(file | preset | camera | position | fov | kernel-tris | rendered-tris | rendered-verts | calls)
+- shots/01-pipe-assembly-far.jpg | pipe-assembly | far | [8.896,4.321,12.428] | 34 | 13904 | 13904 | 14778 | 383
+- shots/02-pipe-assembly-near.jpg | pipe-assembly | near | [-1.435,2.968,1.281] | 40 | 13904 | 13904 | 14778 | 181
+- shots/03-pipe-assembly-context.jpg | pipe-assembly | context | [11.351,3.406,15.742] | 32 | 13904 | 13904 | 14778 | 387
+- shots/04-lattice-tower-far.jpg | lattice-tower | far | [12.872,7.188,17.248] | 34 | 24228 | 24228 | 30660 | 543
+- shots/05-lattice-tower-near.jpg | lattice-tower | near | [3.656,2.116,4.345] | 40 | 24228 | 24228 | 30660 | 324
+- shots/06-lattice-tower-context.jpg | lattice-tower | context | [20.886,5.867,26.08] | 32 | 24228 | 24228 | 30660 | 543
+- shots/07-cantilever-platform-far.jpg | cantilever-platform | far | [11.517,3.867,4.696] | 34 | 9776 | 9776 | 14668 | 408
+- shots/08-cantilever-platform-near.jpg | cantilever-platform | near | [2.793,3.078,5.272] | 40 | 9776 | 9776 | 14668 | 394
+- shots/09-cantilever-platform-context.jpg | cantilever-platform | context | [13.214,3.283,9.629] | 32 | 9776 | 9776 | 14668 | 445
+- shots/10-lattice-tower-anchors.jpg | lattice-tower | far | [12.872,7.188,17.248] | 34 | 24228 | 24228 | 30660 | 570
+- shots/11-lattice-tower-anchors-near.jpg | lattice-tower | near | [3.656,2.116,4.345] | 40 | 24228 | 24228 | 30660 | 332
+- shots/12-lab-ui-stats.jpg | lattice-tower | far | [12.872,7.188,17.248] | 34 | 24228 | 24228 | 30660 | 543

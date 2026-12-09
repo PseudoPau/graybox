@@ -42,11 +42,11 @@
         "attachments": 14,
         "parts": 232,
         "instances": 108,
-        "batches": 7,
-        "uniqueGeometries": 81,
-        "drawCallsEstimate": 131,
-        "triangles": 13520,
-        "vertices": 11790,
+        "batches": 9,
+        "uniqueGeometries": 83,
+        "drawCallsEstimate": 133,
+        "triangles": 13904,
+        "vertices": 12174,
         "anchors": 6,
         "byMaterial": {
           "pipeWarm": 20,
@@ -202,8 +202,8 @@
         }
       ],
       "fullOutputSha256": [
-        "ee2ca26318ac7142d630499084a0caae8cc9cd86e2bf34054138364263ba6b2b",
-        "ee2ca26318ac7142d630499084a0caae8cc9cd86e2bf34054138364263ba6b2b"
+        "f482f8d81eb590f4e57434c691aa9b70317d4a312a033bf1d6d7c8d1d405d24b",
+        "f482f8d81eb590f4e57434c691aa9b70317d4a312a033bf1d6d7c8d1d405d24b"
       ],
       "identical": true
     },
@@ -230,51 +230,52 @@
       },
       "bounds": {
         "min": [
-          -2.27,
+          -2.594,
           0,
-          -2.704529
+          -3.83645
         ],
         "max": [
-          3.548798,
+          3.484525,
           9.296,
-          2.704529
+          3.83645
         ]
       },
       "stats": {
-        "nodes": 26,
-        "edges": 70,
-        "joints": 31,
-        "attachments": 10,
-        "parts": 509,
-        "instances": 265,
-        "batches": 8,
-        "uniqueGeometries": 72,
-        "drawCallsEstimate": 252,
-        "triangles": 21340,
-        "vertices": 21426,
-        "anchors": 7,
+        "nodes": 30,
+        "edges": 76,
+        "joints": 37,
+        "attachments": 12,
+        "parts": 576,
+        "instances": 304,
+        "batches": 9,
+        "uniqueGeometries": 86,
+        "drawCallsEstimate": 281,
+        "triangles": 24228,
+        "vertices": 24268,
+        "anchors": 9,
         "byMaterial": {
           "steelSage": 50,
-          "steelSageMid": 21,
-          "steelSageLight": 109,
+          "steelSageMid": 22,
+          "steelSageLight": 111,
           "pipeWarm": 8,
-          "concreteLight": 5,
-          "steelSageDark": 87,
-          "steelDark": 217,
+          "concreteLight": 9,
+          "steelSageDark": 105,
+          "steelDark": 257,
           "rust": 11,
-          "concrete": 1
+          "concrete": 3
         },
         "byRole": {
           "leg": 16,
-          "beam": 20,
-          "brace": 29,
+          "beam": 21,
+          "brace": 32,
           "pipe": 4,
+          "column": 2,
           "arm": 1
         },
         "boundsSize": [
-          5.818798,
+          6.078525,
           9.296,
-          5.409058
+          7.6729
         ],
         "budget": {
           "maxParts": 2600,
@@ -288,9 +289,9 @@
           "id": "tower.clamp.00",
           "kind": "clamp",
           "position": [
-            2.029529,
+            2.25645,
             2.07,
-            -1.589529
+            -1.81645
           ],
           "normal": [
             0,
@@ -308,9 +309,9 @@
           "id": "tower.clamp.01",
           "kind": "clamp",
           "position": [
-            2.029529,
+            2.25645,
             2.07,
-            1.589529
+            1.81645
           ],
           "normal": [
             0,
@@ -325,12 +326,52 @@
           }
         },
         {
+          "id": "tower.clamp.02",
+          "kind": "clamp",
+          "position": [
+            2.25645,
+            2.07,
+            -2.81645
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "radius": 0.2,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe hanger clamp"
+          }
+        },
+        {
+          "id": "tower.clamp.03",
+          "kind": "clamp",
+          "position": [
+            2.25645,
+            2.07,
+            2.81645
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "radius": 0.2,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe hanger clamp"
+          }
+        },
+        {
           "id": "tower.ring.00",
           "kind": "ring",
           "position": [
-            -1.503962,
+            -1.439162,
             8.198,
-            -1.503962
+            -1.439162
           ],
           "normal": [
             -0.707107,
@@ -348,9 +389,9 @@
           "id": "tower.ring.01",
           "kind": "ring",
           "position": [
-            1.503962,
+            1.439162,
             8.198,
-            -1.503962
+            -1.439162
           ],
           "normal": [
             0.707107,
@@ -368,9 +409,9 @@
           "id": "tower.ring.02",
           "kind": "ring",
           "position": [
-            1.503962,
+            1.439162,
             8.198,
-            1.503962
+            1.439162
           ],
           "normal": [
             0.707107,
@@ -388,9 +429,9 @@
           "id": "tower.ring.03",
           "kind": "ring",
           "position": [
-            -1.503962,
+            -1.439162,
             8.198,
-            1.503962
+            1.439162
           ],
           "normal": [
             -0.707107,
@@ -408,14 +449,14 @@
           "id": "tower.ring.04",
           "kind": "ring",
           "position": [
-            3.422637,
+            3.358077,
             8.358,
-            -1.483855
+            -1.418493
           ],
           "normal": [
-            0.917486,
+            0.921187,
             0,
-            -0.397768
+            -0.389121
           ],
           "radius": 0.116438,
           "meta": {
@@ -426,8 +467,8 @@
         }
       ],
       "fullOutputSha256": [
-        "4f9582bcb8a68d3bdef64b89256df3f7d814c6fc4cef2f6a5f9c54bd290f3509",
-        "4f9582bcb8a68d3bdef64b89256df3f7d814c6fc4cef2f6a5f9c54bd290f3509"
+        "390c98a4d88ae8c8660657c4053d55ca76a27fe24be9d54ea87b6e2596dd8105",
+        "390c98a4d88ae8c8660657c4053d55ca76a27fe24be9d54ea87b6e2596dd8105"
       ],
       "identical": true
     },
@@ -610,8 +651,8 @@
         }
       ],
       "fullOutputSha256": [
-        "136280ad6941edb33506a2351bce2f40c5d09156bf7a9b79ab141973ce49ffc4",
-        "136280ad6941edb33506a2351bce2f40c5d09156bf7a9b79ab141973ce49ffc4"
+        "b618d009b8f21d7f09e0070f78a6b320afa6fa1bc19246951ee61ef620dec764",
+        "b618d009b8f21d7f09e0070f78a6b320afa6fa1bc19246951ee61ef620dec764"
       ],
       "identical": true
     }

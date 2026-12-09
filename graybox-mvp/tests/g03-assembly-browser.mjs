@@ -72,8 +72,8 @@ async function encodeScreencast(frames, name, outDir, cdpTimes) {
   await fs.writeFile(mjpeg, Buffer.concat(stream));
   await execFileAsync(FFMPEG, [
     '-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(targetFps), '-i', mjpeg.pathname,
-    '-an', '-r', String(targetFps), '-c:v', 'vp8', '-qmin', '0', '-qmax', '50', '-crf', '26',
-    '-deadline', 'realtime', '-speed', '8', '-b:v', '1400k', '-threads', '1', webm.pathname,
+    '-an', '-r', String(targetFps), '-c:v', 'vp8', '-qmin', '0', '-qmax', '50', '-crf', '32',
+    '-deadline', 'realtime', '-speed', '8', '-b:v', '900k', '-threads', '1', webm.pathname,
   ], { timeout: 60000 });
   await fs.unlink(mjpeg);
   return {
@@ -116,8 +116,9 @@ async function main() {
     anchors: window.g03Assembly.anchors,
   }));
   const shot = async (name, data) => {
-    const file = `${name}.png`;
-    await page.screenshot({ path: new URL(file, SHOTS).pathname });
+    const file = `${name}.jpg`;
+    // real Chrome screenshots, JPEG q92: 1440x960, lossy but compact evidence
+    await page.screenshot({ path: new URL(file, SHOTS).pathname, type: 'jpeg', quality: 92 });
     shots.push({
       name, file: `shots/${file}`, preset: data.summary.preset, seed: data.summary.seed,
       camera: data.camera, params: data.summary.params, bounds: data.summary.bounds,
@@ -131,7 +132,6 @@ async function main() {
     // ---------------------------------------------------------- screenshots --
     let shotIndex = 0;
     for (const preset of PRESETS) {
-      shotIndex++;
       await goto(preset, 'far', '&ui=0');
       const far = await snapshot();
       assert.ok(far.summary.stats.parts > 150, preset + ': parts generated');
@@ -141,14 +141,24 @@ async function main() {
       assert.ok(far.stats.rendered.instances > 0, preset + ': instances drawn');
       assert.ok(far.stats.rendered.instances <= far.summary.stats.instances, preset + ': instancing does not exceed kernel count');
       assert.ok(far.stats.rendered.triangles > 4000, preset + ': real rendered triangles');
-      await shot(`${String(shotIndex * 2 - 1).padStart(2, '0')}-${preset}-far`, far);
+      const base = shotIndex * 3 + 1;
+      await shot(`${String(base).padStart(2, '0')}-${preset}-far`, far);
 
       await page.evaluate(() => window.g03Assembly.setCamera('near'));
       await page.waitForTimeout(450);
       const near = await snapshot();
       assert.equal(near.camera.mode, 'near');
       assert.notDeepEqual(near.camera.position, far.camera.position);
-      await shot(`${String(shotIndex * 2).padStart(2, '0')}-${preset}-near`, near);
+      await shot(`${String(base + 1).padStart(2, '0')}-${preset}-near`, near);
+
+      // context view: looser framing so the site cut / ground / water read
+      await page.evaluate(() => window.g03Assembly.setCamera('context'));
+      await page.waitForTimeout(450);
+      const context = await snapshot();
+      assert.equal(context.camera.mode, 'context');
+      assert.notDeepEqual(context.camera.position, far.camera.position);
+      await shot(`${String(base + 2).padStart(2, '0')}-${preset}-context`, context);
+      shotIndex++;
     }
 
     // anchors debug layer over the tower (the G02 attachment contract)
@@ -164,11 +174,11 @@ async function main() {
         assert.ok(a.position[d] <= anchorShot.summary.bounds.max[d] + 0.02, 'anchor in bounds: ' + a.id);
       }
     }
-    await shot('07-lattice-tower-anchors', anchorShot);
+    await shot('10-lattice-tower-anchors', anchorShot);
     await page.evaluate(() => window.g03Assembly.setCamera('near'));
     await page.waitForTimeout(450);
     const anchorNear = await snapshot();
-    await shot('09-lattice-tower-anchors-near', anchorNear);
+    await shot('11-lattice-tower-anchors-near', anchorNear);
     await page.evaluate(() => window.g03Assembly.setCamera('far'));
     const anchorJson = await page.evaluate(() => window.g03Assembly.exportAnchors());
     assert.equal(anchorJson.kernel, 'toolkit/assembly');
@@ -179,7 +189,7 @@ async function main() {
     // HUD / stats page for review
     await goto('lattice-tower', 'far', '');
     const uiShot = await snapshot();
-    await shot('08-lab-ui-stats', uiShot);
+    await shot('12-lab-ui-stats', uiShot);
 
     // ------------------------------------- parameter propagation + determinism --
     await goto('pipe-assembly', 'far', '&ui=0');
@@ -221,7 +231,7 @@ async function main() {
         times.push(f.metadata.timestamp);
         cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
       });
-      await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 82, maxWidth: 1152, maxHeight: 768, everyNthFrame: 2 });
+      await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 80, maxWidth: 960, maxHeight: 640, everyNthFrame: 2 });
       const start = Date.now();
       const DURATION = 15;
       const videoStart = await snapshot();
@@ -273,7 +283,7 @@ async function main() {
     }
   } catch (e) {
     failure = e;
-    try { await page.screenshot({ path: new URL('shots/failure.png', OUT).pathname }); } catch { /* ignore */ }
+    try { await page.screenshot({ path: new URL('shots/failure.jpg', OUT).pathname, type: 'jpeg', quality: 90 }); } catch { /* ignore */ }
   }
 
   try { await context.close(); } catch { /* ignore */ }
@@ -319,8 +329,11 @@ async function writeManifest({ git, browserVersion, exe, video }) {
     video,
     videoSamples,
     notes: [
-      'Screenshots are real Chrome renders of the study page, not reference images.',
+      'Screenshots are real Chrome renders of the study page (1440x960 JPEG q92), not reference images.',
+      'The video is an actual Chrome CDP JPEG screencast resampled to 30 fps and transcoded to VP8 (CRF 32); it is not a GPU frame-rate measurement.',
       'Host blocks / pads / site context are study staging proxies, not G01 strata output.',
+      'Study site proxy: pale layered cut face, terraced top, wet ground sheet, shallow sheen and low hills; authored block geometry with a flat palette, NOT the G01 strata generator.',
+      'Surface maps are deterministic canvas/typed-array maps mapped world-space with the shared toolkit triplanar adapter; localised wear is baked as per-vertex colour near joints, rims and ground contact.',
       'Study anchors are construction attachment points, not engineering capacities.',
       'No structural analysis is performed.',
     ],

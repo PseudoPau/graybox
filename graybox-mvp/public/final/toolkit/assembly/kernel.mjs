@@ -422,6 +422,10 @@ function addPart(st, geometry, position, quaternion, material, opts = {}) {
 const BOLT_GEO_HIGH = { type: 'cylinder', r: 0.016, h: 0.05, seg: 6 };
 const BOLT_NUT_GEO = { type: 'cylinder', r: 0.028, h: 0.02, seg: 6 };
 const ANCHOR_BOLT_GEO = { type: 'cylinder', r: 0.021, h: 0.18, seg: 6 };
+// Long studs that pass through a flange pair and protrude on both faces, so
+// the bolt circle is actually visible on the flange faces instead of hidden.
+const FLANGE_BOLT_GEO = { type: 'cylinder', r: 0.017, h: 0.17, seg: 6 };
+const COLLAR_BOLT_GEO = { type: 'cylinder', r: 0.016, h: 0.1, seg: 6 };
 function bolt(st, pos, dir, opts = {}) {
   return addPart(st, opts.geometry || BOLT_GEO_HIGH, pos, orientY(dir), 'steelDark', {
     instanced: true, layer: 'detail', source: opts.source,
@@ -518,10 +522,11 @@ function jointFlange(st, j, source) {
   const pos = nodePos(st, j.node);
   const rf = radius * 1.5 * st.p.flangeScale;
   const seg = st.segs.mid;
-  addPart(st, geoCyl(rf, 0.052, seg), add3(pos, mul3(a, -0.042)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
-  addPart(st, geoCyl(rf, 0.052, seg), add3(pos, mul3(a, 0.042)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
+  const discSeg = st.segs.main + 8;
+  addPart(st, geoCyl(rf, 0.052, discSeg), add3(pos, mul3(a, -0.042)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
+  addPart(st, geoCyl(rf, 0.052, discSeg), add3(pos, mul3(a, 0.042)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
   addPart(st, geoTorus(radius * 1.1, 0.012, st.segs.torusR, st.segs.torusT), pos, orientZ(a), 'steelDark', { source, layer: 'joint' });
-  boltRing(st, pos, a, rf * 0.72, st.p.ringBolts, { source });
+  boltRing(st, pos, a, rf * 0.72, st.p.ringBolts, { source, geometry: FLANGE_BOLT_GEO });
 }
 
 function jointCoupling(st, j, source) {
@@ -589,12 +594,12 @@ function jointBlankFlange(st, j, source) {
   const a = norm3(axis);
   const pos = nodePos(st, j.node);
   const rf = r * 1.6 * st.p.flangeScale;
-  addPart(st, geoCyl(rf, 0.055, st.segs.mid), add3(pos, mul3(a, -0.03)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
+  addPart(st, geoCyl(rf, 0.055, st.segs.main + 8), add3(pos, mul3(a, -0.03)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
   // blank cap bolted over the flange; rust kept to the ring accent
-  addPart(st, geoCyl(rf * 0.98, 0.045, st.segs.mid), add3(pos, mul3(a, 0.05)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
+  addPart(st, geoCyl(rf * 0.98, 0.045, st.segs.main + 8), add3(pos, mul3(a, 0.05)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
   addPart(st, geoTorus(rf * 0.62, 0.02, st.segs.torusR, st.segs.torusT), add3(pos, mul3(a, 0.076)), orientZ(a), 'rust', { source, layer: 'joint' });
   addPart(st, geoCyl(rf * 0.2, 0.05, st.segs.small), add3(pos, mul3(a, 0.09)), orientY(a), 'steelDark', { source, layer: 'joint' });
-  boltRing(st, add3(pos, mul3(a, 0.02)), a, rf * 0.7, st.p.ringBolts, { source });
+  boltRing(st, add3(pos, mul3(a, 0.02)), a, rf * 0.7, st.p.ringBolts, { source, geometry: FLANGE_BOLT_GEO });
 }
 
 // Pipe entering a cast concrete host: cast collar + rust ring + bolt circle on
@@ -603,9 +608,9 @@ function jointHostCollar(st, j, source) {
   const { axis, r } = j.opts;
   const a = norm3(axis);
   const pos = nodePos(st, j.node);
-  addPart(st, geoCyl(r * 1.45, 0.22, st.segs.mid), add3(pos, mul3(a, 0.07)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
+  addPart(st, geoCyl(r * 1.45, 0.22, st.segs.main + 8), add3(pos, mul3(a, 0.07)), orientY(a), 'pipeWarm', { source, layer: 'joint' });
   addPart(st, geoTorus(r * 1.16, 0.028, st.segs.torusR, st.segs.torusT), add3(pos, mul3(a, 0.17)), orientZ(a), 'rust', { source, layer: 'joint' });
-  boltRing(st, add3(pos, mul3(a, 0.07)), a, r * 1.34, Math.max(4, Math.round(st.p.ringBolts / 2) * 2), { source });
+  boltRing(st, add3(pos, mul3(a, 0.155)), a, r * 1.34, Math.max(4, Math.round(st.p.ringBolts / 2) * 2), { source, geometry: COLLAR_BOLT_GEO });
   addAnchor(st, 'surface', add3(pos, mul3(a, 0.001)), a, null, { attachment: 'pipe entry cast collar' });
 }
 
@@ -1197,8 +1202,9 @@ function buildPipeAssembly(st) {
 
   // views: authored composition targets, distance resolved by the adapter
   st.views = {
-    far: { target: [0.2, 2.3, 0.55], dir: [0.8, 0.34, 1.1], fov: 34 },
-    near: { target: [elbow[0] + 0.05, elbow[1] - 0.38, (elbow[2] + hostB[2]) * 0.5], dir: [0.74, 0.22, 0.98], fov: 40, distance: 4.0 },
+    far: { target: [0.2, 2.2, 0.55], dir: [0.82, 0.2, 1.12], fov: 34 },
+    near: { target: [flangeX + 0.12, baseY + 0.02, 0.05], dir: [1.15, 0.24, 0.85], fov: 40, distance: 2.1 },
+    context: { target: [0.1, 2.0, 0.4], dir: [0.88, 0.11, 1.2], fov: 32 },
   };
 }
 
@@ -1219,7 +1225,20 @@ function buildLatticeTower(st) {
     heights.push(heights[i] + bh);
   }
   const topY = heights[levels];
-  const halfAt = (i) => half0 * (1 - 0.1 * (i / levels));
+  // Splayed base: the lowest bay is noticeably wider than the shaft and the
+  // prism tapers towards the top, so the far silhouette is not a rectangular
+  // prism. Interpolated half-width is used for every derived attachment.
+  const splayAt = (i) => 1.2 - 0.34 * Math.pow(i / levels, 0.85);
+  const halfAt = (i) => half0 * splayAt(i);
+  const halfAtY = (y) => {
+    for (let i = 1; i <= levels; i++) {
+      if (y <= heights[i] || i === levels) {
+        const t = Math.max(0, Math.min(1, (y - heights[i - 1]) / (heights[i] - heights[i - 1])));
+        return halfAt(i - 1) + (halfAt(i) - halfAt(i - 1)) * t;
+      }
+    }
+    return halfAt(levels);
+  };
   const corner = (i, c) => {
     const s = [[-1, -1], [1, -1], [1, 1], [-1, 1]][c];
     return [s[0] * halfAt(i), heights[i], s[1] * halfAt(i)];
@@ -1250,7 +1269,7 @@ function buildLatticeTower(st) {
     }
   }
   // pad under the four feet
-  addAttachment(st, 'tower.a.pad', 'pad', { position: [0, 0], size: [baseW + 1.3, baseW + 1.1], height: padH });
+  addAttachment(st, 'tower.a.pad', 'pad', { position: [0, 0], size: [halfAt(0) * 2 + 1.3, halfAt(0) * 2 + 1.1], height: padH });
   // joints: base plates, gussets at every frame node, a splice ring halfway up
   for (let c = 0; c < 4; c++) addJoint(st, `tower.j.base.${c}`, 'basePlate', nid(0, c), {});
   const spliceLevel = Math.min(levels - 1, Math.max(1, Math.round(levels * 0.5)));
@@ -1301,8 +1320,7 @@ function buildLatticeTower(st) {
   // the spool pipe the tower actually shelters: brackets off the legs
   const pipeR = 0.2 * p.pipeScale;
   const pipeY = heights[1] - 0.52;
-  const iAtPipe = (pipeY - padH) / bayH;
-  const halfY = half0 * (1 - 0.1 * (iAtPipe / levels));
+  const halfY = halfAtY(pipeY);
   const pipeX = halfY + 0.44;
   const zEnd = halfY + 1.0;
   addNode(st, 'tower.pipe.0', [pipeX, pipeY, -zEnd], 'frame');
@@ -1323,16 +1341,37 @@ function buildLatticeTower(st) {
   addJoint(st, 'tower.j.pipeM', 'coupling', 'tower.pipe.m', { axis: [0, 0, 1], rIn: pipeR, rOut: pipeR });
   addJoint(st, 'tower.j.pipeE0', 'blankFlange', 'tower.pipe.0', { axis: [0, 0, -1], r: pipeR });
   addJoint(st, 'tower.j.pipeE3', 'blankFlange', 'tower.pipe.3', { axis: [0, 0, 1], r: pipeR });
+  // Attached pipe-support rack: a secondary frame on one side of the tower
+  // that carries both spool-pipe ends and breaks the shaft silhouette.
+  const rackZ = zEnd + 0.62;
+  const rackTopY = pipeY + 0.74;
+  addNode(st, 'tower.rack.baseL', [pipeX, padH, -rackZ], 'base');
+  addNode(st, 'tower.rack.baseR', [pipeX, padH, rackZ], 'base');
+  addNode(st, 'tower.rack.topL', [pipeX, rackTopY, -rackZ], 'frame');
+  addNode(st, 'tower.rack.topR', [pipeX, rackTopY, rackZ], 'frame');
+  addEdge(st, 'tower.rack.postL', 'tower.rack.baseL', 'tower.rack.topL', 'column', { section: { shape: 'box', w: 0.12 * p.memberScale, d: 0.12 * p.memberScale }, meta: { note: 'pipe rack post' } });
+  addEdge(st, 'tower.rack.postR', 'tower.rack.baseR', 'tower.rack.topR', 'column', { section: { shape: 'box', w: 0.12 * p.memberScale, d: 0.12 * p.memberScale } });
+  addEdge(st, 'tower.rack.beam', 'tower.rack.topL', 'tower.rack.topR', 'beam', { section: { shape: 'box', w: 0.1 * p.memberScale, d: 0.16 * p.memberScale }, meta: { note: 'rack head beam' } });
+  addEdge(st, 'tower.rack.brace', 'tower.rack.baseL', 'tower.rack.topR', 'brace');
+  addEdge(st, 'tower.rack.tieL', nid(levels - 2, 1), 'tower.rack.topL', 'brace', { section: { shape: 'cylinder', r: 0.032 * p.memberScale }, meta: { note: 'rack tie back to shaft' } });
+  addEdge(st, 'tower.rack.tieR', nid(levels - 2, 2), 'tower.rack.topR', 'brace', { section: { shape: 'cylinder', r: 0.032 * p.memberScale } });
+  for (const s of ['L', 'R']) {
+    addJoint(st, `tower.j.rackBase${s}`, 'basePlate', `tower.rack.base${s}`, {});
+    addJoint(st, `tower.j.rackTop${s}`, 'nodePlate', `tower.rack.top${s}`, { plateScale: 0.55 });
+    addAttachment(st, `tower.a.rackPad${s}`, 'pad', { position: [pipeX, s === 'L' ? -rackZ : rackZ], size: [0.8, 0.8], height: padH });
+  }
+  addJoint(st, 'tower.j.rackHang0', 'hangerClamp', 'tower.pipe.0', { axis: [0, 0, 1], r: pipeR, beamY: rackTopY });
+  addJoint(st, 'tower.j.rackHang3', 'hangerClamp', 'tower.pipe.3', { axis: [0, 0, 1], r: pipeR, beamY: rackTopY });
   // utility conduit strapped to one lower leg, ending in a junction box
-  const cX = half0 + 0.17;
-  const cZ = -half0;
+  const cX = half0 * 1.2 + 0.17;
+  const cZ = -half0 * 1.2;
   const cTopY = heights[1] - 0.15;
   addAttachment(st, 'tower.a.conduit', 'conduit', {
     points: [[cX, 0.4, cZ], [cX, cTopY, cZ]],
     r: 0.03,
     clamps: [0.25, 0.55, 0.85].map((f) => {
       const y = 0.4 + (cTopY - 0.4) * f;
-      return { at: [cX, y, cZ], to: [half0 * (1 - 0.1 * ((y - padH) / bayH) / levels), y, cZ] };
+      return { at: [cX, y, cZ], to: [halfAtY(y), y, cZ] };
     }),
   });
   addAttachment(st, 'tower.a.conduitBox', 'equipment', {
@@ -1350,8 +1389,9 @@ function buildLatticeTower(st) {
   addAttachment(st, 'tower.a.hoist', 'hoist', { position: add3(armTip, [-0.42, -0.03, 0]), armDir: [1, 0, 0] });
 
   st.views = {
-    far: { target: [0, topY * 0.54, 0], dir: [1.0, 0.42, 1.32], fov: 34 },
-    near: { target: add3(armTip, [-1.05, -0.42, 0.1]), dir: [1.0, 0.4, 1.05], fov: 40, distance: 4.2 },
+    far: { target: [0, topY * 0.5, 0], dir: [1.0, 0.24, 1.34], fov: 34 },
+    near: { target: [pipeX - 0.1, pipeY - 0.04, zEnd - 0.05], dir: [0.95, 0.2, 1.0], fov: 40, distance: 2.2 },
+    context: { target: [0, topY * 0.42, -0.4], dir: [1.12, 0.13, 1.42], fov: 32 },
   };
 }
 
@@ -1464,8 +1504,9 @@ function buildCantileverPlatform(st) {
   addEdge(st, 'plat.counter.rodR', 'plat.foot.R.rear', 'plat.mast.foot.R', 'rod', { section: { shape: 'cylinder', r: 0.02 } });
 
   st.views = {
-    far: { target: [0, 2.3, reach * 0.2], dir: [1.5, 0.36, 0.5], fov: 34 },
-    near: { target: [0.25, deckYAt(deckZ1) + 0.28, deckZ1 - 0.15], dir: [0.72, 0.24, 1.2], fov: 40, distance: 3.3 },
+    far: { target: [0, 2.2, reach * 0.2], dir: [1.52, 0.22, 0.52], fov: 34 },
+    near: { target: [tipX * 0.92, tipY + 0.12, tipZ - 0.12], dir: [0.95, 0.22, 1.05], fov: 40, distance: 2.2 },
+    context: { target: [0, 2.15, reach * 0.3], dir: [1.4, 0.12, 0.9], fov: 32 },
   };
 }
 

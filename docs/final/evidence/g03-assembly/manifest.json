@@ -2,7 +2,7 @@
   "study": "g03-assembly",
   "kernel": "toolkit/assembly/kernel.mjs v0.1.0",
   "branch": "study/g03-assembly",
-  "workingHead": "f8c391ab7696cf4030893f21d0ecd96be796bede",
+  "workingHead": "b956a03de2b3b9cb3f6656f4c72f435bff329011",
   "baseSha": "f8c391ab7696cf4030893f21d0ecd96be796bede",
   "url": "http://127.0.0.1:4362/final/studies/g03-assembly/index.html",
   "launchCommand": "GRAYBOX_FINAL_PORT=4362 node scripts/preview-final.mjs",
@@ -19,20 +19,20 @@
   "screenshots": [
     {
       "name": "01-pipe-assembly-far",
-      "file": "shots/01-pipe-assembly-far.png",
+      "file": "shots/01-pipe-assembly-far.jpg",
       "preset": "pipe-assembly",
       "seed": 812,
       "camera": {
         "mode": "far",
         "position": [
-          9.675,
-          6.327,
-          13.578
+          8.896,
+          4.321,
+          12.428
         ],
         "target": [
-          3.969,
-          3.902,
-          5.732
+          3.049,
+          2.895,
+          4.442
         ],
         "fov": 34,
         "up": [
@@ -79,11 +79,11 @@
         "attachments": 14,
         "parts": 232,
         "instances": 108,
-        "batches": 7,
-        "uniqueGeometries": 81,
-        "drawCallsEstimate": 131,
-        "triangles": 13520,
-        "vertices": 11790,
+        "batches": 9,
+        "uniqueGeometries": 83,
+        "drawCallsEstimate": 133,
+        "triangles": 13904,
+        "vertices": 12174,
         "anchors": 6,
         "byMaterial": {
           "pipeWarm": 20,
@@ -118,34 +118,34 @@
       },
       "rendered": {
         "meshes": 124,
-        "instancedMeshes": 7,
+        "instancedMeshes": 9,
         "instances": 108,
-        "triangles": 13520,
-        "vertices": 14202,
-        "calls": 133,
-        "geometries": 83,
-        "textures": 3,
-        "fps": 66
+        "triangles": 13904,
+        "vertices": 14778,
+        "calls": 383,
+        "geometries": 382,
+        "textures": 14,
+        "fps": 192
       },
       "anchors": 6,
-      "hash": "36e78a5b"
+      "hash": "58ed0953"
     },
     {
       "name": "02-pipe-assembly-near",
-      "file": "shots/02-pipe-assembly-near.png",
+      "file": "shots/02-pipe-assembly-near.jpg",
       "preset": "pipe-assembly",
       "seed": 812,
       "camera": {
         "mode": "near",
         "position": [
-          5.483,
-          3.025,
-          4.092
+          -1.435,
+          2.968,
+          1.281
         ],
         "target": [
-          -0.449,
-          1.262,
-          -3.763
+          -9.366,
+          1.312,
+          -4.581
         ],
         "fov": 40,
         "up": [
@@ -192,11 +192,11 @@
         "attachments": 14,
         "parts": 232,
         "instances": 108,
-        "batches": 7,
-        "uniqueGeometries": 81,
-        "drawCallsEstimate": 131,
-        "triangles": 13520,
-        "vertices": 11790,
+        "batches": 9,
+        "uniqueGeometries": 83,
+        "drawCallsEstimate": 133,
+        "triangles": 13904,
+        "vertices": 12174,
         "anchors": 6,
         "byMaterial": {
           "pipeWarm": 20,
@@ -231,34 +231,147 @@
       },
       "rendered": {
         "meshes": 124,
-        "instancedMeshes": 7,
+        "instancedMeshes": 9,
         "instances": 108,
-        "triangles": 13520,
-        "vertices": 14202,
-        "calls": 123,
-        "geometries": 83,
-        "textures": 3,
+        "triangles": 13904,
+        "vertices": 14778,
+        "calls": 181,
+        "geometries": 382,
+        "textures": 14,
+        "fps": 63
+      },
+      "anchors": 6,
+      "hash": "58ed0953"
+    },
+    {
+      "name": "03-pipe-assembly-context",
+      "file": "shots/03-pipe-assembly-context.jpg",
+      "preset": "pipe-assembly",
+      "seed": 812,
+      "camera": {
+        "mode": "context",
+        "position": [
+          11.351,
+          3.406,
+          15.742
+        ],
+        "target": [
+          5.453,
+          2.669,
+          7.7
+        ],
+        "fov": 32,
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "params": {
+        "seed": 812,
+        "span": 9,
+        "levels": 4,
+        "bayHeight": 2.1,
+        "memberScale": 1,
+        "pipeScale": 1,
+        "keySway": 0,
+        "keyLift": 0,
+        "plateScale": 1,
+        "flangeScale": 1,
+        "ringBolts": 6,
+        "platform": true,
+        "railing": true,
+        "ladder": true,
+        "bracket": true,
+        "detail": "high",
+        "preset": "pipe-assembly"
+      },
+      "bounds": {
+        "min": [
+          -6.418,
+          -0.000018,
+          -1.553
+        ],
+        "max": [
+          5.502,
+          3.995,
+          2.74
+        ]
+      },
+      "stats": {
+        "nodes": 15,
+        "edges": 14,
+        "joints": 15,
+        "attachments": 14,
+        "parts": 232,
+        "instances": 108,
+        "batches": 9,
+        "uniqueGeometries": 83,
+        "drawCallsEstimate": 133,
+        "triangles": 13904,
+        "vertices": 12174,
+        "anchors": 6,
+        "byMaterial": {
+          "pipeWarm": 20,
+          "steelSage": 14,
+          "steelSageMid": 3,
+          "steelSageLight": 30,
+          "rust": 9,
+          "steelDark": 96,
+          "steelSageDark": 37,
+          "concreteLight": 10,
+          "concrete": 7,
+          "concreteDark": 6
+        },
+        "byRole": {
+          "pipe": 8,
+          "column": 2,
+          "beam": 1,
+          "strut": 2,
+          "brace": 1
+        },
+        "boundsSize": [
+          11.92,
+          3.995018,
+          4.293
+        ],
+        "budget": {
+          "maxParts": 2600,
+          "maxTriangles": 420000,
+          "partsOk": true,
+          "trianglesOk": true
+        }
+      },
+      "rendered": {
+        "meshes": 124,
+        "instancedMeshes": 9,
+        "instances": 108,
+        "triangles": 13904,
+        "vertices": 14778,
+        "calls": 387,
+        "geometries": 386,
+        "textures": 14,
         "fps": 60
       },
       "anchors": 6,
-      "hash": "36e78a5b"
+      "hash": "58ed0953"
     },
     {
-      "name": "03-lattice-tower-far",
-      "file": "shots/03-lattice-tower-far.png",
+      "name": "04-lattice-tower-far",
+      "file": "shots/04-lattice-tower-far.jpg",
       "preset": "lattice-tower",
       "seed": 451,
       "camera": {
         "mode": "far",
         "position": [
-          13.178,
-          9.962,
-          17.395
+          12.872,
+          7.188,
+          17.248
         ],
         "target": [
-          7.325,
-          7.503,
-          9.669
+          6.952,
+          5.767,
+          9.315
         ],
         "fov": 34,
         "up": [
@@ -288,51 +401,52 @@
       },
       "bounds": {
         "min": [
-          -2.27,
+          -2.594,
           0,
-          -2.704529
+          -3.83645
         ],
         "max": [
-          3.548798,
+          3.484525,
           9.296,
-          2.704529
+          3.83645
         ]
       },
       "stats": {
-        "nodes": 26,
-        "edges": 70,
-        "joints": 31,
-        "attachments": 10,
-        "parts": 509,
-        "instances": 265,
-        "batches": 8,
-        "uniqueGeometries": 72,
-        "drawCallsEstimate": 252,
-        "triangles": 21340,
-        "vertices": 21426,
-        "anchors": 7,
+        "nodes": 30,
+        "edges": 76,
+        "joints": 37,
+        "attachments": 12,
+        "parts": 576,
+        "instances": 304,
+        "batches": 9,
+        "uniqueGeometries": 86,
+        "drawCallsEstimate": 281,
+        "triangles": 24228,
+        "vertices": 24268,
+        "anchors": 9,
         "byMaterial": {
           "steelSage": 50,
-          "steelSageMid": 21,
-          "steelSageLight": 109,
+          "steelSageMid": 22,
+          "steelSageLight": 111,
           "pipeWarm": 8,
-          "concreteLight": 5,
-          "steelSageDark": 87,
-          "steelDark": 217,
+          "concreteLight": 9,
+          "steelSageDark": 105,
+          "steelDark": 257,
           "rust": 11,
-          "concrete": 1
+          "concrete": 3
         },
         "byRole": {
           "leg": 16,
-          "beam": 20,
-          "brace": 29,
+          "beam": 21,
+          "brace": 32,
           "pipe": 4,
+          "column": 2,
           "arm": 1
         },
         "boundsSize": [
-          5.818798,
+          6.078525,
           9.296,
-          5.409058
+          7.6729
         ],
         "budget": {
           "maxParts": 2600,
@@ -342,35 +456,35 @@
         }
       },
       "rendered": {
-        "meshes": 244,
-        "instancedMeshes": 8,
-        "instances": 265,
-        "triangles": 21340,
-        "vertices": 27066,
-        "calls": 254,
-        "geometries": 74,
-        "textures": 3,
-        "fps": 167
+        "meshes": 272,
+        "instancedMeshes": 9,
+        "instances": 304,
+        "triangles": 24228,
+        "vertices": 30660,
+        "calls": 543,
+        "geometries": 542,
+        "textures": 14,
+        "fps": 192
       },
-      "anchors": 7,
-      "hash": "21103288"
+      "anchors": 9,
+      "hash": "cd61e75a"
     },
     {
-      "name": "04-lattice-tower-near",
-      "file": "shots/04-lattice-tower-near.png",
+      "name": "05-lattice-tower-near",
+      "file": "shots/05-lattice-tower-near.jpg",
       "preset": "lattice-tower",
       "seed": 451,
       "camera": {
         "mode": "near",
         "position": [
-          5.105,
-          9.055,
-          1.574
+          3.656,
+          2.116,
+          4.345
         ],
         "target": [
-          -1.543,
-          6.396,
-          -5.407
+          -3.16,
+          0.681,
+          -2.83
         ],
         "fov": 40,
         "up": [
@@ -400,51 +514,52 @@
       },
       "bounds": {
         "min": [
-          -2.27,
+          -2.594,
           0,
-          -2.704529
+          -3.83645
         ],
         "max": [
-          3.548798,
+          3.484525,
           9.296,
-          2.704529
+          3.83645
         ]
       },
       "stats": {
-        "nodes": 26,
-        "edges": 70,
-        "joints": 31,
-        "attachments": 10,
-        "parts": 509,
-        "instances": 265,
-        "batches": 8,
-        "uniqueGeometries": 72,
-        "drawCallsEstimate": 252,
-        "triangles": 21340,
-        "vertices": 21426,
-        "anchors": 7,
+        "nodes": 30,
+        "edges": 76,
+        "joints": 37,
+        "attachments": 12,
+        "parts": 576,
+        "instances": 304,
+        "batches": 9,
+        "uniqueGeometries": 86,
+        "drawCallsEstimate": 281,
+        "triangles": 24228,
+        "vertices": 24268,
+        "anchors": 9,
         "byMaterial": {
           "steelSage": 50,
-          "steelSageMid": 21,
-          "steelSageLight": 109,
+          "steelSageMid": 22,
+          "steelSageLight": 111,
           "pipeWarm": 8,
-          "concreteLight": 5,
-          "steelSageDark": 87,
-          "steelDark": 217,
+          "concreteLight": 9,
+          "steelSageDark": 105,
+          "steelDark": 257,
           "rust": 11,
-          "concrete": 1
+          "concrete": 3
         },
         "byRole": {
           "leg": 16,
-          "beam": 20,
-          "brace": 29,
+          "beam": 21,
+          "brace": 32,
           "pipe": 4,
+          "column": 2,
           "arm": 1
         },
         "boundsSize": [
-          5.818798,
+          6.078525,
           9.296,
-          5.409058
+          7.6729
         ],
         "budget": {
           "maxParts": 2600,
@@ -454,35 +569,148 @@
         }
       },
       "rendered": {
-        "meshes": 244,
-        "instancedMeshes": 8,
-        "instances": 265,
-        "triangles": 21340,
-        "vertices": 27066,
-        "calls": 102,
-        "geometries": 74,
-        "textures": 3,
-        "fps": 62
+        "meshes": 272,
+        "instancedMeshes": 9,
+        "instances": 304,
+        "triangles": 24228,
+        "vertices": 30660,
+        "calls": 324,
+        "geometries": 542,
+        "textures": 14,
+        "fps": 64
       },
-      "anchors": 7,
-      "hash": "21103288"
+      "anchors": 9,
+      "hash": "cd61e75a"
     },
     {
-      "name": "05-cantilever-platform-far",
-      "file": "shots/05-cantilever-platform-far.png",
+      "name": "06-lattice-tower-context",
+      "file": "shots/06-lattice-tower-context.jpg",
+      "preset": "lattice-tower",
+      "seed": 451,
+      "camera": {
+        "mode": "context",
+        "position": [
+          20.886,
+          5.867,
+          26.08
+        ],
+        "target": [
+          14.709,
+          5.15,
+          18.249
+        ],
+        "fov": 32,
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "params": {
+        "seed": 451,
+        "span": 9,
+        "levels": 4,
+        "bayHeight": 2.1,
+        "memberScale": 1,
+        "pipeScale": 1,
+        "keySway": 0,
+        "keyLift": 0,
+        "plateScale": 1,
+        "flangeScale": 1,
+        "ringBolts": 6,
+        "platform": true,
+        "railing": true,
+        "ladder": true,
+        "bracket": true,
+        "detail": "high",
+        "preset": "lattice-tower"
+      },
+      "bounds": {
+        "min": [
+          -2.594,
+          0,
+          -3.83645
+        ],
+        "max": [
+          3.484525,
+          9.296,
+          3.83645
+        ]
+      },
+      "stats": {
+        "nodes": 30,
+        "edges": 76,
+        "joints": 37,
+        "attachments": 12,
+        "parts": 576,
+        "instances": 304,
+        "batches": 9,
+        "uniqueGeometries": 86,
+        "drawCallsEstimate": 281,
+        "triangles": 24228,
+        "vertices": 24268,
+        "anchors": 9,
+        "byMaterial": {
+          "steelSage": 50,
+          "steelSageMid": 22,
+          "steelSageLight": 111,
+          "pipeWarm": 8,
+          "concreteLight": 9,
+          "steelSageDark": 105,
+          "steelDark": 257,
+          "rust": 11,
+          "concrete": 3
+        },
+        "byRole": {
+          "leg": 16,
+          "beam": 21,
+          "brace": 32,
+          "pipe": 4,
+          "column": 2,
+          "arm": 1
+        },
+        "boundsSize": [
+          6.078525,
+          9.296,
+          7.6729
+        ],
+        "budget": {
+          "maxParts": 2600,
+          "maxTriangles": 420000,
+          "partsOk": true,
+          "trianglesOk": true
+        }
+      },
+      "rendered": {
+        "meshes": 272,
+        "instancedMeshes": 9,
+        "instances": 304,
+        "triangles": 24228,
+        "vertices": 30660,
+        "calls": 543,
+        "geometries": 542,
+        "textures": 14,
+        "fps": 60
+      },
+      "anchors": 9,
+      "hash": "cd61e75a"
+    },
+    {
+      "name": "07-cantilever-platform-far",
+      "file": "shots/07-cantilever-platform-far.jpg",
       "preset": "cantilever-platform",
       "seed": 1290,
       "camera": {
         "mode": "far",
         "position": [
-          12.325,
-          5.258,
-          4.864
+          11.517,
+          3.867,
+          4.696
         ],
         "target": [
-          3.075,
-          3.038,
-          1.781
+          2.143,
+          2.51,
+          1.489
         ],
         "fov": 34,
         "up": [
@@ -571,30 +799,30 @@
         "instances": 186,
         "triangles": 9776,
         "vertices": 14668,
-        "calls": 208,
-        "geometries": 53,
-        "textures": 3,
-        "fps": 111
+        "calls": 408,
+        "geometries": 408,
+        "textures": 11,
+        "fps": 156
       },
       "anchors": 5,
       "hash": "79535819"
     },
     {
-      "name": "06-cantilever-platform-near",
-      "file": "shots/06-cantilever-platform-near.png",
+      "name": "08-cantilever-platform-near",
+      "file": "shots/08-cantilever-platform-near.jpg",
       "preset": "cantilever-platform",
       "seed": 1290,
       "camera": {
         "mode": "near",
         "position": [
-          1.923,
-          3.673,
-          6.299
+          2.793,
+          3.078,
+          5.272
         ],
         "target": [
-          -3.148,
-          1.983,
-          -2.153
+          -3.837,
+          1.542,
+          -2.055
         ],
         "fov": 40,
         "up": [
@@ -683,30 +911,142 @@
         "instances": 186,
         "triangles": 9776,
         "vertices": 14668,
-        "calls": 203,
-        "geometries": 53,
-        "textures": 3,
-        "fps": 61
+        "calls": 394,
+        "geometries": 416,
+        "textures": 11,
+        "fps": 63
       },
       "anchors": 5,
       "hash": "79535819"
     },
     {
-      "name": "07-lattice-tower-anchors",
-      "file": "shots/07-lattice-tower-anchors.png",
+      "name": "09-cantilever-platform-context",
+      "file": "shots/09-cantilever-platform-context.jpg",
+      "preset": "cantilever-platform",
+      "seed": 1290,
+      "camera": {
+        "mode": "context",
+        "position": [
+          13.214,
+          3.283,
+          9.629
+        ],
+        "target": [
+          4.824,
+          2.564,
+          4.235
+        ],
+        "fov": 32,
+        "up": [
+          0,
+          1,
+          0
+        ]
+      },
+      "params": {
+        "seed": 1290,
+        "span": 9,
+        "levels": 4,
+        "bayHeight": 2.1,
+        "memberScale": 1,
+        "pipeScale": 1,
+        "keySway": 0,
+        "keyLift": 0,
+        "plateScale": 1,
+        "flangeScale": 1,
+        "ringBolts": 6,
+        "platform": true,
+        "railing": true,
+        "ladder": true,
+        "bracket": true,
+        "detail": "high",
+        "preset": "cantilever-platform"
+      },
+      "bounds": {
+        "min": [
+          -2.125,
+          0,
+          -3.46
+        ],
+        "max": [
+          2.125,
+          4.1728,
+          4.47
+        ]
+      },
+      "stats": {
+        "nodes": 18,
+        "edges": 18,
+        "joints": 20,
+        "attachments": 17,
+        "parts": 384,
+        "instances": 186,
+        "batches": 8,
+        "uniqueGeometries": 51,
+        "drawCallsEstimate": 206,
+        "triangles": 9776,
+        "vertices": 12000,
+        "anchors": 5,
+        "byMaterial": {
+          "steelSage": 60,
+          "steelSageMid": 8,
+          "rust": 6,
+          "concreteLight": 19,
+          "steelSageDark": 67,
+          "steelDark": 131,
+          "concrete": 11,
+          "steelSageLight": 81,
+          "paper": 1
+        },
+        "byRole": {
+          "column": 4,
+          "beam": 4,
+          "strut": 2,
+          "mast": 2,
+          "rod": 6
+        },
+        "boundsSize": [
+          4.25,
+          4.1728,
+          7.93
+        ],
+        "budget": {
+          "maxParts": 2600,
+          "maxTriangles": 420000,
+          "partsOk": true,
+          "trianglesOk": true
+        }
+      },
+      "rendered": {
+        "meshes": 198,
+        "instancedMeshes": 8,
+        "instances": 186,
+        "triangles": 9776,
+        "vertices": 14668,
+        "calls": 445,
+        "geometries": 445,
+        "textures": 11,
+        "fps": 60
+      },
+      "anchors": 5,
+      "hash": "79535819"
+    },
+    {
+      "name": "10-lattice-tower-anchors",
+      "file": "shots/10-lattice-tower-anchors.jpg",
       "preset": "lattice-tower",
       "seed": 451,
       "camera": {
         "mode": "far",
         "position": [
-          13.178,
-          9.962,
-          17.395
+          12.872,
+          7.188,
+          17.248
         ],
         "target": [
-          7.325,
-          7.503,
-          9.669
+          6.952,
+          5.767,
+          9.315
         ],
         "fov": 34,
         "up": [
@@ -736,51 +1076,52 @@
       },
       "bounds": {
         "min": [
-          -2.27,
+          -2.594,
           0,
-          -2.704529
+          -3.83645
         ],
         "max": [
-          3.548798,
+          3.484525,
           9.296,
-          2.704529
+          3.83645
         ]
       },
       "stats": {
-        "nodes": 26,
-        "edges": 70,
-        "joints": 31,
-        "attachments": 10,
-        "parts": 509,
-        "instances": 265,
-        "batches": 8,
-        "uniqueGeometries": 72,
-        "drawCallsEstimate": 252,
-        "triangles": 21340,
-        "vertices": 21426,
-        "anchors": 7,
+        "nodes": 30,
+        "edges": 76,
+        "joints": 37,
+        "attachments": 12,
+        "parts": 576,
+        "instances": 304,
+        "batches": 9,
+        "uniqueGeometries": 86,
+        "drawCallsEstimate": 281,
+        "triangles": 24228,
+        "vertices": 24268,
+        "anchors": 9,
         "byMaterial": {
           "steelSage": 50,
-          "steelSageMid": 21,
-          "steelSageLight": 109,
+          "steelSageMid": 22,
+          "steelSageLight": 111,
           "pipeWarm": 8,
-          "concreteLight": 5,
-          "steelSageDark": 87,
-          "steelDark": 217,
+          "concreteLight": 9,
+          "steelSageDark": 105,
+          "steelDark": 257,
           "rust": 11,
-          "concrete": 1
+          "concrete": 3
         },
         "byRole": {
           "leg": 16,
-          "beam": 20,
-          "brace": 29,
+          "beam": 21,
+          "brace": 32,
           "pipe": 4,
+          "column": 2,
           "arm": 1
         },
         "boundsSize": [
-          5.818798,
+          6.078525,
           9.296,
-          5.409058
+          7.6729
         ],
         "budget": {
           "maxParts": 2600,
@@ -790,35 +1131,35 @@
         }
       },
       "rendered": {
-        "meshes": 244,
-        "instancedMeshes": 8,
-        "instances": 265,
-        "triangles": 21340,
-        "vertices": 27066,
-        "calls": 275,
-        "geometries": 95,
-        "textures": 3,
-        "fps": 123
+        "meshes": 272,
+        "instancedMeshes": 9,
+        "instances": 304,
+        "triangles": 24228,
+        "vertices": 30660,
+        "calls": 570,
+        "geometries": 569,
+        "textures": 14,
+        "fps": 192
       },
-      "anchors": 7,
-      "hash": "21103288"
+      "anchors": 9,
+      "hash": "cd61e75a"
     },
     {
-      "name": "09-lattice-tower-anchors-near",
-      "file": "shots/09-lattice-tower-anchors-near.png",
+      "name": "11-lattice-tower-anchors-near",
+      "file": "shots/11-lattice-tower-anchors-near.jpg",
       "preset": "lattice-tower",
       "seed": 451,
       "camera": {
         "mode": "near",
         "position": [
-          5.105,
-          9.055,
-          1.574
+          3.656,
+          2.116,
+          4.345
         ],
         "target": [
-          -1.543,
-          6.396,
-          -5.407
+          -3.16,
+          0.681,
+          -2.83
         ],
         "fov": 40,
         "up": [
@@ -848,51 +1189,52 @@
       },
       "bounds": {
         "min": [
-          -2.27,
+          -2.594,
           0,
-          -2.704529
+          -3.83645
         ],
         "max": [
-          3.548798,
+          3.484525,
           9.296,
-          2.704529
+          3.83645
         ]
       },
       "stats": {
-        "nodes": 26,
-        "edges": 70,
-        "joints": 31,
-        "attachments": 10,
-        "parts": 509,
-        "instances": 265,
-        "batches": 8,
-        "uniqueGeometries": 72,
-        "drawCallsEstimate": 252,
-        "triangles": 21340,
-        "vertices": 21426,
-        "anchors": 7,
+        "nodes": 30,
+        "edges": 76,
+        "joints": 37,
+        "attachments": 12,
+        "parts": 576,
+        "instances": 304,
+        "batches": 9,
+        "uniqueGeometries": 86,
+        "drawCallsEstimate": 281,
+        "triangles": 24228,
+        "vertices": 24268,
+        "anchors": 9,
         "byMaterial": {
           "steelSage": 50,
-          "steelSageMid": 21,
-          "steelSageLight": 109,
+          "steelSageMid": 22,
+          "steelSageLight": 111,
           "pipeWarm": 8,
-          "concreteLight": 5,
-          "steelSageDark": 87,
-          "steelDark": 217,
+          "concreteLight": 9,
+          "steelSageDark": 105,
+          "steelDark": 257,
           "rust": 11,
-          "concrete": 1
+          "concrete": 3
         },
         "byRole": {
           "leg": 16,
-          "beam": 20,
-          "brace": 29,
+          "beam": 21,
+          "brace": 32,
           "pipe": 4,
+          "column": 2,
           "arm": 1
         },
         "boundsSize": [
-          5.818798,
+          6.078525,
           9.296,
-          5.409058
+          7.6729
         ],
         "budget": {
           "maxParts": 2600,
@@ -902,35 +1244,35 @@
         }
       },
       "rendered": {
-        "meshes": 244,
-        "instancedMeshes": 8,
-        "instances": 265,
-        "triangles": 21340,
-        "vertices": 27066,
-        "calls": 111,
-        "geometries": 95,
-        "textures": 3,
-        "fps": 61
+        "meshes": 272,
+        "instancedMeshes": 9,
+        "instances": 304,
+        "triangles": 24228,
+        "vertices": 30660,
+        "calls": 332,
+        "geometries": 569,
+        "textures": 14,
+        "fps": 64
       },
-      "anchors": 7,
-      "hash": "21103288"
+      "anchors": 9,
+      "hash": "cd61e75a"
     },
     {
-      "name": "08-lab-ui-stats",
-      "file": "shots/08-lab-ui-stats.png",
+      "name": "12-lab-ui-stats",
+      "file": "shots/12-lab-ui-stats.jpg",
       "preset": "lattice-tower",
       "seed": 451,
       "camera": {
         "mode": "far",
         "position": [
-          13.178,
-          9.962,
-          17.395
+          12.872,
+          7.188,
+          17.248
         ],
         "target": [
-          7.325,
-          7.503,
-          9.669
+          6.952,
+          5.767,
+          9.315
         ],
         "fov": 34,
         "up": [
@@ -960,51 +1302,52 @@
       },
       "bounds": {
         "min": [
-          -2.27,
+          -2.594,
           0,
-          -2.704529
+          -3.83645
         ],
         "max": [
-          3.548798,
+          3.484525,
           9.296,
-          2.704529
+          3.83645
         ]
       },
       "stats": {
-        "nodes": 26,
-        "edges": 70,
-        "joints": 31,
-        "attachments": 10,
-        "parts": 509,
-        "instances": 265,
-        "batches": 8,
-        "uniqueGeometries": 72,
-        "drawCallsEstimate": 252,
-        "triangles": 21340,
-        "vertices": 21426,
-        "anchors": 7,
+        "nodes": 30,
+        "edges": 76,
+        "joints": 37,
+        "attachments": 12,
+        "parts": 576,
+        "instances": 304,
+        "batches": 9,
+        "uniqueGeometries": 86,
+        "drawCallsEstimate": 281,
+        "triangles": 24228,
+        "vertices": 24268,
+        "anchors": 9,
         "byMaterial": {
           "steelSage": 50,
-          "steelSageMid": 21,
-          "steelSageLight": 109,
+          "steelSageMid": 22,
+          "steelSageLight": 111,
           "pipeWarm": 8,
-          "concreteLight": 5,
-          "steelSageDark": 87,
-          "steelDark": 217,
+          "concreteLight": 9,
+          "steelSageDark": 105,
+          "steelDark": 257,
           "rust": 11,
-          "concrete": 1
+          "concrete": 3
         },
         "byRole": {
           "leg": 16,
-          "beam": 20,
-          "brace": 29,
+          "beam": 21,
+          "brace": 32,
           "pipe": 4,
+          "column": 2,
           "arm": 1
         },
         "boundsSize": [
-          5.818798,
+          6.078525,
           9.296,
-          5.409058
+          7.6729
         ],
         "budget": {
           "maxParts": 2600,
@@ -1014,30 +1357,30 @@
         }
       },
       "rendered": {
-        "meshes": 244,
-        "instancedMeshes": 8,
-        "instances": 265,
-        "triangles": 21340,
-        "vertices": 27066,
-        "calls": 254,
-        "geometries": 74,
-        "textures": 3,
-        "fps": 300
+        "meshes": 272,
+        "instancedMeshes": 9,
+        "instances": 304,
+        "triangles": 24228,
+        "vertices": 30660,
+        "calls": 543,
+        "geometries": 542,
+        "textures": 14,
+        "fps": 192
       },
-      "anchors": 7,
-      "hash": "21103288"
+      "anchors": 9,
+      "hash": "cd61e75a"
     }
   ],
   "video": {
     "file": "g03-assembly-params.webm",
-    "frames": 423,
-    "seconds": 15.2,
+    "frames": 157,
+    "seconds": 14.98,
     "source": "actual Chrome CDP JPEG screencast; timestamps resampled to 30 fps; not a GPU frame-rate measurement"
   },
   "videoSamples": [
     {
-      "t": 0.02,
-      "keyLift": -0.299,
+      "t": 0.04,
+      "keyLift": -0.298,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1053,8 +1396,8 @@
       }
     },
     {
-      "t": 0.12,
-      "keyLift": -0.282,
+      "t": 0.15,
+      "keyLift": -0.279,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1070,8 +1413,8 @@
       }
     },
     {
-      "t": 0.22,
-      "keyLift": -0.266,
+      "t": 0.25,
+      "keyLift": -0.262,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1087,8 +1430,8 @@
       }
     },
     {
-      "t": 0.32,
-      "keyLift": -0.25,
+      "t": 0.35,
+      "keyLift": -0.246,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1104,8 +1447,8 @@
       }
     },
     {
-      "t": 0.42,
-      "keyLift": -0.235,
+      "t": 0.46,
+      "keyLift": -0.23,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1121,8 +1464,8 @@
       }
     },
     {
-      "t": 0.52,
-      "keyLift": -0.219,
+      "t": 0.56,
+      "keyLift": -0.213,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1138,8 +1481,8 @@
       }
     },
     {
-      "t": 0.62,
-      "keyLift": -0.204,
+      "t": 0.67,
+      "keyLift": -0.197,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1155,8 +1498,8 @@
       }
     },
     {
-      "t": 0.72,
-      "keyLift": -0.188,
+      "t": 0.77,
+      "keyLift": -0.18,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1172,8 +1515,8 @@
       }
     },
     {
-      "t": 0.82,
-      "keyLift": -0.172,
+      "t": 0.88,
+      "keyLift": -0.163,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1189,8 +1532,8 @@
       }
     },
     {
-      "t": 0.93,
-      "keyLift": -0.156,
+      "t": 0.98,
+      "keyLift": -0.147,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1206,8 +1549,8 @@
       }
     },
     {
-      "t": 1.02,
-      "keyLift": -0.14,
+      "t": 1.08,
+      "keyLift": -0.13,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1223,8 +1566,8 @@
       }
     },
     {
-      "t": 1.13,
-      "keyLift": -0.124,
+      "t": 1.19,
+      "keyLift": -0.115,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1240,8 +1583,8 @@
       }
     },
     {
-      "t": 1.23,
-      "keyLift": -0.108,
+      "t": 1.29,
+      "keyLift": -0.098,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1257,8 +1600,8 @@
       }
     },
     {
-      "t": 1.33,
-      "keyLift": -0.092,
+      "t": 1.39,
+      "keyLift": -0.082,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1274,8 +1617,8 @@
       }
     },
     {
-      "t": 1.43,
-      "keyLift": -0.076,
+      "t": 1.5,
+      "keyLift": -0.066,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1291,8 +1634,8 @@
       }
     },
     {
-      "t": 1.53,
-      "keyLift": -0.06,
+      "t": 1.6,
+      "keyLift": -0.05,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1308,8 +1651,8 @@
       }
     },
     {
-      "t": 1.63,
-      "keyLift": -0.045,
+      "t": 1.71,
+      "keyLift": -0.032,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1325,8 +1668,8 @@
       }
     },
     {
-      "t": 1.74,
-      "keyLift": -0.029,
+      "t": 1.81,
+      "keyLift": -0.016,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1342,8 +1685,8 @@
       }
     },
     {
-      "t": 1.84,
-      "keyLift": -0.011,
+      "t": 1.92,
+      "keyLift": 0,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1359,8 +1702,8 @@
       }
     },
     {
-      "t": 1.94,
-      "keyLift": 0.005,
+      "t": 2.03,
+      "keyLift": 0.017,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1376,8 +1719,8 @@
       }
     },
     {
-      "t": 2.05,
-      "keyLift": 0.021,
+      "t": 2.14,
+      "keyLift": 0.034,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1393,8 +1736,8 @@
       }
     },
     {
-      "t": 2.16,
-      "keyLift": 0.037,
+      "t": 2.25,
+      "keyLift": 0.052,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1410,8 +1753,8 @@
       }
     },
     {
-      "t": 2.26,
-      "keyLift": 0.055,
+      "t": 2.36,
+      "keyLift": 0.069,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1427,8 +1770,8 @@
       }
     },
     {
-      "t": 2.38,
-      "keyLift": 0.072,
+      "t": 2.49,
+      "keyLift": 0.088,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1444,8 +1787,8 @@
       }
     },
     {
-      "t": 2.5,
-      "keyLift": 0.091,
+      "t": 2.61,
+      "keyLift": 0.109,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1461,8 +1804,8 @@
       }
     },
     {
-      "t": 2.6,
-      "keyLift": 0.108,
+      "t": 2.72,
+      "keyLift": 0.126,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1478,8 +1821,8 @@
       }
     },
     {
-      "t": 2.71,
-      "keyLift": 0.125,
+      "t": 2.82,
+      "keyLift": 0.142,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1495,8 +1838,8 @@
       }
     },
     {
-      "t": 2.81,
-      "keyLift": 0.141,
+      "t": 2.92,
+      "keyLift": 0.158,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1512,8 +1855,8 @@
       }
     },
     {
-      "t": 2.96,
-      "keyLift": 0.162,
+      "t": 3.02,
+      "keyLift": 0.174,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1529,8 +1872,8 @@
       }
     },
     {
-      "t": 3.07,
-      "keyLift": 0.182,
+      "t": 3.13,
+      "keyLift": 0.191,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1546,8 +1889,8 @@
       }
     },
     {
-      "t": 3.18,
-      "keyLift": 0.199,
+      "t": 3.23,
+      "keyLift": 0.207,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1563,8 +1906,8 @@
       }
     },
     {
-      "t": 3.29,
-      "keyLift": 0.215,
+      "t": 3.35,
+      "keyLift": 0.225,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1580,8 +1923,8 @@
       }
     },
     {
-      "t": 3.4,
-      "keyLift": 0.232,
+      "t": 3.45,
+      "keyLift": 0.241,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1597,8 +1940,8 @@
       }
     },
     {
-      "t": 3.51,
-      "keyLift": 0.251,
+      "t": 3.56,
+      "keyLift": 0.259,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1614,8 +1957,8 @@
       }
     },
     {
-      "t": 3.61,
-      "keyLift": 0.266,
+      "t": 3.67,
+      "keyLift": 0.275,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1631,8 +1974,8 @@
       }
     },
     {
-      "t": 3.71,
-      "keyLift": 0.282,
+      "t": 3.77,
+      "keyLift": 0.291,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1648,8 +1991,8 @@
       }
     },
     {
-      "t": 3.81,
-      "keyLift": 0.298,
+      "t": 3.88,
+      "keyLift": 0.309,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1665,8 +2008,8 @@
       }
     },
     {
-      "t": 3.91,
-      "keyLift": 0.314,
+      "t": 3.99,
+      "keyLift": 0.326,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1682,25 +2025,8 @@
       }
     },
     {
-      "t": 4,
-      "keyLift": 0.329,
-      "keySway": 0,
-      "bounds": {
-        "min": [
-          -2.125,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.1728,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 4.11,
-      "keyLift": 0.345,
+      "t": 4.1,
+      "keyLift": 0.343,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1717,7 +2043,7 @@
     },
     {
       "t": 4.21,
-      "keyLift": 0.361,
+      "keyLift": 0.362,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1727,14 +2053,14 @@
         ],
         "max": [
           2.125,
-          4.176194,
+          4.176348,
           4.47
         ]
       }
     },
     {
-      "t": 4.31,
-      "keyLift": 0.377,
+      "t": 4.32,
+      "keyLift": 0.378,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1744,31 +2070,14 @@
         ],
         "max": [
           2.125,
-          4.191701,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 4.41,
-      "keyLift": 0.394,
-      "keySway": 0,
-      "bounds": {
-        "min": [
-          -2.125,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.207516,
+          4.192315,
           4.47
         ]
       }
     },
     {
       "t": 4.51,
-      "keyLift": 0.409,
+      "keyLift": 0.401,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1778,14 +2087,14 @@
         ],
         "max": [
           2.125,
-          4.222716,
+          4.214885,
           4.47
         ]
       }
     },
     {
-      "t": 4.61,
-      "keyLift": 0.425,
+      "t": 4.63,
+      "keyLift": 0.426,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1795,14 +2104,14 @@
         ],
         "max": [
           2.125,
-          4.238069,
+          4.239298,
           4.47
         ]
       }
     },
     {
-      "t": 4.72,
-      "keyLift": 0.441,
+      "t": 4.79,
+      "keyLift": 0.444,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1812,31 +2121,14 @@
         ],
         "max": [
           2.125,
-          4.253884,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 4.82,
-      "keyLift": 0.457,
-      "keySway": 0,
-      "bounds": {
-        "min": [
-          -2.125,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.269698,
+          4.256494,
           4.47
         ]
       }
     },
     {
       "t": 4.92,
-      "keyLift": 0.473,
+      "keyLift": 0.47,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1846,13 +2138,13 @@
         ],
         "max": [
           2.125,
-          4.285359,
+          4.282288,
           4.47
         ]
       }
     },
     {
-      "t": 5.03,
+      "t": 5.04,
       "keyLift": 0.49,
       "keySway": 0,
       "bounds": {
@@ -1863,14 +2155,14 @@
         ],
         "max": [
           2.125,
-          4.301173,
+          4.301327,
           4.47
         ]
       }
     },
     {
-      "t": 5.13,
-      "keyLift": 0.506,
+      "t": 5.15,
+      "keyLift": 0.508,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1880,14 +2172,14 @@
         ],
         "max": [
           2.125,
-          4.316987,
+          4.31929,
           4.47
         ]
       }
     },
     {
-      "t": 5.22,
-      "keyLift": 0.521,
+      "t": 5.27,
+      "keyLift": 0.526,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1897,14 +2189,14 @@
         ],
         "max": [
           2.125,
-          4.332187,
+          4.336947,
           4.47
         ]
       }
     },
     {
-      "t": 5.32,
-      "keyLift": 0.537,
+      "t": 5.4,
+      "keyLift": 0.546,
       "keySway": 0,
       "bounds": {
         "min": [
@@ -1914,24 +2206,7 @@
         ],
         "max": [
           2.125,
-          4.347388,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 5.42,
-      "keyLift": 0.55,
-      "keySway": -0.845,
-      "bounds": {
-        "min": [
-          -2.125,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.360131,
+          4.356139,
           4.47
         ]
       }
@@ -1939,7 +2214,7 @@
     {
       "t": 5.52,
       "keyLift": 0.55,
-      "keySway": -0.814,
+      "keySway": -0.818,
       "bounds": {
         "min": [
           -2.125,
@@ -1954,9 +2229,9 @@
       }
     },
     {
-      "t": 5.62,
+      "t": 5.65,
       "keyLift": 0.55,
-      "keySway": -0.782,
+      "keySway": -0.781,
       "bounds": {
         "min": [
           -2.125,
@@ -1971,9 +2246,9 @@
       }
     },
     {
-      "t": 5.72,
+      "t": 5.76,
       "keyLift": 0.55,
-      "keySway": -0.751,
+      "keySway": -0.741,
       "bounds": {
         "min": [
           -2.125,
@@ -1988,9 +2263,9 @@
       }
     },
     {
-      "t": 5.82,
+      "t": 5.89,
       "keyLift": 0.55,
-      "keySway": -0.72,
+      "keySway": -0.705,
       "bounds": {
         "min": [
           -2.125,
@@ -2005,9 +2280,9 @@
       }
     },
     {
-      "t": 5.92,
+      "t": 6.01,
       "keyLift": 0.55,
-      "keySway": -0.688,
+      "keySway": -0.666,
       "bounds": {
         "min": [
           -2.125,
@@ -2022,9 +2297,9 @@
       }
     },
     {
-      "t": 6.02,
+      "t": 6.13,
       "keyLift": 0.55,
-      "keySway": -0.657,
+      "keySway": -0.629,
       "bounds": {
         "min": [
           -2.125,
@@ -2039,9 +2314,9 @@
       }
     },
     {
-      "t": 6.12,
+      "t": 6.26,
       "keyLift": 0.55,
-      "keySway": -0.625,
+      "keySway": -0.592,
       "bounds": {
         "min": [
           -2.125,
@@ -2056,43 +2331,9 @@
       }
     },
     {
-      "t": 6.22,
+      "t": 6.4,
       "keyLift": 0.55,
-      "keySway": -0.593,
-      "bounds": {
-        "min": [
-          -2.125,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.360131,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 6.32,
-      "keyLift": 0.55,
-      "keySway": -0.562,
-      "bounds": {
-        "min": [
-          -2.125,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.360131,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 6.42,
-      "keyLift": 0.55,
-      "keySway": -0.531,
+      "keySway": -0.542,
       "bounds": {
         "min": [
           -2.125,
@@ -2109,7 +2350,7 @@
     {
       "t": 6.52,
       "keyLift": 0.55,
-      "keySway": -0.499,
+      "keySway": -0.503,
       "bounds": {
         "min": [
           -2.125,
@@ -2124,9 +2365,9 @@
       }
     },
     {
-      "t": 6.62,
+      "t": 6.67,
       "keyLift": 0.55,
-      "keySway": -0.468,
+      "keySway": -0.461,
       "bounds": {
         "min": [
           -2.125,
@@ -2141,9 +2382,9 @@
       }
     },
     {
-      "t": 6.72,
+      "t": 6.79,
       "keyLift": 0.55,
-      "keySway": -0.436,
+      "keySway": -0.417,
       "bounds": {
         "min": [
           -2.125,
@@ -2158,9 +2399,9 @@
       }
     },
     {
-      "t": 6.83,
+      "t": 6.91,
       "keyLift": 0.55,
-      "keySway": -0.403,
+      "keySway": -0.38,
       "bounds": {
         "min": [
           -2.125,
@@ -2175,9 +2416,9 @@
       }
     },
     {
-      "t": 6.93,
+      "t": 7.02,
       "keyLift": 0.55,
-      "keySway": -0.372,
+      "keySway": -0.344,
       "bounds": {
         "min": [
           -2.125,
@@ -2192,9 +2433,9 @@
       }
     },
     {
-      "t": 7.03,
+      "t": 7.15,
       "keyLift": 0.55,
-      "keySway": -0.34,
+      "keySway": -0.308,
       "bounds": {
         "min": [
           -2.125,
@@ -2209,9 +2450,9 @@
       }
     },
     {
-      "t": 7.13,
+      "t": 7.28,
       "keyLift": 0.55,
-      "keySway": -0.309,
+      "keySway": -0.269,
       "bounds": {
         "min": [
           -2.125,
@@ -2226,9 +2467,9 @@
       }
     },
     {
-      "t": 7.22,
+      "t": 7.39,
       "keyLift": 0.55,
-      "keySway": -0.278,
+      "keySway": -0.227,
       "bounds": {
         "min": [
           -2.125,
@@ -2243,9 +2484,9 @@
       }
     },
     {
-      "t": 7.33,
+      "t": 7.51,
       "keyLift": 0.55,
-      "keySway": -0.246,
+      "keySway": -0.191,
       "bounds": {
         "min": [
           -2.125,
@@ -2260,9 +2501,9 @@
       }
     },
     {
-      "t": 7.42,
+      "t": 7.63,
       "keyLift": 0.55,
-      "keySway": -0.215,
+      "keySway": -0.156,
       "bounds": {
         "min": [
           -2.125,
@@ -2277,9 +2518,9 @@
       }
     },
     {
-      "t": 7.53,
+      "t": 7.74,
       "keyLift": 0.55,
-      "keySway": -0.184,
+      "keySway": -0.119,
       "bounds": {
         "min": [
           -2.125,
@@ -2294,9 +2535,9 @@
       }
     },
     {
-      "t": 7.62,
+      "t": 7.87,
       "keyLift": 0.55,
-      "keySway": -0.152,
+      "keySway": -0.082,
       "bounds": {
         "min": [
           -2.125,
@@ -2311,9 +2552,9 @@
       }
     },
     {
-      "t": 7.72,
+      "t": 7.98,
       "keyLift": 0.55,
-      "keySway": -0.121,
+      "keySway": -0.044,
       "bounds": {
         "min": [
           -2.125,
@@ -2328,9 +2569,9 @@
       }
     },
     {
-      "t": 7.82,
+      "t": 8.1,
       "keyLift": 0.55,
-      "keySway": -0.09,
+      "keySway": -0.009,
       "bounds": {
         "min": [
           -2.125,
@@ -2345,9 +2586,9 @@
       }
     },
     {
-      "t": 7.92,
+      "t": 8.21,
       "keyLift": 0.55,
-      "keySway": -0.059,
+      "keySway": 0.029,
       "bounds": {
         "min": [
           -2.125,
@@ -2362,9 +2603,9 @@
       }
     },
     {
-      "t": 8.02,
+      "t": 8.31,
       "keyLift": 0.55,
-      "keySway": -0.026,
+      "keySway": 0.063,
       "bounds": {
         "min": [
           -2.125,
@@ -2379,9 +2620,9 @@
       }
     },
     {
-      "t": 8.12,
+      "t": 8.45,
       "keyLift": 0.55,
-      "keySway": 0.005,
+      "keySway": 0.105,
       "bounds": {
         "min": [
           -2.125,
@@ -2396,9 +2637,9 @@
       }
     },
     {
-      "t": 8.22,
+      "t": 8.55,
       "keyLift": 0.55,
-      "keySway": 0.037,
+      "keySway": 0.138,
       "bounds": {
         "min": [
           -2.125,
@@ -2413,9 +2654,9 @@
       }
     },
     {
-      "t": 8.32,
+      "t": 8.67,
       "keyLift": 0.55,
-      "keySway": 0.067,
+      "keySway": 0.175,
       "bounds": {
         "min": [
           -2.125,
@@ -2430,9 +2671,9 @@
       }
     },
     {
-      "t": 8.42,
+      "t": 8.78,
       "keyLift": 0.55,
-      "keySway": 0.099,
+      "keySway": 0.21,
       "bounds": {
         "min": [
           -2.125,
@@ -2447,9 +2688,9 @@
       }
     },
     {
-      "t": 8.52,
+      "t": 8.89,
       "keyLift": 0.55,
-      "keySway": 0.13,
+      "keySway": 0.245,
       "bounds": {
         "min": [
           -2.125,
@@ -2464,9 +2705,9 @@
       }
     },
     {
-      "t": 8.62,
+      "t": 9,
       "keyLift": 0.55,
-      "keySway": 0.162,
+      "keySway": 0.281,
       "bounds": {
         "min": [
           -2.125,
@@ -2481,12 +2722,12 @@
       }
     },
     {
-      "t": 8.72,
+      "t": 9.1,
       "keyLift": 0.55,
-      "keySway": 0.193,
+      "keySway": 0.312,
       "bounds": {
         "min": [
-          -2.125,
+          -2.126296,
           0,
           -3.46
         ],
@@ -2498,12 +2739,12 @@
       }
     },
     {
-      "t": 8.82,
+      "t": 9.2,
       "keyLift": 0.55,
-      "keySway": 0.225,
+      "keySway": 0.344,
       "bounds": {
         "min": [
-          -2.125,
+          -2.157778,
           0,
           -3.46
         ],
@@ -2515,12 +2756,12 @@
       }
     },
     {
-      "t": 8.92,
+      "t": 9.3,
       "keyLift": 0.55,
-      "keySway": 0.257,
+      "keySway": 0.375,
       "bounds": {
         "min": [
-          -2.125,
+          -2.189259,
           0,
           -3.46
         ],
@@ -2532,12 +2773,12 @@
       }
     },
     {
-      "t": 9.02,
+      "t": 9.4,
       "keyLift": 0.55,
-      "keySway": 0.288,
+      "keySway": 0.406,
       "bounds": {
         "min": [
-          -2.125,
+          -2.220111,
           0,
           -3.46
         ],
@@ -2549,12 +2790,12 @@
       }
     },
     {
-      "t": 9.12,
+      "t": 9.51,
       "keyLift": 0.55,
-      "keySway": 0.32,
+      "keySway": 0.439,
       "bounds": {
         "min": [
-          -2.133537,
+          -2.253481,
           0,
           -3.46
         ],
@@ -2566,85 +2807,17 @@
       }
     },
     {
-      "t": 9.22,
+      "t": 9.61,
       "keyLift": 0.55,
-      "keySway": 0.351,
+      "keySway": 0.472,
       "bounds": {
         "min": [
-          -2.164704,
+          -2.285907,
           0,
           -3.46
         ],
         "max": [
-          2.125,
-          4.360131,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 9.33,
-      "keyLift": 0.55,
-      "keySway": 0.384,
-      "bounds": {
-        "min": [
-          -2.197759,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.360131,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 9.43,
-      "keyLift": 0.55,
-      "keySway": 0.415,
-      "bounds": {
-        "min": [
-          -2.229241,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.360131,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 9.53,
-      "keyLift": 0.55,
-      "keySway": 0.447,
-      "bounds": {
-        "min": [
-          -2.260722,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.360131,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 9.62,
-      "keyLift": 0.55,
-      "keySway": 0.478,
-      "bounds": {
-        "min": [
-          -2.291574,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.132574,
+          2.126907,
           4.360131,
           4.47
         ]
@@ -2653,458 +2826,458 @@
     {
       "t": 9.72,
       "keyLift": 0.55,
-      "keySway": 0.509,
+      "keySway": 0.504,
       "bounds": {
         "min": [
-          -2.322741,
+          -2.318333,
           0,
           -3.46
         ],
         "max": [
-          2.163741,
+          2.159333,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 9.82,
+      "t": 9.83,
       "keyLift": 0.55,
-      "keySway": 0.54,
+      "keySway": 0.541,
       "bounds": {
         "min": [
-          -2.353593,
+          -2.355481,
           0,
           -3.46
         ],
         "max": [
-          2.194593,
+          2.196481,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 9.92,
+      "t": 9.93,
       "keyLift": 0.55,
-      "keySway": 0.571,
+      "keySway": 0.574,
       "bounds": {
         "min": [
-          -2.385074,
+          -2.388222,
           0,
           -3.46
         ],
         "max": [
-          2.226074,
+          2.229222,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.02,
+      "t": 10.03,
       "keyLift": 0.55,
-      "keySway": 0.603,
+      "keySway": 0.606,
       "bounds": {
         "min": [
-          -2.417185,
+          -2.420333,
           0,
           -3.46
         ],
         "max": [
-          2.258185,
+          2.261333,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.12,
+      "t": 10.13,
       "keyLift": 0.55,
-      "keySway": 0.634,
+      "keySway": 0.638,
       "bounds": {
         "min": [
-          -2.448352,
+          -2.4515,
           0,
           -3.46
         ],
         "max": [
-          2.289352,
+          2.2925,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.22,
+      "t": 10.23,
       "keyLift": 0.55,
-      "keySway": 0.666,
+      "keySway": 0.668,
       "bounds": {
         "min": [
-          -2.479519,
+          -2.482352,
           0,
           -3.46
         ],
         "max": [
-          2.320519,
+          2.323352,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.32,
+      "t": 10.34,
       "keyLift": 0.55,
-      "keySway": 0.697,
+      "keySway": 0.701,
       "bounds": {
         "min": [
-          -2.510685,
+          -2.514778,
           0,
           -3.46
         ],
         "max": [
-          2.351685,
+          2.355778,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.42,
+      "t": 10.43,
       "keyLift": 0.55,
-      "keySway": 0.728,
+      "keySway": 0.732,
       "bounds": {
         "min": [
-          -2.542481,
+          -2.546259,
           0,
           -3.46
         ],
         "max": [
-          2.383481,
+          2.387259,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.52,
+      "t": 10.53,
       "keyLift": 0.55,
-      "keySway": 0.76,
+      "keySway": 0.763,
       "bounds": {
         "min": [
-          -2.573963,
+          -2.577426,
           0,
           -3.46
         ],
         "max": [
-          2.414963,
+          2.418426,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.62,
+      "t": 10.63,
       "keyLift": 0.55,
-      "keySway": 0.791,
+      "keySway": 0.795,
       "bounds": {
         "min": [
-          -2.605444,
+          -2.608593,
           0,
           -3.46
         ],
         "max": [
-          2.446444,
+          2.449593,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.72,
+      "t": 10.74,
       "keyLift": 0.55,
-      "keySway": 0.823,
+      "keySway": 0.829,
       "bounds": {
         "min": [
-          -2.636611,
+          -2.643222,
           0,
           -3.46
         ],
         "max": [
-          2.477611,
+          2.484222,
           4.360131,
           4.47
         ]
       }
     },
     {
-      "t": 10.82,
-      "keyLift": 0.549,
-      "keySway": 0.848,
+      "t": 10.84,
+      "keyLift": 0.547,
+      "keySway": 0.845,
       "bounds": {
         "min": [
-          -2.661833,
+          -2.658738,
           0,
           -3.46
         ],
         "max": [
-          2.502833,
-          4.358733,
+          2.499738,
+          4.356736,
           4.47
         ]
       }
     },
     {
-      "t": 10.92,
-      "keyLift": 0.538,
-      "keySway": 0.832,
+      "t": 10.95,
+      "keyLift": 0.536,
+      "keySway": 0.829,
       "bounds": {
         "min": [
-          -2.646048,
+          -2.643107,
           0,
           -3.46
         ],
         "max": [
-          2.487048,
-          4.348547,
+          2.484107,
+          4.34665,
           4.47
         ]
       }
     },
     {
-      "t": 11.02,
-      "keyLift": 0.528,
-      "keySway": 0.816,
+      "t": 11.05,
+      "keyLift": 0.526,
+      "keySway": 0.813,
       "bounds": {
         "min": [
-          -2.630417,
+          -2.627321,
           0,
           -3.46
         ],
         "max": [
-          2.471417,
-          4.338461,
+          2.468321,
+          4.336464,
           4.47
         ]
       }
     },
     {
-      "t": 11.12,
-      "keyLift": 0.518,
-      "keySway": 0.801,
+      "t": 11.15,
+      "keyLift": 0.515,
+      "keySway": 0.798,
       "bounds": {
         "min": [
-          -2.615095,
+          -2.61169,
           0,
           -3.46
         ],
         "max": [
-          2.456095,
-          4.328574,
+          2.45269,
+          4.326377,
           4.47
         ]
       }
     },
     {
-      "t": 11.27,
+      "t": 11.25,
       "keyLift": 0.505,
-      "keySway": 0.782,
+      "keySway": 0.781,
       "bounds": {
         "min": [
-          -2.595905,
+          -2.595286,
           0,
           -3.46
         ],
         "max": [
-          2.436905,
-          4.316191,
+          2.436286,
+          4.315792,
           4.47
         ]
       }
     },
     {
-      "t": 11.38,
-      "keyLift": 0.492,
-      "keySway": 0.762,
+      "t": 11.36,
+      "keyLift": 0.494,
+      "keySway": 0.765,
       "bounds": {
         "min": [
-          -2.576095,
+          -2.579036,
           0,
           -3.46
         ],
         "max": [
-          2.417095,
-          4.303409,
+          2.420036,
+          4.305306,
           4.47
         ]
       }
     },
     {
-      "t": 11.48,
-      "keyLift": 0.481,
-      "keySway": 0.746,
+      "t": 11.46,
+      "keyLift": 0.483,
+      "keySway": 0.749,
       "bounds": {
         "min": [
-          -2.55969,
+          -2.56325,
           0,
           -3.46
         ],
         "max": [
-          2.40069,
-          4.292823,
+          2.40425,
+          4.29512,
           4.47
         ]
       }
     },
     {
-      "t": 11.58,
-      "keyLift": 0.471,
-      "keySway": 0.73,
+      "t": 11.56,
+      "keyLift": 0.473,
+      "keySway": 0.734,
       "bounds": {
         "min": [
-          -2.543905,
+          -2.547774,
           0,
           -3.46
         ],
         "max": [
-          2.384905,
-          4.282637,
+          2.388774,
+          4.285134,
           4.47
         ]
       }
     },
     {
-      "t": 11.69,
-      "keyLift": 0.46,
-      "keySway": 0.714,
+      "t": 11.67,
+      "keyLift": 0.462,
+      "keySway": 0.717,
       "bounds": {
         "min": [
-          -2.528119,
+          -2.53106,
           0,
           -3.46
         ],
         "max": [
-          2.369119,
-          4.272451,
+          2.37206,
+          4.274348,
           4.47
         ]
       }
     },
     {
-      "t": 11.79,
-      "keyLift": 0.449,
-      "keySway": 0.698,
+      "t": 11.77,
+      "keyLift": 0.452,
+      "keySway": 0.701,
       "bounds": {
         "min": [
-          -2.512024,
+          -2.515429,
           0,
           -3.46
         ],
         "max": [
-          2.353024,
-          4.262065,
+          2.356429,
+          4.264262,
           4.47
         ]
       }
     },
     {
-      "t": 11.89,
-      "keyLift": 0.439,
-      "keySway": 0.683,
+      "t": 11.87,
+      "keyLift": 0.442,
+      "keySway": 0.686,
       "bounds": {
         "min": [
-          -2.496702,
+          -2.500107,
           0,
           -3.46
         ],
         "max": [
-          2.337702,
-          4.252179,
+          2.341107,
+          4.254376,
           4.47
         ]
       }
     },
     {
-      "t": 11.99,
-      "keyLift": 0.429,
-      "keySway": 0.667,
+      "t": 11.97,
+      "keyLift": 0.431,
+      "keySway": 0.67,
       "bounds": {
         "min": [
-          -2.481071,
+          -2.484321,
           0,
           -3.46
         ],
         "max": [
-          2.322071,
-          4.242093,
+          2.325321,
+          4.24419,
           4.47
         ]
       }
     },
     {
-      "t": 12.09,
-      "keyLift": 0.419,
-      "keySway": 0.652,
+      "t": 12.07,
+      "keyLift": 0.421,
+      "keySway": 0.655,
       "bounds": {
         "min": [
-          -2.46575,
+          -2.468536,
           0,
           -3.46
         ],
         "max": [
-          2.30675,
-          4.232206,
+          2.309536,
+          4.234004,
           4.47
         ]
       }
     },
     {
-      "t": 12.19,
-      "keyLift": 0.408,
-      "keySway": 0.636,
+      "t": 12.17,
+      "keyLift": 0.41,
+      "keySway": 0.639,
       "bounds": {
         "min": [
-          -2.449964,
+          -2.45306,
           0,
           -3.46
         ],
         "max": [
-          2.290964,
-          4.22202,
+          2.29406,
+          4.224017,
           4.47
         ]
       }
     },
     {
-      "t": 12.29,
-      "keyLift": 0.398,
-      "keySway": 0.621,
+      "t": 12.27,
+      "keyLift": 0.4,
+      "keySway": 0.624,
       "bounds": {
         "min": [
-          -2.434798,
+          -2.437583,
           0,
           -3.46
         ],
         "max": [
-          2.275798,
-          4.212233,
+          2.278583,
+          4.214031,
           4.47
         ]
       }
     },
     {
-      "t": 12.39,
-      "keyLift": 0.388,
-      "keySway": 0.605,
+      "t": 12.38,
+      "keyLift": 0.389,
+      "keySway": 0.607,
       "bounds": {
         "min": [
-          -2.419321,
+          -2.421179,
           0,
           -3.46
         ],
         "max": [
-          2.260321,
-          4.202247,
+          2.262179,
+          4.203445,
           4.47
         ]
       }
@@ -3115,30 +3288,30 @@
       "keySway": 0.59,
       "bounds": {
         "min": [
-          -2.40369,
+          -2.404155,
           0,
           -3.46
         ],
         "max": [
-          2.24469,
-          4.192161,
+          2.245155,
+          4.192461,
           4.47
         ]
       }
     },
     {
       "t": 12.59,
-      "keyLift": 0.368,
-      "keySway": 0.575,
+      "keyLift": 0.367,
+      "keySway": 0.574,
       "bounds": {
         "min": [
-          -2.388524,
+          -2.387595,
           0,
           -3.46
         ],
         "max": [
-          2.229524,
-          4.182374,
+          2.228595,
+          4.181775,
           4.47
         ]
       }
@@ -3146,129 +3319,112 @@
     {
       "t": 12.69,
       "keyLift": 0.357,
-      "keySway": 0.559,
+      "keySway": 0.558,
       "bounds": {
         "min": [
-          -2.372893,
+          -2.372274,
           0,
           -3.46
         ],
         "max": [
-          2.213893,
+          2.213274,
           4.1728,
           4.47
         ]
       }
     },
     {
-      "t": 12.79,
+      "t": 12.8,
       "keyLift": 0.347,
       "keySway": 0.543,
       "bounds": {
         "min": [
-          -2.357417,
+          -2.356643,
           0,
           -3.46
         ],
         "max": [
-          2.198417,
+          2.197643,
           4.1728,
           4.47
         ]
       }
     },
     {
-      "t": 12.89,
-      "keyLift": 0.337,
-      "keySway": 0.528,
+      "t": 12.91,
+      "keyLift": 0.335,
+      "keySway": 0.525,
       "bounds": {
         "min": [
-          -2.34225,
+          -2.339155,
           0,
           -3.46
         ],
         "max": [
-          2.18325,
+          2.180155,
           4.1728,
           4.47
         ]
       }
     },
     {
-      "t": 12.99,
-      "keyLift": 0.327,
-      "keySway": 0.513,
+      "t": 13.01,
+      "keyLift": 0.325,
+      "keySway": 0.509,
       "bounds": {
         "min": [
-          -2.326619,
+          -2.323369,
           0,
           -3.46
         ],
         "max": [
-          2.167619,
+          2.164369,
           4.1728,
           4.47
         ]
       }
     },
     {
-      "t": 13.09,
-      "keyLift": 0.316,
-      "keySway": 0.497,
+      "t": 13.12,
+      "keyLift": 0.313,
+      "keySway": 0.492,
       "bounds": {
         "min": [
-          -2.310988,
+          -2.306036,
           0,
           -3.46
         ],
         "max": [
-          2.151988,
+          2.147036,
           4.1728,
           4.47
         ]
       }
     },
     {
-      "t": 13.19,
-      "keyLift": 0.306,
-      "keySway": 0.482,
+      "t": 13.22,
+      "keyLift": 0.303,
+      "keySway": 0.477,
       "bounds": {
         "min": [
-          -2.295512,
+          -2.29056,
           0,
           -3.46
         ],
         "max": [
-          2.136512,
+          2.13156,
           4.1728,
           4.47
         ]
       }
     },
     {
-      "t": 13.29,
-      "keyLift": 0.296,
-      "keySway": 0.466,
+      "t": 13.33,
+      "keyLift": 0.292,
+      "keySway": 0.46,
       "bounds": {
         "min": [
-          -2.28019,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.1728,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 13.39,
-      "keyLift": 0.286,
-      "keySway": 0.451,
-      "bounds": {
-        "min": [
-          -2.264714,
+          -2.27369,
           0,
           -3.46
         ],
@@ -3280,12 +3436,12 @@
       }
     },
     {
-      "t": 13.49,
-      "keyLift": 0.275,
-      "keySway": 0.435,
+      "t": 13.43,
+      "keyLift": 0.282,
+      "keySway": 0.444,
       "bounds": {
         "min": [
-          -2.248619,
+          -2.258214,
           0,
           -3.46
         ],
@@ -3297,12 +3453,12 @@
       }
     },
     {
-      "t": 13.59,
-      "keyLift": 0.265,
-      "keySway": 0.419,
+      "t": 13.53,
+      "keyLift": 0.271,
+      "keySway": 0.429,
       "bounds": {
         "min": [
-          -2.233452,
+          -2.242738,
           0,
           -3.46
         ],
@@ -3314,12 +3470,12 @@
       }
     },
     {
-      "t": 13.69,
-      "keyLift": 0.255,
-      "keySway": 0.404,
+      "t": 13.63,
+      "keyLift": 0.261,
+      "keySway": 0.413,
       "bounds": {
         "min": [
-          -2.218131,
+          -2.227262,
           0,
           -3.46
         ],
@@ -3331,12 +3487,12 @@
       }
     },
     {
-      "t": 13.79,
-      "keyLift": 0.245,
-      "keySway": 0.389,
+      "t": 13.73,
+      "keyLift": 0.251,
+      "keySway": 0.398,
       "bounds": {
         "min": [
-          -2.20281,
+          -2.211631,
           0,
           -3.46
         ],
@@ -3348,12 +3504,12 @@
       }
     },
     {
-      "t": 13.89,
-      "keyLift": 0.235,
-      "keySway": 0.373,
+      "t": 13.84,
+      "keyLift": 0.24,
+      "keySway": 0.382,
       "bounds": {
         "min": [
-          -2.187179,
+          -2.19569,
           0,
           -3.46
         ],
@@ -3365,12 +3521,12 @@
       }
     },
     {
-      "t": 13.99,
-      "keyLift": 0.224,
-      "keySway": 0.358,
+      "t": 13.98,
+      "keyLift": 0.226,
+      "keySway": 0.361,
       "bounds": {
         "min": [
-          -2.171548,
+          -2.174798,
           0,
           -3.46
         ],
@@ -3383,11 +3539,11 @@
     },
     {
       "t": 14.09,
-      "keyLift": 0.214,
-      "keySway": 0.342,
+      "keyLift": 0.215,
+      "keySway": 0.343,
       "bounds": {
         "min": [
-          -2.156226,
+          -2.157,
           0,
           -3.46
         ],
@@ -3399,12 +3555,12 @@
       }
     },
     {
-      "t": 14.19,
-      "keyLift": 0.204,
-      "keySway": 0.327,
+      "t": 14.2,
+      "keyLift": 0.203,
+      "keySway": 0.326,
       "bounds": {
         "min": [
-          -2.140905,
+          -2.139667,
           0,
           -3.46
         ],
@@ -3416,26 +3572,9 @@
       }
     },
     {
-      "t": 14.29,
-      "keyLift": 0.194,
-      "keySway": 0.311,
-      "bounds": {
-        "min": [
-          -2.125429,
-          0,
-          -3.46
-        ],
-        "max": [
-          2.125,
-          4.1728,
-          4.47
-        ]
-      }
-    },
-    {
-      "t": 14.39,
-      "keyLift": 0.183,
-      "keySway": 0.296,
+      "t": 14.3,
+      "keyLift": 0.193,
+      "keySway": 0.31,
       "bounds": {
         "min": [
           -2.125,
@@ -3450,9 +3589,9 @@
       }
     },
     {
-      "t": 14.49,
-      "keyLift": 0.173,
-      "keySway": 0.28,
+      "t": 14.41,
+      "keyLift": 0.181,
+      "keySway": 0.293,
       "bounds": {
         "min": [
           -2.125,
@@ -3467,9 +3606,9 @@
       }
     },
     {
-      "t": 14.59,
-      "keyLift": 0.163,
-      "keySway": 0.265,
+      "t": 14.54,
+      "keyLift": 0.169,
+      "keySway": 0.274,
       "bounds": {
         "min": [
           -2.125,
@@ -3484,9 +3623,9 @@
       }
     },
     {
-      "t": 14.69,
-      "keyLift": 0.153,
-      "keySway": 0.25,
+      "t": 14.65,
+      "keyLift": 0.157,
+      "keySway": 0.256,
       "bounds": {
         "min": [
           -2.125,
@@ -3501,9 +3640,9 @@
       }
     },
     {
-      "t": 14.79,
-      "keyLift": 0.142,
-      "keySway": 0.234,
+      "t": 14.76,
+      "keyLift": 0.145,
+      "keySway": 0.239,
       "bounds": {
         "min": [
           -2.125,
@@ -3518,9 +3657,9 @@
       }
     },
     {
-      "t": 14.89,
-      "keyLift": 0.132,
-      "keySway": 0.218,
+      "t": 14.88,
+      "keyLift": 0.134,
+      "keySway": 0.222,
       "bounds": {
         "min": [
           -2.125,
@@ -3535,7 +3674,7 @@
       }
     },
     {
-      "t": 14.99,
+      "t": 15,
       "keyLift": 0.122,
       "keySway": 0.203,
       "bounds": {
@@ -3553,10 +3692,13 @@
     }
   ],
   "notes": [
-    "Screenshots are real Chrome renders of the study page, not reference images.",
+    "Screenshots are real Chrome renders of the study page (1440x960 JPEG q92), not reference images.",
+    "The video is an actual Chrome CDP JPEG screencast resampled to 30 fps and transcoded to VP8 (CRF 32); it is not a GPU frame-rate measurement.",
     "Host blocks / pads / site context are study staging proxies, not G01 strata output.",
+    "Study site proxy: pale layered cut face, terraced top, wet ground sheet, shallow sheen and low hills; authored block geometry with a flat palette, NOT the G01 strata generator.",
+    "Surface maps are deterministic canvas/typed-array maps mapped world-space with the shared toolkit triplanar adapter; localised wear is baked as per-vertex colour near joints, rims and ground contact.",
     "Study anchors are construction attachment points, not engineering capacities.",
     "No structural analysis is performed."
   ],
-  "generatedAt": "2026-12-09T12:23:05.345Z"
+  "generatedAt": "2026-12-09T13:06:36.656Z"
 }

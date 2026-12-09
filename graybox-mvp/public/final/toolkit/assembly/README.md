@@ -108,11 +108,13 @@ not only in size/colour:
 
 - pipe: linear pipe path with elbows/branch/piers/portal walkway; joints are
   flanges, saddles, a reducer coupling, a tee and host collars.
-- tower: 4 legs × N bays with horizontal beams, X bracing (one face gets
-  alternating single rods, an authored asymmetry), base plates, node plates,
-  a mid-height leg splice, top platform + railing + equipment cabinet, full
-  ladder, a spool pipe clamped to the lower legs, and a hoist arm with sheave
-  and hook.
+- tower: 4 legs × N bays with a splayed base (bottom bay 1.2× the shaft width,
+  tapering upward) and horizontal beams, X bracing (one face gets alternating
+  single rods, an authored asymmetry), base plates, node plates, a mid-height
+  leg splice, top platform + railing + equipment cabinet, full ladder, a spool
+  pipe clamped to the lower legs, an **attached pipe-support rack** on one side
+  (two posts + head beam + brace + two hanger clamps carrying the spool ends),
+  and a hoist arm with sheave and hook.
 - platform: two A-frames, deep cantilever beams, compression struts off concrete
   plinths, rust tension rods to two masts with backstays, grating deck following
   the (possibly tilted) beam line, perimeter railing, access ladder, sample
@@ -168,7 +170,8 @@ attachment geometry (railing segments, cradle, hoist, tie rods) and the bounds.
   parts: [ /* realized primitives */ ],
   anchors: [ /* standard anchors, see below */ ],
   bounds: { min: [x,y,z], max: [x,y,z] },
-  views: { far: {target, dir, fov}, near: {target, dir, fov, distance} },
+  views: { far: {target, dir, fov}, near: {target, dir, fov, distance},
+           context: {target, dir, fov} },
   stats: {
     nodes, edges, joints, attachments, parts,
     instances, batches, uniqueGeometries, drawCallsEstimate,
@@ -209,8 +212,8 @@ triangle count exactly (verified in the browser run:
 
 | preset | parts | instanced parts | batches | triangles (kernel = rendered) | vertices (rendered) | draw calls (est.) |
 | --- | --- | --- | --- | --- | --- | --- |
-| pipe-assembly | 232 | 108 | 7 | 13,520 | 14,202 | 131 |
-| lattice-tower | 509 | 265 | 8 | 21,340 | 27,066 | 252 |
+| pipe-assembly | 232 | 108 | 9 | 13,904 | 14,778 | 133 |
+| lattice-tower | 576 | 304 | 9 | 24,228 | 30,660 | 281 |
 | cantilever-platform | 384 | 186 | 8 | 9,776 | 14,668 | 206 |
 
 ### Anchor export (G02 contract)
@@ -236,8 +239,9 @@ Per preset at defaults:
 
 - `pipe-assembly` (6): 3 × `clamp` (saddle/hanger pipe clamps), 1 × `ring`
   (elbow reducer coupling), 2 × `surface` (cast host collars).
-- `lattice-tower` (7): 2 × `clamp` (spool-pipe brackets), 5 × `ring`
-  (4 top-corner eye lugs for net attachment + hoist-arm lug).
+- `lattice-tower` (9): 4 × `clamp` (2 spool-pipe brackets on the legs + 2
+  hanger clamps on the attached pipe rack), 5 × `ring` (4 top-corner eye lugs
+  for net attachment + hoist-arm lug).
 - `cantilever-platform` (5): 2 × `node` (front deck/beam nodes), 3 × `ring`
   (2 mast-top lugs + sample cradle ring).
 
@@ -271,11 +275,37 @@ instanced parts, `stats.batches` the number of instanced groups,
 `stats.drawCallsEstimate = parts − instances + batches`. The adapter also
 reports the actual rendered mesh counts in the evidence manifest.
 
+## Study rig (adapter-side visuals, not kernel output)
+
+The study page (`../../studies/g03-assembly/`) adds presentation-only layers on
+top of the kernel data; none of this changes the graph, parts or anchors:
+
+- **Procedural surface maps** — deterministic canvas/typed-array colour,
+  roughness and height maps for painted steel, cast concrete and the white pipe
+  coat, mapped in world space through the shared
+  `toolkit/materials/triplanar-material.js` adapter (imported read-only). No
+  external assets or new dependencies.
+- **Localised wear** — per-vertex warm-grey tint baked near joint hardware,
+  cylinder end rims and ground contact only; mid-span surfaces stay clean.
+  This is geometry-resolution-limited vertex colour, not a texture.
+- **Site proxy** — a pale layered cut face with a terraced top, wet ground
+  sheet, shallow sheen and low fogged hills behind/around the construction. It
+  is authored block geometry with a flat palette, explicitly marked
+  `userData.proxy` and **not** the G01 strata generator; the host blocks / pads
+  are embedded into it as staging.
+- **Cameras** — kernel-authored `far` / `near` / `context` composition targets
+  and directions; the adapter solves the distance that fits the bounds corners
+  (tight for far, looser for context). `near` picks a bolted/flanged
+  connection on purpose for detail evidence.
+
 ## Known limitations
 
 - No structural analysis, load path calculation or engineering capacity claim.
-- The pipe preset's host blocks and the study page's site/contact shading are
-  staging proxies — not G01 geology, not authored world content.
+- The pipe preset's host blocks and the study page's cut face / wet ground /
+  shallow sheen / low hills are staging proxies — not G01 geology, not authored
+  world content. The cut face is box-assembled and reads as blocky when
+  inspected closely; the shallow water is a sheen on damp ground, not a
+  reflective water surface.
 - No G02 web/rope geometry is drawn; the generator exports anchors so G02 can
   attach its own tension members. Any "web" visible in the references is not
   reproduced here.

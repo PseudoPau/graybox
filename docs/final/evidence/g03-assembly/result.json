@@ -1,23 +1,26 @@
 {
   "status": "PASS",
   "study": "g03-assembly",
-  "generatedAt": "2026-12-09T12:25:53.098Z",
+  "generatedAt": "2026-12-09T13:06:45.376Z",
   "kernelVersion": "0.1.0",
-  "screenshots": 9,
+  "screenshots": 12,
   "failures": null,
   "errors": [],
   "checks": [
-    "screenshot 01-pipe-assembly-far.png (pipe-assembly, camera far)",
-    "screenshot 02-pipe-assembly-near.png (pipe-assembly, camera near)",
-    "screenshot 03-lattice-tower-far.png (lattice-tower, camera far)",
-    "screenshot 04-lattice-tower-near.png (lattice-tower, camera near)",
-    "screenshot 05-cantilever-platform-far.png (cantilever-platform, camera far)",
-    "screenshot 06-cantilever-platform-near.png (cantilever-platform, camera near)",
-    "screenshot 07-lattice-tower-anchors.png (lattice-tower, camera far)",
-    "screenshot 09-lattice-tower-anchors-near.png (lattice-tower, camera near)",
-    "screenshot 08-lab-ui-stats.png (lattice-tower, camera far)",
+    "screenshot 01-pipe-assembly-far.jpg (pipe-assembly, camera far)",
+    "screenshot 02-pipe-assembly-near.jpg (pipe-assembly, camera near)",
+    "screenshot 03-pipe-assembly-context.jpg (pipe-assembly, camera context)",
+    "screenshot 04-lattice-tower-far.jpg (lattice-tower, camera far)",
+    "screenshot 05-lattice-tower-near.jpg (lattice-tower, camera near)",
+    "screenshot 06-lattice-tower-context.jpg (lattice-tower, camera context)",
+    "screenshot 07-cantilever-platform-far.jpg (cantilever-platform, camera far)",
+    "screenshot 08-cantilever-platform-near.jpg (cantilever-platform, camera near)",
+    "screenshot 09-cantilever-platform-context.jpg (cantilever-platform, camera context)",
+    "screenshot 10-lattice-tower-anchors.jpg (lattice-tower, camera far)",
+    "screenshot 11-lattice-tower-anchors-near.jpg (lattice-tower, camera near)",
+    "screenshot 12-lab-ui-stats.jpg (lattice-tower, camera far)",
     "parameter propagation: elbow node + incident member + rendered construction follow keySway; invalid span rejected; same hash on return",
     "reload with same seed/params reproduces the same construction hash",
-    "screencast: 15.2s, 423 captured frames, 148 parameter samples"
+    "screencast: 14.98s, 157 captured frames, 136 parameter samples"
   ]
 }

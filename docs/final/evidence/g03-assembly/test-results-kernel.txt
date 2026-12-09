@@ -1,20 +1,20 @@
-✔ pipe-assembly: builds valid, bounded, deterministic construction (98.369459ms)
-✔ lattice-tower: builds valid, bounded, deterministic construction (80.377482ms)
-✔ cantilever-platform: builds valid, bounded, deterministic construction (37.465747ms)
-✔ graph references are complete: nodes, edges, joints, parts, sources (42.633426ms)
-✔ same preset keeps stable graph ids while parameters change (56.766397ms)
-✔ different seeds change authored layout but stay valid (314.492625ms)
-✔ standard anchors: unique, finite, unit normals, inside bounds, on geometry (100.962395ms)
-✔ exportAnchors returns JSON-safe standard anchor records (51.089019ms)
-✔ pipe assembly: key node drives members, joints and the portal (24.990514ms)
-✔ lattice tower: hoist-arm node moves with the key parameters (48.221869ms)
-✔ cantilever platform: beam tips tilt the deck, rods and cradle together (220.648959ms)
-✔ attachments can be switched off without breaking the graph (64.433497ms)
-✔ three presets differ in topology, members and connection types (37.808304ms)
-✔ invalid input is rejected instead of silently clamped (54.777586ms)
-✔ budget caps hold for the heaviest supported parameters (48.509108ms)
-✔ invalid results are caught by validateAssembly (49.060837ms)
-✔ materials and parameter domains are documented for consumers (2.132613ms)
+✔ pipe-assembly: builds valid, bounded, deterministic construction (21.931155ms)
+✔ lattice-tower: builds valid, bounded, deterministic construction (23.42151ms)
+✔ cantilever-platform: builds valid, bounded, deterministic construction (9.488375ms)
+✔ graph references are complete: nodes, edges, joints, parts, sources (10.101744ms)
+✔ same preset keeps stable graph ids while parameters change (14.80773ms)
+✔ different seeds change authored layout but stay valid (109.027681ms)
+✔ standard anchors: unique, finite, unit normals, inside bounds, on geometry (42.003523ms)
+✔ exportAnchors returns JSON-safe standard anchor records (5.154322ms)
+✔ pipe assembly: key node drives members, joints and the portal (3.479662ms)
+✔ lattice tower: hoist-arm node moves with the key parameters (5.772061ms)
+✔ cantilever platform: beam tips tilt the deck, rods and cradle together (3.763997ms)
+✔ attachments can be switched off without breaking the graph (8.129693ms)
+✔ three presets differ in topology, members and connection types (5.128167ms)
+✔ invalid input is rejected instead of silently clamped (5.492768ms)
+✔ budget caps hold for the heaviest supported parameters (6.47264ms)
+✔ invalid results are caught by validateAssembly (13.546123ms)
+✔ materials and parameter domains are documented for consumers (0.402683ms)
 ℹ tests 17
 ℹ suites 0
 ℹ pass 17
@@ -22,4 +22,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2179.732143
+ℹ duration_ms 469.260602
