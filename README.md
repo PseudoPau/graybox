@@ -34,7 +34,7 @@ node scripts/preview-final.mjs
 | [D032 审查与录屏](http://127.0.0.1:4350/final/studies/production-recollection/index.html) | 实机停留／往返、D031 对照、技术与来源 |
 | [深处的信件试样](http://127.0.0.1:4350/final/studies/production-recollection/spatial-review.html#inside) | 三维纸张、挂接、岸边叠压与贴水近景 |
 | [沿折边进入湿信（试验）](http://127.0.0.1:4350/final/studies/production-recollection/letter-entry.html) | W/S 前进后退，可停；从水边经折边进入纸内 |
-| [山丘段 · 洞口与浅水](http://127.0.0.1:4350/final/studies/production-recollection/hill-slice.html) | 洞口、渗水、浅水盆地与坡肩平台连成一段可走的路 |
+| [山丘段 · 洞口与浅水](http://127.0.0.1:4350/final/studies/production-recollection/hill-slice.html) | 洞口、渗水、浅水盆地与坡肩平台；洞口长出机械臂与半出台面的飞行器 |
 | [灰色段 · 墙缝与折板](http://127.0.0.1:4350/final/studies/production-recollection/grey-slice.html) | 宽水面—错墙夹缝—重新放开；`woods.js` 生成的撕裂板、斜撑、拉索与悬停机器 |
 | [D031 保留完整世界](http://127.0.0.1:4350/final/studies/production-world/world.html) | 双向航行、独立世界运动、真实资料与稳定原件阅读 |
 | [D031 审查／对照／录屏](http://127.0.0.1:4350/final/studies/production-world/index.html) | A/C/B/D/E/F 实机、构造、性能与 D030 比较 |

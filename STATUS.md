@@ -8,6 +8,12 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 ### Woods vocabulary in the grey slice — 2026-12-09
 ### Woods growth as a reusable module — 2026-12-09
 
+### Hill cave arm and system design — 2026-12-09
+
+- `hill-slice.js` now uses the same generator: ten plates grow from the cave's rock band, braced back onto the slope foot, and the craft is pushed half out of the mouth. Walk still passes to the mouth and returns; drift 0.01, no console/page errors.
+- [SYSTEM-DESIGN.md](docs/final/SYSTEM-DESIGN.md) records the current layers, the seven structural problems (no scene contract, four input rigs, fused data/render, script-folder verification, heavy docs, coupled publication) and a five-step migration starting with a shared navigation rig.
+
+
 - `woods.js`: seeded growth generator (`createWoods`) and craft (`createCraft`). Growth only starts at anchors that already exist and only braces back onto old feet within reach; every plate carries ink edges over a procedural concrete surface, which is the line-work + local material hybrid.
 - Grey section rebuilt on the generator: five anchors, six feet, fourteen plates plus struts and cables; the craft is sized by the gap and hangs beside the spill. Wide and in-gap stops checked with real keys; drift 0.01, no console/page errors.
 - Not yet: hill cave arm, letter paper growth, World B/D attachment.

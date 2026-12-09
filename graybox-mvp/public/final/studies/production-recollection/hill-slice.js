@@ -1,5 +1,6 @@
 import * as THREE from '../../../exhibition/vendor/three.module.js';
 import { createSlice } from './slice-nav.js';
+import { createWoods, createCraft } from './woods.js';
 
 // #hill section, running: the cave mouth, the seep water, the shallow basin and
 // the shore platform share one terrain function. The camera walks the bank from
@@ -156,8 +157,45 @@ for (let i = 0; i < 26; i++) {
   scene.add(pebble);
 }
 
+// Woods pass on the hill: the growth starts at the rock band and only braces
+// back onto the slope foot; the craft is pushed half out of the mouth.
+const woods = createWoods({
+  seed: 43,
+  budget: 10,
+  scale: 1.1,
+  anchors: [
+    {p: [-18.2, caveY + 1.9, 1.1], n: [.7, .5, -.2]},
+    {p: [-17.9, caveY + .6, -1.2], n: [.8, .1, .3]},
+    {p: [-18.6, caveY + 2.6, -.3], n: [.4, .8, .1]},
+  ],
+  feet: [
+    [-16.2, hill(-16.2, 1.4) + .2, 1.4],
+    [-16.8, hill(-16.8, -.8) + .2, -.8],
+    [-15.4, hill(-15.4, .4) + .2, .4],
+    [-17.2, hill(-17.2, 1.8) + .2, 1.8],
+  ],
+});
+scene.add(woods.group);
+
+const caveCraft = createCraft({scale: 1.0, seed: 9});
+caveCraft.group.position.set(-17.1, caveY - .55, .6);
+caveCraft.group.rotation.set(.1, 1.1, .12);
+scene.add(caveCraft.group);
+
+let hoverT = 0;
+function hover(now) {
+  const t = now / 1000;
+  hoverT = t;
+  woods.update(t);
+  caveCraft.group.position.y = caveY - .55 + Math.sin(t * .5) * .06;
+  caveCraft.group.rotation.y = 1.1 + Math.sin(t * .19) * .1;
+  requestAnimationFrame(hover);
+}
+requestAnimationFrame(hover);
+
 window.hillSlice = {
   get progress() { return slice.progress; },
   get camera() { return slice.camera.position.toArray(); },
   hill, cave: [-20.2, caveY, 0], water: WATER, deckY,
+  woodsCount: woods.group.children.length, craft: caveCraft.group.position.toArray(),
 };
