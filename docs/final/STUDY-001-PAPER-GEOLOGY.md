@@ -54,3 +54,7 @@ Taste, diversity, controllability, composability, scale readability, transferabi
 ## Current next phase / D046
 
 WP02 delivered at 406f255; S4 review at 0e8e1e9. The active DSH task is [S5–S6 Material System and Motion](STUDY-001-S5-S6-IMPLEMENTATION.md). D045 sets 2026-12-11 methodology checkpoint and retains straight world path. Follow D046 rather than the historical WP02 start instruction; implementation pending.
+
+## D048 / next stage
+
+D047 S5/S6 delivered; [S7 interim review](STUDY-001-S7-REVIEW.md) records partial methodology validation, not aesthetic acceptance. Author approved one targeted v0.2 material candidate and parallel World Backbone / Study 002 work. [D048 plan and ownership](D048-WORLD-BACKBONE-COMPOSITE-SPACE.md) supersedes D046 as active task; preserve all v0.1 assets, evidence and history. Dec 11 checkpoint remains. No new implementation claimed.
