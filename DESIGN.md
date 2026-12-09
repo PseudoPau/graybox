@@ -1,6 +1,6 @@
 # Graybox — Final Edition
 
-Effective 2026-12-05; updated by D043 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
+Effective 2026-12-05; updated by D048 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
 ## Design Constitution v1.0 — effective 2026-12-06
 
@@ -11,6 +11,10 @@ Effective 2026-12-05; updated by D043 on 2026-12-09. Source: author's Developmen
 Graybox is the author's ongoing world-building experiment, growing open world, and an important personal toolkit accumulated through long-term 3D creation and tool design. Validated capabilities may be reused beyond this artwork; this does not expand the current scope into a general-purpose DCC. Final Edition names the existing implementation line, not the final limit of the artwork. “Open world” describes its continuing development, not an authorization to replace the single-axis interaction with free roam.
 
 [Production plan and protocol](docs/final/WORLD-BUILDING-SYSTEM.md). Preserve the existing artwork and one reversible scale axis; use the full-axis continuous scroll and 24-frame flight storyboard as visual direction. Simplify implementation, not the intended visual experience. Reusable construction/material capabilities, optional offline DCC/AI assets and authored composition are complementary. Web-native runtime remains the core. Start with a bounded paper-strata/material comparison in a Visual Lab; no generic editor or broad rewrite. Exact algorithms, asset route and visual acceptance remain to be validated.
+
+## D048 / current production priorities
+
+Author approved completeness and high-quality slices in parallel. Maintain full-axis +9…−9 backbone and actual inter-scale relations, audit existing implementation before changing it; deepen selected spaces using validated Toolkit. Study 001 v0.1 is retained, one bounded material v0.2 candidate before moving focus to composite space. Study 002 is independent experiment, not a final approved composition; new generators follow real spatial need. [Review](docs/final/STUDY-001-S7-REVIEW.md) and [work plan](docs/final/D048-WORLD-BACKBONE-COMPOSITE-SPACE.md). D045 retains straight world path and Dec 11 methodology checkpoint; do not rush +4 changes. Homepage is separate presentation/design track, not world runtime.
 
 ## +4 → +3 from the flight storyboard / D037–D042
 
