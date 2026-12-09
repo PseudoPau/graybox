@@ -1,8 +1,8 @@
 # Graybox
 
-**An ongoing world-building experiment.**
+**An ongoing world-building experiment and a personal toolkit for 3D creation.**
 
-Graybox 是我的 World Building 实验地，一个仍在持续长大的开放世界。
+Graybox 是我的 World Building 实验地，一个持续长大的开放世界，也是我长期从事三维空间创作与工具设计过程中不断积累、发展的一套重要 Toolkit。
 
 我在这里尝试创造一种可以被进入、观察和逐渐认识的世界。文字、图像、材料、空间和规则彼此联系；当观察的尺度发生变化，一张图可以成为一处地貌，一道折痕可以成为一个房间，物质的内部又可能显露出生成它的关系和规则。
 
@@ -22,7 +22,7 @@ Graybox 是我的 World Building 实验地，一个仍在持续长大的开放�
 
 ## Building the World
 
-Graybox 以网页为运行环境，探索程序化构造、精制资产与艺术编排的协作方式。生成器、算法、材质和可执行 Skill 从实际创作需求中产生；必要时借助 Blender 等 DCC 或 AI 生产资产，再进入网页中的世界。工具的能力随作品一起积累。
+Graybox 以网页为运行环境，探索程序化构造、精制资产与艺术编排的协作方式。生成器、算法、材质和可执行 Skill 从实际创作需求中产生；必要时借助 Blender 等 DCC 或 AI 生产资产，再进入网页中的世界。这些能力既服务于当前世界，也逐渐成为我在其他 3D 创作、空间设计与工具研发中可以复用的个人技术资产。Graybox 是它们的试验场：在真实的创作问题中发现、构建、验证工具，再用新的工具打开下一轮创作。
 
 创作过程中的图稿、实验、失败与判断通过 Evidence Map 和 Reference Book 保留。旧版本和分支作为历史材料存在，不要求所有实验都进入当前世界。
 
