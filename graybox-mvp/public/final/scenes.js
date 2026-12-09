@@ -12,14 +12,14 @@ export const scenes = [
 
   {id: 'review', title: '空间审查 · 从地貌到信息内部', entry: 'studies/production-recollection/spatial-review.html',
    group: 'current', contract: false, note: '三段构成的审查页；#hill / #grey / #inside'},
-  {id: 'hud', title: 'D032 航行视野', entry: 'studies/production-recollection/hud-world.html',
-   group: 'current', contract: false, note: '完整世界的飞行视角与读数'},
+  {id: 'hud', title: 'D032 航行视野 · 项目入口', entry: 'studies/production-recollection/hud-world.html',
+   group: 'current', contract: false, note: '连续世界的起点；新版 HUD'},
   {id: 'world32', title: 'D032 完整世界', entry: 'studies/production-recollection/world.html',
    group: 'current', contract: false, note: 'A–F 连续世界，D032 主线'},
   {id: 'staging', title: 'B 展台', entry: 'studies/production-staging/index.html',
    group: 'current', contract: false, note: '台面、样本与墙图的原型（Orbit）'},
-  {id: 'exhibition', title: '展厅', entry: 'exhibition/index.html',
-   group: 'current', contract: false, note: '可进入的作者展览'},
+  {id: 'exhibition', title: '展厅（已退役，不再作为入口）', entry: 'exhibition/index.html',
+   group: 'kept', contract: false, note: '保留文件；项目从连续世界开始'},
   {id: 'finalmap', title: 'Final Edition 世界索引', entry: 'index.html', group: 'current', contract: false, note: '八个切片的入口地图'},
 
   {id: 'world31', title: 'D031 完整世界', entry: 'studies/production-world/world.html',

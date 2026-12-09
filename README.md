@@ -34,6 +34,7 @@ node scripts/preview-final.mjs
 | [D032 审查与录屏](http://127.0.0.1:4350/final/studies/production-recollection/index.html) | 实机停留／往返、D031 对照、技术与来源 |
 | [深处的信件试样](http://127.0.0.1:4350/final/studies/production-recollection/spatial-review.html#inside) | 三维纸张、挂接、岸边叠压与贴水近景 |
 | [沿折边进入湿信（试验）](http://127.0.0.1:4350/final/studies/production-recollection/letter-entry.html) | W/S 前进后退，可停；从水边经折边进入纸内 |
+| **[连续世界 · 项目入口](http://127.0.0.1:4350/final/studies/production-recollection/hud-world.html)** | 项目从这里开始；新版 HUD，三段新场景装在世界里 |
 | [所有场景索引](http://127.0.0.1:4350/final/scenes.html) | 22 个可运行三维场景 + 18 个审查页，按状态分组 |
 | [山丘段 · 洞口与浅水](http://127.0.0.1:4350/final/studies/production-recollection/hill-slice.html) | 洞口、渗水、浅水盆地与坡肩平台；洞口长出机械臂与半出台面的飞行器 |
 | [灰色段 · 墙缝与折板](http://127.0.0.1:4350/final/studies/production-recollection/grey-slice.html) | 宽水面—错墙夹缝—重新放开；`woods.js` 生成的撕裂板、斜撑、拉索与悬停机器 |

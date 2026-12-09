@@ -12,6 +12,13 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Scene scripts rewritten on one contract — 2026-12-09
 
+### Continuous-world entry and in-world installations — 2026-12-09
+
+- The project now starts from the continuous world with the new HUD (`hud-world.html`). The exhibition stays on disk and in the catalogue but is no longer an entry (#exhibits retired in the registry).
+- The three new scenes are being installed **inside** that world rather than opened as separate pages: `installations.js` adds a hill (10^6), a grey wall-gap structure (10^2) and the wet letter (10^0) at fixed world positions, using the same `woods.js` kit. `passage.js` mounts the layer and animates it.
+- Checked at e 0 / 2 / −2 with real positions: no console errors. The letter reads at 10^0; the grey installation at 10^2 is currently occluded by the world's own material sheets and the hill sits off-axis at 10^6 — the per-band placement table is not calibrated yet.
+
+
 ### Full scene inventory — 2026-12-09
 
 - Counted every entry in `public/`: **40 HTML entries**, **22 live 3D scenes**, 18 review/source/index pages. The three contract scenes are additions in that list, not replacements.
