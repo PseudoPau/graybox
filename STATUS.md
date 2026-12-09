@@ -5,6 +5,12 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Review sections running as slices — 2026-12-09
 
+### Woods vocabulary in the grey slice — 2026-12-09
+
+- First embedding pass, [grey-slice.html](http://127.0.0.1:4350/final/studies/production-recollection/grey-slice.html): six torn plates erupt from the wall ends and the folded plate, four cables anchor the new tips back into the old wall feet, and a craft (cabin, cockpit, struts, hoop, tether) hangs in the channel and hovers slowly. The walk still passes under it and reads the same cluster from the far side.
+- Rules and the next targets are in [WOODS-EMBEDDING.md](docs/final/WOODS-EMBEDDING.md). Nothing else in the review or the World was changed; hill and letter keep their previous state.
+
+
 - Three runnable entries now correspond to the approved review sections, each with one reversible W/S axis and a stop anywhere:
   - **hill** — [hill-slice.html](http://127.0.0.1:4350/final/studies/production-recollection/hill-slice.html). One terrain function carries the cave mouth, the seep running down it, the shallow basin and the shore platform on four posts; large rocks at the dry foot, pebbles at the water line. Walk from the open water up the slope to the mouth and back.
   - **grey** — [grey-slice.html](http://127.0.0.1:4350/final/studies/production-recollection/grey-slice.html). One water level, two offset walls with a single gap, one folded plate lodged in the gap and three braces landing on the wall feet. Walking out and back shows the same plate and the same braces from both sides.
