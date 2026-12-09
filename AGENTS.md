@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D054 / CURRENT DESIGN GATE — storyboard correction before Study 002
+## D055 / CURRENT DESIGN RESEARCH — continuous storyboard archive
+
+Read [D055 design archive](docs/final/D055-CONTINUOUS-STORYBOARD-DESIGN-ARCHIVE.md). Author requires actual continuous per-frame design, not repeated masterplans. Cracked terrain is an unapproved assistant assumption, not a world rule. Prior local image/geometry studies are historical candidates; original storyboard remains art direction. ChatGPT continues bounded composition and material-language research; D054 hold on D2 remains until explicit author design review. No new renderer/framework, formal scene implementation, main merge or publication. DSH independent approved research remains unaffected.
+
+## D054 / DESIGN GATE — storyboard correction before Study 002
 
 Read [D054 storyboard construction/perception redline](docs/final/D054-STORYBOARD-CONSTRUCTION-REDLINE.md). Author requires recognizable physical construction, plausible human spatial behavior and coherent fantasy. D053 D1 stabilization is delivered. **Hold D2 / authored Study 002 scene production until the author has reviewed corrected storyboard and spatial design.** ChatGPT owns revised storyboard/plan/section and authored layout; DSH must not guess composition or begin that scene meanwhile. Independent approved generator and material research may continue, without Study 002 integration. Original storyboard images, D032/D042, D045 and historical evidence remain intact. No main merge/publication.
 
