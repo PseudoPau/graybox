@@ -1,0 +1,72 @@
+# D052 / Composite Space — parallel making handoff
+
+2026-12-09 · Author requests continued parallel making by ChatGPT and DSH, with plan committed to GitHub.
+Baseline: D051 `85a54d55adc43805876bbce704a0075637c65486`.
+Read [D048](D048-WORLD-BACKBONE-COMPOSITE-SPACE.md), [S7 review](STUDY-001-S7-REVIEW.md), [World Atlas](WORLD-ATLAS.md), DESIGN, AGENTS and the actual flight storyboard JPGs. D045 straight world path, Dec 11 methodology checkpoint and no +4 rework remain. No main merge, publication, engine rewrite or paid services.
+
+## 1 / D051 review and production decision
+
+- [Composite Space Lab evidence](evidence/composite-space/README.md): DSH reports PASS for a config-driven test arrangement of two G01 specimens and a GLB, 3 objects, 2 configured connections, 41 meshes, 156,732 triangles, actual W/S movement. It is an integration fixture, not an authored composition. Screenshot reviewed: three similar masses, insufficient spatial hierarchy and visual focus. Do not treat it as art acceptance.
+- [DCC evidence](evidence/asset-pipeline/p0-dcc/README.md): current GLB bound by SHA-256 `0335ba9f7633ed49f47205a717688c2feecf3ee5eb3ebcb3b4e918c6fd705f53`, 1,892,340 bytes; normal/roughness maps loaded as linear data. Approx. 2,808 of 25,688 triangles show extreme UV-area ratios, especially side faces. Cycles vs Web is useful qualitative comparison, not parity; lighting/rendering differ. Keep the finding; defer a new UV research project until a production asset needs it.
+- [World audit](evidence/world-audit/README.md): 19/19 inward marks captured via real W, 127.4 s; S return 129.6 s to internal exponent −5.98, within script acceptance tolerance (world scale about +8.97). Both directions technically pass, not a complete reverse screenshot audit. Zero reported console/page errors. 30 fps at −2/−3 vs about 60 elsewhere; +4 peaks at 424,926 triangles and 255 calls. Headless observations only, no diagnosis of slowdown. Preserve D032 as complete-axis baseline; do not rerun entire audit unless a world change warrants it.
+- Review used remote source and actual stills, no independent browser or Blender run. Current source defects below are inspection findings, not independently reproduced runtime results.
+
+**Now create a space rather than another framework.** The two primary work lines are authored design/tool-making (ChatGPT) and integration/actual production (DSH). World completeness is maintained; high-quality slices develop independently and later inform in-place upgrades.
+
+## 2 / Independent ownership and immediate starts
+
+| Package | Owner | Owned paths | Deliverable |
+| --- | --- | --- | --- |
+| C1 / WB04 | ChatGPT | docs/final/STUDY-002-COMPOSITE-SPACE.md, docs/final/study-002-design/, studies/composite-space/layout-authored-v01.json (under public/final) | Actual authored layout + construction diagrams, plan/section, key camera compositions and spatial relationships |
+| C2 / WB03 | ChatGPT | toolkit/materials/v2/ under public/final, dedicated v2 tests | One bounded material candidate, deterministic recipes, selective detail, mapping contract and tests; v0.1 remains |
+| C3 / WB08 | ChatGPT defines contract; DSH implements adapter | docs/final/STUDY-002-INTERFACE.md (ChatGPT); scene adapter and checks (DSH) | Named local anchors and explicit attachment semantics, coordinate/asset/version contract |
+| D1 / WI02 | DSH main | studies/composite-space/ runtime/index/test layout, scripts/check-composite-space.cjs and evidence/composite-space/wi02/ | Fix actual issues below, validate user-facing controls and named anchors |
+| D2 / WB05 | DSH main | same runtime paths, docs/final/evidence/study-002/ | Load C1 layout when available, render and capture, implement only required adapters; preserve test fixture |
+| D3 / WB07 | DSH runs, ChatGPT reviews, author judges | evidence + shared root docs coordinated sequentially | Matched material study and spatial review, movement and attachment validation |
+
+Paths in table refer to `graybox-mvp/public/final/` for toolkit/studies. ChatGPT owns the authored layout file exclusively until explicit handoff; DSH owns runtime, test layout and evidence. DSH can start D1 immediately without C1/C2, and may validate named anchors using the existing test fixture. C1 should use the existing schema for initially supported objects where possible; record additional required fields/types rather than silently inventing renderer support. No dependency on all four generators for first authored render. If a package has not arrived, work on another independent package, don't reimplement its owner’s code. ChatGPT executes its packages in active chat turns, not in the background; author starts local DSH.
+
+## 3 / D1: targeted stabilization (do first; no framework expansion)
+
+Source: `studies/composite-space/scene.js`, `layout.json`, `scripts/check-composite-space.cjs` at D051.
+
+P0:
+1. Export config UI: click handler currently stringifies an unresolved Promise from async exportConfig. Await result, handle errors; test actual click and parse textarea JSON, verify real layout/asset hashes and config, not merely direct API call.
+2. Reload lifecycle: reload calls boot again, attaching input/resize/UI listeners and starting additional animation loops. Bind listeners once, keep one RAF owner, separate load/apply from boot; serialize/cancel overlapping reloads, clear input state; errors must be visible and old scene remain usable on failed load. Test repeated actual UI reloads and movement after reload, one input action must not multiply movement.
+3. Evidence: check script sets near then far and captures 01-near while still far. Explicitly select each camera immediately before capture, assert mode, position, target, FOV and actual UI selection. Preserve historical images with correction note. HUD stats should update after actual rendering; distinguish initial zeros and measured values.
+4. Anchors: current single synthetic top-center per object is only a fixture. Support explicit named local points, resolve through object world transform (including rotation and scale), use stable IDs objectId/anchorId, reject missing/duplicate references visibly instead of silently skipping. Validate actual attachment distance and recomputation after moving an endpoint. Keep old fixture compatible with clearly marked synthetic anchors, never claim physical connection from debug lines. Initial interface below, refined in C3.
+
+P1:
+5. Resource ownership: clearScene removes floor/water/light without complete disposal; material disposal does not dispose texture maps. Track owned/shared resources, dispose once (including shadow maps as appropriate), avoid disposing shared live assets. Test repeated layout reloads; compare settled geometry/texture counts and listeners/RAF, no unbounded growth.
+6. Travel: test actual W/S advance, release and stable stop at a non-keyframe without setter, reverse from that exact state, full lab rail endpoints. Current test sets t=0.42 and sets t=1 before reverse, so it does not establish a single continuous reversible trip. Compute/sample actual swept camera clearance against declared obstacles/ground/water and near plane; document approximation and verify representative intermediate views. No claim of collision-free path from sparse screenshots alone.
+7. Hash: sampled quantized FNV of positions is a diagnostic fingerprint, not a complete geometry identity. Bind full positions/indices and relevant recipe/version/config in evidence (SHA-256 or documented equivalent); GLB fetch must check response, and validate expected asset hash if provided. Resolve asset paths relative to layout consistently; report unsupported types rather than defaulting to G01.
+8. Frame timing: current dt clamp affects fps estimate. Record actual elapsed frame intervals separately from clamped simulation dt, and distinguish headless diagnostics.
+
+D1 exit: actual UI export/reload and corrected cameras pass; named anchor transform test passes; repeat reload resource counts bounded; continuous W/S stop/reverse and rail clearance documented; no console/page errors; test layout still runs. If blocked, provide precise failure and continue other independent work. Don't add generic scene editor, physics engine or full graph system.
+
+## 4 / C3 minimum attachment contract (working interface, not implementation)
+
+Y up, right-handed Three-compatible coordinates, +Z toward viewer in G01 local model; scene units declared (meters for GLB when appropriate, existing G01 units mapped explicitly). All anchors are in object-local coordinates and transformed using full object matrix. Example object config: `{"id":"host-a","type":"paper-geology","position":[0,0,0],"rotation":[0,0,0],"scale":1,"anchors":{"edge-a":{"position":[0,2,2],"kind":"tie"}}}`. Example connection: `{"id":"net-a","from":{"object":"host-a","anchor":"edge-a"},"to":{"object":"host-b","anchor":"joint-1"},"kind":"tension"}`. Optional unit direction/normal, source (generated/authored/derived/synthetic) and version. Positions are illustrative, not approved physical points. For G01 use actual returned kernel anchors or explicitly authored points; for GLB use sidecar/named node anchors or documented authored local positions. Never infer physical attachment from a bounding box. DSH may implement this minimal shape now; keep existing string from/to for test compatibility only, annotate synthetic. Separate debug line from actual connecting geometry; G02/G03 adapters later consume resolved points. Reject invalid values and unresolved references; log connection distances, source, transformed coordinates and asset/recipe version. C3 clarifies generator-specific interface after inspecting actual delivered branches, not a generic abstraction project.
+
+## 5 / C1 and C2 making requirements
+
+C1: design a spatial fragment inspired by +7…+3 pipe/tower/net/cut/terrain relations, with asymmetry, meaningful foreground/midground/background, one primary focus, quiet regions and water as datum. Start with G01 and available GLB plus clearly labeled provisional elements; use real anchor relationships, not scatter. Deliver layout-authored-v01.json usable by existing lab or explicitly list necessary adapter features, real plan/section dimensions, near/mid/far targets, clearance envelope and at least one transition. Preserve layout.json test fixture. No change to D042 formal diorama. Do not wait for perfect material or all generators; judge actual render rather than diagrams alone.
+
+C2: one targeted improvement of v0.1. Test bump off/low, macro/meso/micro hierarchy and selective detail masks, deterministic nonuniform variation, correct data spaces and mapping scale. Object-local option for moving objects, correct normal transformation under supported transforms; retain existing world-space option and v0.1 reference. Separate candidate code and tests, no overwrite. DSH runs matched near/far control/M01/M02 vs candidate on same geometry/seed/light and second configuration, with moving-object texture stability where applicable. If no meaningful visual improvement, retain simpler recipe and move on.
+
+D2: load authored layout via existing query parameter after C1/C3. Use fixed cameras and actual rail, record exact layout/asset/generator/config hashes and adapter assumptions. If necessary use clearly marked temporary placeholders; they are not completed artistic content. Aim for at least three distinct material/construction roles, at least two independently regenerable Toolkit objects once available, actual attachment and a meaningful composition. Validate changing anchor/parameter updates related elements without rewriting scene; no all-generator gate. No claim of finished composition until author sees real output.
+
+## 6 / Parallel generator threads (separate from main DSH)
+
+Author previously requested parallel G02 Tension, G03 Assembly, G04 Fold, G05 Pressure work. Keep separate worktrees and proposed `study/g02-tension`, `study/g03-assembly`, `study/g04-fold`, `study/g05-pressure` branches with shared recorded base SHA and disjoint generator/study/test/evidence paths; explicit exception to older codex/* rule for these research branches only. No shared root-doc edits or merges by research agents. Each must have three meaningfully distinct presets, actual near/far evidence, testable deterministic core or documented offline production, meaningful named anchors, bounded inputs, real parameter changes and failure record. Review individual outputs as they arrive, then selectively integrate compatible capabilities; no need to wait for all four. Main DSH must not duplicate them. Their specific prompts and artistic criteria previously supplied to author still apply; this document does not claim branches have been created or delivered.
+
+## 7 / Checkpoints and evidence
+
+- W1 independently: D1 fixes and C1 authored scene design; C2/C3 can proceed on independent paths. Record each step commit/base, actual commands/results, changed files, limitations, evidence and next action.
+- W2: first authored render with existing capabilities; compare v0.2 material in existing lab, do not delay composition for it. Retain original tests and evidence.
+- W3: selected reviewed generator(s) and/or GLB asset enter composition via named anchors. Show at least one actual attachment/parameter change and resulting dependent change.
+- W4: author/ChatGPT review full-axis preservation and spatial quality; decide keep/iterate/integrate. Dec 11 methodology checkpoint reports actual maturity and failures, not a promise of completion. No automatic formal-world integration.
+
+Evidence required: near/mid/far and non-keyframe actual screenshots, continuous W/S motion with release/reverse and recording if feasible; export config with version, seed, full hashes, camera, viewport, light and asset provenance; resource/frame statistics and limitations; same camera/light for controlled comparisons; actual browser and relevant Node regressions. Keep older failures and label evidence by version. No test pass equals taste. Root STATUS/DECISIONS updated sequentially after fetching latest; no invented author approval. Homepage work remains separate.
+
+**DSH start now:** implement D1 only first; push evidence; then load C1 when committed. No new research on DCC specimen or full-world audit unless regression requires it. ChatGPT starts C1/C2/C3; no background execution claim. This D052 document is a plan/review only, not implementation.
