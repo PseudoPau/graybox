@@ -11,9 +11,9 @@
 | 项 | 值 |
 | --- | --- |
 | 分支 | `study/g03-assembly` |
-| commit SHA | 本目录随该分支提交推送；SHA 见最终报告与 `git log -1`（写此 README 时尚未提交） |
+| commit SHA | `46455b1a4fe4c1dc127a07c3791c66da6fe9f26e`（代码 + 本证据目录；本 README 的 SHA 补记提交见 `git log -1`） |
 | 基线 SHA | `f8c391ab7696cf4030893f21d0ecd96be796bede` |
-| 是否已 push | 见最终报告（`git push -u origin study/g03-assembly`） |
+| 是否已 push | 已 push：`origin/study/g03-assembly`（`git push -u origin study/g03-assembly`，普通 push，未强推、未合并） |
 | 改动目录 | `graybox-mvp/public/final/toolkit/assembly/`、`graybox-mvp/public/final/studies/g03-assembly/`、`graybox-mvp/tests/assembly.test.mjs`、`graybox-mvp/tests/g03-assembly-browser.mjs`、`docs/final/evidence/g03-assembly/` |
 | 实验页 | `http://127.0.0.1:4362/final/studies/g03-assembly/index.html`（可加 `?preset=lattice-tower&camera=near&anchors=1&ui=0`） |
 | 启动命令 | `cd /Users/zhwei/Documents/dev/graybox-worktrees/g03-assembly && GRAYBOX_FINAL_PORT=4362 node scripts/preview-final.mjs` |
