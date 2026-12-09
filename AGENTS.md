@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D048 / CURRENT TASK — World Backbone + Composite Space
+## D052 / CURRENT TASK — Composite Space parallel making
+
+Read [D052 making handoff](docs/final/D052-COMPOSITE-SPACE-MAKING.md). D051 delivered the integration fixture, measured DCC evidence and full-axis technical round trip. DSH main starts D1 targeted stabilization immediately: export/reload, camera evidence, named local anchors, resource lifecycle and real reversible rail checks. ChatGPT owns C1 authored layout/spatial design, C2 one material v0.2 candidate, and C3 interface definition. DSH owns runtime/test layout and integration evidence; do not overwrite authored layout or v0.1. Start authored rendering when C1 arrives, not after all generators. Independent G02–G05 research may use the four specified study/g0* branches/worktrees as a scoped exception to the older codex/* rule; no shared edits or self-merges. Preserve D032/D042, D045 and Dec 11 methodology checkpoint. No main merge, publication or new framework. D052 is a plan/review, not a new implementation.
+
+## D048 / prior parallel work plan — World Backbone + Composite Space
 
 Read [D048 plan and ownership](docs/final/D048-WORLD-BACKBONE-COMPOSITE-SPACE.md) and [S7 interim review](docs/final/STUDY-001-S7-REVIEW.md). Author approved parallel complete-world and high-quality slice tracks; one targeted material v0.2 round, then prioritize actual composition. DSH starts WB01 nineteen-state audit and WB02 local DCC feasibility immediately, owns isolated scene construction after ChatGPT's WB04 authored brief. ChatGPT owns WB03 material v2 candidate and WB04 spatial design; new generators only as needed. Preserve v0.1, existing world, D045 straight path and Dec 11 methodology checkpoint. Homepage is a separate conversation/workstream: [handoff](docs/final/HOMEPAGE-DESIGN-HANDOFF.md). No main merge, release or runtime rewrite. Fetch before writes, keep disjoint file ownership and document actual evidence; no invented acceptance.
 
@@ -22,7 +26,7 @@ Read `docs/final/DESIGN-CONSTITUTION.md` (v1.0, authoritative spatial/art direct
 
 ## Authority and preservation
 
-- Work on `codex/*`; never overwrite/merge main or publish without author approval.
+- Work on `codex/*`; D052 permits the four named `study/g0*` research branches as a scoped exception. Never overwrite/merge main or publish without author approval.
 - Preserve historical prototypes, assets, branches and user changes. Do not clean/reset/stash away unrelated work. Back up dirty work before structural changes.
 - Routine engineering decisions are autonomous. Ask the author about consequential experience/art direction choices, paid services/account permissions, irreversible changes, publication and main merges.
 - Creative Direction happens in the separate Graybox-chat project. Do not invent synchronization or treat unseen chat content as a decision. Transfer explicit author decisions into DESIGN and dated DECISIONS entries; flag conflicts for the author.
