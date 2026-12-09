@@ -12,6 +12,12 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Scene scripts rewritten on one contract — 2026-12-09
 
+### Full scene inventory — 2026-12-09
+
+- Counted every entry in `public/`: **40 HTML entries**, **22 live 3D scenes**, 18 review/source/index pages. The three contract scenes are additions in that list, not replacements.
+- Added the catalogue `final/scenes.html` + registry `final/scenes.js` (22 scenes in three groups: current 9, kept 7, historical 6). Added `docs/final/SCENE-INVENTORY.md` with the full table and what migration means per entry.
+
+
 - Added `core/stage.js` (renderer/scene/lights/fog/resize), `core/rig.js` (one reversible axis, W/S, wheel, R, stop anywhere) and `core/boot.js` (mount, HUD, frame loop). Added `scenes/hill.js`, `scenes/grey.js`, `scenes/letter.js`; the three entries are now four-line mounts and `slice-nav.js` is deleted.
 - The letter scene derives its path from the built paper after `buildLetterScene`, so the fold walk is unchanged; stops are declared per scene (`外部 / 近岸 / 洞口`, `宽水面 / 夹缝 / 重新放开`, `外部 / 折边 / 纸内`).
 - Checked after the rewrite: all three entries load without console/page errors; W/S to 0.45 and 0.95 and back to 0 gives drift 0.014 / 0.010 / 0.000. Review page and `letter-study.js` untouched.
