@@ -18,6 +18,12 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Fly-through entry, no key — 2026-12-09
 
+### Fusion, first step — 2026-12-09
+
+- Criticised correctly: the three installations were pasted objects with their own materials and no structural link to the world. First fix applied to the letter: it is no longer a floating sheet but a **flap torn from the black face**, its root on the face's bottom edge (vertex colours dark at the root to paper at the tip, stamp on the flap). Flying W now goes under that flap and out; the portal and path follow the flap.
+- Still not fused: hill (a terrain patch at 10^6) and grey (walls standing at 10^2) remain additions. The rule they must follow: each scene is a modification of existing world geometry — torn, folded or cut — never an object placed beside it.
+
+
 - Entry is now automatic: the letter sits on the world axis at 10^0 (z 4.6) and the subspace is a portal between z 6.4 and 3.2. Flying W crosses the portal, the camera follows the place's path, and crossing the far end hands control back to the world (exponent remapped so the camera continues from where it left). S backs out through the portal the same way. No key, no cut.
 - Traced with real input: enter at e 0.22, progress 0.15 → 0.90 while inside, exit to e 0.65, then flight continues to 0.69. No console errors.
 - Still shallow: the sheet is 1.2 units, so the interior reads as passing through a sheet rather than standing in a place. Next step is either a larger letter at that band or a scale handoff into the slice's own paper space.

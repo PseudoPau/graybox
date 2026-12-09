@@ -130,32 +130,44 @@ export function installScenes(scene, THREE_) {
     return {g, growth};
   })();
 
-  // ── letter: the wet sheet with its lifted fold, at 10^0 ───────────────────
+  // ── letter: a flap torn from the black face, still attached at its root ────
   const letter = (() => {
     const g = new THREE.Group();
-    g.position.set(0, -.05, 4.6);
-    g.rotation.set(0, 0, 0);
-    const geo = new THREE.PlaneGeometry(1.2, .86, 24, 18);
-    geo.rotateX(-Math.PI / 2);
-    const pos = geo.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i), z = pos.getZ(i);
-      const u = x / 1.2 + .5, v = z / .86 + .5;
-      const fold = Math.max(0, u + .27 - .42 * v);
-      pos.setY(i, .28 * fold * fold + .02 * Math.sin(u * 6));
+    const segments = 18, width = 2.6;
+    const positions = [], colors = [], indices = [];
+    const dark = new THREE.Color('#1a1d1a'), paper = new THREE.Color('#d8c9a4');
+    for (let i = 0; i <= segments; i++) {
+      const t = i / segments;
+      const z = .9 + t * 4.6;
+      const y = .06 + Math.sin(t * Math.PI) * .55 * (1 - t) + (t > .6 ? (t - .6) * .5 : 0);
+      const half = width / 2 * (1 - t * .35);
+      const lift = t > .75 ? (t - .75) * 1.6 : 0;
+      for (const side of [-1, 1]) {
+        positions.push(side * half, y + lift * (side < 0 ? .8 : .2), z);
+        const c = dark.clone().lerp(paper, .25 + t * .75);
+        colors.push(c.r, c.g, c.b);
+      }
+      if (i < segments) {
+        const a = i * 2;
+        indices.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+      }
     }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
     geo.computeVertexNormals();
-    const paper = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
-      color: '#e8d9b5', roughness: .86, side: THREE.DoubleSide, emissive: '#6a5537', emissiveIntensity: .12,
+    const flap = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+      vertexColors: true, roughness: .92, side: THREE.DoubleSide,
     }));
-    paper.castShadow = paper.receiveShadow = true;
-    g.add(paper);
-    const stamp = new THREE.Mesh(new THREE.PlaneGeometry(.16, .13), new THREE.MeshBasicMaterial({color: '#a14959', transparent: true, opacity: .9}));
-    stamp.position.set(.36, .012, -.24);
+    flap.castShadow = flap.receiveShadow = true;
+    g.add(flap);
+    const stamp = new THREE.Mesh(new THREE.PlaneGeometry(.22, .18), new THREE.MeshBasicMaterial({color: '#a14959', transparent: true, opacity: .85}));
     stamp.rotation.x = -Math.PI / 2;
+    stamp.position.set(.5, .1, 3.4);
     g.add(stamp);
     group.add(g);
-    return {g};
+    return {g, flap};
   })();
 
   return {
