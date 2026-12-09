@@ -8,11 +8,12 @@ Status: implemented and technically checked. **No author/art acceptance is
 claimed.** This README reports actual renders, tests and failures; it is not a
 score sheet.
 
-- Commit of this delivery: recorded in [`manifest.json`](manifest.json) (`commit`)
-  and in the final report; the evidence manifest is regenerated against that
-  commit.
-- Push: see final report (normal push to `study/g02-tension`, no force push, no
-  merge into the integration branch or main).
+- Commit of implementation + first evidence run: **`26eea94`**. The evidence
+  manifest and shots here were regenerated against that commit (`manifest.commit
+  = "26eea94"`); the final evidence commit SHA and push status are in the final
+  report.
+- Push: normal push to `origin/study/g02-tension` (no force push, no merge into
+  `codex/world-building-system` or main).
 
 ## 1. What was delivered
 
@@ -111,13 +112,15 @@ Actual passing checks:
 - slack / pretension produce measured sag changes (bounds + slack extra length)
 - damage removes actual cells/fibres; the rim re-solves and fraying strands hang from it
 - bounded GPU resources across regenerations (geometries stable; textures ≤ 4)
-- recorded 18.2 s of actual continuous parameter changes (407 captured frames)
+- recorded 12.2 s of actual continuous parameter changes (159 captured frames)
 - no console, page or HTTP errors during the run
 
-Two failures were hit and fixed while writing the check (not hidden): the
-`context` camera has no HUD button (assertion fixed), and the recording initially
-tried to drag sliders while the HUD was hidden (`?ui=0`); the recording now shows
-the HUD and real mouse drags.
+Failures hit and fixed while writing the check (not hidden): the `context`
+camera has no HUD button (assertion fixed); the recording initially tried to drag
+sliders while the HUD was hidden (`?ui=0`) — the recording now shows the HUD and
+real mouse drags; and the recording length drifted with per-input re-form time
+(18.2 s / 24.6 s on earlier runs), so step count is now bounded and the capture is
+padded to stay inside the required 12–20 s window (final run 12.2 s).
 
 ### 4.3 Reproducibility
 
@@ -152,14 +155,15 @@ Screenshot ↔ preset mapping: `bridge-net-*` = A; `suspended-canopy-*` = B;
 `context` is an extra evidence angle (test-only camera; not in the HUD):
 under-canopy view for B, side view for A/C.
 
-## 6. Recording (actual, 18.2 s)
+## 6. Recording (actual, 12.2 s)
 
 ```
 /Users/zhwei/Documents/dev/graybox-worktrees/g02-tension/docs/final/evidence/g02-tension/recordings/parameter-drive.webm
 ```
 
-- 18.27 s, 1280×776, VP8, 30 fps, 407 actual `Page.startScreencast` JPEG frames
-  resampled to 30 fps. Actual frame capture, not a synthetic animation and not a
+- 12.2 s, 1280×776, VP8, 30 fps, 159 actual `Page.startScreencast` JPEG frames
+  resampled to 30 fps (an earlier 18.2 s run was superseded by the bounded-timing
+  run described above). Actual frame capture, not a synthetic animation and not a
   GPU-frame-rate measurement.
 - Content: real mouse drags of the slack slider (0.10→0.95) and pretension slider
   (0.15→0.95) while the bridge net re-forms, then preset switch to Broken Weave

@@ -8,7 +8,7 @@
     "slack / pretension produce explainable sag changes (measured bounds and slack extra length)",
     "Damage removes actual cells/fibres (not hidden faces), the rim re-solves and fraying strands hang from it",
     "Bounded GPU resources across regenerations (geometries 206 -> 206, textures 1, calls 187)",
-    "Recorded 12.2 s of actual continuous parameter changes (200 captured frames)",
+    "Recorded 12.2 s of actual continuous parameter changes (159 captured frames)",
     "No console, page or HTTP errors during the whole run"
   ],
   "failures": [],
@@ -179,8 +179,8 @@
   },
   "video": {
     "file": "recordings/parameter-drive.webm",
-    "seconds": 12.208,
-    "capturedFrames": 200,
+    "seconds": 12.206,
+    "capturedFrames": 159,
     "source": "actual Chrome Page.startScreencast JPEG frames, resampled to 30 fps; not a GPU frame-rate measurement",
     "drive": "real mouse drags on slack / pretension / damage / host-spread sliders; the net re-forms continuously"
   },

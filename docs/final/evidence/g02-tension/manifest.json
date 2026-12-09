@@ -1,7 +1,7 @@
 {
   "study": "G02 tension",
   "kernel": "toolkit/tension/kernel.mjs v0.1.0",
-  "commit": "unknown",
+  "commit": "26eea94",
   "url": "http://127.0.0.1:4361/final/studies/g02-tension/index.html?ui=0",
   "browser": {
     "name": "Chrome (Playwright)",
@@ -13,7 +13,7 @@
     "width": 1440,
     "height": 960
   },
-  "capturedAt": "2026-12-09T12:28:01.195Z",
+  "capturedAt": "2026-12-09T12:29:15.433Z",
   "note": "Actual browser screenshots of the G02 tension lab. Host geometry is a STUDY PROXY, not G01/G03 generator output.",
   "shots": [
     {
@@ -303,7 +303,7 @@
             "nodes": 1305,
             "fibers": 2550
           },
-          "fps": 32,
+          "fps": 31,
           "geometries": 179,
           "textures": 1,
           "calls": 183,
@@ -368,7 +368,7 @@
         "geometries": 179,
         "textures": 1,
         "calls": 183,
-        "fps": 32
+        "fps": 30
       },
       "bounds": {
         "min": [
@@ -670,7 +670,7 @@
             "nodes": 1305,
             "fibers": 2550
           },
-          "fps": 29,
+          "fps": 30,
           "geometries": 179,
           "textures": 1,
           "calls": 98,
@@ -1473,7 +1473,7 @@
         "geometries": 206,
         "textures": 1,
         "calls": 211,
-        "fps": 30
+        "fps": 29
       },
       "bounds": {
         "min": [
@@ -1844,7 +1844,7 @@
         "geometries": 206,
         "textures": 1,
         "calls": 118,
-        "fps": 30
+        "fps": 29
       },
       "bounds": {
         "min": [
@@ -2589,7 +2589,7 @@
             "nodes": 1467,
             "fibers": 2735
           },
-          "fps": 30,
+          "fps": 29,
           "geometries": 206,
           "textures": 1,
           "calls": 187,
@@ -2654,7 +2654,7 @@
         "geometries": 206,
         "textures": 1,
         "calls": 187,
-        "fps": 30
+        "fps": 29
       },
       "bounds": {
         "min": [
@@ -3028,7 +3028,7 @@
             "nodes": 1467,
             "fibers": 2735
           },
-          "fps": 30,
+          "fps": 29,
           "geometries": 206,
           "textures": 1,
           "calls": 102,
@@ -3834,7 +3834,7 @@
             "nodes": 1305,
             "fibers": 2550
           },
-          "fps": 30,
+          "fps": 29,
           "geometries": 203,
           "textures": 1,
           "calls": 183,
@@ -3899,7 +3899,7 @@
         "geometries": 203,
         "textures": 1,
         "calls": 183,
-        "fps": 30
+        "fps": 29
       },
       "bounds": {
         "min": [
@@ -4201,7 +4201,7 @@
             "nodes": 1305,
             "fibers": 2550
           },
-          "fps": 30,
+          "fps": 29,
           "geometries": 203,
           "textures": 1,
           "calls": 183,
@@ -4266,7 +4266,7 @@
         "geometries": 203,
         "textures": 1,
         "calls": 183,
-        "fps": 30
+        "fps": 29
       },
       "bounds": {
         "min": [
@@ -4568,7 +4568,7 @@
             "nodes": 1305,
             "fibers": 2550
           },
-          "fps": 29,
+          "fps": 28,
           "geometries": 203,
           "textures": 1,
           "calls": 183,
@@ -4633,7 +4633,7 @@
         "geometries": 203,
         "textures": 1,
         "calls": 183,
-        "fps": 29
+        "fps": 28
       },
       "bounds": {
         "min": [
@@ -4651,8 +4651,8 @@
   ],
   "video": {
     "file": "recordings/parameter-drive.webm",
-    "seconds": 12.208,
-    "capturedFrames": 200,
+    "seconds": 12.206,
+    "capturedFrames": 159,
     "source": "actual Chrome Page.startScreencast JPEG frames, resampled to 30 fps; not a GPU frame-rate measurement",
     "drive": "real mouse drags on slack / pretension / damage / host-spread sliders; the net re-forms continuously"
   }
