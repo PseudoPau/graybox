@@ -2,6 +2,13 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D043/D044 world-building plan and Study 001 — WP02 Visual Lab delivered by DSH against the WP01 paper-geology kernel.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D046 / S5–S6 Material System and Motion — 2026-12-09
+
+- Author's provisional feedback: “视觉效果还可以，像是层积盐，一层一层的。我看着还行。” [S4 review](docs/final/STUDY-001-S4-REVIEW.md) preserves kernel v0.1 as useful baseline; salt-like identity is a material candidate, not a defect to remove.
+- [DSH implementation handoff](docs/final/STUDY-001-S5-S6-IMPLEMENTATION.md): S5.0 fix mislabeled near capture; S5.1 M00 control/M01 mineral/M02 paper (M03 clay optional); S5.2 independent lighting/cavity; S5.3 matched near/far evidence and second seed/preset reuse; S6 continuous lab rail with stop/reverse. DSH can implement recipes directly; no need to wait for ChatGPT shader.
+- D045 checkpoint 2026-12-11, methodology not world completion. Straight world path retained. No +4 changes; Blender unavailable in WP02, GLB optional; Three official modules as justified under D045.
+- Plan written only; implementation, tests, evidence and author review pending. Existing WP02 checks reported below were not rerun. New S5/S6 evidence belongs in `docs/final/evidence/study-001/s5-s6/`.
+
 ## DSH-WP02 / Study 001 Visual Lab — 2026-12-09
 
 - Study 001 WP02 (owner DSH): [Visual Lab](http://127.0.0.1:4350/final/studies/visual-lab/index.html) renders the WP01 paper-geology kernel v0.1 with fixed near/mid/far cameras plus drag-orbit, studio/flat light, material/raw-geometry and smooth/flat-shading modes, preset + seed + thickness/overhang/tear/curl/relief controls, reset, JSON config export, live stats and full GPU disposal on regeneration. The D042 comparison control is an explicitly labelled smooth-band approximation, not the diorama scene. [Step log, commands and stills](docs/final/evidence/study-001/README.md).
