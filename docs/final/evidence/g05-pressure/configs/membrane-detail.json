@@ -1,0 +1,103 @@
+{
+  "study": "G05-pressure",
+  "kernel": "0.1.0",
+  "preset": "membrane",
+  "params": {
+    "preset": "membrane",
+    "seed": 812,
+    "inflation": 0.6,
+    "contact": 0.35,
+    "seamDepth": 0.6,
+    "threads": 1,
+    "samplesU": 72,
+    "samplesV": 44,
+    "gap": 0.006,
+    "clamps": 8,
+    "ringRadius": 1
+  },
+  "view": {
+    "camera": "detail",
+    "cameraState": {
+      "mode": "detail",
+      "position": [
+        0.85,
+        1.56,
+        1.42
+      ],
+      "fov": 38,
+      "target": [
+        0.1,
+        1.42,
+        0.48
+      ],
+      "preset": "membrane"
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "deviceScaleFactor": 1,
+  "kernelStats": {
+    "vertices": 6146,
+    "triangles": 10848,
+    "membraneVertices": 5186,
+    "membraneTriangles": 10368,
+    "closed": true,
+    "manifold": true,
+    "oriented": true,
+    "volume": 0.907277,
+    "materialVolume": 0.907277,
+    "cavityVolume": 0,
+    "seams": 5,
+    "stitches": 40,
+    "boundaryLoops": 2,
+    "maxBoundaryDrift": 0,
+    "maxPenetration": 0,
+    "inflation": {
+      "targetVolume": 0.908195,
+      "solvedVolume": 0.907277,
+      "residual": 0.000001,
+      "amplitude": 0.628381,
+      "iterations": 8,
+      "capped": null,
+      "placements": 2
+    },
+    "budget": {
+      "vertexLimit": 90000,
+      "triangleLimit": 170000,
+      "ok": true
+    }
+  },
+  "contactPatches": 1,
+  "host": [
+    "frame.top",
+    "frame.bottom",
+    "frame.side.n",
+    "frame.side.p",
+    "clamp.ring",
+    "clamp.bolt.0",
+    "clamp.bolt.1",
+    "clamp.bolt.2",
+    "clamp.bolt.3",
+    "clamp.bolt.4",
+    "clamp.bolt.5",
+    "clamp.bolt.6",
+    "clamp.bolt.7",
+    "tie.45",
+    "tie.135",
+    "tie.225",
+    "tie.315",
+    "probe.pad",
+    "probe.padrim",
+    "probe.hub",
+    "probe.spoke.90",
+    "probe.spokeEnd.90",
+    "probe.spoke.210",
+    "probe.spokeEnd.210",
+    "probe.spoke.330",
+    "probe.spokeEnd.330"
+  ],
+  "anchors": 10,
+  "note": "reproducible lab capture config; geometric approximation, not a physical pressure model"
+}

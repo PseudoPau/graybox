@@ -1,0 +1,3798 @@
+{
+  "study": "G05-pressure",
+  "branch": "study/g05-pressure",
+  "commit": "f8c391ab7696cf4030893f21d0ecd96be796bede",
+  "baseCommit": "f8c391ab7696cf4030893f21d0ecd96be796bede",
+  "capturedAt": "2026-12-09T12:54:40.684Z",
+  "url": "http://127.0.0.1:4364/final/studies/g05-pressure/index.html",
+  "launchCommand": "GRAYBOX_FINAL_PORT=4364 node scripts/preview-final.mjs",
+  "checkCommand": "PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/graybox/eyes/node_modules/playwright node graybox-mvp/tests/g05-pressure-browser.mjs",
+  "browser": {
+    "executable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    "version": "158.0.8127.108",
+    "headless": true
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 960,
+    "deviceScaleFactor": 1
+  },
+  "kernelVersion": "0.1.0",
+  "presets": {
+    "cushion": "Inflatable Cushion",
+    "membrane": "Constrained Membrane",
+    "capsule": "Capsule Shell"
+  },
+  "shots": [
+    {
+      "name": "cushion-far",
+      "file": "docs/final/evidence/g05-pressure/shots/cushion-far.png",
+      "bytes": 198982,
+      "capturedAt": "2026-12-09T12:53:57.543Z",
+      "preset": "cushion",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          3.35,
+          2.05,
+          3.75
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          0.24,
+          0
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 8698,
+        "triangles": 15592,
+        "membraneVertices": 7498,
+        "membraneTriangles": 14992,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 1.355519,
+        "materialVolume": 1.355519,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 50,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 1.356096,
+          "solvedVolume": 1.355519,
+          "residual": 0.000002,
+          "amplitude": 1.117192,
+          "iterations": 5,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": true
+    },
+    {
+      "name": "cushion-near",
+      "file": "docs/final/evidence/g05-pressure/shots/cushion-near.png",
+      "bytes": 543120,
+      "capturedAt": "2026-12-09T12:53:58.723Z",
+      "preset": "cushion",
+      "camera": "near",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "near",
+        "position": [
+          1.62,
+          0.98,
+          1.92
+        ],
+        "fov": 36,
+        "target": [
+          -0.02,
+          0.27,
+          0.12
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 8698,
+        "triangles": 15592,
+        "membraneVertices": 7498,
+        "membraneTriangles": 14992,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 1.355519,
+        "materialVolume": 1.355519,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 50,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 1.356096,
+          "solvedVolume": 1.355519,
+          "residual": 0.000002,
+          "amplitude": 1.117192,
+          "iterations": 5,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": true
+    },
+    {
+      "name": "cushion-detail",
+      "file": "docs/final/evidence/g05-pressure/shots/cushion-detail.png",
+      "bytes": 995805,
+      "capturedAt": "2026-12-09T12:54:00.002Z",
+      "preset": "cushion",
+      "camera": "detail",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "detail",
+        "position": [
+          1.06,
+          0.7,
+          1.3
+        ],
+        "fov": 38,
+        "target": [
+          0.3,
+          0.27,
+          0.4
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 8698,
+        "triangles": 15592,
+        "membraneVertices": 7498,
+        "membraneTriangles": 14992,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 1.355519,
+        "materialVolume": 1.355519,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 50,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 1.356096,
+          "solvedVolume": 1.355519,
+          "residual": 0.000002,
+          "amplitude": 1.117192,
+          "iterations": 5,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": true
+    },
+    {
+      "name": "membrane-far",
+      "file": "docs/final/evidence/g05-pressure/shots/membrane-far.png",
+      "bytes": 196764,
+      "capturedAt": "2026-12-09T12:54:01.003Z",
+      "preset": "membrane",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          3.15,
+          2.2,
+          4.35
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          1.28,
+          0.12
+        ],
+        "preset": "membrane"
+      },
+      "params": {
+        "preset": "membrane",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "clamps": 8,
+        "ringRadius": 1
+      },
+      "kernelStats": {
+        "vertices": 6146,
+        "triangles": 10848,
+        "membraneVertices": 5186,
+        "membraneTriangles": 10368,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 0.907277,
+        "materialVolume": 0.907277,
+        "cavityVolume": 0,
+        "seams": 5,
+        "stitches": 40,
+        "boundaryLoops": 2,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 0.908195,
+          "solvedVolume": 0.907277,
+          "residual": 0.000001,
+          "amplitude": 0.628381,
+          "iterations": 8,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 1,
+      "host": [
+        "frame.top",
+        "frame.bottom",
+        "frame.side.n",
+        "frame.side.p",
+        "clamp.ring",
+        "clamp.bolt.0",
+        "clamp.bolt.1",
+        "clamp.bolt.2",
+        "clamp.bolt.3",
+        "clamp.bolt.4",
+        "clamp.bolt.5",
+        "clamp.bolt.6",
+        "clamp.bolt.7",
+        "tie.45",
+        "tie.135",
+        "tie.225",
+        "tie.315",
+        "probe.pad",
+        "probe.padrim",
+        "probe.hub",
+        "probe.spoke.90",
+        "probe.spokeEnd.90",
+        "probe.spoke.210",
+        "probe.spokeEnd.210",
+        "probe.spoke.330",
+        "probe.spokeEnd.330"
+      ],
+      "anchors": 10,
+      "hideUi": true
+    },
+    {
+      "name": "membrane-near",
+      "file": "docs/final/evidence/g05-pressure/shots/membrane-near.png",
+      "bytes": 424077,
+      "capturedAt": "2026-12-09T12:54:02.055Z",
+      "preset": "membrane",
+      "camera": "near",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "near",
+        "position": [
+          1.9,
+          1.62,
+          2.45
+        ],
+        "fov": 35,
+        "target": [
+          0.02,
+          1.34,
+          0.24
+        ],
+        "preset": "membrane"
+      },
+      "params": {
+        "preset": "membrane",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "clamps": 8,
+        "ringRadius": 1
+      },
+      "kernelStats": {
+        "vertices": 6146,
+        "triangles": 10848,
+        "membraneVertices": 5186,
+        "membraneTriangles": 10368,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 0.907277,
+        "materialVolume": 0.907277,
+        "cavityVolume": 0,
+        "seams": 5,
+        "stitches": 40,
+        "boundaryLoops": 2,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 0.908195,
+          "solvedVolume": 0.907277,
+          "residual": 0.000001,
+          "amplitude": 0.628381,
+          "iterations": 8,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 1,
+      "host": [
+        "frame.top",
+        "frame.bottom",
+        "frame.side.n",
+        "frame.side.p",
+        "clamp.ring",
+        "clamp.bolt.0",
+        "clamp.bolt.1",
+        "clamp.bolt.2",
+        "clamp.bolt.3",
+        "clamp.bolt.4",
+        "clamp.bolt.5",
+        "clamp.bolt.6",
+        "clamp.bolt.7",
+        "tie.45",
+        "tie.135",
+        "tie.225",
+        "tie.315",
+        "probe.pad",
+        "probe.padrim",
+        "probe.hub",
+        "probe.spoke.90",
+        "probe.spokeEnd.90",
+        "probe.spoke.210",
+        "probe.spokeEnd.210",
+        "probe.spoke.330",
+        "probe.spokeEnd.330"
+      ],
+      "anchors": 10,
+      "hideUi": true
+    },
+    {
+      "name": "membrane-detail",
+      "file": "docs/final/evidence/g05-pressure/shots/membrane-detail.png",
+      "bytes": 899625,
+      "capturedAt": "2026-12-09T12:54:03.143Z",
+      "preset": "membrane",
+      "camera": "detail",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "detail",
+        "position": [
+          0.85,
+          1.56,
+          1.42
+        ],
+        "fov": 38,
+        "target": [
+          0.1,
+          1.42,
+          0.48
+        ],
+        "preset": "membrane"
+      },
+      "params": {
+        "preset": "membrane",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "clamps": 8,
+        "ringRadius": 1
+      },
+      "kernelStats": {
+        "vertices": 6146,
+        "triangles": 10848,
+        "membraneVertices": 5186,
+        "membraneTriangles": 10368,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 0.907277,
+        "materialVolume": 0.907277,
+        "cavityVolume": 0,
+        "seams": 5,
+        "stitches": 40,
+        "boundaryLoops": 2,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 0.908195,
+          "solvedVolume": 0.907277,
+          "residual": 0.000001,
+          "amplitude": 0.628381,
+          "iterations": 8,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 1,
+      "host": [
+        "frame.top",
+        "frame.bottom",
+        "frame.side.n",
+        "frame.side.p",
+        "clamp.ring",
+        "clamp.bolt.0",
+        "clamp.bolt.1",
+        "clamp.bolt.2",
+        "clamp.bolt.3",
+        "clamp.bolt.4",
+        "clamp.bolt.5",
+        "clamp.bolt.6",
+        "clamp.bolt.7",
+        "tie.45",
+        "tie.135",
+        "tie.225",
+        "tie.315",
+        "probe.pad",
+        "probe.padrim",
+        "probe.hub",
+        "probe.spoke.90",
+        "probe.spokeEnd.90",
+        "probe.spoke.210",
+        "probe.spokeEnd.210",
+        "probe.spoke.330",
+        "probe.spokeEnd.330"
+      ],
+      "anchors": 10,
+      "hideUi": true
+    },
+    {
+      "name": "capsule-far",
+      "file": "docs/final/evidence/g05-pressure/shots/capsule-far.png",
+      "bytes": 323141,
+      "capturedAt": "2026-12-09T12:54:04.198Z",
+      "preset": "capsule",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          5.35,
+          2.6,
+          4.3
+        ],
+        "fov": 32,
+        "target": [
+          0.15,
+          1.22,
+          0
+        ],
+        "preset": "capsule"
+      },
+      "params": {
+        "preset": "capsule",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "segments": 4,
+        "rings": 2,
+        "mouth": 0.6
+      },
+      "kernelStats": {
+        "vertices": 7874,
+        "triangles": 10848,
+        "membraneVertices": 4610,
+        "membraneTriangles": 9216,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 18.436758,
+        "materialVolume": 2.176148,
+        "cavityVolume": 16.26061,
+        "seams": 9,
+        "stitches": 136,
+        "boundaryLoops": 2,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 18.446932,
+          "solvedVolume": 18.436758,
+          "residual": 0,
+          "amplitude": 0.625697,
+          "iterations": 5,
+          "capped": null,
+          "placements": 1
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 2,
+      "host": [
+        "support.roller.n",
+        "support.bracket.n.n",
+        "support.foot.n.n",
+        "support.bracket.n.p",
+        "support.foot.n.p",
+        "support.roller.p",
+        "support.bracket.p.n",
+        "support.foot.p.n",
+        "support.bracket.p.p",
+        "support.foot.p.p",
+        "collar.0",
+        "collar.bolt.0.0",
+        "collar.bolt.0.1",
+        "collar.bolt.0.2",
+        "collar.bolt.0.3",
+        "collar.bolt.0.4",
+        "collar.bolt.0.5",
+        "collar.bolt.0.6",
+        "collar.bolt.0.7",
+        "collar.bolt.0.8",
+        "collar.bolt.0.9",
+        "collar.1",
+        "collar.bolt.1.0",
+        "collar.bolt.1.1",
+        "collar.bolt.1.2",
+        "collar.bolt.1.3",
+        "collar.bolt.1.4",
+        "collar.bolt.1.5",
+        "collar.bolt.1.6",
+        "collar.bolt.1.7",
+        "collar.bolt.1.8",
+        "collar.bolt.1.9",
+        "mouth.ring"
+      ],
+      "anchors": 6,
+      "hideUi": true
+    },
+    {
+      "name": "capsule-near",
+      "file": "docs/final/evidence/g05-pressure/shots/capsule-near.png",
+      "bytes": 482308,
+      "capturedAt": "2026-12-09T12:54:05.284Z",
+      "preset": "capsule",
+      "camera": "near",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "near",
+        "position": [
+          4.05,
+          1.85,
+          2.55
+        ],
+        "fov": 36,
+        "target": [
+          1.25,
+          1.45,
+          0.05
+        ],
+        "preset": "capsule"
+      },
+      "params": {
+        "preset": "capsule",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "segments": 4,
+        "rings": 2,
+        "mouth": 0.6
+      },
+      "kernelStats": {
+        "vertices": 7874,
+        "triangles": 10848,
+        "membraneVertices": 4610,
+        "membraneTriangles": 9216,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 18.436758,
+        "materialVolume": 2.176148,
+        "cavityVolume": 16.26061,
+        "seams": 9,
+        "stitches": 136,
+        "boundaryLoops": 2,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 18.446932,
+          "solvedVolume": 18.436758,
+          "residual": 0,
+          "amplitude": 0.625697,
+          "iterations": 5,
+          "capped": null,
+          "placements": 1
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 2,
+      "host": [
+        "support.roller.n",
+        "support.bracket.n.n",
+        "support.foot.n.n",
+        "support.bracket.n.p",
+        "support.foot.n.p",
+        "support.roller.p",
+        "support.bracket.p.n",
+        "support.foot.p.n",
+        "support.bracket.p.p",
+        "support.foot.p.p",
+        "collar.0",
+        "collar.bolt.0.0",
+        "collar.bolt.0.1",
+        "collar.bolt.0.2",
+        "collar.bolt.0.3",
+        "collar.bolt.0.4",
+        "collar.bolt.0.5",
+        "collar.bolt.0.6",
+        "collar.bolt.0.7",
+        "collar.bolt.0.8",
+        "collar.bolt.0.9",
+        "collar.1",
+        "collar.bolt.1.0",
+        "collar.bolt.1.1",
+        "collar.bolt.1.2",
+        "collar.bolt.1.3",
+        "collar.bolt.1.4",
+        "collar.bolt.1.5",
+        "collar.bolt.1.6",
+        "collar.bolt.1.7",
+        "collar.bolt.1.8",
+        "collar.bolt.1.9",
+        "mouth.ring"
+      ],
+      "anchors": 6,
+      "hideUi": true
+    },
+    {
+      "name": "capsule-detail",
+      "file": "docs/final/evidence/g05-pressure/shots/capsule-detail.png",
+      "bytes": 577379,
+      "capturedAt": "2026-12-09T12:54:06.413Z",
+      "preset": "capsule",
+      "camera": "detail",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "detail",
+        "position": [
+          3,
+          1.42,
+          1.55
+        ],
+        "fov": 38,
+        "target": [
+          1.85,
+          1.48,
+          0.1
+        ],
+        "preset": "capsule"
+      },
+      "params": {
+        "preset": "capsule",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "segments": 4,
+        "rings": 2,
+        "mouth": 0.6
+      },
+      "kernelStats": {
+        "vertices": 7874,
+        "triangles": 10848,
+        "membraneVertices": 4610,
+        "membraneTriangles": 9216,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 18.436758,
+        "materialVolume": 2.176148,
+        "cavityVolume": 16.26061,
+        "seams": 9,
+        "stitches": 136,
+        "boundaryLoops": 2,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 18.446932,
+          "solvedVolume": 18.436758,
+          "residual": 0,
+          "amplitude": 0.625697,
+          "iterations": 5,
+          "capped": null,
+          "placements": 1
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 2,
+      "host": [
+        "support.roller.n",
+        "support.bracket.n.n",
+        "support.foot.n.n",
+        "support.bracket.n.p",
+        "support.foot.n.p",
+        "support.roller.p",
+        "support.bracket.p.n",
+        "support.foot.p.n",
+        "support.bracket.p.p",
+        "support.foot.p.p",
+        "collar.0",
+        "collar.bolt.0.0",
+        "collar.bolt.0.1",
+        "collar.bolt.0.2",
+        "collar.bolt.0.3",
+        "collar.bolt.0.4",
+        "collar.bolt.0.5",
+        "collar.bolt.0.6",
+        "collar.bolt.0.7",
+        "collar.bolt.0.8",
+        "collar.bolt.0.9",
+        "collar.1",
+        "collar.bolt.1.0",
+        "collar.bolt.1.1",
+        "collar.bolt.1.2",
+        "collar.bolt.1.3",
+        "collar.bolt.1.4",
+        "collar.bolt.1.5",
+        "collar.bolt.1.6",
+        "collar.bolt.1.7",
+        "collar.bolt.1.8",
+        "collar.bolt.1.9",
+        "mouth.ring"
+      ],
+      "anchors": 6,
+      "hideUi": true
+    },
+    {
+      "name": "lab-ui-cushion-far",
+      "file": "docs/final/evidence/g05-pressure/shots/lab-ui-cushion-far.png",
+      "bytes": 410213,
+      "capturedAt": "2026-12-09T12:54:07.529Z",
+      "preset": "cushion",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          3.35,
+          2.05,
+          3.75
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          0.24,
+          0
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 0.6,
+        "contact": 0.35,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 8698,
+        "triangles": 15592,
+        "membraneVertices": 7498,
+        "membraneTriangles": 14992,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 1.355519,
+        "materialVolume": 1.355519,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 50,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 1.356096,
+          "solvedVolume": 1.355519,
+          "residual": 0.000002,
+          "amplitude": 1.117192,
+          "iterations": 5,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": false
+    },
+    {
+      "name": "cushion-constrained",
+      "file": "docs/final/evidence/g05-pressure/shots/cushion-constrained.png",
+      "bytes": 269018,
+      "capturedAt": "2026-12-09T12:54:32.423Z",
+      "preset": "cushion",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          3.35,
+          2.05,
+          3.75
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          0.24,
+          0
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 1,
+        "contact": 0.9999980288235545,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 4842,
+        "triangles": 7700,
+        "membraneVertices": 3522,
+        "membraneTriangles": 7040,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 1.897107,
+        "materialVolume": 1.897107,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 55,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 1.893143,
+          "solvedVolume": 1.897107,
+          "residual": 0.000078,
+          "amplitude": 1.671226,
+          "iterations": 5,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": true
+    },
+    {
+      "name": "cushion-sequence-relaxed",
+      "file": "docs/final/evidence/g05-pressure/shots/cushion-sequence-relaxed.png",
+      "bytes": 160308,
+      "capturedAt": "2026-12-09T12:54:38.019Z",
+      "preset": "cushion",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          3.35,
+          2.05,
+          3.75
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          0.24,
+          0
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 0.18,
+        "contact": 0,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 8626,
+        "triangles": 15556,
+        "membraneVertices": 7498,
+        "membraneTriangles": 14992,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 0.787791,
+        "materialVolume": 0.787791,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 47,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 0.789402,
+          "solvedVolume": 0.787791,
+          "residual": 0,
+          "amplitude": 0.574271,
+          "iterations": 4,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": true
+    },
+    {
+      "name": "cushion-sequence-inflated",
+      "file": "docs/final/evidence/g05-pressure/shots/cushion-sequence-inflated.png",
+      "bytes": 233014,
+      "capturedAt": "2026-12-09T12:54:39.372Z",
+      "preset": "cushion",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          3.35,
+          2.05,
+          3.75
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          0.24,
+          0
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 1,
+        "contact": 0,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 8698,
+        "triangles": 15592,
+        "membraneVertices": 7498,
+        "membraneTriangles": 14992,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 1.896032,
+        "materialVolume": 1.896032,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 50,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 1.895804,
+          "solvedVolume": 1.896033,
+          "residual": 0,
+          "amplitude": 1.550342,
+          "iterations": 4,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": true
+    },
+    {
+      "name": "cushion-sequence-constrained",
+      "file": "docs/final/evidence/g05-pressure/shots/cushion-sequence-constrained.png",
+      "bytes": 270774,
+      "capturedAt": "2026-12-09T12:54:40.666Z",
+      "preset": "cushion",
+      "camera": "far",
+      "viewport": {
+        "width": 1440,
+        "height": 960
+      },
+      "deviceScaleFactor": 1,
+      "cameraState": {
+        "mode": "far",
+        "position": [
+          3.35,
+          2.05,
+          3.75
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          0.24,
+          0
+        ],
+        "preset": "cushion"
+      },
+      "params": {
+        "preset": "cushion",
+        "seed": 812,
+        "inflation": 1,
+        "contact": 0.95,
+        "seamDepth": 0.6,
+        "threads": 1,
+        "samplesU": 72,
+        "samplesV": 44,
+        "gap": 0.006,
+        "panelsU": 3,
+        "panelsV": 2,
+        "squareness": 0.62
+      },
+      "kernelStats": {
+        "vertices": 8794,
+        "triangles": 15640,
+        "membraneVertices": 7498,
+        "membraneTriangles": 14992,
+        "closed": true,
+        "manifold": true,
+        "oriented": true,
+        "volume": 1.895158,
+        "materialVolume": 1.895158,
+        "cavityVolume": 0,
+        "seams": 4,
+        "stitches": 54,
+        "boundaryLoops": 0,
+        "maxBoundaryDrift": 0,
+        "maxPenetration": 0,
+        "inflation": {
+          "targetVolume": 1.895804,
+          "solvedVolume": 1.895158,
+          "residual": 0,
+          "amplitude": 1.617802,
+          "iterations": 6,
+          "capped": null,
+          "placements": 2
+        },
+        "budget": {
+          "vertexLimit": 90000,
+          "triangleLimit": 170000,
+          "ok": true
+        }
+      },
+      "contactPatches": 7,
+      "host": [
+        "frame.rail.n",
+        "frame.rail.p",
+        "frame.rung.0",
+        "frame.rung.1",
+        "frame.rung.2",
+        "frame.rung.3",
+        "frame.plate.n",
+        "frame.plate.p",
+        "tie.n.l",
+        "tie.anchor.n.l",
+        "tie.n.r",
+        "tie.anchor.n.r",
+        "tie.p.l",
+        "tie.anchor.p.l",
+        "tie.p.r",
+        "tie.anchor.p.r"
+      ],
+      "anchors": 12,
+      "hideUi": true
+    }
+  ],
+  "videos": [
+    {
+      "file": "docs/final/evidence/g05-pressure/video/sequence-inflation-contact.webm",
+      "frames": 388,
+      "seconds": 16.63,
+      "bytes": 1116278,
+      "source": "actual headless Chrome JPEG screencast (CDP Page.startScreencast); original timestamps resampled to 30 fps. Not a GPU frame-rate measurement.",
+      "sequenceSeconds": 16.69,
+      "sequenceSamples": [
+        {
+          "t": 0.185,
+          "progress": 0.009043749999254941,
+          "inflation": 0.0007115425841794723,
+          "contact": 0,
+          "amp": 0.3274
+        },
+        {
+          "t": 0.376,
+          "progress": 0.02098749999701977,
+          "inflation": 0.0032910922791168106,
+          "contact": 0,
+          "amp": 0.332064
+        },
+        {
+          "t": 0.518,
+          "progress": 0.029912499997764824,
+          "inflation": 0.00950729017234996,
+          "contact": 0,
+          "amp": 0.337496
+        },
+        {
+          "t": 0.661,
+          "progress": 0.038849999997764825,
+          "inflation": 0.015392000008805142,
+          "contact": 0,
+          "amp": 0.344807
+        },
+        {
+          "t": 0.804,
+          "progress": 0.04773749999701977,
+          "inflation": 0.023585827219237097,
+          "contact": 0,
+          "amp": 0.354226
+        },
+        {
+          "t": 0.946,
+          "progress": 0.05661874999850988,
+          "inflation": 0.03219799564919386,
+          "contact": 0,
+          "amp": 0.365232
+        },
+        {
+          "t": 1.089,
+          "progress": 0.06559375,
+          "inflation": 0.04334018579935408,
+          "contact": 0,
+          "amp": 0.37807
+        },
+        {
+          "t": 1.232,
+          "progress": 0.07450624999776483,
+          "inflation": 0.054516144855348087,
+          "contact": 0,
+          "amp": 0.392444
+        },
+        {
+          "t": 1.373,
+          "progress": 0.08334375,
+          "inflation": 0.06839491190365568,
+          "contact": 0,
+          "amp": 0.408368
+        },
+        {
+          "t": 1.516,
+          "progress": 0.09225624999776483,
+          "inflation": 0.08177151774508926,
+          "contact": 0,
+          "amp": 0.425853
+        },
+        {
+          "t": 1.704,
+          "progress": 0.10403125,
+          "inflation": 0.09798069607569446,
+          "contact": 0,
+          "amp": 0.464603
+        },
+        {
+          "t": 1.847,
+          "progress": 0.11294999999925494,
+          "inflation": 0.12017675327563145,
+          "contact": 0,
+          "amp": 0.485939
+        },
+        {
+          "t": 1.988,
+          "progress": 0.12178125,
+          "inflation": 0.13832176285425293,
+          "contact": 0,
+          "amp": 0.508291
+        },
+        {
+          "t": 2.13,
+          "progress": 0.130625,
+          "inflation": 0.15596614126356775,
+          "contact": 0,
+          "amp": 0.531648
+        },
+        {
+          "t": 2.271,
+          "progress": 0.1395,
+          "inflation": 0.17679611185522692,
+          "contact": 0,
+          "amp": 0.555948
+        },
+        {
+          "t": 2.414,
+          "progress": 0.14840625,
+          "inflation": 0.19595306127918918,
+          "contact": 0,
+          "amp": 0.581146
+        },
+        {
+          "t": 2.557,
+          "progress": 0.15733749999850988,
+          "inflation": 0.21835150767436173,
+          "contact": 0,
+          "amp": 0.607279
+        },
+        {
+          "t": 2.699,
+          "progress": 0.16623749999701976,
+          "inflation": 0.23884445987519973,
+          "contact": 0,
+          "amp": 0.633993
+        },
+        {
+          "t": 2.842,
+          "progress": 0.17511874999850988,
+          "inflation": 0.26270605290116955,
+          "contact": 0,
+          "amp": 0.661243
+        },
+        {
+          "t": 3.039,
+          "progress": 0.18744374999776484,
+          "inflation": 0.28711213473141883,
+          "contact": 0,
+          "amp": 0.717479
+        },
+        {
+          "t": 3.18,
+          "progress": 0.19629374999925495,
+          "inflation": 0.3186899919110534,
+          "contact": 0,
+          "amp": 0.746464
+        },
+        {
+          "t": 3.323,
+          "progress": 0.20520624999701978,
+          "inflation": 0.34335103888975294,
+          "contact": 0,
+          "amp": 0.775419
+        },
+        {
+          "t": 3.464,
+          "progress": 0.21404999999701976,
+          "inflation": 0.36649288973092764,
+          "contact": 0,
+          "amp": 0.79822
+        },
+        {
+          "t": 3.606,
+          "progress": 0.22289999999850987,
+          "inflation": 0.39280652371287594,
+          "contact": 0,
+          "amp": 0.827392
+        },
+        {
+          "t": 3.748,
+          "progress": 0.2318125,
+          "inflation": 0.41660404000827056,
+          "contact": 0,
+          "amp": 0.856995
+        },
+        {
+          "t": 3.89,
+          "progress": 0.2406499999985099,
+          "inflation": 0.44337145179002463,
+          "contact": 0,
+          "amp": 0.886399
+        },
+        {
+          "t": 4.033,
+          "progress": 0.24957499999925495,
+          "inflation": 0.4673343963490367,
+          "contact": 0,
+          "amp": 0.916335
+        },
+        {
+          "t": 4.174,
+          "progress": 0.25841249999776483,
+          "inflation": 0.49435707763782355,
+          "contact": 0,
+          "amp": 0.946111
+        },
+        {
+          "t": 4.317,
+          "progress": 0.26734375,
+          "inflation": 0.518295647579483,
+          "contact": 0,
+          "amp": 0.975357
+        },
+        {
+          "t": 4.506,
+          "progress": 0.2791624999977648,
+          "inflation": 0.5452693425119849,
+          "contact": 0,
+          "amp": 1.033016
+        },
+        {
+          "t": 4.648,
+          "progress": 0.2880437499992549,
+          "inflation": 0.5801540374988733,
+          "contact": 0,
+          "amp": 1.061875
+        },
+        {
+          "t": 4.79,
+          "progress": 0.29690625,
+          "inflation": 0.604685158306759,
+          "contact": 0,
+          "amp": 1.090324
+        },
+        {
+          "t": 4.932,
+          "progress": 0.3058125,
+          "inflation": 0.6280917617124943,
+          "contact": 0,
+          "amp": 1.117852
+        },
+        {
+          "t": 5.075,
+          "progress": 0.31469374999776484,
+          "inflation": 0.6542021298240591,
+          "contact": 0,
+          "amp": 1.145394
+        },
+        {
+          "t": 5.215,
+          "progress": 0.3235,
+          "inflation": 0.6770026644850227,
+          "contact": 0,
+          "amp": 1.171953
+        },
+        {
+          "t": 5.358,
+          "progress": 0.3323999999985099,
+          "inflation": 0.7022001262959203,
+          "contact": 0,
+          "amp": 1.19842
+        },
+        {
+          "t": 5.501,
+          "progress": 0.3413249999992549,
+          "inflation": 0.724220791041444,
+          "contact": 0,
+          "amp": 1.224421
+        },
+        {
+          "t": 5.642,
+          "progress": 0.35015625,
+          "inflation": 0.7484999765556454,
+          "contact": 0,
+          "amp": 1.249578
+        },
+        {
+          "t": 5.835,
+          "progress": 0.3622124999985099,
+          "inflation": 0.7718833430538876,
+          "contact": 0,
+          "amp": 1.298093
+        },
+        {
+          "t": 5.977,
+          "progress": 0.371125,
+          "inflation": 0.800385269124148,
+          "contact": 0,
+          "amp": 1.321135
+        },
+        {
+          "t": 6.119,
+          "progress": 0.37995624999701977,
+          "inflation": 0.8212626336463597,
+          "contact": 0,
+          "amp": 1.343443
+        },
+        {
+          "t": 6.261,
+          "progress": 0.3888499999977648,
+          "inflation": 0.8399333874358378,
+          "contact": 0,
+          "amp": 1.364819
+        },
+        {
+          "t": 6.403,
+          "progress": 0.39770624999701976,
+          "inflation": 0.8598396901354742,
+          "contact": 0,
+          "amp": 1.385122
+        },
+        {
+          "t": 6.544,
+          "progress": 0.40654374999925497,
+          "inflation": 0.876788238294002,
+          "contact": 0,
+          "amp": 1.404715
+        },
+        {
+          "t": 6.687,
+          "progress": 0.4154499999992549,
+          "inflation": 0.8947508175203359,
+          "contact": 0,
+          "amp": 1.423165
+        },
+        {
+          "t": 6.828,
+          "progress": 0.42429374999925495,
+          "inflation": 0.9096509186068589,
+          "contact": 0,
+          "amp": 1.440565
+        },
+        {
+          "t": 6.97,
+          "progress": 0.4331687499992549,
+          "inflation": 0.9254310992324905,
+          "contact": 0,
+          "amp": 1.456788
+        },
+        {
+          "t": 7.115,
+          "progress": 0.44221875,
+          "inflation": 0.9382719560452848,
+          "contact": 0,
+          "amp": 1.47203
+        },
+        {
+          "t": 7.309,
+          "progress": 0.4542749999985099,
+          "inflation": 0.9515101368333103,
+          "contact": 0,
+          "amp": 1.498817
+        },
+        {
+          "t": 7.451,
+          "progress": 0.46324374999850987,
+          "inflation": 0.9667914072254274,
+          "contact": 0,
+          "amp": 1.510266
+        },
+        {
+          "t": 7.594,
+          "progress": 0.47209375,
+          "inflation": 0.9755984125969303,
+          "contact": 0,
+          "amp": 1.520444
+        },
+        {
+          "t": 7.736,
+          "progress": 0.4810625,
+          "inflation": 0.9839236931188635,
+          "contact": 0,
+          "amp": 1.529337
+        },
+        {
+          "t": 7.878,
+          "progress": 0.48989999999850986,
+          "inflation": 0.9899108273419928,
+          "contact": 0,
+          "amp": 1.536747
+        },
+        {
+          "t": 8.02,
+          "progress": 0.4987749999985099,
+          "inflation": 0.9950584823612946,
+          "contact": 0,
+          "amp": 1.542706
+        },
+        {
+          "t": 8.163,
+          "progress": 0.507699999999255,
+          "inflation": 0.9981544917753677,
+          "contact": 0,
+          "amp": 1.547213
+        },
+        {
+          "t": 8.304,
+          "progress": 0.5165249999985099,
+          "inflation": 0.999757040906399,
+          "contact": 0,
+          "amp": 1.550144
+        },
+        {
+          "t": 8.447,
+          "progress": 0.5254375,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 8.608,
+          "progress": 0.5354562499970198,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 8.75,
+          "progress": 0.5444249999970198,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 8.893,
+          "progress": 0.5533312499970198,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 9.035,
+          "progress": 0.5622124999985099,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 9.176,
+          "progress": 0.5710625,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 9.319,
+          "progress": 0.5799562499970198,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 9.461,
+          "progress": 0.5888374999985099,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 9.603,
+          "progress": 0.597731249999255,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 9.748,
+          "progress": 0.6067437499985099,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 9.89,
+          "progress": 0.6156812499985099,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 10.034,
+          "progress": 0.6246312499977649,
+          "inflation": 0.9999252499999145,
+          "contact": 0,
+          "amp": 1.551479
+        },
+        {
+          "t": 10.221,
+          "progress": 0.63634375,
+          "inflation": 1,
+          "contact": 0.00019129786430708532,
+          "amp": 1.55156
+        },
+        {
+          "t": 10.364,
+          "progress": 0.6452687499970198,
+          "inflation": 1,
+          "contact": 0.004525245826613819,
+          "amp": 1.55156
+        },
+        {
+          "t": 10.506,
+          "progress": 0.6541437499970197,
+          "inflation": 1,
+          "contact": 0.011898863767348082,
+          "amp": 1.55156
+        },
+        {
+          "t": 10.647,
+          "progress": 0.6629812499992549,
+          "inflation": 1,
+          "contact": 0.021330459468822463,
+          "amp": 1.55156
+        },
+        {
+          "t": 10.791,
+          "progress": 0.6719874999970198,
+          "inflation": 1,
+          "contact": 0.035100857800905064,
+          "amp": 1.55156
+        },
+        {
+          "t": 10.935,
+          "progress": 0.6809812499992549,
+          "inflation": 1,
+          "contact": 0.05153155150312142,
+          "amp": 1.55156
+        },
+        {
+          "t": 11.077,
+          "progress": 0.68984375,
+          "inflation": 1,
+          "contact": 0.0686761226574151,
+          "amp": 1.55156
+        },
+        {
+          "t": 11.22,
+          "progress": 0.6987937499992549,
+          "inflation": 1,
+          "contact": 0.0906545130810072,
+          "amp": 1.55156
+        },
+        {
+          "t": 11.362,
+          "progress": 0.7076749999970198,
+          "inflation": 1,
+          "contact": 0.11193445948206879,
+          "amp": 1.551826
+        },
+        {
+          "t": 11.555,
+          "progress": 0.7197249999977648,
+          "inflation": 1,
+          "contact": 0.13791988242446404,
+          "amp": 1.552255
+        },
+        {
+          "t": 11.697,
+          "progress": 0.7286312499977649,
+          "inflation": 1,
+          "contact": 0.17353471927204775,
+          "amp": 1.55309
+        },
+        {
+          "t": 11.839,
+          "progress": 0.73746875,
+          "inflation": 1,
+          "contact": 0.20308392552848786,
+          "amp": 1.554492
+        },
+        {
+          "t": 11.981,
+          "progress": 0.74634375,
+          "inflation": 1,
+          "contact": 0.2313676685980881,
+          "amp": 1.555901
+        },
+        {
+          "t": 12.123,
+          "progress": 0.75521875,
+          "inflation": 1,
+          "contact": 0.2648320312499999,
+          "amp": 1.557016
+        },
+        {
+          "t": 12.266,
+          "progress": 0.764168749999255,
+          "inflation": 1,
+          "contact": 0.29576825070823404,
+          "amp": 1.558677
+        },
+        {
+          "t": 12.409,
+          "progress": 0.773074999999255,
+          "inflation": 1,
+          "contact": 0.33126185091701477,
+          "amp": 1.561385
+        },
+        {
+          "t": 12.553,
+          "progress": 0.7821062499992549,
+          "inflation": 1,
+          "contact": 0.367561571268719,
+          "amp": 1.563625
+        },
+        {
+          "t": 12.695,
+          "progress": 0.7909624999985099,
+          "inflation": 1,
+          "contact": 0.40075851357829273,
+          "amp": 1.565875
+        },
+        {
+          "t": 12.839,
+          "progress": 0.79996875,
+          "inflation": 1,
+          "contact": 0.43836604156128,
+          "amp": 1.56988
+        },
+        {
+          "t": 12.984,
+          "progress": 0.809,
+          "inflation": 1,
+          "contact": 0.4715339590117646,
+          "amp": 1.572948
+        },
+        {
+          "t": 13.131,
+          "progress": 0.8180249999985099,
+          "inflation": 1,
+          "contact": 0.5095265145952081,
+          "amp": 1.576877
+        },
+        {
+          "t": 13.276,
+          "progress": 0.8272312499992549,
+          "inflation": 1,
+          "contact": 0.5475458466040622,
+          "amp": 1.580697
+        },
+        {
+          "t": 13.422,
+          "progress": 0.83634375,
+          "inflation": 1,
+          "contact": 0.5856447485789207,
+          "amp": 1.628866
+        },
+        {
+          "t": 13.565,
+          "progress": 0.8453312499970198,
+          "inflation": 1,
+          "contact": 0.6183339886646797,
+          "amp": 1.633059
+        },
+        {
+          "t": 13.709,
+          "progress": 0.8543125,
+          "inflation": 1,
+          "contact": 0.6549425276329158,
+          "amp": 1.637265
+        },
+        {
+          "t": 13.919,
+          "progress": 0.8674375,
+          "inflation": 1,
+          "contact": 0.690865848054341,
+          "amp": 1.643802
+        },
+        {
+          "t": 14.061,
+          "progress": 0.8763125,
+          "inflation": 1,
+          "contact": 0.7378833294208881,
+          "amp": 1.647462
+        },
+        {
+          "t": 14.204,
+          "progress": 0.885262499999255,
+          "inflation": 1,
+          "contact": 0.7706964285911743,
+          "amp": 1.650389
+        },
+        {
+          "t": 14.347,
+          "progress": 0.8942374999970197,
+          "inflation": 1,
+          "contact": 0.7882641288203267,
+          "amp": 1.653907
+        },
+        {
+          "t": 14.49,
+          "progress": 0.9031499999985099,
+          "inflation": 1,
+          "contact": 0.8292607807175013,
+          "amp": 1.656741
+        },
+        {
+          "t": 14.633,
+          "progress": 0.9120812499970198,
+          "inflation": 1,
+          "contact": 0.8565449817149821,
+          "amp": 1.65972
+        },
+        {
+          "t": 14.775,
+          "progress": 0.9209874999970198,
+          "inflation": 1,
+          "contact": 0.881218855078234,
+          "amp": 1.658857
+        },
+        {
+          "t": 14.923,
+          "progress": 0.9302124999985099,
+          "inflation": 1,
+          "contact": 0.9061499313537126,
+          "amp": 1.661504
+        },
+        {
+          "t": 15.072,
+          "progress": 0.9393687499985098,
+          "inflation": 1,
+          "contact": 0.9279225408557581,
+          "amp": 1.663952
+        },
+        {
+          "t": 15.222,
+          "progress": 0.9488999999985099,
+          "inflation": 1,
+          "contact": 0.9390948461573113,
+          "amp": 1.666141
+        },
+        {
+          "t": 15.374,
+          "progress": 0.95834375,
+          "inflation": 1,
+          "contact": 0.9571088156654562,
+          "amp": 1.668046
+        },
+        {
+          "t": 15.516,
+          "progress": 0.9673125,
+          "inflation": 1,
+          "contact": 0.9777520062612477,
+          "amp": 1.669749
+        },
+        {
+          "t": 15.658,
+          "progress": 0.9761437499970198,
+          "inflation": 1,
+          "contact": 0.987651538659728,
+          "amp": 1.66938
+        },
+        {
+          "t": 15.801,
+          "progress": 0.9851187499985099,
+          "inflation": 1,
+          "contact": 0.9952262786103151,
+          "amp": 1.670352
+        },
+        {
+          "t": 15.943,
+          "progress": 0.9939749999977648,
+          "inflation": 1,
+          "contact": 0.9990832350506071,
+          "amp": 1.670941
+        },
+        {
+          "t": 16.086,
+          "progress": null,
+          "inflation": 1,
+          "contact": 0.9999980288235545,
+          "amp": 1.671226
+        }
+      ]
+    }
+  ],
+  "sequenceSamples": [
+    {
+      "t": 0.185,
+      "progress": 0.009043749999254941,
+      "inflation": 0.0007115425841794723,
+      "contact": 0,
+      "amp": 0.3274
+    },
+    {
+      "t": 0.376,
+      "progress": 0.02098749999701977,
+      "inflation": 0.0032910922791168106,
+      "contact": 0,
+      "amp": 0.332064
+    },
+    {
+      "t": 0.518,
+      "progress": 0.029912499997764824,
+      "inflation": 0.00950729017234996,
+      "contact": 0,
+      "amp": 0.337496
+    },
+    {
+      "t": 0.661,
+      "progress": 0.038849999997764825,
+      "inflation": 0.015392000008805142,
+      "contact": 0,
+      "amp": 0.344807
+    },
+    {
+      "t": 0.804,
+      "progress": 0.04773749999701977,
+      "inflation": 0.023585827219237097,
+      "contact": 0,
+      "amp": 0.354226
+    },
+    {
+      "t": 0.946,
+      "progress": 0.05661874999850988,
+      "inflation": 0.03219799564919386,
+      "contact": 0,
+      "amp": 0.365232
+    },
+    {
+      "t": 1.089,
+      "progress": 0.06559375,
+      "inflation": 0.04334018579935408,
+      "contact": 0,
+      "amp": 0.37807
+    },
+    {
+      "t": 1.232,
+      "progress": 0.07450624999776483,
+      "inflation": 0.054516144855348087,
+      "contact": 0,
+      "amp": 0.392444
+    },
+    {
+      "t": 1.373,
+      "progress": 0.08334375,
+      "inflation": 0.06839491190365568,
+      "contact": 0,
+      "amp": 0.408368
+    },
+    {
+      "t": 1.516,
+      "progress": 0.09225624999776483,
+      "inflation": 0.08177151774508926,
+      "contact": 0,
+      "amp": 0.425853
+    },
+    {
+      "t": 1.704,
+      "progress": 0.10403125,
+      "inflation": 0.09798069607569446,
+      "contact": 0,
+      "amp": 0.464603
+    },
+    {
+      "t": 1.847,
+      "progress": 0.11294999999925494,
+      "inflation": 0.12017675327563145,
+      "contact": 0,
+      "amp": 0.485939
+    },
+    {
+      "t": 1.988,
+      "progress": 0.12178125,
+      "inflation": 0.13832176285425293,
+      "contact": 0,
+      "amp": 0.508291
+    },
+    {
+      "t": 2.13,
+      "progress": 0.130625,
+      "inflation": 0.15596614126356775,
+      "contact": 0,
+      "amp": 0.531648
+    },
+    {
+      "t": 2.271,
+      "progress": 0.1395,
+      "inflation": 0.17679611185522692,
+      "contact": 0,
+      "amp": 0.555948
+    },
+    {
+      "t": 2.414,
+      "progress": 0.14840625,
+      "inflation": 0.19595306127918918,
+      "contact": 0,
+      "amp": 0.581146
+    },
+    {
+      "t": 2.557,
+      "progress": 0.15733749999850988,
+      "inflation": 0.21835150767436173,
+      "contact": 0,
+      "amp": 0.607279
+    },
+    {
+      "t": 2.699,
+      "progress": 0.16623749999701976,
+      "inflation": 0.23884445987519973,
+      "contact": 0,
+      "amp": 0.633993
+    },
+    {
+      "t": 2.842,
+      "progress": 0.17511874999850988,
+      "inflation": 0.26270605290116955,
+      "contact": 0,
+      "amp": 0.661243
+    },
+    {
+      "t": 3.039,
+      "progress": 0.18744374999776484,
+      "inflation": 0.28711213473141883,
+      "contact": 0,
+      "amp": 0.717479
+    },
+    {
+      "t": 3.18,
+      "progress": 0.19629374999925495,
+      "inflation": 0.3186899919110534,
+      "contact": 0,
+      "amp": 0.746464
+    },
+    {
+      "t": 3.323,
+      "progress": 0.20520624999701978,
+      "inflation": 0.34335103888975294,
+      "contact": 0,
+      "amp": 0.775419
+    },
+    {
+      "t": 3.464,
+      "progress": 0.21404999999701976,
+      "inflation": 0.36649288973092764,
+      "contact": 0,
+      "amp": 0.79822
+    },
+    {
+      "t": 3.606,
+      "progress": 0.22289999999850987,
+      "inflation": 0.39280652371287594,
+      "contact": 0,
+      "amp": 0.827392
+    },
+    {
+      "t": 3.748,
+      "progress": 0.2318125,
+      "inflation": 0.41660404000827056,
+      "contact": 0,
+      "amp": 0.856995
+    },
+    {
+      "t": 3.89,
+      "progress": 0.2406499999985099,
+      "inflation": 0.44337145179002463,
+      "contact": 0,
+      "amp": 0.886399
+    },
+    {
+      "t": 4.033,
+      "progress": 0.24957499999925495,
+      "inflation": 0.4673343963490367,
+      "contact": 0,
+      "amp": 0.916335
+    },
+    {
+      "t": 4.174,
+      "progress": 0.25841249999776483,
+      "inflation": 0.49435707763782355,
+      "contact": 0,
+      "amp": 0.946111
+    },
+    {
+      "t": 4.317,
+      "progress": 0.26734375,
+      "inflation": 0.518295647579483,
+      "contact": 0,
+      "amp": 0.975357
+    },
+    {
+      "t": 4.506,
+      "progress": 0.2791624999977648,
+      "inflation": 0.5452693425119849,
+      "contact": 0,
+      "amp": 1.033016
+    },
+    {
+      "t": 4.648,
+      "progress": 0.2880437499992549,
+      "inflation": 0.5801540374988733,
+      "contact": 0,
+      "amp": 1.061875
+    },
+    {
+      "t": 4.79,
+      "progress": 0.29690625,
+      "inflation": 0.604685158306759,
+      "contact": 0,
+      "amp": 1.090324
+    },
+    {
+      "t": 4.932,
+      "progress": 0.3058125,
+      "inflation": 0.6280917617124943,
+      "contact": 0,
+      "amp": 1.117852
+    },
+    {
+      "t": 5.075,
+      "progress": 0.31469374999776484,
+      "inflation": 0.6542021298240591,
+      "contact": 0,
+      "amp": 1.145394
+    },
+    {
+      "t": 5.215,
+      "progress": 0.3235,
+      "inflation": 0.6770026644850227,
+      "contact": 0,
+      "amp": 1.171953
+    },
+    {
+      "t": 5.358,
+      "progress": 0.3323999999985099,
+      "inflation": 0.7022001262959203,
+      "contact": 0,
+      "amp": 1.19842
+    },
+    {
+      "t": 5.501,
+      "progress": 0.3413249999992549,
+      "inflation": 0.724220791041444,
+      "contact": 0,
+      "amp": 1.224421
+    },
+    {
+      "t": 5.642,
+      "progress": 0.35015625,
+      "inflation": 0.7484999765556454,
+      "contact": 0,
+      "amp": 1.249578
+    },
+    {
+      "t": 5.835,
+      "progress": 0.3622124999985099,
+      "inflation": 0.7718833430538876,
+      "contact": 0,
+      "amp": 1.298093
+    },
+    {
+      "t": 5.977,
+      "progress": 0.371125,
+      "inflation": 0.800385269124148,
+      "contact": 0,
+      "amp": 1.321135
+    },
+    {
+      "t": 6.119,
+      "progress": 0.37995624999701977,
+      "inflation": 0.8212626336463597,
+      "contact": 0,
+      "amp": 1.343443
+    },
+    {
+      "t": 6.261,
+      "progress": 0.3888499999977648,
+      "inflation": 0.8399333874358378,
+      "contact": 0,
+      "amp": 1.364819
+    },
+    {
+      "t": 6.403,
+      "progress": 0.39770624999701976,
+      "inflation": 0.8598396901354742,
+      "contact": 0,
+      "amp": 1.385122
+    },
+    {
+      "t": 6.544,
+      "progress": 0.40654374999925497,
+      "inflation": 0.876788238294002,
+      "contact": 0,
+      "amp": 1.404715
+    },
+    {
+      "t": 6.687,
+      "progress": 0.4154499999992549,
+      "inflation": 0.8947508175203359,
+      "contact": 0,
+      "amp": 1.423165
+    },
+    {
+      "t": 6.828,
+      "progress": 0.42429374999925495,
+      "inflation": 0.9096509186068589,
+      "contact": 0,
+      "amp": 1.440565
+    },
+    {
+      "t": 6.97,
+      "progress": 0.4331687499992549,
+      "inflation": 0.9254310992324905,
+      "contact": 0,
+      "amp": 1.456788
+    },
+    {
+      "t": 7.115,
+      "progress": 0.44221875,
+      "inflation": 0.9382719560452848,
+      "contact": 0,
+      "amp": 1.47203
+    },
+    {
+      "t": 7.309,
+      "progress": 0.4542749999985099,
+      "inflation": 0.9515101368333103,
+      "contact": 0,
+      "amp": 1.498817
+    },
+    {
+      "t": 7.451,
+      "progress": 0.46324374999850987,
+      "inflation": 0.9667914072254274,
+      "contact": 0,
+      "amp": 1.510266
+    },
+    {
+      "t": 7.594,
+      "progress": 0.47209375,
+      "inflation": 0.9755984125969303,
+      "contact": 0,
+      "amp": 1.520444
+    },
+    {
+      "t": 7.736,
+      "progress": 0.4810625,
+      "inflation": 0.9839236931188635,
+      "contact": 0,
+      "amp": 1.529337
+    },
+    {
+      "t": 7.878,
+      "progress": 0.48989999999850986,
+      "inflation": 0.9899108273419928,
+      "contact": 0,
+      "amp": 1.536747
+    },
+    {
+      "t": 8.02,
+      "progress": 0.4987749999985099,
+      "inflation": 0.9950584823612946,
+      "contact": 0,
+      "amp": 1.542706
+    },
+    {
+      "t": 8.163,
+      "progress": 0.507699999999255,
+      "inflation": 0.9981544917753677,
+      "contact": 0,
+      "amp": 1.547213
+    },
+    {
+      "t": 8.304,
+      "progress": 0.5165249999985099,
+      "inflation": 0.999757040906399,
+      "contact": 0,
+      "amp": 1.550144
+    },
+    {
+      "t": 8.447,
+      "progress": 0.5254375,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 8.608,
+      "progress": 0.5354562499970198,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 8.75,
+      "progress": 0.5444249999970198,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 8.893,
+      "progress": 0.5533312499970198,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 9.035,
+      "progress": 0.5622124999985099,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 9.176,
+      "progress": 0.5710625,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 9.319,
+      "progress": 0.5799562499970198,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 9.461,
+      "progress": 0.5888374999985099,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 9.603,
+      "progress": 0.597731249999255,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 9.748,
+      "progress": 0.6067437499985099,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 9.89,
+      "progress": 0.6156812499985099,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 10.034,
+      "progress": 0.6246312499977649,
+      "inflation": 0.9999252499999145,
+      "contact": 0,
+      "amp": 1.551479
+    },
+    {
+      "t": 10.221,
+      "progress": 0.63634375,
+      "inflation": 1,
+      "contact": 0.00019129786430708532,
+      "amp": 1.55156
+    },
+    {
+      "t": 10.364,
+      "progress": 0.6452687499970198,
+      "inflation": 1,
+      "contact": 0.004525245826613819,
+      "amp": 1.55156
+    },
+    {
+      "t": 10.506,
+      "progress": 0.6541437499970197,
+      "inflation": 1,
+      "contact": 0.011898863767348082,
+      "amp": 1.55156
+    },
+    {
+      "t": 10.647,
+      "progress": 0.6629812499992549,
+      "inflation": 1,
+      "contact": 0.021330459468822463,
+      "amp": 1.55156
+    },
+    {
+      "t": 10.791,
+      "progress": 0.6719874999970198,
+      "inflation": 1,
+      "contact": 0.035100857800905064,
+      "amp": 1.55156
+    },
+    {
+      "t": 10.935,
+      "progress": 0.6809812499992549,
+      "inflation": 1,
+      "contact": 0.05153155150312142,
+      "amp": 1.55156
+    },
+    {
+      "t": 11.077,
+      "progress": 0.68984375,
+      "inflation": 1,
+      "contact": 0.0686761226574151,
+      "amp": 1.55156
+    },
+    {
+      "t": 11.22,
+      "progress": 0.6987937499992549,
+      "inflation": 1,
+      "contact": 0.0906545130810072,
+      "amp": 1.55156
+    },
+    {
+      "t": 11.362,
+      "progress": 0.7076749999970198,
+      "inflation": 1,
+      "contact": 0.11193445948206879,
+      "amp": 1.551826
+    },
+    {
+      "t": 11.555,
+      "progress": 0.7197249999977648,
+      "inflation": 1,
+      "contact": 0.13791988242446404,
+      "amp": 1.552255
+    },
+    {
+      "t": 11.697,
+      "progress": 0.7286312499977649,
+      "inflation": 1,
+      "contact": 0.17353471927204775,
+      "amp": 1.55309
+    },
+    {
+      "t": 11.839,
+      "progress": 0.73746875,
+      "inflation": 1,
+      "contact": 0.20308392552848786,
+      "amp": 1.554492
+    },
+    {
+      "t": 11.981,
+      "progress": 0.74634375,
+      "inflation": 1,
+      "contact": 0.2313676685980881,
+      "amp": 1.555901
+    },
+    {
+      "t": 12.123,
+      "progress": 0.75521875,
+      "inflation": 1,
+      "contact": 0.2648320312499999,
+      "amp": 1.557016
+    },
+    {
+      "t": 12.266,
+      "progress": 0.764168749999255,
+      "inflation": 1,
+      "contact": 0.29576825070823404,
+      "amp": 1.558677
+    },
+    {
+      "t": 12.409,
+      "progress": 0.773074999999255,
+      "inflation": 1,
+      "contact": 0.33126185091701477,
+      "amp": 1.561385
+    },
+    {
+      "t": 12.553,
+      "progress": 0.7821062499992549,
+      "inflation": 1,
+      "contact": 0.367561571268719,
+      "amp": 1.563625
+    },
+    {
+      "t": 12.695,
+      "progress": 0.7909624999985099,
+      "inflation": 1,
+      "contact": 0.40075851357829273,
+      "amp": 1.565875
+    },
+    {
+      "t": 12.839,
+      "progress": 0.79996875,
+      "inflation": 1,
+      "contact": 0.43836604156128,
+      "amp": 1.56988
+    },
+    {
+      "t": 12.984,
+      "progress": 0.809,
+      "inflation": 1,
+      "contact": 0.4715339590117646,
+      "amp": 1.572948
+    },
+    {
+      "t": 13.131,
+      "progress": 0.8180249999985099,
+      "inflation": 1,
+      "contact": 0.5095265145952081,
+      "amp": 1.576877
+    },
+    {
+      "t": 13.276,
+      "progress": 0.8272312499992549,
+      "inflation": 1,
+      "contact": 0.5475458466040622,
+      "amp": 1.580697
+    },
+    {
+      "t": 13.422,
+      "progress": 0.83634375,
+      "inflation": 1,
+      "contact": 0.5856447485789207,
+      "amp": 1.628866
+    },
+    {
+      "t": 13.565,
+      "progress": 0.8453312499970198,
+      "inflation": 1,
+      "contact": 0.6183339886646797,
+      "amp": 1.633059
+    },
+    {
+      "t": 13.709,
+      "progress": 0.8543125,
+      "inflation": 1,
+      "contact": 0.6549425276329158,
+      "amp": 1.637265
+    },
+    {
+      "t": 13.919,
+      "progress": 0.8674375,
+      "inflation": 1,
+      "contact": 0.690865848054341,
+      "amp": 1.643802
+    },
+    {
+      "t": 14.061,
+      "progress": 0.8763125,
+      "inflation": 1,
+      "contact": 0.7378833294208881,
+      "amp": 1.647462
+    },
+    {
+      "t": 14.204,
+      "progress": 0.885262499999255,
+      "inflation": 1,
+      "contact": 0.7706964285911743,
+      "amp": 1.650389
+    },
+    {
+      "t": 14.347,
+      "progress": 0.8942374999970197,
+      "inflation": 1,
+      "contact": 0.7882641288203267,
+      "amp": 1.653907
+    },
+    {
+      "t": 14.49,
+      "progress": 0.9031499999985099,
+      "inflation": 1,
+      "contact": 0.8292607807175013,
+      "amp": 1.656741
+    },
+    {
+      "t": 14.633,
+      "progress": 0.9120812499970198,
+      "inflation": 1,
+      "contact": 0.8565449817149821,
+      "amp": 1.65972
+    },
+    {
+      "t": 14.775,
+      "progress": 0.9209874999970198,
+      "inflation": 1,
+      "contact": 0.881218855078234,
+      "amp": 1.658857
+    },
+    {
+      "t": 14.923,
+      "progress": 0.9302124999985099,
+      "inflation": 1,
+      "contact": 0.9061499313537126,
+      "amp": 1.661504
+    },
+    {
+      "t": 15.072,
+      "progress": 0.9393687499985098,
+      "inflation": 1,
+      "contact": 0.9279225408557581,
+      "amp": 1.663952
+    },
+    {
+      "t": 15.222,
+      "progress": 0.9488999999985099,
+      "inflation": 1,
+      "contact": 0.9390948461573113,
+      "amp": 1.666141
+    },
+    {
+      "t": 15.374,
+      "progress": 0.95834375,
+      "inflation": 1,
+      "contact": 0.9571088156654562,
+      "amp": 1.668046
+    },
+    {
+      "t": 15.516,
+      "progress": 0.9673125,
+      "inflation": 1,
+      "contact": 0.9777520062612477,
+      "amp": 1.669749
+    },
+    {
+      "t": 15.658,
+      "progress": 0.9761437499970198,
+      "inflation": 1,
+      "contact": 0.987651538659728,
+      "amp": 1.66938
+    },
+    {
+      "t": 15.801,
+      "progress": 0.9851187499985099,
+      "inflation": 1,
+      "contact": 0.9952262786103151,
+      "amp": 1.670352
+    },
+    {
+      "t": 15.943,
+      "progress": 0.9939749999977648,
+      "inflation": 1,
+      "contact": 0.9990832350506071,
+      "amp": 1.670941
+    },
+    {
+      "t": 16.086,
+      "progress": null,
+      "inflation": 1,
+      "contact": 0.9999980288235545,
+      "amp": 1.671226
+    }
+  ],
+  "sequenceEndStats": {
+    "vertices": 8794,
+    "triangles": 15640,
+    "membraneVertices": 7498,
+    "membraneTriangles": 14992,
+    "closed": true,
+    "manifold": true,
+    "oriented": true,
+    "edges": 22488,
+    "nonFinite": 0,
+    "degenerate": 0,
+    "volume": 1.895158,
+    "materialVolume": 1.895158,
+    "cavityVolume": 0,
+    "seams": 4,
+    "stitches": 54,
+    "boundaryLoops": 0,
+    "maxBoundaryDrift": 0,
+    "maxPenetration": 0,
+    "maxResolvedDisplacement": 0.240903,
+    "contactVertices": 4905,
+    "contactPatches": 7,
+    "inflation": {
+      "targetVolume": 1.895804,
+      "solvedVolume": 1.895158,
+      "residual": 0,
+      "amplitude": 1.617802,
+      "iterations": 6,
+      "capped": null,
+      "placements": 2
+    },
+    "budget": {
+      "vertexLimit": 90000,
+      "triangleLimit": 170000,
+      "ok": true
+    }
+  },
+  "checks": [
+    {
+      "name": "cushion-far: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "cushion-far: camera finite",
+      "status": "PASS",
+      "detail": "[3.35,2.05,3.75] fov 32"
+    },
+    {
+      "name": "cushion-far: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "cushion-far: positive volume",
+      "status": "PASS",
+      "detail": "envelope 1.355519 material 1.355519"
+    },
+    {
+      "name": "cushion-far: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion-far: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "cushion-far: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":16024}"
+    },
+    {
+      "name": "cushion-far: non-blank screenshot",
+      "status": "PASS",
+      "detail": "198982 bytes"
+    },
+    {
+      "name": "cushion-far: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "cushion-near: camera mode",
+      "status": "PASS",
+      "detail": "near == near"
+    },
+    {
+      "name": "cushion-near: camera finite",
+      "status": "PASS",
+      "detail": "[1.62,0.98,1.92] fov 36"
+    },
+    {
+      "name": "cushion-near: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "cushion-near: positive volume",
+      "status": "PASS",
+      "detail": "envelope 1.355519 material 1.355519"
+    },
+    {
+      "name": "cushion-near: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion-near: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "cushion-near: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":16024}"
+    },
+    {
+      "name": "cushion-near: non-blank screenshot",
+      "status": "PASS",
+      "detail": "543120 bytes"
+    },
+    {
+      "name": "cushion-near: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "cushion-detail: camera mode",
+      "status": "PASS",
+      "detail": "detail == detail"
+    },
+    {
+      "name": "cushion-detail: camera finite",
+      "status": "PASS",
+      "detail": "[1.06,0.7,1.3] fov 38"
+    },
+    {
+      "name": "cushion-detail: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "cushion-detail: positive volume",
+      "status": "PASS",
+      "detail": "envelope 1.355519 material 1.355519"
+    },
+    {
+      "name": "cushion-detail: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion-detail: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "cushion-detail: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":16024}"
+    },
+    {
+      "name": "cushion-detail: non-blank screenshot",
+      "status": "PASS",
+      "detail": "995805 bytes"
+    },
+    {
+      "name": "cushion-detail: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "membrane-far: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "membrane-far: camera finite",
+      "status": "PASS",
+      "detail": "[3.15,2.2,4.35] fov 32"
+    },
+    {
+      "name": "membrane-far: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "membrane-far: positive volume",
+      "status": "PASS",
+      "detail": "envelope 0.907277 material 0.907277"
+    },
+    {
+      "name": "membrane-far: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "membrane-far: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "membrane-far: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":28,\"tris\":24360}"
+    },
+    {
+      "name": "membrane-far: non-blank screenshot",
+      "status": "PASS",
+      "detail": "196764 bytes"
+    },
+    {
+      "name": "membrane-far: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "membrane-near: camera mode",
+      "status": "PASS",
+      "detail": "near == near"
+    },
+    {
+      "name": "membrane-near: camera finite",
+      "status": "PASS",
+      "detail": "[1.9,1.62,2.45] fov 35"
+    },
+    {
+      "name": "membrane-near: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "membrane-near: positive volume",
+      "status": "PASS",
+      "detail": "envelope 0.907277 material 0.907277"
+    },
+    {
+      "name": "membrane-near: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "membrane-near: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "membrane-near: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":28,\"tris\":24360}"
+    },
+    {
+      "name": "membrane-near: non-blank screenshot",
+      "status": "PASS",
+      "detail": "424077 bytes"
+    },
+    {
+      "name": "membrane-near: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "membrane-detail: camera mode",
+      "status": "PASS",
+      "detail": "detail == detail"
+    },
+    {
+      "name": "membrane-detail: camera finite",
+      "status": "PASS",
+      "detail": "[0.85,1.56,1.42] fov 38"
+    },
+    {
+      "name": "membrane-detail: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "membrane-detail: positive volume",
+      "status": "PASS",
+      "detail": "envelope 0.907277 material 0.907277"
+    },
+    {
+      "name": "membrane-detail: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "membrane-detail: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "membrane-detail: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":28,\"tris\":24360}"
+    },
+    {
+      "name": "membrane-detail: non-blank screenshot",
+      "status": "PASS",
+      "detail": "899625 bytes"
+    },
+    {
+      "name": "membrane-detail: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "capsule-far: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "capsule-far: camera finite",
+      "status": "PASS",
+      "detail": "[5.35,2.6,4.3] fov 32"
+    },
+    {
+      "name": "capsule-far: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "capsule-far: positive volume",
+      "status": "PASS",
+      "detail": "envelope 18.436758 material 2.176148"
+    },
+    {
+      "name": "capsule-far: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "capsule-far: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "capsule-far: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":35,\"tris\":21168}"
+    },
+    {
+      "name": "capsule-far: non-blank screenshot",
+      "status": "PASS",
+      "detail": "323141 bytes"
+    },
+    {
+      "name": "capsule-far: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "capsule-near: camera mode",
+      "status": "PASS",
+      "detail": "near == near"
+    },
+    {
+      "name": "capsule-near: camera finite",
+      "status": "PASS",
+      "detail": "[4.05,1.85,2.55] fov 36"
+    },
+    {
+      "name": "capsule-near: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "capsule-near: positive volume",
+      "status": "PASS",
+      "detail": "envelope 18.436758 material 2.176148"
+    },
+    {
+      "name": "capsule-near: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "capsule-near: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "capsule-near: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":35,\"tris\":21168}"
+    },
+    {
+      "name": "capsule-near: non-blank screenshot",
+      "status": "PASS",
+      "detail": "482308 bytes"
+    },
+    {
+      "name": "capsule-near: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "capsule-detail: camera mode",
+      "status": "PASS",
+      "detail": "detail == detail"
+    },
+    {
+      "name": "capsule-detail: camera finite",
+      "status": "PASS",
+      "detail": "[3,1.42,1.55] fov 38"
+    },
+    {
+      "name": "capsule-detail: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "capsule-detail: positive volume",
+      "status": "PASS",
+      "detail": "envelope 18.436758 material 2.176148"
+    },
+    {
+      "name": "capsule-detail: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "capsule-detail: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "capsule-detail: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":35,\"tris\":21168}"
+    },
+    {
+      "name": "capsule-detail: non-blank screenshot",
+      "status": "PASS",
+      "detail": "577379 bytes"
+    },
+    {
+      "name": "capsule-detail: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "lab-ui-cushion-far: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "lab-ui-cushion-far: camera finite",
+      "status": "PASS",
+      "detail": "[3.35,2.05,3.75] fov 32"
+    },
+    {
+      "name": "lab-ui-cushion-far: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "lab-ui-cushion-far: positive volume",
+      "status": "PASS",
+      "detail": "envelope 1.355519 material 1.355519"
+    },
+    {
+      "name": "lab-ui-cushion-far: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "lab-ui-cushion-far: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "lab-ui-cushion-far: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":16024}"
+    },
+    {
+      "name": "lab-ui-cushion-far: non-blank screenshot",
+      "status": "PASS",
+      "detail": "410213 bytes"
+    },
+    {
+      "name": "lab-ui-cushion-far: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "cushion: equal inflation -> equal target volume",
+      "status": "PASS",
+      "detail": "1.356096 vs 1.356096"
+    },
+    {
+      "name": "cushion: contact 0.95 no penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion: contact vertices exist",
+      "status": "PASS",
+      "detail": "4969"
+    },
+    {
+      "name": "cushion: contact grows with parameter",
+      "status": "PASS",
+      "detail": "4853 -> 4969"
+    },
+    {
+      "name": "cushion: volume redistributed not lost",
+      "status": "PASS",
+      "detail": "0.036%"
+    },
+    {
+      "name": "membrane: equal inflation -> equal target volume",
+      "status": "PASS",
+      "detail": "0.908195 vs 0.908195"
+    },
+    {
+      "name": "membrane: contact 0.95 no penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "membrane: contact vertices exist",
+      "status": "PASS",
+      "detail": "756"
+    },
+    {
+      "name": "membrane: contact grows with parameter",
+      "status": "PASS",
+      "detail": "707 -> 756"
+    },
+    {
+      "name": "membrane: volume redistributed not lost",
+      "status": "PASS",
+      "detail": "0.069%"
+    },
+    {
+      "name": "capsule: equal inflation -> equal target volume",
+      "status": "PASS",
+      "detail": "18.446932 vs 18.446932"
+    },
+    {
+      "name": "capsule: contact 0.95 no penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "capsule: contact vertices exist",
+      "status": "PASS",
+      "detail": "105"
+    },
+    {
+      "name": "capsule: contact grows with parameter",
+      "status": "PASS",
+      "detail": "8 -> 105"
+    },
+    {
+      "name": "capsule: volume redistributed not lost",
+      "status": "PASS",
+      "detail": "0.081%"
+    },
+    {
+      "name": "cushion: continuous inflation (amplitude monotone, finite)",
+      "status": "PASS",
+      "detail": "0.544, 0.747, 0.949, 1.153, 1.356, 1.558, 1.760, 1.895"
+    },
+    {
+      "name": "cushion: envelope volume monotone",
+      "status": "PASS",
+      "detail": "0.544, 0.747, 0.949, 1.153, 1.356, 1.558, 1.760, 1.895"
+    },
+    {
+      "name": "kernel: same seed/params reproduce exactly",
+      "status": "PASS",
+      "detail": "{\"a\":\"9006d4e1\",\"b\":\"9006d4e1\",\"statsEqual\":true}"
+    },
+    {
+      "name": "capsule: stitch geometry toggles with parameter",
+      "status": "PASS",
+      "detail": "136 -> 0"
+    },
+    {
+      "name": "membrane: fixed clamp boundary zero drift",
+      "status": "PASS",
+      "detail": "{\"loops\":2,\"drift\":0}"
+    },
+    {
+      "name": "capsule: pinned collar rings zero drift",
+      "status": "PASS",
+      "detail": "{\"loops\":2,\"drift\":0}"
+    },
+    {
+      "name": "cushion: constraint is contact, no fixed boundary loop",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "adapter: GPU resources bounded across rebuilds",
+      "status": "PASS",
+      "detail": "{\"capsuleGeometries\":\"37 -> 37\",\"perPreset\":{\"cushion\":20,\"membrane\":30,\"capsule\":37},\"textures\":4}"
+    },
+    {
+      "name": "adapter: rebuild count advanced",
+      "status": "PASS",
+      "detail": "38 -> 45"
+    },
+    {
+      "name": "UI: export config JSON is produced",
+      "status": "PASS",
+      "detail": "7431 chars"
+    },
+    {
+      "name": "sequence: inflation reaches full",
+      "status": "PASS",
+      "detail": "1.00"
+    },
+    {
+      "name": "sequence: contact reaches constrained state",
+      "status": "PASS",
+      "detail": "1.00"
+    },
+    {
+      "name": "sequence: duration in 12-20 s target window",
+      "status": "PASS",
+      "detail": "16.7 s"
+    },
+    {
+      "name": "cushion-constrained: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "cushion-constrained: camera finite",
+      "status": "PASS",
+      "detail": "[3.35,2.05,3.75] fov 32"
+    },
+    {
+      "name": "cushion-constrained: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "cushion-constrained: positive volume",
+      "status": "PASS",
+      "detail": "envelope 1.897107 material 1.897107"
+    },
+    {
+      "name": "cushion-constrained: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion-constrained: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "cushion-constrained: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":8132}"
+    },
+    {
+      "name": "cushion-constrained: non-blank screenshot",
+      "status": "PASS",
+      "detail": "269018 bytes"
+    },
+    {
+      "name": "cushion-constrained: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "video: real recording length 12-20 s",
+      "status": "PASS",
+      "detail": "16.63 s"
+    },
+    {
+      "name": "video: captured real frames",
+      "status": "PASS",
+      "detail": "388 frames"
+    },
+    {
+      "name": "video: non-empty webm",
+      "status": "PASS",
+      "detail": "1116278 bytes"
+    },
+    {
+      "name": "cushion-sequence-relaxed: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "cushion-sequence-relaxed: camera finite",
+      "status": "PASS",
+      "detail": "[3.35,2.05,3.75] fov 32"
+    },
+    {
+      "name": "cushion-sequence-relaxed: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "cushion-sequence-relaxed: positive volume",
+      "status": "PASS",
+      "detail": "envelope 0.787791 material 0.787791"
+    },
+    {
+      "name": "cushion-sequence-relaxed: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion-sequence-relaxed: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "cushion-sequence-relaxed: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":15988}"
+    },
+    {
+      "name": "cushion-sequence-relaxed: non-blank screenshot",
+      "status": "PASS",
+      "detail": "160308 bytes"
+    },
+    {
+      "name": "cushion-sequence-relaxed: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "cushion-sequence-inflated: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "cushion-sequence-inflated: camera finite",
+      "status": "PASS",
+      "detail": "[3.35,2.05,3.75] fov 32"
+    },
+    {
+      "name": "cushion-sequence-inflated: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "cushion-sequence-inflated: positive volume",
+      "status": "PASS",
+      "detail": "envelope 1.896032 material 1.896032"
+    },
+    {
+      "name": "cushion-sequence-inflated: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion-sequence-inflated: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "cushion-sequence-inflated: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":16024}"
+    },
+    {
+      "name": "cushion-sequence-inflated: non-blank screenshot",
+      "status": "PASS",
+      "detail": "233014 bytes"
+    },
+    {
+      "name": "cushion-sequence-inflated: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "cushion-sequence-constrained: camera mode",
+      "status": "PASS",
+      "detail": "far == far"
+    },
+    {
+      "name": "cushion-sequence-constrained: camera finite",
+      "status": "PASS",
+      "detail": "[3.35,2.05,3.75] fov 32"
+    },
+    {
+      "name": "cushion-sequence-constrained: closed/manifold/oriented",
+      "status": "PASS",
+      "detail": "{\"closed\":true,\"manifold\":true,\"oriented\":true}"
+    },
+    {
+      "name": "cushion-sequence-constrained: positive volume",
+      "status": "PASS",
+      "detail": "envelope 1.895158 material 1.895158"
+    },
+    {
+      "name": "cushion-sequence-constrained: no residual penetration",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "cushion-sequence-constrained: finite non-degenerate mesh",
+      "status": "PASS",
+      "detail": "{\"nonFinite\":0,\"degenerate\":0}"
+    },
+    {
+      "name": "cushion-sequence-constrained: rendered geometry present",
+      "status": "PASS",
+      "detail": "{\"bad\":0,\"meshes\":18,\"tris\":16072}"
+    },
+    {
+      "name": "cushion-sequence-constrained: non-blank screenshot",
+      "status": "PASS",
+      "detail": "270774 bytes"
+    },
+    {
+      "name": "cushion-sequence-constrained: UI shows camera",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "browser: no console/page/network errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Geometric approximation: inflation is a target envelope-volume fraction solved by amplification; not gas pressure or a membrane finite-element solve.",
+    "Contact is rigid geometric projection plus bounded shoulder smoothing; no physics, no engineering units.",
+    "Rigid host parts (ladder frame, portal, press pad, cradles, collars) are study-scale proxies, not G01/G03 generator output.",
+    "Screenshots include the lab HUD unless the file name contains \"-clean\"."
+  ]
+}

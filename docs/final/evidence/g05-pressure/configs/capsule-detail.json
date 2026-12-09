@@ -1,0 +1,111 @@
+{
+  "study": "G05-pressure",
+  "kernel": "0.1.0",
+  "preset": "capsule",
+  "params": {
+    "preset": "capsule",
+    "seed": 812,
+    "inflation": 0.6,
+    "contact": 0.35,
+    "seamDepth": 0.6,
+    "threads": 1,
+    "samplesU": 72,
+    "samplesV": 44,
+    "gap": 0.006,
+    "segments": 4,
+    "rings": 2,
+    "mouth": 0.6
+  },
+  "view": {
+    "camera": "detail",
+    "cameraState": {
+      "mode": "detail",
+      "position": [
+        3,
+        1.42,
+        1.55
+      ],
+      "fov": 38,
+      "target": [
+        1.85,
+        1.48,
+        0.1
+      ],
+      "preset": "capsule"
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "deviceScaleFactor": 1,
+  "kernelStats": {
+    "vertices": 7874,
+    "triangles": 10848,
+    "membraneVertices": 4610,
+    "membraneTriangles": 9216,
+    "closed": true,
+    "manifold": true,
+    "oriented": true,
+    "volume": 18.436758,
+    "materialVolume": 2.176148,
+    "cavityVolume": 16.26061,
+    "seams": 9,
+    "stitches": 136,
+    "boundaryLoops": 2,
+    "maxBoundaryDrift": 0,
+    "maxPenetration": 0,
+    "inflation": {
+      "targetVolume": 18.446932,
+      "solvedVolume": 18.436758,
+      "residual": 0,
+      "amplitude": 0.625697,
+      "iterations": 5,
+      "capped": null,
+      "placements": 1
+    },
+    "budget": {
+      "vertexLimit": 90000,
+      "triangleLimit": 170000,
+      "ok": true
+    }
+  },
+  "contactPatches": 2,
+  "host": [
+    "support.roller.n",
+    "support.bracket.n.n",
+    "support.foot.n.n",
+    "support.bracket.n.p",
+    "support.foot.n.p",
+    "support.roller.p",
+    "support.bracket.p.n",
+    "support.foot.p.n",
+    "support.bracket.p.p",
+    "support.foot.p.p",
+    "collar.0",
+    "collar.bolt.0.0",
+    "collar.bolt.0.1",
+    "collar.bolt.0.2",
+    "collar.bolt.0.3",
+    "collar.bolt.0.4",
+    "collar.bolt.0.5",
+    "collar.bolt.0.6",
+    "collar.bolt.0.7",
+    "collar.bolt.0.8",
+    "collar.bolt.0.9",
+    "collar.1",
+    "collar.bolt.1.0",
+    "collar.bolt.1.1",
+    "collar.bolt.1.2",
+    "collar.bolt.1.3",
+    "collar.bolt.1.4",
+    "collar.bolt.1.5",
+    "collar.bolt.1.6",
+    "collar.bolt.1.7",
+    "collar.bolt.1.8",
+    "collar.bolt.1.9",
+    "mouth.ring"
+  ],
+  "anchors": 6,
+  "note": "reproducible lab capture config; geometric approximation, not a physical pressure model"
+}

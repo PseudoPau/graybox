@@ -1,0 +1,94 @@
+{
+  "study": "G05-pressure",
+  "kernel": "0.1.0",
+  "preset": "cushion",
+  "params": {
+    "preset": "cushion",
+    "seed": 812,
+    "inflation": 0.6,
+    "contact": 0.35,
+    "seamDepth": 0.6,
+    "threads": 1,
+    "samplesU": 72,
+    "samplesV": 44,
+    "gap": 0.006,
+    "panelsU": 3,
+    "panelsV": 2,
+    "squareness": 0.62
+  },
+  "view": {
+    "camera": "near",
+    "cameraState": {
+      "mode": "near",
+      "position": [
+        1.62,
+        0.98,
+        1.92
+      ],
+      "fov": 36,
+      "target": [
+        -0.02,
+        0.27,
+        0.12
+      ],
+      "preset": "cushion"
+    }
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "deviceScaleFactor": 1,
+  "kernelStats": {
+    "vertices": 8698,
+    "triangles": 15592,
+    "membraneVertices": 7498,
+    "membraneTriangles": 14992,
+    "closed": true,
+    "manifold": true,
+    "oriented": true,
+    "volume": 1.355519,
+    "materialVolume": 1.355519,
+    "cavityVolume": 0,
+    "seams": 4,
+    "stitches": 50,
+    "boundaryLoops": 0,
+    "maxBoundaryDrift": 0,
+    "maxPenetration": 0,
+    "inflation": {
+      "targetVolume": 1.356096,
+      "solvedVolume": 1.355519,
+      "residual": 0.000002,
+      "amplitude": 1.117192,
+      "iterations": 5,
+      "capped": null,
+      "placements": 2
+    },
+    "budget": {
+      "vertexLimit": 90000,
+      "triangleLimit": 170000,
+      "ok": true
+    }
+  },
+  "contactPatches": 7,
+  "host": [
+    "frame.rail.n",
+    "frame.rail.p",
+    "frame.rung.0",
+    "frame.rung.1",
+    "frame.rung.2",
+    "frame.rung.3",
+    "frame.plate.n",
+    "frame.plate.p",
+    "tie.n.l",
+    "tie.anchor.n.l",
+    "tie.n.r",
+    "tie.anchor.n.r",
+    "tie.p.l",
+    "tie.anchor.p.l",
+    "tie.p.r",
+    "tie.anchor.p.r"
+  ],
+  "anchors": 12,
+  "note": "reproducible lab capture config; geometric approximation, not a physical pressure model"
+}

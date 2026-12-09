@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox · G05 Pressure Lab</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden;
+    background: #e9e5da; color: #22261f;
+    font: 13px/1.55 Inter, system-ui, "PingFang SC", "Songti SC", serif; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  #vignette { position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 46% 46%, rgba(255,255,255,0) 52%, rgba(74,66,52,.10) 100%); }
+  #hud { position: fixed; top: 14px; right: 14px; width: 300px; max-height: calc(100% - 28px);
+    overflow: auto; padding: 13px 15px 15px; background: #f7f5efee; border: 1px solid #c9c4b6;
+    border-radius: 3px; backdrop-filter: blur(7px); }
+  body.hide-ui #hud, body.hide-ui #vignette { display: none; }
+  #hud h1 { margin: 0 0 2px; font: 500 15px/1.3 Georgia, "Songti SC", serif; letter-spacing: -.01em; }
+  #hud .sub { margin: 0 0 9px; font: 10px/1.5 ui-monospace, monospace; letter-spacing: .05em; color: #6f6a5f; }
+  fieldset { margin: 0 0 9px; padding: 7px 9px 8px; border: 1px solid #d8d3c6; border-radius: 2px; }
+  legend { padding: 0 4px; font: 10px/1 ui-monospace, monospace; letter-spacing: .1em; color: #8a8375; }
+  label { display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 6px;
+    margin: 3px 0; font-size: 11.5px; color: #3f443c; }
+  input[type=range] { width: 100%; margin: 0; accent-color: #8a5b2c; }
+  input[type=number] { width: 100%; padding: 2px 4px; border: 1px solid #cfc9bb; border-radius: 2px;
+    font: 11px ui-monospace, monospace; background: #fffdf8; color: #22261f; }
+  output { font: 10.5px ui-monospace, monospace; color: #7a7264; text-align: right; }
+  .row { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
+  .row.grow > button { flex: 1 1 44%; }
+  button { flex: 1; padding: 4px 6px; border: 1px solid #bdb6a6; border-radius: 2px;
+    background: #fffdf8; color: #2b2f28; font: 11px/1.25 ui-monospace, monospace; cursor: pointer; }
+  button:hover { background: #efeade; }
+  button[aria-pressed=true] { background: #2b2f28; color: #f5f2e9; border-color: #2b2f28; }
+  #stats { margin: 7px 0 0; font: 10px/1.65 ui-monospace, monospace; color: #6f6a5f; white-space: pre; }
+  #note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.55; color: #8a8375; }
+  #config { display: none; width: 100%; height: 84px; margin-top: 5px; padding: 5px 6px;
+    border: 1px solid #cfc9bb; border-radius: 2px; background: #fffdf8; color: #3f443c;
+    font: 10px/1.5 ui-monospace, monospace; resize: vertical; }
+  @media (max-width: 760px) { #hud { width: calc(100% - 20px); right: 10px; top: 10px; max-height: 44%; } }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<div id="vignette" aria-hidden="true"></div>
+
+<aside id="hud" aria-label="G05 Pressure Lab controls">
+  <h1>Pressure Lab</h1>
+  <p class="sub">G05 · 受约束膜 / 气囊 · kernel v<span id="version">-</span> · 几何近似，非物理气压求解</p>
+
+  <fieldset>
+    <legend>PRESET</legend>
+    <div class="row grow" id="presets"></div>
+    <p id="preset-note" class="sub" style="margin:6px 0 0; letter-spacing:0; font-family:inherit; font-size:10.5px; color:#6f6a5f;"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>INFLATION / CONTACT</legend>
+    <label>膨胀 <input id="inflation" type="range" min="0" max="1" step="0.01"><output id="inflation-v"></output></label>
+    <label>接触 <input id="contact" type="range" min="0" max="1" step="0.01"><output id="contact-v"></output></label>
+    <div class="row"><button id="sequence" type="button">演示：松弛 → 膨胀 → 受约束</button></div>
+  </fieldset>
+
+  <fieldset><legend>FORM (preset)</legend><div id="specific"></div></fieldset>
+
+  <fieldset>
+    <legend>SEAMS / MATERIAL</legend>
+    <label>接缝深度 <input id="seamDepth" type="range" min="0" max="1" step="0.02"><output id="seamDepth-v"></output></label>
+    <div class="row"><button id="threads" type="button" aria-pressed="true">缝线</button><button id="theme" type="button">柔光</button></div>
+    <label>seed <input id="seed" type="number" min="0" max="4294967295" step="1"></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>VIEW</legend>
+    <div class="row" id="cams">
+      <button id="cam-far" type="button">远景</button>
+      <button id="cam-near" type="button">近景</button>
+      <button id="cam-detail" type="button">细节</button>
+      <button id="cam-orbit" type="button">环绕</button>
+    </div>
+  </fieldset>
+
+  <p id="stats">–</p>
+  <p id="note"></p>
+  <div class="row"><button id="reset" type="button">reset</button><button id="export" type="button">export config</button></div>
+  <textarea id="config" readonly aria-label="current config JSON"></textarea>
+</aside>
+
+<script type="importmap">
+{ "imports": { "three": "../../../exhibition/vendor/three.module.js" } }
+</script>
+<script type="module" src="./lab.js"></script>
+</body>
+</html>
