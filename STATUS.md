@@ -2,6 +2,12 @@
 
 Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 ## D033 / Inside letter study — 2026-12-09
+### Published pages tidied — 2026-12-09
+
+- The published root **is** the flight experience: `scripts/build-pages.mjs` writes `index.html` as the world page itself (`hud-world.html` with a `<base>` so its assets resolve), so there is no intermediate landing page and no redirect flash.
+- The exhibition page is not published (`exhibition/index.html` excluded); its `vendor/` folder stays because every scene imports Three.js from it. The retired editor stays excluded.
+- Build: 246 files, 92.4 MB. Checked at the root URL: the world boots, no failed requests, W flies, e reaches 0.75 through the letter flight; `hud-world.html` still opens directly.
+
 
 ### Review sections running as slices — 2026-12-09
 
