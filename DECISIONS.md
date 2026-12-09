@@ -323,3 +323,14 @@ Axis correction: Graybox navigates one scale axis (W inward / S outward, stop an
 Surface pass: the cut face gains a directional fold/crease field (tanh creases plus grain) and higher subdivision, the ribbons carry UVs, all white and colour-layer materials gain a procedural paper colour/bump texture, and the net gains cloth folds and wrinkles. This raises geometric and shading detail but does not equal the storyboard's richness.
 
 Visual-character diagnosis recorded honestly: the storyboard frames are AI-generated images, not renders of the same 3D scene. Post-processing alone (grain, vignette, grade, DOF) is the last fraction of the gap; the bulk is textured/sculpted material detail, soft global illumination and ambient occlusion, neither of which hand-coded primitives with flat pastel materials provide. Closing that gap needs a real asset path — AI-generated textures mapped onto the geometry, and/or a DCC (Blender) pass with baked lighting — not more procedural noise. This is a production-method decision for the author; no art acceptance is claimed.
+
+
+## 2026-12-09 — D039 / classic game-tech surface stacking
+
+Source: the author notes the real gap is not only folds but variation in fold, colour and roughness, and asks whether old computer-game tricks can be learned from. The author proposes PCG + layering + AI textures + line work together.
+
+Adopted as the material method for the Final Edition surfaces: stack several cheap signals instead of one expensive mesh or one flat material. Current implementation on the cut face combines (1) a directional fold/crease displacement field, (2) per-vertex crease occlusion and broad tint drift baked into vertex colours, (3) a procedural paper colour/bump sheet with stains and cracks reused as a roughness map, and (4) `EdgesGeometry` crease lines as drawn line work. This follows the established game lineage of detail textures, vertex-colour weathering, curvature/cavity shading and NPR edge work.
+
+Reference set recorded for later passes: detail texturing, normal/parallax mapping, decals, vertex-colour weathering, curvature/cavity maps, triplanar mapping, roughness/wetness masks, lightmaps/vertex AO, layered atmospheric fog, matte painting and camera projection of AI imagery, and normal/depth edge-detection line work. The highest-value remaining trick is camera-projected or triplanar AI-generated textures, because the storyboard's richness comes from image-space detail rather than hand-modelled geometry.
+
+Measured effect in headless Chrome: distinct colour buckets at 16-step quantisation rose from roughly 59/72 to 125/133 across the two stops, with no console/page errors. This improves surface variation but does not yet match the storyboard's richness; that remains an asset-pipeline decision for the author.

@@ -80,6 +80,17 @@ function paperTextures(THREE) {
     gb.fillStyle = `rgb(${v},${v},${v})`;
     gb.fillRect(x, y, 1, 1);
   }
+  // soft stains: large low-frequency blotches
+  for (let i = 0; i < 18; i++) {
+    const cx = Math.random() * size, cy = Math.random() * size, r = 12 + Math.random() * 42;
+    const grad = gc.createRadialGradient(cx, cy, 0, cx, cy, r);
+    const a = 0.03 + Math.random() * 0.05;
+    grad.addColorStop(0, `rgba(150,140,124,${a})`);
+    grad.addColorStop(1, 'rgba(150,140,124,0)');
+    gc.fillStyle = grad;
+    gc.beginPath(); gc.arc(cx, cy, r, 0, Math.PI * 2); gc.fill();
+  }
+  // crease lines (long) and cracks (short, angular)
   for (let i = 0; i < 12; i++) {
     const y0 = Math.random() * size, amp = 5 + Math.random() * 22;
     const freq = 0.01 + Math.random() * 0.02, ph = Math.random() * 6;
@@ -92,9 +103,26 @@ function paperTextures(THREE) {
     }
     gc.stroke(); gb.stroke();
   }
+  for (let i = 0; i < 26; i++) {
+    let x = Math.random() * size, y = Math.random() * size;
+    gc.strokeStyle = 'rgba(70,64,56,0.16)'; gc.lineWidth = 1;
+    gb.strokeStyle = 'rgba(40,40,40,0.4)';
+    gc.beginPath(); gb.beginPath(); gc.moveTo(x, y); gb.moveTo(x, y);
+    for (let k = 0; k < 3 + Math.random() * 4; k++) {
+      x += (Math.random() - 0.5) * 26; y += (Math.random() - 0.5) * 26;
+      gc.lineTo(x, y); gb.lineTo(x, y);
+    }
+    gc.stroke(); gb.stroke();
+  }
+  // finer grain on top
+  for (let i = 0; i < 12000; i++) {
+    const x = Math.random() * size, y = Math.random() * size;
+    gc.fillStyle = `rgba(110,104,94,${Math.random() * 0.05})`;
+    gc.fillRect(x, y, 1, 1);
+  }
   const wrap = t => {
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(5, 5);
+    t.repeat.set(9, 9);
     t.anisotropy = 4;
     return t;
   };
@@ -106,11 +134,17 @@ function paperTextures(THREE) {
 function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material) {
   const pos = [];
   const idx = [];
+  const col = [];
   for (let i = 0; i <= zSteps; i++) {
     const z = zFrom + (zTo - zFrom) * (i / zSteps);
     for (let j = 0; j <= ySteps; j++) {
       const y = yFrom + (yTo - yFrom) * (j / ySteps);
-      pos.push(faceX(z) + faceLean(y) + offset + foldField(z, y), y, z);
+      const fold = foldField(z, y);
+      pos.push(faceX(z) + faceLean(y) + offset + fold, y, z);
+      // crease AO (valleys darker) + broad tint drift across the face
+      const shade = 1 - 0.34 * Math.max(0, -fold)
+        + 0.05 * Math.sin(z * 0.11 + 1.3) + 0.03 * Math.sin(y * 0.7 + z * 0.05);
+      col.push(shade, shade, shade);
     }
   }
   const row = ySteps + 1;
@@ -130,6 +164,7 @@ function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
   g.computeVertexNormals();
   return new THREE.Mesh(g, material);
@@ -145,8 +180,10 @@ function build(stage) {
 
   const paper = paperTextures(THREE);
   const surface = color => new THREE.MeshStandardMaterial({
-    color, roughness: 0.95, side: THREE.DoubleSide,
-    map: paper.color, bumpMap: paper.bump, bumpScale: 0.05,
+    color, roughness: 1, side: THREE.DoubleSide, vertexColors: true,
+    map: paper.color, bumpMap: paper.bump, bumpScale: 0.06,
+    roughnessMap: paper.bump, // roughness varies with the same grain sheet
+    metalness: 0,
   });
   const whiteMat = surface(WHITE);
   const pinkMat = surface(PINK);
@@ -158,6 +195,13 @@ function build(stage) {
   face.name = 'cutFace';
   face.receiveShadow = true;
   scene.add(face);
+  // Line work: the sharpest fold ridges become drawn crease lines.
+  const creaseLines = new THREE.LineSegments(
+    new THREE.EdgesGeometry(face.geometry, 26),
+    new THREE.LineBasicMaterial({ color: '#6f6a5f', transparent: true, opacity: 0.2 }),
+  );
+  creaseLines.name = 'creaseLines';
+  scene.add(creaseLines);
 
   // Colour layers, close to the +3 reference: pink above, blue in the middle,
   // tan/ochre low, separated by thin white bands.

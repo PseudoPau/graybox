@@ -1,6 +1,13 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D038 one forward navigation axis with a first paper/fold surface pass on the +4 → +3 slice.** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D039 classic game-tech surface stacking on the +4 → +3 cut face (fold field, vertex AO, detail/roughness sheet, crease line work).** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+
+## D039 / classic game-tech surface stacking — 2026-12-09
+
+- Answering the author's question about old game tricks, the cut face now stacks four cheap signals instead of one flat material: a directional fold/crease displacement field, per-vertex crease occlusion plus broad tint drift, a procedural paper colour/bump sheet with stains and cracks reused as a roughness map, and `EdgesGeometry` crease lines as drawn line work. [Decision](DECISIONS.md).
+- Reference set recorded for later passes: detail texturing, normal/parallax mapping, decals, vertex-colour weathering, curvature/cavity maps, triplanar mapping, roughness/wetness masks, lightmaps/vertex AO, layered fog, matte painting/camera projection of AI images, normal/depth edge line work.
+- Measured in headless system Chrome (no console/page errors): distinct 16-step colour buckets rose from roughly 59/72 to 125/133 at the two stops. Still below the storyboard's richness; the remaining high-value step is camera-projected or triplanar AI-generated textures, or a Blender/baked pass — a production decision for the author.
+- Position kept: the scene is a real-time Three.js construct, not the AI image; the storyboard remains art direction. No art acceptance.
 
 ## D038 / one forward axis + paper/fold surface pass — 2026-12-09
 
