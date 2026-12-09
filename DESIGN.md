@@ -8,7 +8,7 @@ Effective 2026-12-05; updated by D043 on 2026-12-09. Source: author's Developmen
 
 ## World Building System / D043 — current production approach
 
-Graybox is the author's ongoing world-building experiment and growing open world. Final Edition names the existing implementation line, not the final limit of the artwork. “Open world” describes its continuing development, not an authorization to replace the single-axis interaction with free roam.
+Graybox is the author's ongoing world-building experiment, growing open world, and an important personal toolkit accumulated through long-term 3D creation and tool design. Validated capabilities may be reused beyond this artwork; this does not expand the current scope into a general-purpose DCC. Final Edition names the existing implementation line, not the final limit of the artwork. “Open world” describes its continuing development, not an authorization to replace the single-axis interaction with free roam.
 
 [Production plan and protocol](docs/final/WORLD-BUILDING-SYSTEM.md). Preserve the existing artwork and one reversible scale axis; use the full-axis continuous scroll and 24-frame flight storyboard as visual direction. Simplify implementation, not the intended visual experience. Reusable construction/material capabilities, optional offline DCC/AI assets and authored composition are complementary. Web-native runtime remains the core. Start with a bounded paper-strata/material comparison in a Visual Lab; no generic editor or broad rewrite. Exact algorithms, asset route and visual acceptance remain to be validated.
 
