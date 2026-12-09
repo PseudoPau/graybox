@@ -26,8 +26,8 @@ renderer.toneMappingExposure = 1.04;
 host.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#f1eee6');
-scene.fog = new THREE.Fog('#f1eee6', 20, 70);
+scene.background = new THREE.Color('#f0eee7');
+scene.fog = new THREE.Fog('#f0eee7', 12, 44);
 
 const camera = new THREE.PerspectiveCamera(34, 1, 0.08, 220);
 
@@ -80,19 +80,35 @@ for (const [x, z, w, h, d, mat] of [
   hill.position.set(x, -0.35, z);
   backdrop.add(hill);
 }
-// Loose paper sheets on the floor, reusing the host palette.
-const sheetMat = new THREE.MeshStandardMaterial({ color: '#e9e3d4', roughness: 0.96, metalness: 0 });
-for (const [x, z, w, d, rot] of [
-  [-6.2, 2.8, 3.2, 2.1, 0.5],
-  [5.6, -2.6, 2.7, 1.8, -0.35],
-  [1.2, 3.9, 2.2, 1.5, 0.2],
-]) {
-  const sheet = new THREE.Mesh(new THREE.BoxGeometry(w, 0.035, d), sheetMat);
-  sheet.position.set(x, 0.018, z);
-  sheet.rotation.y = rot;
-  sheet.receiveShadow = true;
-  backdrop.add(sheet);
+// Shallow water sheet: a pale continuous datum under the hosts instead of a
+// white void. Low roughness catches a soft sheen from the sky light.
+const water = new THREE.Mesh(
+  new THREE.PlaneGeometry(120, 120),
+  new THREE.MeshStandardMaterial({ color: '#bccbc7', roughness: 0.3, metalness: 0.08, transparent: true, opacity: 0.94 }),
+);
+water.rotation.x = -Math.PI / 2;
+water.position.y = -0.03;
+water.receiveShadow = true;
+scene.add(water);
+
+// Distant cut-face wall: a big layered strata section closing the horizon, so
+// the far view has a paper world behind the composition rather than blank fog.
+const wallGroups = new THREE.Group();
+wallGroups.name = 'distant-strata-wall';
+{
+  const bands = ['paperWarm', 'paper', 'paperWarm', 'sedimentPink', 'paper', 'paperWarm', 'sedimentBlue', 'paper', 'paperWarm', 'sedimentSand', 'paper', 'paperWarm'];
+  let wy = 0;
+  for (let i = 0; i < bands.length; i++) {
+    const h = 0.32 + 0.26 * (0.5 + 0.5 * Math.sin(i * 1.9 + 0.7));
+    const frontZ = -23.5 + 1.8 * Math.sin(i * 0.9 + 1.3) + 0.7 * Math.sin(i * 2.3);
+    const w = 44 + 5 * Math.sin(i * 0.6);
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, 2.6), getHostMaterialFallback(bands[i]));
+    mesh.position.set(0.5, wy + h / 2 - 0.1, frontZ);
+    wallGroups.add(mesh);
+    wy += h;
+  }
 }
+scene.add(wallGroups);
 scene.add(backdrop);
 
 // -------------------------------------------------------------- materials --
@@ -118,25 +134,37 @@ const membraneMaterial = new THREE.MeshStandardMaterial({
 const debugAnchorMaterial = new THREE.MeshBasicMaterial({ color: '#b05a38' });
 const debugLineMaterial = new THREE.LineBasicMaterial({ color: '#7d8a76', transparent: true, opacity: 0.5 });
 
+function getHostMaterialFallback(name) {
+  const palette = {
+    paper: '#efe9dc', paperWarm: '#e4dbc8', paperEdge: '#ded4c0',
+    sedimentPink: '#dcc4bf', sedimentBlue: '#bccacd', sedimentSand: '#d5c7a8',
+    sage: '#77836a', sageDark: '#5d6752', pipe: '#e8e2d5', rust: '#b05a38',
+    rustDark: '#8f4527', bolt: '#6d5a45', iron: '#6f5f4f',
+  };
+  return new THREE.MeshStandardMaterial({ color: palette[name] || palette.paper, roughness: 0.95, metalness: 0 });
+}
+
 // --------------------------------------------------------------- camera ----
 const CAMS = {
   'bridge-net': {
-    far: { pos: [1.35, 4.75, 16.2], target: [-0.05, 1.95, 0.25], fov: 34 },
-    mid: { pos: [0.7, 3.8, 10.8], target: [-0.1, 2.1, 0.25], fov: 36 },
-    near: { pos: [-1.45, 2.45, 3.4], target: [-3.85, 2.1, 0.6], fov: 42 },
-    context: { pos: [8.6, 4.5, 11.4], target: [0.1, 1.9, 0.15], fov: 38 },
+    // Low 3/4 far shot: both hosts and the spanning net read as one relation.
+    far: { pos: [4.6, 2.95, 11.8], target: [-0.55, 2.0, 0.05], fov: 36 },
+    mid: { pos: [2.2, 2.6, 8.6], target: [-0.3, 2.05, 0.1], fov: 38 },
+    // Close on the ring / rope termination / membrane patch at the block face.
+    near: { pos: [-1.9, 2.15, 1.7], target: [-3.85, 1.95, 0.55], fov: 44 },
+    context: { pos: [7.6, 2.9, 8.4], target: [-0.35, 1.9, 0.05], fov: 38 },
   },
   'suspended-canopy': {
-    far: { pos: [1.9, 4.5, 13.6], target: [0.3, 2.35, -0.85], fov: 36 },
-    mid: { pos: [1.0, 3.5, 9.2], target: [0.3, 2.45, -0.8], fov: 38 },
-    near: { pos: [2.45, 2.4, 4.35], target: [3.35, 2.6, 0.35], fov: 44 },
-    context: { pos: [0.7, 0.85, 5.4], target: [0.15, 2.45, -1.4], fov: 47 },
+    far: { pos: [3.3, 3.15, 10.8], target: [0.25, 2.2, -0.85], fov: 37 },
+    mid: { pos: [1.9, 2.9, 8.2], target: [0.3, 2.3, -0.8], fov: 39 },
+    near: { pos: [1.5, 2.2, 1.2], target: [3.85, 2.7, 0.35], fov: 42 },
+    context: { pos: [0.8, 0.9, 5.6], target: [0.2, 2.35, -1.35], fov: 47 },
   },
   'broken-weave': {
-    far: { pos: [1.7, 5.3, 16.8], target: [-0.05, 2.0, 0.35], fov: 34 },
-    mid: { pos: [0.8, 3.7, 10.0], target: [-0.2, 2.15, 0.3], fov: 36 },
-    near: { pos: [-0.2, 2.6, 4.6], target: [-1.9, 2.2, 0.5], fov: 42 },
-    context: { pos: [8.4, 4.4, 10.8], target: [0.0, 1.95, 0.2], fov: 38 },
+    far: { pos: [4.5, 3.0, 11.9], target: [-0.5, 2.0, 0.15], fov: 36 },
+    mid: { pos: [2.1, 2.65, 8.4], target: [-0.35, 2.05, 0.1], fov: 38 },
+    near: { pos: [0.35, 2.35, 3.1], target: [-1.7, 2.05, 0.45], fov: 43 },
+    context: { pos: [7.4, 2.85, 8.2], target: [-0.3, 1.9, 0.1], fov: 38 },
   },
 };
 
@@ -348,6 +376,240 @@ function buildDebugGeometry(net, anchors) {
   return group;
 }
 
+
+// --------------------------------------------------- membrane / termination --
+function hash01n(seed, x, y = 0) {
+  let n = (seed ^ Math.imul(x | 0, 0x9e3779b1) ^ Math.imul(y | 0, 0x85ebca6b)) | 0;
+  n = Math.imul(n ^ (n >>> 16), 0x7feb352d);
+  n = Math.imul(n ^ (n >>> 15), 0x846ca68b);
+  return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+}
+
+function smoothNoiseN(seed, x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y);
+  const xf = x - xi, yf = y - yi;
+  const su = xf * xf * (3 - 2 * xf), sv = yf * yf * (3 - 2 * yf);
+  const h = (a, b) => hash01n(seed, a, b);
+  const n00 = h(xi, yi), n10 = h(xi + 1, yi), n01 = h(xi, yi + 1), n11 = h(xi + 1, yi + 1);
+  return (n00 * (1 - su) + n10 * su) * (1 - sv) + (n01 * (1 - su) + n11 * su) * sv;
+}
+
+function vdist(a, b) {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+// Sagging membrane PATCHES over a deterministic subset of the surviving cells.
+// Patch outlines follow real cell boundaries, some cells inside a patch are
+// dropped to make membrane holes, and every kept cell is subdivided with its
+// interior pushed down so the paper visibly sags between the net fibres.
+function buildMembranePatches(net) {
+  if (state.membrane <= 0.01 || net.cells.length < 16) return null;
+  const preset = state.preset;
+  const pos = net.positions;
+  const cells = net.cells;
+  const cellCount = cells.length / 4;
+  const centroids = new Float32Array(cellCount * 3);
+  for (let c = 0; c < cellCount; c++) {
+    let x = 0, y = 0, z = 0;
+    for (let k = 0; k < 4; k++) {
+      const n = cells[c * 4 + k];
+      x += pos[n * 3]; y += pos[n * 3 + 1]; z += pos[n * 3 + 2];
+    }
+    centroids[c * 3] = x / 4; centroids[c * 3 + 1] = y / 4; centroids[c * 3 + 2] = z / 4;
+  }
+  const threshold = preset === 'bridge-net' ? 0.8 - 0.26 * state.membrane
+    : preset === 'suspended-canopy' ? 0.63 - 0.2 * state.membrane
+      : 0.57 - 0.18 * state.membrane;
+  const kept = [];
+  for (let c = 0; c < cellCount; c++) {
+    const cx = centroids[c * 3], cy = centroids[c * 3 + 1], cz = centroids[c * 3 + 2];
+    const field = 0.62 * smoothNoiseN(1337, cx * 0.42 + 2.3, cz * 0.42 - 1.1)
+      + 0.38 * smoothNoiseN(7331, cy * 0.82 + 1.7, (cx - cz) * 0.35);
+    let keep = field > threshold;
+    // Bridge Net: a few local patches on the block half, never a full sheet.
+    if (preset === 'bridge-net' && (cx > 1.4 || cy > 2.7)) keep = false;
+    // Membrane-only holes inside patches, on top of the real net damage.
+    if (keep && hash01n(97 + state.seed, c, 7) < 0.07) keep = false;
+    if (keep) kept.push(c);
+  }
+  if (kept.length < 4) return null;
+
+  const SUB = 3;
+  const positions = [];
+  const colours = [];
+  const indices = [];
+  for (const c of kept) {
+    const corner = [];
+    for (let k = 0; k < 4; k++) {
+      const n = cells[c * 4 + k];
+      corner.push([pos[n * 3], pos[n * 3 + 1], pos[n * 3 + 2]]);
+    }
+    // Paper drape is a smooth global displacement field: neighbouring cells share
+    // world positions, so the patch is continuous rather than one dome per cell.
+    const drapeBase = preset === 'suspended-canopy' ? 0.2 : 0.13;
+    const tone = 0.86 + 0.12 * smoothNoiseN(2718, corner[0][0] * 0.8 + 0.3, corner[1][2] * 0.8 + 2.2);
+    const base = positions.length / 3;
+    for (let gy = 0; gy <= SUB; gy++) {
+      for (let gx = 0; gx <= SUB; gx++) {
+        const u = gx / SUB, v = gy / SUB;
+        const w0 = (1 - u) * (1 - v), w1 = u * (1 - v), w2 = u * v, w3 = (1 - u) * v;
+        const px = corner[0][0] * w0 + corner[1][0] * w1 + corner[2][0] * w2 + corner[3][0] * w3;
+        const py = corner[0][1] * w0 + corner[1][1] * w1 + corner[2][1] * w2 + corner[3][1] * w3;
+        const pz = corner[0][2] * w0 + corner[1][2] * w1 + corner[2][2] * w2 + corner[3][2] * w3;
+        const drape = drapeBase * (0.45 + 0.85 * smoothNoiseN(3141, px * 0.5 + 1.7, pz * 0.5 - 0.6));
+        positions.push(px, py - drape, pz);
+        colours.push(tone, tone * 0.995, tone * 0.985);
+      }
+    }
+    for (let gy = 0; gy < SUB; gy++) {
+      for (let gx = 0; gx < SUB; gx++) {
+        const a = base + gy * (SUB + 1) + gx;
+        const b = a + 1;
+        const d = a + SUB + 1;
+        const e = d + 1;
+        indices.push(a, b, e, a, e, d);
+      }
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(positions), 3));
+  geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(colours), 3));
+  geo.setIndex(new THREE.BufferAttribute(new Uint32Array(indices), 1));
+  geo.computeVertexNormals();
+  const mat = membraneMaterial.clone();
+  mat.vertexColors = true;
+  // Warm paper, clearly darker than the pale ropes so the patches read. The
+  // patches are rendered as thin opaque paper: at grazing angles a transparent
+  // double-sided sheet produced mushy self-overlap artefacts.
+  mat.color.set('#e0d4ba');
+  mat.roughness = 0.97;
+  mat.opacity = 1;
+  mat.depthWrite = true;
+  mat.transparent = false;
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = false;
+  // The net fibres above must not print a dot grid on the paper through shadow
+  // mapping; lighting/AO of the patch itself is enough at this scale.
+  mesh.receiveShadow = false;
+  mesh.name = 'membrane-patches';
+  return mesh;
+}
+
+// One merged geometry from explicit tube segments (used for rope terminations).
+function buildTubeSegments(segments, radial = 5) {
+  const positions = new Float32Array(segments.length * radial * 2 * 3);
+  const normals = new Float32Array(segments.length * radial * 2 * 3);
+  const indices = new Uint32Array(segments.length * radial * 6);
+  let v = 0, ii = 0;
+  for (const seg of segments) {
+    const [ax, ay, az] = seg.a;
+    const [bx, by, bz] = seg.b;
+    let dx = bx - ax, dy = by - ay, dz = bz - az;
+    const length = Math.hypot(dx, dy, dz) || 1e-9;
+    dx /= length; dy /= length; dz /= length;
+    let ux = 0, uy = 1, uz = 0;
+    if (Math.abs(dy) > 0.94) { ux = 1; uy = 0; uz = 0; }
+    let nx = dy * uz - dz * uy, ny = dz * ux - dx * uz, nz = dx * uy - dy * ux;
+    const nl = Math.hypot(nx, ny, nz) || 1e-9;
+    nx /= nl; ny /= nl; nz /= nl;
+    const wx = dy * nz - dz * ny, wy = dz * nx - dx * nz, wz = dx * ny - dy * nx;
+    const base = v;
+    for (let s = 0; s < radial; s++) {
+      const angle = (s / radial) * Math.PI * 2;
+      const cos = Math.cos(angle), sin = Math.sin(angle);
+      const ox = (nx * cos + wx * sin) * seg.radius;
+      const oy = (ny * cos + wy * sin) * seg.radius;
+      const oz = (nz * cos + wz * sin) * seg.radius;
+      positions[v * 3] = ax + ox; positions[v * 3 + 1] = ay + oy; positions[v * 3 + 2] = az + oz;
+      normals[v * 3] = nx * cos + wx * sin; normals[v * 3 + 1] = ny * cos + wy * sin; normals[v * 3 + 2] = nz * cos + wz * sin;
+      v++;
+      positions[v * 3] = bx + ox; positions[v * 3 + 1] = by + oy; positions[v * 3 + 2] = bz + oz;
+      normals[v * 3] = nx * cos + wx * sin; normals[v * 3 + 1] = ny * cos + wy * sin; normals[v * 3 + 2] = nz * cos + wz * sin;
+      v++;
+    }
+    for (let s = 0; s < radial; s++) {
+      const s2 = (s + 1) % radial;
+      const a0 = base + s * 2, b0 = a0 + 1, a1 = base + s2 * 2, b1 = a1 + 1;
+      indices[ii++] = a0; indices[ii++] = a1; indices[ii++] = b1;
+      indices[ii++] = a0; indices[ii++] = b1; indices[ii++] = b0;
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geo.setAttribute('normal', new THREE.BufferAttribute(normals, 3));
+  geo.setIndex(new THREE.BufferAttribute(indices, 1));
+  return geo;
+}
+
+// Rope-end hardware: swage socket plus three lashing wraps where the head rope
+// meets the anchor ring. This is generated from the actual fibre that leaves
+// each pinned node, so it follows the real rope direction.
+function buildTerminationGroup(net) {
+  const pos = net.positions;
+  const cableRadius = net.params.cableRadius || 0.04;
+  const sockets = [];
+  const wraps = [];
+  for (const anchor of net.anchors) {
+    const n = anchor.attach.nodes[0];
+    let target = -1;
+    for (let e = 0; e < net.fibers.a.length; e++) {
+      const kind = net.fibers.kind[e];
+      if (kind !== FIBER_KIND.CABLE && kind !== FIBER_KIND.STRUCTURE) continue;
+      if (net.fibers.a[e] === n) { target = net.fibers.b[e]; break; }
+      if (net.fibers.b[e] === n) { target = net.fibers.a[e]; break; }
+    }
+    if (target < 0) continue;
+    const p = [pos[n * 3], pos[n * 3 + 1], pos[n * 3 + 2]];
+    const q = [pos[target * 3], pos[target * 3 + 1], pos[target * 3 + 2]];
+    let dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2];
+    const length = Math.hypot(dx, dy, dz);
+    if (length < 1e-4) continue;
+    dx /= length; dy /= length; dz /= length;
+    const socketStart = 0.03;
+    const socketLen = Math.min(0.2, length * 0.45);
+    sockets.push({
+      a: [p[0] + dx * socketStart, p[1] + dy * socketStart, p[2] + dz * socketStart],
+      b: [p[0] + dx * (socketStart + socketLen), p[1] + dy * (socketStart + socketLen), p[2] + dz * (socketStart + socketLen)],
+      radius: cableRadius * 1.85,
+    });
+    // Basis perpendicular to the rope for the lashing circles.
+    let ux = 0, uy = 1, uz = 0;
+    if (Math.abs(dy) > 0.94) { ux = 1; uy = 0; uz = 0; }
+    let bx = dy * uz - dz * uy, by = dz * ux - dx * uz, bz = dx * uy - dy * ux;
+    const bl = Math.hypot(bx, by, bz) || 1e-9;
+    bx /= bl; by /= bl; bz /= bl;
+    const wx = dy * bz - dz * by, wy = dz * bx - dx * bz, wz = dx * by - dy * bx;
+    for (let ring = 0; ring < 2; ring++) {
+      const t = socketStart + socketLen * (0.4 + 0.24 * ring);
+      const cx = p[0] + dx * t, cy = p[1] + dy * t, cz = p[2] + dz * t;
+      const rr = cableRadius * (1.3 + ring * 0.04);
+      const tube = cableRadius * 0.3;
+      const segCount = 9;
+      let prev = null;
+      for (let s = 0; s <= segCount; s++) {
+        const angle = (s / segCount) * Math.PI * 2;
+        const cos = Math.cos(angle), sin = Math.sin(angle);
+        const point = [
+          cx + (bx * cos + wx * sin) * rr,
+          cy + (by * cos + wy * sin) * rr,
+          cz + (bz * cos + wz * sin) * rr,
+        ];
+        if (prev) wraps.push({ a: prev, b: point, radius: tube });
+        prev = point;
+      }
+    }
+  }
+  if (!sockets.length) return null;
+  const group = new THREE.Group();
+  group.name = 'rope-terminations';
+  const socketMesh = new THREE.Mesh(buildTubeSegments(sockets, 6), new THREE.MeshStandardMaterial({ color: '#6f5f4f', roughness: 0.5, metalness: 0.45 }));
+  socketMesh.castShadow = true;
+  const wrapMesh = new THREE.Mesh(buildTubeSegments(wraps, 5), new THREE.MeshStandardMaterial({ color: '#7a4a30', roughness: 0.8, metalness: 0.08 }));
+  wrapMesh.castShadow = true;
+  group.add(socketMesh, wrapMesh);
+  return group;
+}
+
 function geometryHashOf(net) {
   let h1 = 2166136261, h2 = 5381;
   const mix = (v) => { h1 ^= v | 0; h1 = Math.imul(h1, 16777619); h2 = (h2 * 33 + (v & 0xff)) | 0; };
@@ -387,60 +649,11 @@ function drawNetwork(net, params) {
     mesh.name = 'fibres-' + kind;
     group.add(mesh);
   }
-  // Membrane. Canopy: one translucent fabric skin. Broken weave: torn paper
-  // PATCHES over a subset of surviving cells so the holes read as torn material
-  // with ragged flapping edges instead of a uniform gauze sheet.
-  if (state.membrane > 0.01 && net.cells.length) {
-    const cellCount = net.cells.length / 4;
-    const isBroken = state.preset === 'broken-weave';
-    const cellHash = (c) => {
-      let n = Math.imul(c + 17, 2654435761) | 0;
-      n = Math.imul(n ^ (n >>> 15), 0x7feb352d);
-      return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
-    };
-    const kept = [];
-    for (let c = 0; c < cellCount; c++) {
-      if (isBroken) {
-        if (cellHash(c) < Math.min(1, state.membrane)) kept.push(c);
-      } else {
-        kept.push(c);
-      }
-    }
-    if (kept.length) {
-      const positions = new Float32Array(kept.length * 4 * 3);
-      for (let k = 0; k < kept.length; k++) {
-        for (let v = 0; v < 4; v++) {
-          const n = net.cells[kept[k] * 4 + v];
-          positions[(k * 4 + v) * 3] = net.positions[n * 3];
-          positions[(k * 4 + v) * 3 + 1] = net.positions[n * 3 + 1];
-          positions[(k * 4 + v) * 3 + 2] = net.positions[n * 3 + 2];
-        }
-      }
-      const indices = new Uint32Array(kept.length * 6);
-      for (let k = 0; k < kept.length; k++) {
-        const a = k * 4;
-        indices[k * 6] = a; indices[k * 6 + 1] = a + 1; indices[k * 6 + 2] = a + 2;
-        indices[k * 6 + 3] = a; indices[k * 6 + 4] = a + 2; indices[k * 6 + 5] = a + 3;
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geo.setIndex(new THREE.BufferAttribute(indices, 1));
-      geo.computeVertexNormals();
-      const mat = membraneMaterial.clone();
-      mat.opacity = isBroken ? 0.55 + 0.4 * state.membrane : 0.25 + 0.62 * state.membrane;
-      mat.depthWrite = mat.opacity > 0.72;
-      mat.transparent = true;
-      mat.side = THREE.DoubleSide;
-      const mesh = new THREE.Mesh(geo, mat);
-      // Transparent paper must not cast a solid tarp shadow; the net fibres do
-      // the shadowing and the membrane only tints the surface.
-      mesh.castShadow = false;
-      mesh.receiveShadow = true;
-      mesh.name = 'membrane';
-      group.add(mesh);
-      mesh.userData.ownedMaterial = mat;
-    }
-  }
+  // Sagging membrane patches (adapter-side): local paper skins with real cell
+  // boundaries, membrane-only holes and droop between the net fibres.
+  const membraneMesh = buildMembranePatches(net);
+  if (membraneMesh) group.add(membraneMesh);
+
   // Knots at interior nodes.
   if (state.knots) {
     const interior = [];
@@ -456,6 +669,8 @@ function drawNetwork(net, params) {
       group.add(mesh);
     }
   }
+  const terminations = buildTerminationGroup(net);
+  if (terminations) group.add(terminations);
   if (state.debug) group.add(buildDebugGeometry(net, net.anchors));
   netGroup = group;
   scene.add(group);
@@ -612,7 +827,7 @@ function applyPreset(name, { camera = true } = {}) {
   state.wobble = DEFAULTS.wobble;
   state.hostSpread = 0;
   state.hostLift = 0;
-  state.membrane = name === 'bridge-net' ? 0 : name === 'suspended-canopy' ? 0.62 : 0.72;
+  state.membrane = name === 'bridge-net' ? 0.55 : name === 'suspended-canopy' ? 0.6 : 0.65;
   if (name === 'broken-weave') {
     state.damageStrength = def.damage.strength;
     state.damageRadius = 1;

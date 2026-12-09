@@ -51,9 +51,9 @@ fs.mkdirSync(SHOTS, { recursive: true });
 fs.mkdirSync(RECORDINGS, { recursive: true });
 
 const EXPECT_CAMERA = {
-  far: { fov: [33, 36], minDistance: 10 },
-  near: { fov: [41, 48], maxDistance: 9 },
-  context: { fov: [36, 48], minDistance: 2 },
+  far: { fov: [35, 38], minDistance: 8 },
+  near: { fov: [41, 49], maxDistance: 5 },
+  context: { fov: [36, 48], minDistance: 1.5 },
 };
 
 async function main() {

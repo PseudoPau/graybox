@@ -33,7 +33,7 @@ export const HOST_MATERIALS = Object.freeze({
   rust: { color: '#b05a38', roughness: 0.52, metalness: 0.3 },
   rustDark: { color: '#8f4527', roughness: 0.5, metalness: 0.35 },
   bolt: { color: '#6d5a45', roughness: 0.45, metalness: 0.5 },
-  iron: { color: '#6f5f4f', roughness: 0.5, metalness: 0.42 },
+  iron: { color: '#7d6b58', roughness: 0.5, metalness: 0.42 },
   ground: { color: '#efece2', roughness: 1, metalness: 0 },
 });
 
@@ -84,51 +84,63 @@ function markShadows(root) {
 // A rust-orange anchor ring mounted on a host face: backing plate, boss, ring
 // torus, four bolts and a short cable wrap. The ring centre is the anchor point
 // the tension kernel consumes, so the net's head rope visibly meets the metal.
-function createAnchorRing({ radius = 0.17, tube = 0.032, boltCount = 4, normal = [0, 0, 1] }) {
+function createAnchorRing({ radius = 0.19, tube = 0.035, boltCount = 6, normal = [0, 0, 1] }) {
   const group = new THREE.Group();
   const axis = new THREE.Vector3(normal[0], normal[1], normal[2]).normalize();
   const quat = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), axis);
 
+  // Mounting plate straight on the host face.
   const plate = new THREE.Mesh(
-    new THREE.CylinderGeometry(radius * 1.22, radius * 1.28, 0.045, 22),
+    new THREE.CylinderGeometry(radius * 1.24, radius * 1.3, 0.055, 26),
     getMaterial('iron'),
   );
   plate.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis);
-  plate.position.copy(axis.clone().multiplyScalar(-0.05));
+  plate.position.copy(axis.clone().multiplyScalar(-0.06));
   group.add(plate);
 
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 10, 30), getMaterial('rust'));
+  // Weld collar between plate and ring.
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.72, radius * 0.8, 0.16, 18), getMaterial('iron'));
+  collar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis);
+  collar.position.copy(axis.clone().multiplyScalar(-0.015));
+  group.add(collar);
+
+  // Rust ring: the actual attachment point the tension kernel consumes.
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 12, 34), getMaterial('rust'));
   ring.quaternion.copy(quat);
   group.add(ring);
 
-  const boss = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.42, radius * 0.55, 0.1, 12), getMaterial('iron'));
-  boss.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis);
-  boss.position.copy(axis.clone().multiplyScalar(-0.02));
-  group.add(boss);
-
-  // Two clamp ears gripping the ring so it reads as mounted hardware, not a wheel.
-  for (const side of [-1, 1]) {
-    const ear = new THREE.Mesh(new THREE.BoxGeometry(0.07, radius * 0.9, 0.05), getMaterial('iron'));
-    ear.quaternion.copy(quat);
-    const local = new THREE.Vector3(side * radius * 0.82, 0, 0);
-    local.applyQuaternion(quat);
-    ear.position.copy(local).add(axis.clone().multiplyScalar(-0.03));
-    group.add(ear);
-  }
-
+  // Bolt circle.
   for (let i = 0; i < boltCount; i++) {
-    const angle = (i / boltCount) * Math.PI * 2 + 0.4;
-    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.06, 6), getMaterial('bolt'));
+    const angle = (i / boltCount) * Math.PI * 2 + Math.PI / 6;
+    const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.07, 8), getMaterial('bolt'));
     bolt.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis);
-    const local = new THREE.Vector3(Math.cos(angle) * radius * 1.08, Math.sin(angle) * radius * 1.08, 0);
+    const local = new THREE.Vector3(Math.cos(angle) * radius * 1.16, Math.sin(angle) * radius * 1.16, 0);
     local.applyQuaternion(quat);
     bolt.position.copy(local).add(axis.clone().multiplyScalar(0.02));
     group.add(bolt);
   }
-  // Two short wraps of rope over the ring: reads as the head rope tied off.
-  const wrap = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.02, tube * 0.65, 8, 26), getMaterial('paperEdge'));
+
+  // Clamp stirrup over the ring: a curved strap with two bolt blocks. This is
+  // what makes the ring read as mounted hardware rather than a floating wheel.
+  const strap = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.08, tube * 0.4, 6, 18, Math.PI * 1.1), getMaterial('iron'));
+  strap.quaternion.copy(quat);
+  strap.rotateZ(Math.PI * 0.45);
+  strap.position.copy(axis.clone().multiplyScalar(0.005));
+  group.add(strap);
+  for (const side of [-1, 1]) {
+    const block = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.09, 0.07), getMaterial('iron'));
+    block.quaternion.copy(quat);
+    const local = new THREE.Vector3(side * radius * 0.95, -radius * 0.55, 0);
+    local.applyQuaternion(quat);
+    block.position.copy(local).add(axis.clone().multiplyScalar(0.012));
+    group.add(block);
+  }
+
+  // A single head-rope wrap around the ring; the finer lashing wraps are part of
+  // the adapter-side rope termination at the actual rope direction.
+  const wrap = new THREE.Mesh(new THREE.TorusGeometry(radius * 1.01, tube * 0.4, 6, 22), getMaterial('paperEdge'));
   wrap.quaternion.copy(quat);
-  wrap.rotateOnAxis(new THREE.Vector3(1, 0, 0), 0.5);
+  wrap.position.copy(axis.clone().multiplyScalar(0.004));
   group.add(wrap);
   markShadows(group);
   return group;
@@ -140,130 +152,130 @@ function createAnchorRing({ radius = 0.17, tube = 0.032, boltCount = 4, normal =
 function createPaperBlock(seed = 7) {
   const group = new THREE.Group();
   group.name = 'hostA-paper-strata';
-  const width = 4.9; // along Z
-  const depth = 3.6; // along X, back of the block
-  const faceX = 0; // local cut-face plane
-  const totalHeight = 3.6;
+  const width = 4.9;   // along Z
+  const depth = 3.4;   // along X, back of the block
+  const faceX = 0;     // local mean cut-face plane
+  const totalHeight = 3.5;
   const hash = (i, s) => {
     let n = (seed * 7919 + i * 104729 + s * 15485863) | 0;
     n = Math.imul(n ^ (n >>> 15), 0x7feb352d);
     return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
   };
-  const smooth = (x) => 0.5 + 0.35 * Math.sin(x * 1.7 + 0.6) + 0.15 * Math.sin(x * 4.3 + 2.1);
+  const smooth = (x) => 0.5 + 0.34 * Math.sin(x * 1.13 + 0.6) + 0.16 * Math.sin(x * 2.7 + 2.1);
 
-  // Solid backing: the block is one object, not a pile of loose sheets.
-  const back = new THREE.Mesh(new THREE.BoxGeometry(depth - 0.3, totalHeight, width), getMaterial('paperWarm'));
-  back.position.set(faceX - 0.15 - (depth - 0.3) / 2, totalHeight / 2, 0);
-  group.add(back);
-  // A pale side panel on the far side, to give the block a second face.
-  const side = new THREE.Mesh(new THREE.BoxGeometry(depth * 0.85, totalHeight * 0.94, 0.22), getMaterial('paper'));
-  side.position.set(faceX - depth * 0.45, totalHeight * 0.47, -width / 2 + 0.1);
-  group.add(side);
-
-  // Front cut face: three broad terraces with contiguous strata. The terraces
-  // give the block a cut-section silhouette; broad sediment bands sit inside the
-  // terraces instead of a machined stripe grid.
-  const terraces = [
-    { y0: 0.0, y1: 1.25, front: 0.0 },
-    { y0: 1.25, y1: 2.45, front: -0.22 },
-    { y0: 2.45, y1: totalHeight, front: -0.09 },
+  // Solid backing built as three stepped cut blocks: the block silhouette is
+  // itself cut/stepped, not a clean rectangular box.
+  const steps = [
+    { h: 1.35, d: depth, y0: 0.0 },
+    { h: 1.25, d: depth * 0.9, y0: 1.35 },
+    { h: totalHeight - 2.6, d: depth * 0.78, y0: 2.6 },
   ];
-  const bandColor = (yMid) => {
-    if (yMid > 0.18 && yMid < 0.52) return 'sedimentPink';
-    if (yMid > 1.05 && yMid < 1.42) return 'sedimentBlue';
-    if (yMid > 2.1 && yMid < 2.36) return 'sedimentSand';
-    if (yMid > 2.92 && yMid < 3.12) return 'sedimentPink';
-    return 'paper';
-  };
+  for (const step of steps) {
+    const back = new THREE.Mesh(new THREE.BoxGeometry(step.d - 0.2, step.h, width), getMaterial('paperWarm'));
+    back.position.set(faceX - 0.1 - (step.d - 0.2) / 2, step.y0 + step.h / 2, 0);
+    group.add(back);
+  }
+
+  // The cut face is built as a handful of broad sediment bands. All thin strata
+  // inside one band share the same front step, so the face reads as a stepped
+  // geological cut with real layer thickness — not as a striped flat box.
+  const BANDS = [
+    { until: 0.28, color: 'paper', step: 0.02 },
+    { until: 0.55, color: 'paperWarm', step: 0.07 },
+    { until: 1.16, color: 'sedimentPink', step: 0.11 },
+    { until: 1.5, color: 'paper', step: 0.04 },
+    { until: 2.08, color: 'sedimentBlue', step: 0.12 },
+    { until: 2.3, color: 'paperWarm', step: 0.06 },
+    { until: 2.85, color: 'sedimentSand', step: 0.1 },
+    { until: 3.02, color: 'paper', step: 0.03 },
+    { until: 3.3, color: 'sedimentPink', step: 0.13 },
+    { until: totalHeight, color: 'paperWarm', step: 0.05 },
+  ];
+  const bandAt = (yMid) => BANDS.find((b) => yMid <= b.until) || BANDS[BANDS.length - 1];
+  let y = 0;
   let layer = 0;
-  for (const terrace of terraces) {
-    let y = terrace.y0;
-    while (y < terrace.y1 - 0.005) {
-      const h = Math.min(terrace.y1 - y, 0.12 + 0.16 * hash(layer, 5));
-      const yMid = y + h / 2;
-      const front = faceX + terrace.front + 0.012 * smooth(layer * 0.7);
-      const backX = faceX - 0.24;
-      const zJitter = (hash(layer, 2) - 0.5) * 0.1;
-      const geo = new THREE.BoxGeometry(backX - front, h, width + zJitter * 2);
-      const mesh = new THREE.Mesh(geo, getMaterial(bandColor(yMid)));
-      mesh.position.set((front + backX) / 2, y + h / 2, zJitter * 0.6);
-      group.add(mesh);
-      // Thin bright cut lip on selected strata: exposed paper edge.
-      if (layer % 6 === 1) {
-        const lip = new THREE.Mesh(new THREE.BoxGeometry(0.045, h * 0.3, width * 0.96), getMaterial('paperEdge'));
-        lip.position.set(front + 0.005, y + h * 0.38, zJitter * 0.6);
-        group.add(lip);
-      }
-      y += h;
-      layer++;
-    }
+  while (y < totalHeight - 0.01) {
+    const h = Math.min(totalHeight - y, 0.1 + 0.12 * hash(layer, 5));
+    const yMid = y + h / 2;
+    const band = bandAt(yMid);
+    const front = faceX + band.step + 0.012 * hash(layer, 6);
+    const backX = faceX - 0.3;
+    // Irregular cut outline: face width wanders slowly with height and also
+    // breaks at band boundaries.
+    const zSpan = width * (0.85 + 0.12 * smooth(layer * 0.21 + 4.1));
+    const zCenter = (hash(layer, 8) - 0.5) * 0.5 + 0.28 * Math.sin(layer * 0.29);
+    const geo = new THREE.BoxGeometry(backX - front, h, zSpan);
+    const mesh = new THREE.Mesh(geo, getMaterial(band.color));
+    mesh.position.set((front + backX) / 2, yMid, zCenter);
+    mesh.rotation.y = (hash(layer, 3) - 0.5) * 0.012;
+    group.add(mesh);
+    y += h;
+    layer++;
   }
-  // A few torn paper flaps peeling off the cut face: real depth at the edge.
+  // A few thin exposed-paper ledges at band boundaries read as cut lips.
+  for (const band of BANDS) {
+    if (band.step < 0.09) continue;
+    const lip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.045, width * 0.9), getMaterial('paperEdge'));
+    lip.position.set(faceX + band.step + 0.005, band.until - 0.02, 0);
+    group.add(lip);
+  }
+  // Ragged missing chunks along the top edge: the cut end is torn, not straight.
   for (let i = 0; i < 5; i++) {
-    const flap = new THREE.Mesh(
-      new THREE.BoxGeometry(0.02, 0.08 + 0.18 * hash(i, 50), 0.28 + 0.6 * hash(i, 51)),
-      getMaterial(i % 3 ? 'paper' : 'paperEdge'),
-    );
-    flap.position.set(faceX + 0.04 + 0.1 * hash(i, 52), 0.6 + 2.5 * hash(i, 53), (hash(i, 54) - 0.5) * width * 0.85);
-    flap.rotation.y = (hash(i, 55) - 0.5) * 0.5;
-    flap.rotation.x = (hash(i, 56) - 0.5) * 0.2;
-    flap.rotation.z = (hash(i, 57) - 0.5) * 0.25;
-    group.add(flap);
+    const bh = 0.18 + 0.4 * hash(i, 61);
+    const chunk = new THREE.Mesh(new THREE.BoxGeometry(0.6 + 0.9 * hash(i, 62), bh, 0.7 + 1.4 * hash(i, 63)), getMaterial(i % 2 ? 'paper' : 'paperWarm'));
+    chunk.position.set(faceX - 0.9 - 1.1 * hash(i, 64), totalHeight - 0.1 + bh * 0.4 + hash(i, 65) * 0.2, (hash(i, 66) - 0.5) * width * 0.85);
+    chunk.rotation.z = (hash(i, 67) - 0.5) * 0.2;
+    group.add(chunk);
   }
-  // A few torn paper flaps peeling off the cut face: real depth at the edge.
+  // Side cut face on -Z: the same strata read from the side, giving the block
+  // real thickness and a second legible cut section.
+  let sy = 0, side = 0;
+  while (sy < totalHeight - 0.02) {
+    const h = Math.min(totalHeight - sy, 0.16 + 0.2 * hash(side, 21));
+    const geo = new THREE.BoxGeometry(depth * 0.58, h, 0.07);
+    const mesh = new THREE.Mesh(geo, getMaterial(bandAt(sy + h / 2).color));
+    mesh.position.set(faceX - depth * 0.34, sy + h / 2, -width / 2 - 0.02 + (hash(side, 22) - 0.5) * 0.08);
+    group.add(mesh);
+    sy += h;
+    side++;
+  }
+  // Ragged paper lip along the top cut edge.
   for (let i = 0; i < 5; i++) {
-    const flap = new THREE.Mesh(
-      new THREE.BoxGeometry(0.02, 0.08 + 0.18 * hash(i, 50), 0.28 + 0.6 * hash(i, 51)),
-      getMaterial(i % 3 ? 'paper' : 'paperEdge'),
+    const sheet = new THREE.Mesh(
+      new THREE.BoxGeometry(0.55 + hash(i, 40) * 0.8, 0.035, 0.9 + hash(i, 41) * 1.3),
+      getMaterial(i % 2 ? 'paper' : 'paperEdge'),
     );
-    flap.position.set(faceX + 0.04 + 0.1 * hash(i, 52), 0.6 + 2.5 * hash(i, 53), (hash(i, 54) - 0.5) * width * 0.85);
-    flap.rotation.y = (hash(i, 55) - 0.5) * 0.5;
-    flap.rotation.x = (hash(i, 56) - 0.5) * 0.2;
-    flap.rotation.z = (hash(i, 57) - 0.5) * 0.25;
-    group.add(flap);
-  }
-  // A few vertical hairline cracks across the cut face.
-  for (let i = 0; i < 4; i++) {
-    const crack = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.6 + 1.1 * hash(i, 30), 0.012), getMaterial('paperEdge'));
-    crack.position.set(faceX + 0.06, 0.75 + hash(i, 31) * 2.4, (hash(i, 32) - 0.5) * width * 0.8);
-    group.add(crack);
-  }
-  // Torn paper sheets curling off the top edge.
-  for (let i = 0; i < 3; i++) {
-    const sheet = new THREE.Mesh(new THREE.BoxGeometry(0.5 + hash(i, 40) * 0.9, 0.03, 1.2 + hash(i, 41) * 1.6), getMaterial(i % 2 ? 'paper' : 'paperEdge'));
-    sheet.position.set(faceX - 0.55 - hash(i, 42) * 0.8, totalHeight + 0.05 + hash(i, 43) * 0.18, (hash(i, 44) - 0.5) * 3.0);
-    sheet.rotation.z = (hash(i, 45) - 0.5) * 0.25;
-    sheet.rotation.y = (hash(i, 46) - 0.5) * 0.3;
+    sheet.position.set(faceX - 0.6 - hash(i, 42) * 0.8, totalHeight + 0.03 + hash(i, 43) * 0.14, (hash(i, 44) - 0.5) * 2.6);
+    sheet.rotation.z = (hash(i, 45) - 0.5) * 0.3;
+    sheet.rotation.y = (hash(i, 46) - 0.5) * 0.35;
     group.add(sheet);
   }
-  // Pressed-paper plinth and a few shards at the foot.
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(depth + 0.5, 0.16, width + 0.5), getMaterial('paperEdge'));
-  plinth.position.set(faceX - depth / 2 + 0.1, 0.08, 0);
+  // Pressed-paper plinth (structural base; no scattered debris on the floor).
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(depth + 0.4, 0.15, width + 0.4), getMaterial('paperEdge'));
+  plinth.position.set(faceX - depth / 2 + 0.1, 0.075, 0);
   group.add(plinth);
-  for (let i = 0; i < 5; i++) {
-    const shard = new THREE.Mesh(
-      new THREE.BoxGeometry(1.2 + hash(i, 9) * 2.2, 0.04, 0.9 + hash(i, 10) * 1.6),
-      getMaterial(i % 2 ? 'paperWarm' : 'paperEdge'),
-    );
-    shard.position.set(faceX + 0.4 + hash(i, 11) * 1.3, 0.03 + i * 0.008, (hash(i, 12) - 0.5) * 4.2);
-    shard.rotation.y = (hash(i, 13) - 0.5) * 0.9;
-    group.add(shard);
-  }
 
-  // Anchor slots on the cut face (+X), four heights; ordered low -> high.
+  // Anchor slots stand proud of the irregular cut face on short mounting
+  // brackets; the rust ring faces the gap and the net's head rope ties to it.
   const slotSpec = [
-    { id: 'A.low', local: [0.09, 1.05, -0.5], normal: [1, 0, 0], kind: 'clamp' },
-    { id: 'A.mid', local: [0.05, 1.9, 0.55], normal: [1, 0, 0], kind: 'ring' },
-    { id: 'A.high', local: [0.14, 2.7, -0.75], normal: [1, 0, 0], kind: 'ring' },
-    { id: 'A.top', local: [0.06, 3.45, 0.35], normal: [1, 0, 0], kind: 'ring' },
+    { id: 'A.low', local: [0.62, 1.05, -0.5], normal: [1, 0, 0], kind: 'clamp' },
+    { id: 'A.mid', local: [0.62, 1.9, 0.55], normal: [1, 0, 0], kind: 'ring' },
+    { id: 'A.high', local: [0.62, 2.7, -0.75], normal: [1, 0, 0], kind: 'ring' },
+    { id: 'A.top', local: [0.62, 3.45, 0.35], normal: [1, 0, 0], kind: 'ring' },
   ];
   const ringSlots = [];
   for (const slot of slotSpec) {
-    const ring = createAnchorRing({ radius: slot.kind === 'clamp' ? 0.15 : 0.17, normal: slot.normal });
+    const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.15, 0.15), getMaterial('iron'));
+    bracket.position.set(0.18, slot.local[1], slot.local[2]);
+    group.add(bracket);
+    const gusset = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.05, 0.3), getMaterial('iron'));
+    gusset.position.set(0.48, slot.local[1] - 0.09, slot.local[2]);
+    group.add(gusset);
+    const ring = createAnchorRing({ radius: slot.kind === 'clamp' ? 0.17 : 0.19, normal: slot.normal });
     ring.position.set(slot.local[0], slot.local[1], slot.local[2]);
     ring.name = slot.id;
     group.add(ring);
-    ringSlots.push({ ...slot, radius: slot.kind === 'clamp' ? 0.15 : 0.17, host: 'paper-block' });
+    ringSlots.push({ ...slot, radius: slot.kind === 'clamp' ? 0.17 : 0.19, host: 'paper-block' });
   }
   markShadows(group);
   group.userData.slots = ringSlots;
@@ -307,7 +319,7 @@ function createSteelFrame(seed = 11) {
   }
   // Node plates on the -X (net) side.
   for (const z of postZ) {
-    for (const y of [1.0, 2.05, 3.1, 3.6]) {
+    for (const y of [1.0, 2.05, 3.1]) {
       const plate = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.34), getMaterial('sageDark'));
       plate.position.set(frameX - 0.14, y, z);
       group.add(plate);
@@ -380,6 +392,33 @@ function createSteelFrame(seed = 11) {
   const base = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.18, 3.1), getMaterial('sageDark'));
   base.position.set(0, 0.09, 0);
   group.add(base);
+  // Bolted base plates under each post (G03-like tower foot detail).
+  for (const z of postZ) {
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 0.62), getMaterial('sage'));
+    plate.position.set(frameX, 0.21, z);
+    group.add(plate);
+    for (const [dx, dz] of [[-0.21, -0.21], [0.21, -0.21], [-0.21, 0.21], [0.21, 0.21]]) {
+      const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.08, 8), getMaterial('bolt'));
+      bolt.position.set(frameX + dx, 0.27, z + dz);
+      group.add(bolt);
+    }
+  }
+  // Diamond gusset plates at the post/beam joints on both faces.
+  for (const z of postZ) {
+    for (const y of [1.0, 2.05, 3.1]) {
+      for (const side of [-1, 1]) {
+        const gusset = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.3, 0.3), getMaterial('sageDark'));
+        gusset.rotation.x = Math.PI / 4;
+        gusset.position.set(frameX + side * 0.1, y, z);
+        group.add(gusset);
+      }
+    }
+  }
+  // A secondary tie beam and its node plates, so the frame reads as a built
+  // support rather than a bare portal.
+  const tie = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, postZ[1] - postZ[0]), getMaterial('sageDark'));
+  tie.position.set(frameX + 0.3, 2.62, 0);
+  group.add(tie);
 
   const slotSpec = [
     { id: 'B.low', local: [-0.16, 1.05, -0.5], normal: [-1, 0, 0], kind: 'clamp' },

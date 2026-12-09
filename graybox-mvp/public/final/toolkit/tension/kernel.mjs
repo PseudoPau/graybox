@@ -91,6 +91,7 @@ export const DEFAULTS = Object.freeze({
   damage: null,
   wobble: 0.5,
   funnel: 1,
+  densityField: 0.6,
 });
 
 export const PRESETS = Object.freeze({
@@ -173,6 +174,7 @@ const RANGES = Object.freeze({
   reinforcement: [0, 1],
   wobble: [0, 1],
   funnel: [0, 2],
+  densityField: [0, 1],
   maxNodes: [16, 200000, true],
   maxFibers: [16, 500000, true],
 });
@@ -325,6 +327,43 @@ function catenarySamples(A, B, extra, segments) {
   points[0] = A.slice();
   points[segments] = B.slice();
   return { points, arc, sag: a * (coshHalf - 1) };
+}
+
+// Sample a catenary at warped arc-length fractions. `warp(t)` must map 0->0 and
+// 1->1; it is used to build a deterministic density field (smaller cells near
+// the anchors/edges, larger cells in the middle) and row-to-row non-parallel
+// spacing. The dense base samples are only used for interpolation.
+function catenaryWarped(A, B, extra, segments, warp) {
+  if (!(segments > 0)) throw new RangeError('segments must be positive');
+  const dense = catenarySamples(A, B, extra, Math.max(64, segments * 4));
+  const pts = dense.points;
+  const out = new Array(segments + 1);
+  out[0] = A.slice();
+  out[segments] = B.slice();
+  for (let i = 1; i < segments; i++) {
+    const f = Math.max(0, Math.min(1, warp(i / segments)));
+    const idx = f * (pts.length - 1);
+    const lo = Math.min(pts.length - 2, Math.floor(idx));
+    const frac = idx - lo;
+    out[i] = lerp3(pts[lo], pts[lo + 1], frac);
+  }
+  return { points: out, arc: dense.arc, sag: dense.sag };
+}
+
+// Density-field warp for the across-the-gap (u) direction. The sin term makes
+// samples denser near both boundary cables and larger in the middle; the
+// per-row amplitude makes rows non-parallel without breaking the endpoints.
+function densityWarpU(t, row, p) {
+  if (t <= 0 || t >= 1) return t;
+  const amp = 0.13 * p.densityField * (0.72 + 0.56 * hash01(p.seed, row, 41));
+  return t - amp * Math.sin(2 * Math.PI * t);
+}
+
+// Same idea along the radial direction of the loop topology (denser near the
+// outer cable and the inner rim).
+function densityWarpRadial(t, p) {
+  if (t <= 0 || t >= 1) return t;
+  return t - 0.12 * p.densityField * Math.sin(2 * Math.PI * t);
 }
 
 // Split `total` into integer counts proportional to `weights`, largest
@@ -573,7 +612,9 @@ function buildBanks(anchors, p) {
   for (let j = 0; j <= Nv; j++) {
     const A = leftBoundary.nodes[j], B = rightBoundary.nodes[j];
     const rowExtra = extra * rowVariation(j);
-    const { points } = catenarySamples(A, B, rowExtra, Nu);
+    // Density field: cells are smaller near the two host banks and larger in the
+    // middle; each row has its own amount, so rows are not parallel copies.
+    const { points } = catenaryWarped(A, B, rowExtra, Nu, (t) => densityWarpU(t, j, p));
     rows.push(points);
   }
   for (let i = 0; i <= Nu; i++) {
@@ -746,7 +787,7 @@ function buildLoop(anchors, p) {
 
   // Radial rails (catenaries from the outer cable to the inner ring).
   for (let s = 0; s < S; s++) {
-    const { points } = catenarySamples(outer[s], innerRing[s], extra, R);
+    const { points } = catenaryWarped(outer[s], innerRing[s], extra, R, (t) => densityWarpRadial(t, p));
     for (let r = 0; r <= R; r++) {
       const n = r * S + s;
       const q = points[r];
@@ -861,6 +902,42 @@ function applyDamage(topology, damage, p) {
     }
   }
 
+  // Second pass: chew extra boundary nodes so the hole outline is jagged at the
+  // one-cell scale rather than following the rectangular grid. Deterministic and
+  // never removes pinned anchor nodes.
+  for (let pass = 0; pass < 2; pass++) {
+    const chew = [];
+    for (let i = 0; i <= Nu; i++) {
+      for (let j = 0; j <= Nv; j++) {
+        const n = i * (Nv + 1) + j;
+        if (removedNode[n] || pinned[n]) continue;
+        let touching = false;
+        for (const [a, b] of [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]]) {
+          if (a < 0 || a > Nu || b < 0 || b > Nv) continue;
+          if (removedNode[a * (Nv + 1) + b]) { touching = true; break; }
+        }
+        if (!touching) continue;
+        if (hash01(damage.seed + 317 + pass * 13, n, 5) < 0.3) chew.push(n);
+      }
+    }
+    if (!chew.length) break;
+    for (const n of chew) removedNode[n] = 1;
+  }
+
+  // 3D centroid of every actually bitten region, used to displace the surviving
+  // hole-edge nodes so the torn outline is not made of rectangles.
+  for (const h of holes) {
+    let cx = 0, cy = 0, cz = 0, count = 0;
+    for (let n = 0; n < nodeCount; n++) {
+      if (!removedNode[n]) continue;
+      const u = gridI[n] / Nu, v = gridJ[n] / Nv;
+      if (Math.hypot((u - h.center[0]) / h.radius, (v - h.center[1]) / h.radius) < 2) {
+        cx += positions[n * 3]; cy += positions[n * 3 + 1]; cz += positions[n * 3 + 2]; count++;
+      }
+    }
+    h.centroid3 = count ? [cx / count, cy / count, cz / count] : null;
+  }
+
   const cellAlive = new Uint8Array(cells.length / 4);
   for (let c = 0; c < cellAlive.length; c++) {
     const a = cells[c * 4], b = cells[c * 4 + 1], d = cells[c * 4 + 2], f = cells[c * 4 + 3];
@@ -923,6 +1000,15 @@ function applyDamage(topology, damage, p) {
   }
 
   // Compact survivors into the main component.
+  let avgEdge = 0, edgeSamples = 0;
+  for (let e = 0; e < edgeA.length; e++) {
+    if (!edgeAlive[e]) continue;
+    if (edgeSamples > 4000) break;
+    avgEdge += segmentLength(positions, edgeA[e], edgeB[e]);
+    edgeSamples++;
+  }
+  if (edgeSamples) avgEdge /= edgeSamples;
+
   const remap = new Int32Array(nodeCount).fill(-1);
   let kept = 0;
   for (let n = 0; n < nodeCount; n++) if (!removedNode[n] && degree[n] > 0) remap[n] = kept++;
@@ -946,6 +1032,32 @@ function applyDamage(topology, damage, p) {
     newGridJ[m] = gridJ[n];
     newHoleAdjacent[m] = holeAdjacent[n];
   }
+  // Move surviving hole-edge nodes a fraction of a cell toward the bitten region
+  // centroid: the rim becomes an irregular torn outline instead of cell corners.
+  const holeCentroids = holes.filter((h) => h.centroid3).map((h) => h.centroid3);
+  for (let n = 0; n < kept; n++) {
+    if (!newHoleAdjacent[n] || newPinned[n] || !holeCentroids.length) continue;
+    let best = null, bestDist = Infinity;
+    for (const c of holeCentroids) {
+      const d = Math.hypot(c[0] - newPositions[n * 3], c[1] - newPositions[n * 3 + 1], c[2] - newPositions[n * 3 + 2]);
+      if (d < bestDist) { bestDist = d; best = c; }
+    }
+    if (!best) continue;
+    const dx = best[0] - newPositions[n * 3];
+    const dy = best[1] - newPositions[n * 3 + 1];
+    const dz = best[2] - newPositions[n * 3 + 2];
+    const l = Math.hypot(dx, dy, dz) || 1e-9;
+    // Deterministic per-node bite direction/magnitude (towards the removed area,
+    // with a small tangential wobble) keeps the tear irregular but stable.
+    const bite = avgEdge * (0.12 + 0.5 * hash01(damage.seed + 91, n, 17));
+    const tangentPhase = hash01(damage.seed + 92, n, 29) * Math.PI * 2;
+    const tx = Math.cos(tangentPhase) * avgEdge * 0.18;
+    const tz = Math.sin(tangentPhase) * avgEdge * 0.18;
+    newPositions[n * 3] += (dx / l) * bite + tx;
+    newPositions[n * 3 + 1] += (dy / l) * bite * 0.35 - avgEdge * 0.06;
+    newPositions[n * 3 + 2] += (dz / l) * bite + tz;
+  }
+
   const newAnchorAttach = new Map();
   for (const [id, n] of topology.anchorAttach) {
     const m = remap[n];
@@ -1192,14 +1304,15 @@ function appendFringe(topology, p, plan) {
     let prev = a;
     for (let k = 1; k <= segs; k++) {
       const t = k / segs;
-      const flick = item.seed * Math.PI * 2 + k * 1.7;
-      const lateral = p.fringeLength * 0.22 * t * Math.sin(flick);
-      const breadth = p.fringeLength * (0.16 + 0.3 * item.seed) * t;
-      const droop = -p.fringeLength * (0.55 * t + 0.55 * t * t);
+      const flick = item.seed * Math.PI * 2 + k * 1.35;
+      // Gravity dominates: the strand hangs down and only drifts/curls slightly.
+      const fall = p.fringeLength * (0.5 * t + 0.78 * t * t);
+      const drift = p.fringeLength * 0.1 * t * item.seed;
+      const curl = p.fringeLength * 0.09 * t * Math.sin(flick) * (0.4 + 0.6 * t);
       const n = cursor++;
-      positions[n * 3] = pa[0] + outward[0] * breadth + Math.cos(flick) * lateral;
-      positions[n * 3 + 1] = pa[1] + droop + 0.05 * Math.sin(flick * 1.3) * t;
-      positions[n * 3 + 2] = pa[2] + outward[2] * breadth + Math.sin(flick) * lateral;
+      positions[n * 3] = pa[0] + outward[0] * drift + Math.cos(flick) * curl;
+      positions[n * 3 + 1] = pa[1] - fall;
+      positions[n * 3 + 2] = pa[2] + outward[2] * drift + Math.sin(flick) * curl;
       nodeFlags[n] = 8;
       fibers.push({ a: prev, b: n, kind: FIBER_KIND.FRINGE });
       prev = n;
@@ -1208,10 +1321,16 @@ function appendFringe(topology, p, plan) {
   return { nodes: totalNew, fibers, positions, nodeFlags, pinned, anchorIndex, nextIndex: cursor };
 }
 
+// Diagonal stay cables / repair fibres. Every one is a straight fibre from an
+// anchor's pinned node to a net node a few cells inside or sideways, so each
+// line can be traced to a specific ring and a specific load path (the adapter
+// draws them in the rust colour). They are authored reinforcement added after
+// the solve; they do not participate in the form-finding equilibrium.
 function planStays(topology, p) {
-  const count = Math.floor(p.reinforcement * 3);
-  if (count <= 0) return [];
+  const density = p.reinforcement;
+  if (density <= 0) return [];
   const stays = [];
+  const longCount = Math.max(1, Math.round(3 * density));
   if (topology.layout === LAYOUTS.BANKS) {
     const Nu = topology.gridIcount, Nv = topology.gridJcount;
     const lookup = new Map();
@@ -1223,12 +1342,16 @@ function planStays(topology, p) {
     for (const n of topology.anchorAttach.values()) {
       const i = topology.gridI[n], j = topology.gridJ[n];
       const step = i === 0 ? 1 : -1;
+      const candidates = [
+        [i + 4 * step, j - 3], [i + 4 * step, j + 3],
+        [i + 2 * step, j - 2], [i + 2 * step, j + 2],
+      ];
       let added = 0;
-      for (const [ti, tj] of [[i + step, j - 2], [i + step, j + 2], [i + 3 * step, j]]) {
-        if (added >= count) break;
+      for (const [ti, tj] of candidates) {
+        if (added >= longCount) break;
         const m = at(ti, tj);
         if (m === undefined || m === n) continue;
-        stays.push({ a: n, b: m });
+        stays.push({ a: n, b: m, long: added < 2 });
         added++;
       }
     }
@@ -1236,16 +1359,20 @@ function planStays(topology, p) {
     let maxRing = 0;
     for (let n = 0; n < topology.nodeCount; n++) if (topology.ringOf[n] > maxRing) maxRing = topology.ringOf[n];
     const spokes = Math.round(topology.nodeCount / (maxRing + 1));
+    const at = (r, s) => {
+      const ss = ((s % spokes) + spokes) % spokes;
+      if (r < 0 || r > maxRing) return -1;
+      const node = r * spokes + ss;
+      return node < topology.nodeCount ? node : -1;
+    };
     for (const n of topology.anchorAttach.values()) {
-      const r = topology.ringOf[n], s = topology.spokeOfNode[n];
+      const s = topology.spokeOfNode[n];
       let added = 0;
-      for (const [ds, dr] of [[-2, 1], [2, 1], [0, 2]]) {
-        if (added >= count) break;
-        const ss = ((s + ds) % spokes + spokes) % spokes;
-        const rr = r + dr;
-        const m = rr * spokes + ss;
-        if (m === n || m >= topology.nodeCount) continue;
-        stays.push({ a: n, b: m });
+      for (const [ds, dr] of [[-4, 3], [4, 3], [-2, 2], [2, 2]]) {
+        if (added >= longCount) break;
+        const m = at(dr, s + ds);
+        if (m < 0 || m === n) continue;
+        stays.push({ a: n, b: m, long: added < 2 });
         added++;
       }
     }
@@ -1258,7 +1385,7 @@ function planStays(topology, p) {
 function checkBudget(nodes, edges, p, anchorCount) {
   if (nodes > p.maxNodes) throw new RangeError(`node budget exceeded: ${nodes} > maxNodes ${p.maxNodes}; reduce segments/rings/spokes or raise the documented budget`);
   const fringeEstimate = Math.ceil(nodes * p.fringeDensity) * p.fringeSegments;
-  const stayEstimate = anchorCount * Math.ceil(p.reinforcement * 3);
+  const stayEstimate = anchorCount * (1 + Math.round(3 * p.reinforcement));
   const fibers = edges + fringeEstimate + stayEstimate;
   if (fibers > p.maxFibers) throw new RangeError(`fibre budget exceeded: ~${fibers} > maxFibers ${p.maxFibers}; reduce density or raise the documented budget`);
 }
