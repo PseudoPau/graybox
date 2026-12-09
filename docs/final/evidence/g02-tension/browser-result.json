@@ -1,0 +1,188 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Lab page loads at 1440x960 with no startup errors (http://127.0.0.1:4361/final/studies/g02-tension/index.html?ui=0)",
+    "Same parameters regenerate a bit-identical network in the browser (geometry hash unchanged)",
+    "Three presets differ in topology (banks vs loop), anchor layout (6/6/8 anchors), density and damage",
+    "Moving host B re-finds the network; head ropes stay on the moved ring hardware (anchor error < 1e-4)",
+    "slack / pretension produce explainable sag changes (measured bounds and slack extra length)",
+    "Damage removes actual cells/fibres (not hidden faces), the rim re-solves and fraying strands hang from it",
+    "Bounded GPU resources across regenerations (geometries 206 -> 206, textures 1, calls 187)",
+    "Recorded 12.2 s of actual continuous parameter changes (200 captured frames)",
+    "No console, page or HTTP errors during the whole run"
+  ],
+  "failures": [],
+  "errors": [],
+  "presets": {
+    "bridge-net": {
+      "solver": "catenary-form-finding + local position relaxation",
+      "layout": "banks",
+      "anchorCount": 6,
+      "nodes": 1305,
+      "netNodes": 1305,
+      "fringeNodes": 0,
+      "freeNodes": 1299,
+      "pinnedNodes": 6,
+      "fibers": 2550,
+      "structureFibers": 2392,
+      "cableFibers": 144,
+      "rimFibers": 0,
+      "fringeFibers": 0,
+      "stayFibers": 14,
+      "cells": 1232,
+      "triangles": 2464,
+      "maxAnchorError": 1.217599610344355e-7,
+      "meanAnchorError": 8.42614967042378e-8,
+      "slackExtra": 0.039335999999999996,
+      "maxStrain": 0.025821015180902143,
+      "meanStrain": 0.000051992875457732756,
+      "maxConstraintError": 0.0027377784373912722,
+      "iterations": 1,
+      "residual": 0.0016867749706554168,
+      "converged": true,
+      "isolatedNodes": 0,
+      "zeroLengthFibers": 0,
+      "components": 1,
+      "droppedNodes": 0,
+      "holes": 0,
+      "removedNodes": 0,
+      "removedCells": 0,
+      "holeBoundaryNodes": 0,
+      "sagDepth": 3.3030160784721376,
+      "bounds": {
+        "min": [
+          -3.914769172668457,
+          0.14698392152786255,
+          -0.4803850054740906
+        ],
+        "max": [
+          3.859682321548462,
+          3.450000047683716,
+          0.6402111053466797
+        ]
+      },
+      "budget": {
+        "maxNodes": 24000,
+        "maxFibers": 160000,
+        "nodes": 1305,
+        "fibers": 2550
+      }
+    },
+    "suspended-canopy": {
+      "solver": "catenary-form-finding + local position relaxation",
+      "layout": "loop",
+      "anchorCount": 6,
+      "nodes": 648,
+      "netNodes": 560,
+      "fringeNodes": 88,
+      "freeNodes": 642,
+      "pinnedNodes": 6,
+      "fibers": 1186,
+      "structureFibers": 1000,
+      "cableFibers": 40,
+      "rimFibers": 40,
+      "fringeFibers": 88,
+      "stayFibers": 18,
+      "cells": 520,
+      "triangles": 1040,
+      "maxAnchorError": 2.0013789123337911e-7,
+      "meanAnchorError": 1.0151992183149089e-7,
+      "slackExtra": 0.0705744,
+      "maxStrain": 0.013366845037180376,
+      "meanStrain": 0.00011526003009831675,
+      "maxConstraintError": 0.0029469109991676623,
+      "iterations": 1,
+      "residual": 0.0013904983896973738,
+      "converged": true,
+      "isolatedNodes": 0,
+      "zeroLengthFibers": 0,
+      "components": 1,
+      "droppedNodes": 0,
+      "holes": 0,
+      "removedNodes": 0,
+      "removedCells": 0,
+      "holeBoundaryNodes": 0,
+      "sagDepth": 2.9251312494277952,
+      "bounds": {
+        "min": [
+          -3.949368715286255,
+          1.0399967432022095,
+          -3.7502498626708984
+        ],
+        "max": [
+          3.9281740188598633,
+          4.050000190734863,
+          0.8650262951850891
+        ]
+      },
+      "budget": {
+        "maxNodes": 24000,
+        "maxFibers": 160000,
+        "nodes": 648,
+        "fibers": 1186
+      }
+    },
+    "broken-weave": {
+      "solver": "catenary-form-finding + local position relaxation",
+      "layout": "banks",
+      "anchorCount": 8,
+      "nodes": 1467,
+      "netNodes": 1367,
+      "fringeNodes": 100,
+      "freeNodes": 1459,
+      "pinnedNodes": 8,
+      "fibers": 2735,
+      "structureFibers": 2431,
+      "cableFibers": 152,
+      "rimFibers": 32,
+      "fringeFibers": 100,
+      "stayFibers": 20,
+      "cells": 1245,
+      "triangles": 2490,
+      "maxAnchorError": 1.5630290866386104e-7,
+      "meanAnchorError": 9.280792660519791e-8,
+      "slackExtra": 0.04295616,
+      "maxStrain": 0.1328013664723756,
+      "meanStrain": 0.00273996805226967,
+      "maxConstraintError": 0.023919424721576488,
+      "iterations": 11,
+      "residual": 0.004896991397975823,
+      "converged": false,
+      "isolatedNodes": 0,
+      "zeroLengthFibers": 0,
+      "components": 1,
+      "droppedNodes": 0,
+      "holes": 4,
+      "removedNodes": 90,
+      "removedCells": 135,
+      "holeBoundaryNodes": 65,
+      "sagDepth": 3.327820260822773,
+      "bounds": {
+        "min": [
+          -4.053942680358887,
+          -0.013065505772829056,
+          -0.9821017980575562
+        ],
+        "max": [
+          3.9982266426086426,
+          3.450000047683716,
+          0.8727973699569702
+        ]
+      },
+      "budget": {
+        "maxNodes": 24000,
+        "maxFibers": 160000,
+        "nodes": 1467,
+        "fibers": 2735
+      }
+    }
+  },
+  "video": {
+    "file": "recordings/parameter-drive.webm",
+    "seconds": 12.208,
+    "capturedFrames": 200,
+    "source": "actual Chrome Page.startScreencast JPEG frames, resampled to 30 fps; not a GPU frame-rate measurement",
+    "drive": "real mouse drags on slack / pretension / damage / host-spread sliders; the net re-forms continuously"
+  },
+  "shotCount": 12
+}
