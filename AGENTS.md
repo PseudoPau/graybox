@@ -1,5 +1,9 @@
 # Graybox engineering collaboration
 
+## D044 / CURRENT TASK — Study 001
+
+Read [Study 001 work plan and DSH handoff](docs/final/STUDY-001-PAPER-GEOLOGY.md). WP01 ChatGPT owns toolkit/paper-geology and paper-geology.test.mjs; WP02 DSH owns studies/visual-lab, its checks and evidence. Work in parallel on disjoint paths; fetch before shared-doc edits, no force push. Kernel v0.1 exists; DSH can import it and run tests. Preserve D042 world slice. No aesthetic acceptance claimed.
+
 ## D043 / CURRENT — World Building System (2026-12-09)
 
 Read [the active production plan and protocol](docs/final/WORLD-BUILDING-SYSTEM.md) first, then DESIGN, latest DECISIONS and STATUS, the design constitution and local instructions. The integration branch is `codex/world-building-system`, based on D042 `2322c8c`. Graybox is the author's ongoing world-building experiment, not a finite Final Edition product. D043 changes the production method, not the current interaction definition: preserve routes and history; validate reusable material and paper-strata capabilities in a bounded Visual Lab before expanding new scale scenes. Web-native runtime with optional offline DCC/AI production is a working hypothesis; no generic DCC, framework rewrite or new service. D040 straight path and no clipping remain effective; curved-path composition is unresolved, not authorized. D042 is the comparison baseline. Older D027–D032 delivery instructions below are historical scopes; their no-research clauses do not override this bounded production study. No main merge, force push, branch deletion, publication or paid service. Update the root handoff files and record actual tests, failures and author acceptance separately.
