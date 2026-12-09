@@ -40,7 +40,18 @@ await cp(source, output, {
   filter: src => {
     const rel = path.relative(source, src);
     if (!rel) return true;
-    if (rel === 'exhibition' + path.sep + 'index.html') return false;
+    // Publish only the current line: the flight, the recollection studies and
+    // the Three.js vendor they import. Older studies stay in the repository.
+    const publishedPrefixes = [
+      'final' + path.sep + 'studies' + path.sep + 'production-recollection',
+      'final' + path.sep + 'studies' + path.sep + 'production-continuum',
+      'final' + path.sep + 'studies' + path.sep + 'production-staging',
+      'final' + path.sep + 'studies' + path.sep + 'production-bde',
+      'final' + path.sep + 'studies' + path.sep + 'production-p01',
+      'final' + path.sep + 'genealogy-config.js',
+      'exhibition' + path.sep + 'vendor',
+    ];
+    if (!publishedPrefixes.some(prefix => rel === prefix || rel.startsWith(prefix + path.sep) || prefix.startsWith(rel + path.sep))) return false;
     return !rel.split(path.sep).some(part => excludedNames.has(part));
   },
 });

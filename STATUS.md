@@ -2,6 +2,12 @@
 
 Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 ## D033 / Inside letter study — 2026-12-09
+### Reset: experiments removed, published tree reduced — 2026-12-09
+
+- The in-world experiments are gone: `passage.js` is restored to the D032 version (no installations, no subspaces), `installations.js` and `subspaces.js` are deleted. The world at the root is the clean black-face start again.
+- Published tree is now a whitelist: `production-recollection` plus its hard dependencies (`production-continuum`, `production-staging`, `production-bde`, `production-p01`, `final/genealogy-config.js`) and `exhibition/vendor`. 116 files, 62.3 MB; everything else stays in the repository and is not published.
+- The root URL is still the flight itself (`index.html` written from `hud-world.html` with a base tag).
+
 ### Published pages tidied — 2026-12-09
 
 - The published root **is** the flight experience: `scripts/build-pages.mjs` writes `index.html` as the world page itself (`hud-world.html` with a `<base>` so its assets resolve), so there is no intermediate landing page and no redirect flash.
