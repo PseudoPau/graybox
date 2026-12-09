@@ -1,6 +1,6 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D043/D044 world-building plan and Study 001 — WP02 Visual Lab delivered by DSH against the WP01 paper-geology kernel.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
 ## D046 / S5–S6 Material System and Motion — 2026-12-09
 
@@ -8,6 +8,15 @@ Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Curr
 - [DSH implementation handoff](docs/final/STUDY-001-S5-S6-IMPLEMENTATION.md): S5.0 fix mislabeled near capture; S5.1 M00 control/M01 mineral/M02 paper (M03 clay optional); S5.2 independent lighting/cavity; S5.3 matched near/far evidence and second seed/preset reuse; S6 continuous lab rail with stop/reverse. DSH can implement recipes directly; no need to wait for ChatGPT shader.
 - D045 checkpoint 2026-12-11, methodology not world completion. Straight world path retained. No +4 changes; Blender unavailable in WP02, GLB optional; Three official modules as justified under D045.
 - Plan written only; implementation, tests, evidence and author review pending. Existing WP02 checks reported below were not rerun. New S5/S6 evidence belongs in `docs/final/evidence/study-001/s5-s6/`.
+
+## DSH-S5/S6 / Study 001 material recipes and lab motion — 2026-12-09
+
+- Follows D046. New `toolkit/materials/recipes.mjs` (dependency-free deterministic tileable maps) and `toolkit/materials/triplanar-material.js` (world-space triplanar color/roughness/height + derivative bump). M00 control, M01 mineral/salt, M02 paper/pulp, M03 clay optional; kernel layer colours retained and the kernel geometry is untouched (hash `09f4ae22c5ebcc46` identical across recipes).
+- Corrected the WP02 capture bug: each capture now asserts camera mode, position, FOV, target and selected UI state, and records recipe/hash/full config in `manifest.json`. Historical stills preserved; new evidence in `docs/final/evidence/study-001/s5-s6/` with a contact sheet.
+- E1 (M00/M01/M02 × near/far, 6 stills), E2 (L0/L1 soft light and cavity/contact ablation, 6 stills), E3 (M01 on seed 812, 2 stills), S6 travel rail (W/S, stop at t=0.37, reverse, 6.65-unit rail clearance, 4 stills). All real captures, same frozen geometry/camera baseline.
+- Checks: `check-paper-geology-lab.cjs` PASS (19 shots, capture assertions, geometry-hash invariance, E1/E2/E3, S6 forward/stop/reverse + clearance, bounded resources, no console/page errors); `material-recipes.test.mjs` 5/5; WP01 kernel 6/6; `final-model` 11/11; `check-diorama` PASS. Chrome 158 headless, macOS 15.8.3.
+- Limits: headless stills only — no author walkthrough yet; surface-only materials (no DCC/AI assets, no baked AO); kernel v0.1 geometry unchanged; M03 optional/unreviewed; GLB/DCC not tested in this pass (Blender is being installed separately on the author's machine, outside this scope); no world integration, main merge or publication.
+- Next: S7 review at 2026-12-11 — decorative distinctness, material/depth at two distances, reusable interface; then decide deepen material, version geometry, add DCC, or propagate.
 
 ## DSH-WP02 / Study 001 Visual Lab — 2026-12-09
 

@@ -1,0 +1,1928 @@
+[
+  {
+    "name": "E1-M00-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 1,
+      "calls": 14,
+      "fps": 48,
+      "recipe": "M00",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M00",
+        "label": "untextured control",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "none",
+        "textureSource": null,
+        "textureSize": null,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 1,
+        "calls": 14,
+        "fps": 48,
+        "recipe": "M00",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E1-M00-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 1,
+      "calls": 14,
+      "fps": 55,
+      "recipe": "M00",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M00",
+        "label": "untextured control",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "none",
+        "textureSource": null,
+        "textureSize": null,
+        "cavity": false
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 1,
+        "calls": 14,
+        "fps": 55,
+        "recipe": "M00",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E1-M01-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 42,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 42,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E1-M01-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 56,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 56,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E1-M02-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 41,
+      "recipe": "M02",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M02",
+        "label": "paper / pulp",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 41,
+        "recipe": "M02",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E1-M02-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 55,
+      "recipe": "M02",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M02",
+        "label": "paper / pulp",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 55,
+        "recipe": "M02",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E2-M01-L0-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 40,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 40,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E2-M01-L0-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 56,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 56,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E2-M01-L1-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 38,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L1",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 38,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E2-M01-L1-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 56,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0,
+        "lighting": "L1",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 56,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E2-M01-cavity-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 44,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": true
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 44,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E2-M01-cavity-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 57,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": true
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 57,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E3-M01-seed812-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 42,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "828b3b656f88b59f",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 812,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "828b3b656f88b59f",
+      "actual": {
+        "seed": 812,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 42,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "828b3b656f88b59f",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E3-M01-seed812-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 55,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "828b3b656f88b59f",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 812,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "828b3b656f88b59f",
+      "actual": {
+        "seed": 812,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 55,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "828b3b656f88b59f",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "S6-travel-forward",
+    "camera": {
+      "mode": "travel",
+      "position": [
+        0,
+        3.3,
+        14.219
+      ],
+      "fov": 36,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0.29992500000000005
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 48,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "travel",
+        "travel": 0.29992500000000005,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 48,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "S6-travel-stop037",
+    "camera": {
+      "mode": "travel",
+      "position": [
+        0,
+        3.44,
+        15.298
+      ],
+      "fov": 36,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0.37
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 50,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "travel",
+        "travel": 0.37,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 50,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "S6-travel-reverse",
+    "camera": {
+      "mode": "travel",
+      "position": [
+        0,
+        4.115,
+        20.495
+      ],
+      "fov": 36,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0.7074999999999992
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 56,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "travel",
+        "travel": 0.7074999999999992,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 56,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "S6-travel-far-end",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0.7074999999999992
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 57,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "09f4ae22c5ebcc46",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "far",
+        "travel": 0.7074999999999992,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "09f4ae22c5ebcc46",
+      "actual": {
+        "seed": 20261209,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 57,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "09f4ae22c5ebcc46",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "S6-rail-clearance",
+    "clearance": {
+      "min": 6.653688526153564,
+      "bounds": {
+        "min": [
+          -6,
+          -0.3416007459163666,
+          -2.5
+        ],
+        "max": [
+          6,
+          4.407928466796875,
+          2.9463114738464355
+        ]
+      }
+    }
+  }
+]

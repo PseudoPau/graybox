@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study 001 · S5–S6 · Material &amp; Motion contact sheet</title>
+<style>
+  :root{color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:#efece4;color:#22261f;font:14px/1.55 system-ui,"PingFang SC",sans-serif}
+  main{max-width:1500px;margin:auto;padding:34px clamp(16px,4vw,60px) 60px}
+  h1{font:500 clamp(28px,4vw,44px)/1.1 Georgia,"Songti SC",serif;letter-spacing:-.04em;margin:0 0 8px}
+  h2{font-size:20px;margin:34px 0 4px;letter-spacing:-.02em}
+  p{color:#555f57;margin:0 0 10px;max-width:900px}
+  .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  figure{margin:0}
+  img{display:block;width:100%;height:auto;border:1px solid #c9c4b6;background:#fff}
+  figcaption{margin-top:5px;font:11px/1.5 ui-monospace,monospace;color:#6b665b}
+  .note{border-left:2px solid #b06a57;padding:5px 0 5px 10px;margin:12px 0 0;color:#7a4a3e;font-size:12.5px}
+  code{font:11.5px ui-monospace,monospace;background:#e6e1d5;padding:0 3px;border-radius:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Material &amp; motion contact sheet</h1>
+  <p>Study 001 / S5–S6. Same paper-geology geometry (hash <code>09f4ae22…</code>, terraced, seed 20261209), fixed cameras, same lights unless stated. Captured headless in system Chrome at 1280×800. Real screenshots; no concept images. The D042 "baseline" in the lab is a labelled approximation, not the diorama.</p>
+
+  <h2>E1 · material identity — one geometry, M00 / M01 / M02</h2>
+  <p>M00 untextured control · M01 mineral/layered salt · M02 paper/pulp. Geometry hash unchanged in all six shots.</p>
+  <div class="row three">
+    <figure><img src="E1-M00-near.png" alt="M00 near"><figcaption>M00 control · near (fov 40, z 9.6)</figcaption></figure>
+    <figure><img src="E1-M01-near.png" alt="M01 near"><figcaption>M01 mineral/salt · near</figcaption></figure>
+    <figure><img src="E1-M02-near.png" alt="M02 near"><figcaption>M02 paper/pulp · near</figcaption></figure>
+  </div>
+  <div class="row three">
+    <figure><img src="E1-M00-far.png" alt="M00 far"><figcaption>M00 control · far (fov 32, z 25)</figcaption></figure>
+    <figure><img src="E1-M01-far.png" alt="M01 far"><figcaption>M01 mineral/salt · far</figcaption></figure>
+    <figure><img src="E1-M02-far.png" alt="M02 paper/pulp · far</figcaption></figure>
+  </div>
+
+  <h2>E2 · light and local depth — M01 held fixed</h2>
+  <p>L0 existing studio vs L1 soft key/fill with a wider shadow radius; cavity/contact is a separate ablation (adapter-side inter-layer gap darkening).</p>
+  <div class="row">
+    <figure><img src="E2-M01-L0-near.png" alt="L0 near"><figcaption>L0 studio · near</figcaption></figure>
+    <figure><img src="E2-M01-L1-near.png" alt="L1 near"><figcaption>L1 soft · near</figcaption></figure>
+    <figure><img src="E2-M01-L0-far.png" alt="L0 far"><figcaption>L0 studio · far</figcaption></figure>
+    <figure><img src="E2-M01-L1-far.png" alt="L1 far"><figcaption>L1 soft · far</figcaption></figure>
+    <figure><img src="E2-M01-cavity-near.png" alt="cavity near"><figcaption>L0 + cavity/contact · near</figcaption></figure>
+    <figure><img src="E2-M01-cavity-far.png" alt="cavity far"><figcaption>L0 + cavity/contact · far</figcaption></figure>
+  </div>
+
+  <h2>E3 · reuse — M01 on a second seed</h2>
+  <p>Same recipe and light on seed 812; geometry hash differs from the default seed, the material does not need rewriting.</p>
+  <div class="row">
+    <figure><img src="E3-M01-seed812-near.png" alt="seed812 near"><figcaption>M01 seed 812 · near</figcaption></figure>
+    <figure><img src="E3-M01-seed812-far.png" alt="seed812 far"><figcaption>M01 seed 812 · far</figcaption></figure>
+  </div>
+
+  <h2>S6 · travel — forward, stop, reverse</h2>
+  <p>Single rail from near (0, 2.7, 9.6) to far (0, 4.7, 25), looking at the fixed target (0, 2.25, 0). W/S move along it; measured minimum rail-to-bounds clearance 6.65 units. Lab-only motion, not world flight.</p>
+  <div class="row">
+    <figure><img src="S6-travel-forward.png" alt="travel after W"><figcaption>after real W — travel advanced</figcaption></figure>
+    <figure><img src="S6-travel-stop037.png" alt="stop at 0.37"><figcaption>non-keyframe stop t = 0.37</figcaption></figure>
+    <figure><img src="S6-travel-reverse.png" alt="after S"><figcaption>after real S — reversed</figcaption></figure>
+    <figure><img src="S6-travel-far-end.png" alt="far end"><figcaption>far end (fixed far camera for reference)</figcaption></figure>
+  </div>
+
+  <p class="note">Camera position, FOV, target, UI selection, recipe, geometry hash and full config were asserted and recorded for every shot in <code>manifest.json</code>. This corrects the WP02 capture bug where 01-near and 03-far were captured from the same (far) camera.</p>
+</main>
+</body>
+</html>

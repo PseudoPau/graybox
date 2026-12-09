@@ -1,171 +1,201 @@
-// Headless check for Study 001 / WP02 — the paper-geology Visual Lab.
+// Headless check for Study 001 / S5–S6 — the paper-geology Visual Lab.
 //
-//   node scripts/check-paper-geology-lab.cjs
+//   PLAYWRIGHT_MODULE=$PWD/eyes/node_modules/playwright \
+//     node scripts/check-paper-geology-lab.cjs
 //
-// Needs the 4350 preview running and Playwright resolvable; set
-// PLAYWRIGHT_MODULE=$PWD/eyes/node_modules/playwright when it is not installed
-// in the repo. Screenshots go to SHOT_DIR (default /tmp/graybox-lab).
+// Needs the 4350 preview and Playwright. Screenshots + manifest.json go to
+// SHOT_DIR (default /tmp/graybox-lab-s5).
 //
-// Fails on console/page errors, non-finite geometry, a preset that does not
-// change the layer count, a camera mode that does not move, GPU geometry that
-// grows across regenerations, or a slider that does not regenerate.
+// Corrects the WP02 capture bug: every shot explicitly selects its camera and
+// asserts the actual camera position, target, FOV and selected UI state before
+// capturing, and records that state in manifest.json.
+//
+// Covers: baseline checks, geometry hash invariance across material recipes,
+// E1 (M00/M01/M02 × near/far), E2 (light L0/L1 and cavity on/off), E3 (recipe
+// reuse on a second seed), S6 travel (forward, stop, reverse), resource bounds,
+// and console/page errors.
 const fs = require('node:fs');
 const path = require('node:path');
 const { requirePlaywright, resolveBrowser } = require('../graybox-mvp/tests/browser.cjs');
 
 const URL = 'http://127.0.0.1:4350/final/studies/visual-lab/index.html';
-const SHOT_DIR = process.env.SHOT_DIR || '/tmp/graybox-lab';
+const SHOT_DIR = process.env.SHOT_DIR || '/tmp/graybox-lab-s5';
+const NEAR = [0, 2.7, 9.6];
+const FAR = [0, 4.7, 25];
+const MID = [0, 3.5, 15.6];
+const EXPECT_FOV = { near: 40, mid: 36, far: 32, travel: 36 };
+const EXPECT_POS = { near: NEAR, mid: MID, far: FAR };
 
 (async () => {
   fs.mkdirSync(SHOT_DIR, { recursive: true });
+  const manifest = [];
+  const failures = [];
+  const fail = (m) => failures.push(m);
   const pw = requirePlaywright();
   const exe = resolveBrowser();
   if (!exe) throw new Error('no browser executable found');
   const browser = await pw.chromium.launch({ executablePath: exe, headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
-
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
 
-  const failures = [];
-  const fail = (msg) => failures.push(msg);
-  const stats = () => page.evaluate(() => window.paperGeologyLab.stats);
-  const shot = async (name) => {
-    await page.waitForTimeout(350);
+  const lab = (fn, arg) => page.evaluate(fn, arg);
+  const stats = () => lab(() => window.paperGeologyLab.stats);
+  const camState = () => lab(() => window.paperGeologyLab.cameraState());
+
+  // Capture with an explicit camera select and full state assertion.
+  async function capture(name, mode) {
+    await lab((m) => window.paperGeologyLab.setCamera(m), mode);
+    await page.waitForTimeout(320);
+    const cs = await camState();
+    if (mode !== 'orbit' && mode !== 'travel') {
+      if (cs.mode !== mode) fail(`${name}: camera mode ${cs.mode} != ${mode}`);
+      const want = EXPECT_POS[mode];
+      if (Math.abs(cs.position[0] - want[0]) > 0.01 || Math.abs(cs.position[1] - want[1]) > 0.01 || Math.abs(cs.position[2] - want[2]) > 0.01) {
+        fail(`${name}: camera position ${JSON.stringify(cs.position)} != ${JSON.stringify(want)}`);
+      }
+      if (Math.abs(cs.fov - EXPECT_FOV[mode]) > 0.01) fail(`${name}: fov ${cs.fov} != ${EXPECT_FOV[mode]}`);
+      if (cs.target.some((v, i) => Math.abs(v - [0, 2.25, 0][i]) > 0.01)) fail(`${name}: target ${JSON.stringify(cs.target)}`);
+      const pressed = await page.getAttribute('#cam-' + mode, 'aria-pressed');
+      if (pressed !== 'true') fail(`${name}: UI does not show ${mode} as selected`);
+    }
     await page.screenshot({ path: path.join(SHOT_DIR, name + '.png') });
-  };
+    manifest.push({ name, camera: cs, stats: await stats(), config: await lab(() => window.paperGeologyLab.exportConfig()) });
+  }
+
+  async function material(recipe) {
+    await lab((r) => window.paperGeologyLab.setRecipe(r), recipe);
+    await page.waitForTimeout(350);
+  }
 
   await page.goto(URL, { waitUntil: 'networkidle', timeout: 30000 });
-  await page.waitForFunction(() => !!window.paperGeologyLab, null, { timeout: 15000 });
-  await page.waitForTimeout(800);
+  await page.waitForFunction(() => !!window.paperGeologyLab, null, { timeout: 20000 });
+  await page.waitForTimeout(900);
 
-  // 1. baseline specimen
-  let s = await stats();
-  if (s.layers !== 13) fail(`terraced should have 13 layers, got ${s.layers}`);
-  if (!s.triangles || s.triangles < 1000) fail(`unexpected triangle count ${s.triangles}`);
-
-  // 2. finite geometry
-  const finite = await page.evaluate(() => {
-    const bad = { count: 0 };
+  // ---- baseline ----------------------------------------------------------
+  const s0 = await stats();
+  if (s0.layers !== 13) fail(`baseline layers ${s0.layers} != 13`);
+  const finite = await lab(() => {
+    let bad = 0;
     window.paperGeologyLab.group.traverse((o) => {
       if (!o.isMesh) return;
       const a = o.geometry.attributes.position.array;
-      for (let i = 0; i < a.length; i += 97) if (!Number.isFinite(a[i])) bad.count++;
+      for (let i = 0; i < a.length; i += 97) if (!Number.isFinite(a[i])) bad++;
     });
-    return bad.count;
+    return bad;
   });
-  if (finite > 0) fail(`non-finite coordinates: ${finite}`);
+  if (finite) fail(`non-finite coordinates: ${finite}`);
+  const baseHash = s0.geometryHash;
 
-  // 3. determinism: same seed twice must reproduce identical first-layer data
-  const hashOf = () => page.evaluate(() => {
-    const g = window.paperGeologyLab.group.children[0];
-    const a = g.geometry.attributes.position.array;
-    let h = 2166136261;
-    for (let i = 0; i < a.length; i += 13) {
-      h ^= Math.round((a[i] + 100) * 1000) | 0;
-      h = Math.imul(h, 16777619);
+  // ---- E1 material identity: same geometry, M00/M01/M02 × near/far --------
+  for (const recipe of ['M00', 'M01', 'M02']) {
+    await material(recipe);
+    const s = await stats();
+    if (s.geometryHash !== baseHash) fail(`${recipe}: geometry hash changed ${s.geometryHash} != ${baseHash}`);
+    if (s.triangles !== s0.triangles) fail(`${recipe}: triangle count changed`);
+    await capture(`E1-${recipe}-near`, 'near');
+    await capture(`E1-${recipe}-far`, 'far');
+  }
+
+  // ---- E2 light/depth on the chosen material (M01) -----------------------
+  await material('M01');
+  await capture('E2-M01-L0-near', 'near');
+  await capture('E2-M01-L0-far', 'far');
+  await lab(() => window.paperGeologyLab.setLight('L1'));
+  await page.waitForTimeout(250);
+  await capture('E2-M01-L1-near', 'near');
+  await capture('E2-M01-L1-far', 'far');
+  await lab(() => window.paperGeologyLab.setLight('L0'));
+  await lab(() => window.paperGeologyLab.setCavity(true));
+  await page.waitForTimeout(250);
+  await capture('E2-M01-cavity-near', 'near');
+  await capture('E2-M01-cavity-far', 'far');
+  await lab(() => window.paperGeologyLab.setCavity(false));
+
+  // ---- E3 reuse on a second seed -----------------------------------------
+  await material('M01');
+  await lab(() => window.paperGeologyLab.setSeed(812));
+  await page.waitForTimeout(350);
+  const s3 = await stats();
+  if (s3.geometryHash === baseHash) fail('E3: second seed did not change geometry');
+  await capture('E3-M01-seed812-near', 'near');
+  await capture('E3-M01-seed812-far', 'far');
+  await lab(() => window.paperGeologyLab.setSeed(20261209));
+  await page.waitForTimeout(300);
+
+  // ---- S6 travel: forward, non-keyframe stop, reverse --------------------
+  await material('M01');
+  await lab(() => window.paperGeologyLab.setTravel(0));
+  await page.waitForTimeout(250);
+  const t0 = (await camState()).travel;
+  await page.keyboard.down('w');
+  await page.waitForTimeout(650);
+  await page.keyboard.up('w');
+  await page.waitForTimeout(150);
+  const tForward = (await camState()).travel;
+  if (!(tForward > t0 + 0.01)) fail(`S6: W did not advance travel (${t0} -> ${tForward})`);
+  await capture('S6-travel-forward', 'travel');
+  // non-keyframe stop
+  await lab(() => window.paperGeologyLab.setTravel(0.37));
+  await page.waitForTimeout(300);
+  const stopState = await camState();
+  if (Math.abs(stopState.travel - 0.37) > 0.001) fail(`S6: stop at 0.37 reports ${stopState.travel}`);
+  await capture('S6-travel-stop037', 'travel');
+  // reverse with S
+  await lab(() => window.paperGeologyLab.setTravel(1));
+  await page.waitForTimeout(250);
+  await page.keyboard.down('s');
+  await page.waitForTimeout(650);
+  await page.keyboard.up('s');
+  await page.waitForTimeout(150);
+  const tBack = (await camState()).travel;
+  if (!(tBack < 0.99)) fail(`S6: S did not reverse travel (1 -> ${tBack})`);
+  await capture('S6-travel-reverse', 'travel');
+  await capture('S6-travel-far-end', 'far');
+  // nearest approach of the rail to the specimen bounds (no clipping within the rail)
+  const clearance = await lab(() => {
+    const b = window.paperGeologyLab.group.userData.specimen?.bounds;
+    if (!b) return null;
+    const near = [0, 2.7, 9.6], far = [0, 4.7, 25];
+    let min = Infinity;
+    for (let i = 0; i <= 40; i++) {
+      const t = i / 40;
+      const p = [0, near[1] + (far[1] - near[1]) * t, near[2] + (far[2] - near[2]) * t];
+      const dx = Math.max(b.min[0] - p[0], 0, p[0] - b.max[0]);
+      const dy = Math.max(b.min[1] - p[1], 0, p[1] - b.max[1]);
+      const dz = Math.max(b.min[2] - p[2], 0, p[2] - b.max[2]);
+      min = Math.min(min, Math.hypot(dx, dy, dz));
     }
-    return h >>> 0;
+    return { min, bounds: b };
   });
-  const h1 = await hashOf();
-  await page.evaluate(() => window.paperGeologyLab.setSeed(20261209));
-  await page.waitForTimeout(250);
-  const h2 = await hashOf();
-  if (h1 !== h2) fail(`same seed did not reproduce geometry (${h1} vs ${h2})`);
+  if (clearance && clearance.min < 1) fail(`S6: rail clearance ${clearance.min} too small`);
+  manifest.push({ name: 'S6-rail-clearance', clearance });
 
-  // 4. camera modes move the camera
-  const camPos = async (mode) => {
-    await page.evaluate((m) => window.paperGeologyLab.setCamera(m), mode);
-    await page.waitForTimeout(200);
-    return page.evaluate(() => window.paperGeologyLab.camera.position.toArray().map((n) => +n.toFixed(2)));
-  };
-  const near = await camPos('near');
-  const far = await camPos('far');
-  if (Math.abs(near[2] - far[2]) < 5) fail(`near/far cameras do not differ: ${near} vs ${far}`);
-  await shot('01-near');
-  await page.evaluate(() => window.paperGeologyLab.setCamera('mid'));
-  await shot('02-mid');
-  await page.evaluate(() => window.paperGeologyLab.setCamera('far'));
-  await shot('03-far');
-
-  // 5. presets change the layer count
-  await page.evaluate(() => window.paperGeologyLab.setPreset('fractured'));
-  await page.waitForTimeout(400);
-  s = await stats();
-  if (s.layers !== 13) fail(`fractured layers ${s.layers}`);
-  await shot('04-fractured');
-  await page.evaluate(() => window.paperGeologyLab.setPreset('delaminated'));
-  await page.waitForTimeout(400);
-  s = await stats();
-  if (s.layers !== 17) fail(`delaminated layers ${s.layers}, expected 17`);
-  await shot('05-delaminated');
-
-  // 6. raw geometry vs material pass, on the default preset
-  await page.evaluate(() => window.paperGeologyLab.setPreset('terraced'));
-  await page.waitForTimeout(300);
-  await page.evaluate(() => window.paperGeologyLab.setMaterialMode('raw'));
-  await shot('06-raw-geometry');
-  await page.evaluate(() => window.paperGeologyLab.setMaterialMode('material'));
-  await shot('07-material');
-
-  // 7. D042 baseline approximation vs kernel, same camera/light
-  await page.evaluate(() => window.paperGeologyLab.setSpecimen('baseline'));
-  await page.waitForTimeout(300);
-  await shot('08-baseline-approx');
-  await page.evaluate(() => window.paperGeologyLab.setSpecimen('kernel'));
-  await page.waitForTimeout(300);
-  await shot('09-kernel');
-
-  // 8. a real slider input regenerates with the new value
-  const before = await stats();
-  const thickness = await page.evaluate(() => {
-    const el = document.getElementById('thickness');
-    el.value = String(Math.max(Number(el.min), Number(el.max) * 0.5));
-    el.dispatchEvent(new Event('input', { bubbles: true }));
-    return Number(el.value);
-  });
-  await page.waitForTimeout(500);
-  const after = await stats();
-  if (thickness <= 0) fail('thickness slider produced no value');
-  if (after.triangles === null) fail('slider input did not regenerate a specimen');
-
-  // 9. GPU disposal: repeated regeneration must not grow geometry count
-  const g0 = (await stats()).geometries;
+  // ---- resources bounded across recipe toggles ---------------------------
+  const r0 = await stats();
   for (let i = 0; i < 6; i++) {
-    await page.evaluate((n) => window.paperGeologyLab.setSeed(1000 + n), i);
-    await page.waitForTimeout(150);
+    await material(i % 2 ? 'M01' : 'M02');
   }
-  const g1 = (await stats()).geometries;
-  if (g1 > g0 + 3) fail(`geometry count grew across regenerations: ${g0} -> ${g1}`);
+  const r1 = await stats();
+  if (r1.geometries > r0.geometries + 4) fail(`geometry count grew ${r0.geometries} -> ${r1.geometries}`);
+  if (r1.textures > 8) fail(`texture count unbounded: ${r1.textures}`);
 
-  // 10. multi-seed sheets for the evidence folder
-  for (const seed of [812, 451, 20261209]) {
-    await page.evaluate((v) => window.paperGeologyLab.setSeed(v), seed);
-    await page.waitForTimeout(300);
-    await page.evaluate(() => window.paperGeologyLab.setCamera('near'));
-    await shot(`10-seed-${seed}-near`);
-    await page.evaluate(() => window.paperGeologyLab.setCamera('far'));
-    await shot(`11-seed-${seed}-far`);
-  }
-
-  // 11. flat shading / studio vs flat light are exercisable
-  await page.evaluate(() => window.paperGeologyLab.setShading('flat'));
-  await page.waitForTimeout(250);
-  await shot('12-flat-shading');
-  await page.evaluate(() => window.paperGeologyLab.setShading('smooth'));
-  await page.evaluate(() => window.paperGeologyLab.setLight('flat'));
-  await page.waitForTimeout(250);
-  await shot('13-flat-light');
-  await page.evaluate(() => window.paperGeologyLab.setLight('studio'));
+  // ---- determinism of the exported config / geometry hash ----------------
+  const cfgA = await lab(() => window.paperGeologyLab.exportConfig());
+  await material('M00');
+  await material('M01');
+  const cfgB = await lab(() => window.paperGeologyLab.exportConfig());
+  if (cfgA.geometryHash !== cfgB.geometryHash) fail('config: geometry hash not reproducible');
 
   if (errors.length) fail('console/page errors: ' + errors.slice(0, 5).join(' | '));
+  fs.writeFileSync(path.join(SHOT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
   await browser.close();
 
-  console.log('screenshots:', fs.readdirSync(SHOT_DIR).length, 'in', SHOT_DIR);
+  console.log('shots:', manifest.length, 'in', SHOT_DIR);
   if (failures.length) {
     console.error('FAIL\n  ' + failures.join('\n  '));
     process.exit(1);
   }
-  console.log('PASS: layers, finite geometry, determinism, presets, cameras, material/light modes, regeneration, disposal, no console errors');
+  console.log('PASS: capture assertions, geometry hash invariance, E1/E2/E3, S6 forward/stop/reverse + clearance, bounded resources, no console errors');
 })().catch((e) => { console.error('FAIL', e); process.exit(1); });

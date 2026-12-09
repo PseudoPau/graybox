@@ -386,3 +386,18 @@ Effects: Study 001 S5 may add the three example modules and a GLB/GLTF trial as 
 ## 2026-12-09 — D046 / preserve layer specimen, validate materials and motion
 
 Source: author provisionally likes WP02's layered salt appearance and asks ChatGPT to write next-stage instructions for DSH to implement. [S4 review](docs/final/STUDY-001-S4-REVIEW.md) and [implementation handoff](docs/final/STUDY-001-S5-S6-IMPLEMENTATION.md). Production choice: keep geometry v0.1 fixed; test distinct mineral and paper material recipes against untextured control, lighting/depth independently, recipe reuse and continuous lab movement. Clay optional. DSH owns bounded material prototype and lab work; ChatGPT reviews pushed evidence. This supersedes D044's waiting-for-shared-material-implementation allocation only for this prototype. D045 Dec 11 methodology checkpoint, straight world path, no +4 rework remain. No visual acceptance, DCC result, new test execution or runtime implementation in this planning pass. Specific recipes remain hypotheses to validate.
+
+
+## 2026-12-09 — D047 / S5–S6 material recipes, capture correction and lab rail
+
+Source: the D046 handoff (`STUDY-001-S5-S6-IMPLEMENTATION.md`) and the author's provisional feedback on WP02 ("视觉效果还可以，像是层积盐"). D045 still governs the 2026-12-11 methodology checkpoint.
+
+Implementation decisions:
+
+- **Reusable material recipes, geometry untouched.** New `toolkit/materials/recipes.mjs` (dependency-free, deterministic, tileable procedural maps) and `toolkit/materials/triplanar-material.js` (THREE adapter). M00 untextured control, M01 mineral/layered salt, M02 paper/pulp, M03 clay optional. Layer base colours stay the kernel's; differentiation is surface, not a palette swap.
+- **Triplanar world mapping** was chosen over splitting UV seams so the kernel geometry, positions, indices and normals are not modified for the matched comparison. No external assets; 256² procedural maps, colour sRGB, roughness/height linear, seed recorded.
+- **Cavity/contact** is an adapter-side vertex-colour proxy (inter-layer gap darkening) and a separate ablation from the material comparison; it is not baked AO and not a kernel change.
+- **Capture correction.** The WP02 check selected near then far before capturing "01-near", so the archived near/far pair shared one camera. Every S5 capture now asserts camera mode, position, FOV, target and selected UI state before shooting, and records recipe, geometry hash and full config in `manifest.json`; historical stills are preserved and labelled.
+- **S6 travel** is a single deterministic lab rail (near→far, fixed target, W/S, stop/reverse, measured 6.65-unit clearance), not a world camera-policy change.
+
+Effects: S5 evidence (E1/E2/E3) and S6 motion exist for the S7 review; M03 and any GLB/DCC route were not exercised in this pass; no world integration, no author aesthetic acceptance.
