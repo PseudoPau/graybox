@@ -1,6 +1,17 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D039 classic game-tech surface stacking on the +4 → +3 cut face (fold field, vertex AO, detail/roughness sheet, crease line work).** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D041 layered cake-skirt hems and a straight forward path on the +4 → +3 slice.** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+
+## D041 / layered hems in place of even folds — 2026-12-09
+
+- The author notes the reference's folds are not even — they read as a tiered cake skirt, one layer overlapping the next. Each colour layer on the cut face now hangs over the next as an irregular scalloped hem (lumpy drift + faster scallop + fine wrinkle, varying depth and flare along the face), and the crease field gained per-line amplitude drift so creases are unequally strong. [Decision](DECISIONS.md).
+- Measured in headless Chrome: distinct 16-step colour buckets 151/155 at the two stops (from 125/133), mid scanline carries roughly 43/26 strong edge transitions, no console/page errors; real `W` advances. Stills refreshed in `docs/final/evidence/diorama/`. This is a procedural approximation, not the reference's actual layered surfaces; no art acceptance.
+
+## D040 / straight forward path, no clipping or turn — 2026-12-09
+
+- Regression reported by the author — the move clipped out and back through geometry and still turned — is fixed by replacing the curved hug-the-face path with one straight due-north line at constant x/y, about three units clear of the displaced fold surface, look direction straight forward throughout. [Decision](DECISIONS.md).
+- Framing after the fix, by anchor projection: at +3 the colour face, cave and fall sit at the left, the arches and black square centre, the cantilever and strut right, hills behind — matching the +3 frame. At +4 the cut face is passed on the left instead of filling the frame from the right; with one straight forward axis both frames cannot be matched at once. The author decides which frame governs.
+- Headless system Chrome: no console/page errors, real `W` advances, stills refreshed in `docs/final/evidence/diorama/`. No art acceptance.
 
 ## D039 / classic game-tech surface stacking — 2026-12-09
 

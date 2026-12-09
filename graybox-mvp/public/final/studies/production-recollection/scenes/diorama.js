@@ -54,11 +54,57 @@ const FOLD_LINES = [
 function foldField(z, y) {
   let d = 0;
   for (const line of FOLD_LINES) {
-    d += line.amp * Math.tanh(line.k * (line.a * z + line.b * y + line.c));
+    // amplitude drifts along z so no two creases are the same strength
+    const drift = 0.55 + 0.65 * Math.sin(z * 0.085 + line.c * 0.7) * Math.sin(z * 0.031 + line.b);
+    d += line.amp * drift * Math.tanh(line.k * (line.a * z + line.b * y + line.c));
   }
   // fine paper grain
   d += 0.045 * Math.sin(z * 2.3 + y * 1.7) + 0.03 * Math.sin(z * 4.1 - y * 2.9 + 1.2);
   return d;
+}
+
+// A hanging tier ("cake-skirt" hem): attaches at yAt on the cut face and drops
+// away from the wall in an irregular scallop, so each colour layer overlaps the
+// one below instead of ending in a straight line.
+function frillRibbon(zFrom, zTo, yAt, zSteps, rows, offset, material, seed) {
+  const pos = [];
+  const idx = [];
+  const col = [];
+  const uv = [];
+  for (let i = 0; i <= zSteps; i++) {
+    const z = zFrom + (zTo - zFrom) * (i / zSteps);
+    const base = faceX(z) + faceLean(yAt) + offset;
+    // irregular hem: slow lumpy drift + one faster scallop + fine wrinkle
+    const lumpy = 0.5 + 0.5 * Math.sin(z * 0.17 + seed * 2.3);
+    const scallop = 0.5 + 0.5 * Math.sin(z * 0.62 + seed * 1.1);
+    const fine = 0.5 + 0.5 * Math.sin(z * 1.9 + seed * 3.7);
+    const drop = 0.35 + 2.1 * lumpy * scallop + 0.35 * fine;
+    const flare = 0.15 + 1.05 * scallop * (0.6 + 0.4 * lumpy);
+    for (let j = 0; j <= rows; j++) {
+      const t = j / rows;
+      const ease = t * t * (1.2 - 0.2 * t); // hangs, most motion near the hem
+      const x = base + ease * flare;
+      const y = yAt - ease * drop;
+      pos.push(x, y, z);
+      const shade = 1 - 0.16 * ease - 0.05 * Math.max(0, Math.sin(z * 2.1 + seed));
+      col.push(shade, shade, shade);
+      uv.push(z / 18, t * 0.5);
+    }
+  }
+  const row = rows + 1;
+  for (let i = 0; i < zSteps; i++) {
+    for (let j = 0; j < rows; j++) {
+      const a = i * row + j, b = a + 1, c = a + row, d = c + 1;
+      idx.push(a, c, b, b, c, d);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, material);
 }
 
 // Procedural paper texture: faint crease streaks + grain for colour and bump.
@@ -215,6 +261,13 @@ function build(stage) {
     ribbon.name = band.name;
     ribbon.receiveShadow = true;
     scene.add(ribbon);
+  }
+  // Each layer hangs over the next as an irregular scalloped hem.
+  for (const [index, band] of layers.entries()) {
+    const hem = frillRibbon(-34, 46, band.y0, 96, 6, 0.3, band.mat, index + 1);
+    hem.name = 'hem' + index;
+    hem.receiveShadow = true;
+    scene.add(hem);
   }
 
   // ---- Canyon floor: white terraced ground under pale water ----
@@ -433,16 +486,14 @@ function build(stage) {
   // Graybox navigates one axis (W in / S out). The camera always looks forward
   // along the path; the +4 -> +3 change of view comes from the path curving
   // north around the face, not from a camera swing.
+  // One straight forward axis: no turn, and far enough east of the cut face
+  // (face x ~ -10.7..-13.6) that the camera never clips its folds.
   const path = [
-    [-9, 9.2, 44],
-    [-11, 9.1, 40],
-    [-12, 8.9, 36],
-    [-11, 8.6, 32],
-    [-8, 8.3, 29],
-    [-5, 8.1, 27],
-    [-3, 8.0, 25],
-    [-2, 8.0, 23],
-    [-1.5, 8.0, 19],
+    [-4, 8.5, 46],
+    [-4, 8.5, 40],
+    [-4, 8.5, 34],
+    [-4, 8.5, 28],
+    [-4, 8.5, 22],
   ];
   // Look forward along the path (the shared rig's default intent). If the look
   // point collapses onto the camera at the last sample, keep facing north.

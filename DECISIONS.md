@@ -334,3 +334,21 @@ Adopted as the material method for the Final Edition surfaces: stack several che
 Reference set recorded for later passes: detail texturing, normal/parallax mapping, decals, vertex-colour weathering, curvature/cavity maps, triplanar mapping, roughness/wetness masks, lightmaps/vertex AO, layered atmospheric fog, matte painting and camera projection of AI imagery, and normal/depth edge-detection line work. The highest-value remaining trick is camera-projected or triplanar AI-generated textures, because the storyboard's richness comes from image-space detail rather than hand-modelled geometry.
 
 Measured effect in headless Chrome: distinct colour buckets at 16-step quantisation rose from roughly 59/72 to 125/133 across the two stops, with no console/page errors. This improves surface variation but does not yet match the storyboard's richness; that remains an asset-pipeline decision for the author.
+
+
+## 2026-12-09 — D040 / one straight forward path, no clipping, no turn
+
+Source: the author reports that the +4 → +3 move now clips out and back through geometry while still turning the camera — a regression, not a fix.
+
+The D038/D039 path hugged the cut face (about four units at the start, less once the fold displacement is counted) and curved from north-west to north, so the camera crossed the displaced surface and the view rotated. Corrected to one straight line: the camera flies due north at constant x and y along the canyon, well east of the face (minimum clearance about three units against the displaced folds), and looks straight forward throughout. No path curvature, no independent turn, no geometry crossing.
+
+Trade-off recorded honestly: the +3 stop then reads well (colour face, cave and fall at the left; arches and black square centred; cantilever and strut at the right; hills behind), which matches the +3 frame. The +4 frame cannot also match as a head-on close-up: with one straight forward axis, the cut face is passed on the left rather than filling the frame from the right. Matching both frames exactly would require a second camera orientation or a mirrored world, which the one-axis rule and the author's rejection of camera turning exclude. The author decides which frame governs.
+
+
+## 2026-12-09 — D041 / layered cake-skirt hems instead of even folds
+
+Source: the author on the reference: the folds are not even — they read like a tiered cake skirt, one layer overlapping the next.
+
+The cut face no longer ends its colour layers on straight lines. Each layer now hangs over the one below as an irregular scalloped hem: `frillRibbon` attaches at the layer's lower edge and drops away from the wall with a lumpy drift, a faster scallop and a fine wrinkle, so the hem depth and flare vary along the face and no two tiers repeat. The crease field also gained per-line amplitude drift along z so its creases are unequally strong. This replaces the even tanh crease reading with overlapping tiers.
+
+Measured in headless Chrome: distinct 16-step colour buckets rose from about 125/133 to 151/155 across the two stops and the mid scanline now carries roughly 43/26 strong edge transitions, with no console/page errors. Still a procedural approximation of the reference's layered paper/clay surfaces; no art acceptance.
