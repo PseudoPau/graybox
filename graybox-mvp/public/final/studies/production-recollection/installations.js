@@ -164,6 +164,92 @@ export function installScenes(scene, THREE_) {
     return {g, growth};
   })();
 
+  // ── ridge and cut: terrain raised on the world's ground at the outward
+  // band, then cut through along the flight axis. Water sits at one level in
+  // the cut; the gap, plate and growth stand on the cut banks.
+  const cut = (() => {
+    scene.updateMatrixWorld(true);
+    const raycaster = new THREE.Raycaster();
+    const down = new THREE.Vector3(0, -1, 0);
+    const sample = (x, z) => {
+      raycaster.set(new THREE.Vector3(x, 400, z), down);
+      const hits = raycaster.intersectObjects(scene.children, true)
+        .filter(h => h.object.isMesh && !h.object.userData.installation);
+      return hits.length ? hits[0].point.y : -40;
+    };
+    const groundY = Math.min(sample(0, 60), sample(0, 100), sample(0, 140));
+
+    const W = 120, L = 240, segX = 60, segZ = 90;
+    const floorY = -6, wallTop = 14, halfChannel = 14;
+    const geo = new THREE.PlaneGeometry(W, L, segX, segZ);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position, colors = [];
+    const earth = new THREE.Color('#7d7663'), cutStone = new THREE.Color('#8f8a79');
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const inCut = Math.abs(x) < halfChannel ? 1 : Math.max(0, 1 - (Math.abs(x) - halfChannel) / 26);
+      const along = Math.min(1, Math.max(0, (z + L / 2) / 30), Math.max(0, (L / 2 - z) / 30));
+      const ridge = wallTop * Math.min(1, along) * (1 - inCut);
+      const channelFloor = floorY + Math.max(0, Math.abs(x) - halfChannel) * .35;
+      const y = Math.max(channelFloor, groundY + ridge);
+      pos.setY(i, y);
+      const c = earth.clone().lerp(cutStone, 1 - Math.min(1, Math.abs(x) / halfChannel));
+      colors.push(c.r, c.g, c.b);
+    }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    geo.computeVertexNormals();
+    const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors: true, roughness: .97, flatShading: true}));
+    terrain.position.set(0, 0, 100);
+    terrain.userData.installation = true;
+    terrain.receiveShadow = true;
+    group.add(terrain);
+
+    // One water level through the whole cut.
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(halfChannel * 2 + 2, L - 40), new THREE.MeshStandardMaterial({
+      color: '#587c78', roughness: .26, metalness: .2, transparent: true, opacity: .86,
+    }));
+    water.rotation.x = -Math.PI / 2;
+    water.position.set(0, floorY + 1.2, 100);
+    water.userData.installation = true;
+    group.add(water);
+
+    // The narrow point: two walls, the folded plate and its braces.
+    const wallMat = new THREE.MeshStandardMaterial({color: '#a29c8b', roughness: .93});
+    const wall = (x, z, len) => {
+      const w = new THREE.Mesh(new THREE.BoxGeometry(2, 20, len), wallMat);
+      w.position.set(x, floorY + 11, z);
+      w.userData.installation = true;
+      group.add(w);
+    };
+    wall(-9, 96, 30);
+    wall(9, 104, 30);
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(21, .6, 10), new THREE.MeshStandardMaterial({
+      color: '#c3b494', roughness: .9, side: THREE.DoubleSide, flatShading: true,
+    }));
+    plate.position.set(0, wallTop - 1, 100);
+    plate.rotation.set(.05, .16, .04);
+    plate.userData.installation = true;
+    group.add(plate);
+    for (const [x, z] of [[-9, 96], [9, 104]]) {
+      const brace = new THREE.Mesh(new THREE.CylinderGeometry(.18, .24, 14, 6), new THREE.MeshStandardMaterial({color: '#57513f'}));
+      brace.position.set(x * .72, floorY + 6.5, z);
+      brace.rotation.set(z > 100 ? .62 : -.62, 0, x > 0 ? -.5 : .5);
+      brace.userData.installation = true;
+      group.add(brace);
+    }
+    const growth = createWoods({
+      seed: 61, budget: 10, scale: 3.4,
+      anchors: [
+        {p: [-9, wallTop - 3, 86], n: [.5, .5, -.3]},
+        {p: [9, wallTop - 4, 114], n: [-.5, .5, .3]},
+      ],
+      feet: [[-13, floorY + 1, 92], [13, floorY + 1, 108]],
+    });
+    growth.group.userData.installation = true;
+    group.add(growth.group);
+    return {g: terrain, growth, floorY, wallTop, groundY};
+  })();
+
   // ── letter: a flap torn from the black face, still attached at its root ────
   const letter = (() => {
     const g = new THREE.Group();
@@ -204,6 +290,7 @@ export function installScenes(scene, THREE_) {
     return {g, flap};
   })();
 
+  if (typeof window !== 'undefined') window.__instCut = {cut, hill, grey, letter};
   return {
     group, hill, grey, letter,
     update(t) {

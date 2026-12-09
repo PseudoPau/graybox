@@ -22,6 +22,13 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Terrain: scale finding — 2026-12-09
 
+### Terrain: ridge cut into the outward band — 2026-12-09
+
+- Answering "you can even change the terrain": instead of adding a separate hill, `installations.js` now raises a ridge on the world's ground at the outward flight band (z 46–156) and cuts a channel along the axis through it: heightfield 120×240, banks to +14, channel floor −6, one water level, staggered walls at the narrow point, folded plate, braces, growth on the cut banks.
+- Checked at e −0.8 / −1.1 / −1.5: the banks read on both sides of the flight and no errors. Not yet right: the channel floor and water sit below the flight line at that band, and the gap walls are hidden behind the world's C structure — so the passage is not visible yet.
+- Next two numbers to fix: raise the floor/water to the camera height at e −0.9…−1.4, and move the narrow point to where the flight actually crosses (z≈100).
+
+
 - Per the review's water intent (one water level; wide water → staggered wall gap → wide again; a folded plate lodged in the gap with braces back to the wall feet) I built a cut channel with water, staggered walls, plate and growth. Placed at 10 units it disappears at C (the world's terrain there is hundreds of units); scaled to 9× at z 130 it still sits inside the world's own C shell.
 - Conclusion: terrain cannot be added as a separate model at these bands. It has to be **cut into the world's existing terrain** using the section/clipping machinery the world already has, with water added at the cut level. The draft gorge is kept in `installations.js` but not mounted until that cut exists.
 - Open decision: which terrain to cut (C slope or B floor) and whether the channel runs along the flight axis or across it.
