@@ -2,6 +2,12 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D042 the +4 → +3 cut face rebuilt as 26 stacked sheets (no smooth face + hem).** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D044 / Study 001 — 2026-12-09
+
+- [Making plan, step log and DSH handoff](docs/final/STUDY-001-PAPER-GEOLOGY.md). WP01 kernel `graybox-mvp/public/final/toolkit/paper-geology/kernel.mjs` (4261ddf), test suite (3ee20c4), interface/limits README (8642852). Pure JS closed sheets, deterministic shared height field, distinct ledges, tear notches, bounded curl, three presets.
+- Actual checks before upload in isolated V8: determinism, finite coordinates, valid indices and oriented manifold edges passed for all three presets; 65,520 / 65,520 / 85,680 triangles. Node suite, browser, material and visual checks **not run**; no claim of aesthetic quality. No exhaustive inter-sheet intersection check or contact AO yet.
+- DSH next: fetch branch, S1 existing baseline checks, run `node --test graybox-mvp/tests/paper-geology.test.mjs`, implement assigned Visual Lab, produce same-camera near/far and multi-seed evidence. DSH is not yet started; author launches local harness. Preserve D042/diorama and existing routes.
+
 ## D043 / World Building System — 2026-12-09
 
 - New work branch from D042 `2322c8c`; [production plan/protocol](docs/final/WORLD-BUILDING-SYSTEM.md). Root handoff and README align with the current stage; no scene code changed.
