@@ -2,6 +2,13 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D048 / World Backbone + Composite Space — 2026-12-09
+
+- Author approved both proposed directions: preserve complete-world work and high-quality slices in parallel; bound Study 001 to one targeted material improvement and begin spatial composition. [S7 interim review](docs/final/STUDY-001-S7-REVIEW.md) of D047 b854667: H1/H2 partial, H3 technical pass/experience pending, H4 initial same-family reuse; actual screenshots and source reviewed, DSH reported tests not independently rerun. No D047 aesthetic acceptance.
+- [Next phase and ownership](docs/final/D048-WORLD-BACKBONE-COMPOSITE-SPACE.md): DSH starts WB01 World Atlas (19-state real inventory) and WB02 bounded DCC/GLB feasibility now. ChatGPT owns WB03 material v0.2 candidate and WB04 authored Study 002 spatial brief; DSH owns WB05 implementation after brief, WB06 only-needed generator jointly, WB07 actual verification and review.
+- D045 Dec 11 methodology checkpoint remains; no rush to change +4, preserve straight path and existing routes. Preserve Study 001 v0.1 and evidence. No new code, tests or DCC result in D048.
+- [Homepage independent conversation handoff](docs/final/HOMEPAGE-DESIGN-HANDOFF.md): separate design track sharing actual assets; no new homepage branch or publication yet. Current conversation remains world/DSH. Work packages ready, not started by this commit.
+
 ## D046 / S5–S6 Material System and Motion — 2026-12-09
 
 - Author's provisional feedback: “视觉效果还可以，像是层积盐，一层一层的。我看着还行。” [S4 review](docs/final/STUDY-001-S4-REVIEW.md) preserves kernel v0.1 as useful baseline; salt-like identity is a material candidate, not a defect to remove.
