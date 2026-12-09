@@ -2,6 +2,14 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D042 the +4 → +3 cut face rebuilt as 26 stacked sheets (no smooth face + hem).** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D043 / World Building System — 2026-12-09
+
+- New work branch from D042 `2322c8c`; [production plan/protocol](docs/final/WORLD-BUILDING-SYSTEM.md). Root handoff and README align with the current stage; no scene code changed.
+- Current runnable baseline: `/final/studies/production-recollection/diorama.html` (+4→+3); main local entry `/final/studies/production-recollection/hud-world.html`. Start `node scripts/preview-final.mjs`; reference `/final/studies/continuous-scroll/flight-storyboard.html`.
+- Existing DSH baseline checks reported PASS and model tests 11/11, preserved below/as evidence. Not rerun by ChatGPT in this documentation-only pass.
+- Next: baseline check locally, then isolated material/paper-strata Visual Lab with matched camera/light, reproducible presets and A/B asset production comparison where available. No change to existing diorama until evidence.
+- Pending: +4 composition vs D040 straight path, contact shadows and torn edges, DCC route/compatibility, actual author visual acceptance. No new Visual Lab or toolkit exists yet.
+
 ## D042 / cut face as stacked sheets — 2026-12-09
 
 - The author rejects D041: it kept a smooth surface and added an upturned hem ring beneath it, instead of many pieces stacked on one another. The smooth bands and hem add-on are removed; the visible cut face is now 26 overlapping sheets, each with its own thickness, random-walk protrusion, waving front edge and a top ledge stepping back to the wall. Colour follows height (pink / blue / tan / white). A recessed fold-damped backing wall prevents see-through. [Decision](DECISIONS.md).
