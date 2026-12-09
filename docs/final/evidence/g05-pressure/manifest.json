@@ -1,7 +1,7 @@
 {
   "study": "G05-pressure",
   "branch": "study/g05-pressure",
-  "commit": "f8c391ab7696cf4030893f21d0ecd96be796bede",
+  "commit": "73caacc33e65a809c54814336fde9343ea021389",
   "baseCommit": "f8c391ab7696cf4030893f21d0ecd96be796bede",
   "capturedAt": "2026-12-09T12:54:40.684Z",
   "url": "http://127.0.0.1:4364/final/studies/g05-pressure/index.html",
@@ -3794,5 +3794,6 @@
     "Contact is rigid geometric projection plus bounded shoulder smoothing; no physics, no engineering units.",
     "Rigid host parts (ladder frame, portal, press pad, cradles, collars) are study-scale proxies, not G01/G03 generator output.",
     "Screenshots include the lab HUD unless the file name contains \"-clean\"."
-  ]
+  ],
+  "commitNote": "Commit containing exactly this code+evidence (the browser capture itself ran before the commit was created)."
 }

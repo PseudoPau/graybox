@@ -61,9 +61,10 @@ resolved params, camera state, viewport and kernel stats.
 ## 3. Actual results (this run)
 
 Commands were actually run at the time of capture; numbers are copied from
-[`manifest.json`](manifest.json) (see `commit`/`branch` fields there for the exact
-tree the browser run used; the report to the lead records the final HEAD after the
-evidence commit).
+[`manifest.json`](manifest.json). The evidence commit is
+`73caacc33e65a809c54814336fde9343ea021389` on `study/g05-pressure` (pushed to
+origin; the browser capture ran on this same working tree immediately before the
+commit was created).
 
 - `node --test graybox-mvp/tests/pressure.test.mjs` — **21 / 21 pass, 0 fail**.
 - `PLAYWRIGHT_MODULE=… node graybox-mvp/tests/g05-pressure-browser.mjs` —
