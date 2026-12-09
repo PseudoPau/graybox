@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D052 / CURRENT TASK — Composite Space parallel making
+## D054 / CURRENT DESIGN GATE — storyboard correction before Study 002
+
+Read [D054 storyboard construction/perception redline](docs/final/D054-STORYBOARD-CONSTRUCTION-REDLINE.md). Author requires recognizable physical construction, plausible human spatial behavior and coherent fantasy. D053 D1 stabilization is delivered. **Hold D2 / authored Study 002 scene production until the author has reviewed corrected storyboard and spatial design.** ChatGPT owns revised storyboard/plan/section and authored layout; DSH must not guess composition or begin that scene meanwhile. Independent approved generator and material research may continue, without Study 002 integration. Original storyboard images, D032/D042, D045 and historical evidence remain intact. No main merge/publication.
+
+## D052 / prior parallel making plan (D2 gated by D054)
 
 Read [D052 making handoff](docs/final/D052-COMPOSITE-SPACE-MAKING.md). D051 delivered the integration fixture, measured DCC evidence and full-axis technical round trip. DSH main starts D1 targeted stabilization immediately: export/reload, camera evidence, named local anchors, resource lifecycle and real reversible rail checks. ChatGPT owns C1 authored layout/spatial design, C2 one material v0.2 candidate, and C3 interface definition. DSH owns runtime/test layout and integration evidence; do not overwrite authored layout or v0.1. Start authored rendering when C1 arrives, not after all generators. Independent G02–G05 research may use the four specified study/g0* branches/worktrees as a scoped exception to the older codex/* rule; no shared edits or self-merges. Preserve D032/D042, D045 and Dec 11 methodology checkpoint. No main merge, publication or new framework. D052 is a plan/review, not a new implementation.
 
