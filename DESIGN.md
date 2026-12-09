@@ -1,10 +1,14 @@
 # Graybox — Final Edition
 
-Effective 2026-12-05; updated by D032 on 2026-12-08. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
+Effective 2026-12-05; updated by D033 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
 ## Design Constitution v1.0 — effective 2026-12-06
 
 [Relational Morphogenesis / 关系式形态发生](docs/final/DESIGN-CONSTITUTION.md) is the authoritative spatial/art direction. It supersedes conflicting construction assumptions in earlier studies. D024 is the later explicit author amendment for the Phase B gate, visual direction and Reference Book endpoint; it supersedes the constitution’s earlier message-board requirement while retaining navigation and spatial principles. Black Square is origin/source, not a compulsory center; world organization exists independently of observation. Use attraction/repulsion/motion, composition/transformation/transcription and condition-bound morphogenesis. Prioritize nested scale contrast, actual relationships, authored composition, and spatially continuous transitions without main-geometry crossfades. Existing artifact families, K and the seven-world construction are provisional means, not compulsory motifs. Read the constitution before any further art production. Author acceptance of Iteration 10 has not occurred.
+
+## Inside letter study / D033
+
+In the `#inside` review, the author approves the broad idea and asks for softer letters, a less uniform scatter and physical behavior. The review models four local conditions: wire suspension, attachment to a column, deposition at a bank and partial immersion. Position and orientation vary within support zones; open space remains between them. Three views show the same scene, and the original drawings retain the proposed entry into the letter. The author is broadly satisfied with the current review composition and adjustments. Use these spatial relationships as the baseline for continuation. The next local test is a continuous approach from the existing wet letter to its fold and interior, with the paper itself carrying the handoff. The chamber materials and solver coefficients remain provisional. [Decision](DECISIONS.md#2026-12-09--d033--physical-paper-in-the-inside-review)
 
 ## Current production — recognition and a concrete ending / D032
 

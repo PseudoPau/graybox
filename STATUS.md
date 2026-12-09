@@ -1,6 +1,24 @@
 # Graybox Final Edition — status
 
 Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+## D033 / Inside letter study — 2026-12-09
+
+### Entry experiment — approach through the fold (2026-12-09)
+
+- Local entry: [letter-entry.html](http://127.0.0.1:4350/final/studies/production-recollection/letter-entry.html). Independent page; the review entry `spatial-review.html#inside` is unchanged.
+- The letter scene now lives in `letter-scene.js` and is shared by both pages. The review builds it with no options and renders as before; the entry builds it with `{entry:true}`, which holds the lifted edge at fixed heights so the fold can actually be entered. This held fold is a documented local stabilization of the same mesh, not a new letter: position, size, yaw and graphics are identical.
+- The camera path is sampled from the live paper mesh in surface coordinates (`built.surface(u,v)`), not from a spline in empty space: water view → outside the lip → under the lip → inside under the canopy. The bright lip line and the crease line are drawn from the same nodes, so the edge the eye follows outside is the edge that becomes the opening inside.
+- Controls: `W`/`↑` or wheel forward, `S`/`↓` back, `R` returns to the outside. Any position can be stopped. The paper solver is frozen once the eye is under the fold (progress > .52) so the close view is stable to stop and reverse on, and resumes on the way out.
+- Real-input round trip checked: start `(1.55, .94, 2.38)` → fold stop `p .45 (1.06, .44, .75)` → inside stop `p .94 (.80, .22, .90)` → `S` back to `p 0 (1.55, .94, 2.38)`, drift .004. No console/page errors; nearest wet-letter node ≥ .15 at both close stops. Review page re-checked afterwards (three views, pause, no errors); `node --test graybox-mvp/tests/final-model.test.mjs` 11/11.
+- Remaining, not claimed: the interior is still a shallow canopy rather than a chamber — the ceiling reads, the opening and its light do not yet; the entry's silhouette at close range differs slightly from the approved floating letter because the edge is held. The printed-world interior, light through the sheet and anything to look at inside are the next pass.
+
+
+- The author is broadly satisfied with the current review composition and adjustments. The next local candidate is a continuous and reversible approach through the existing wet letter’s fold. At this point the interior is a storyboard.
+
+- [Open the local Inside review](http://127.0.0.1:4350/final/studies/production-recollection/spatial-review.html#inside). One scene with an overview, close water view, bank stack view and motion pause. The earlier entry storyboard sits below the live sample. Uses vendored Three.js and a local paper solver. The wet lift is approximate buoyancy, and the stack is baked sequentially from actual settled meshes. Close views show the paper surfaces before the proposed transition into the letter, which remains in the drawings.
+- Checked in the existing in-app browser: the model loads, view selection works, pause/resume and the retained storyboard disclosure work, and no errors were captured in the final browser check. Inspected the overview and both close views. The numerical probe checked reproducible settling, bank and paper contact, fixed hang points, breeze response, wall clearance, water crossing and sampled constraint error below 2.7%. `node --test graybox-mvp/tests/final-model.test.mjs` passed 11/11. Independent shell listener and headless Chrome startup were denied by the environment, so the real browser checks used the existing tab.
+- This is a scoped review model. The production World has no letter physics from this study; the continuous flight into the letter and final paper materials have not been implemented.
+
 ## Deep F cavity — 2026-12-08
 
 - Flight view only: e=5/6 climate anchors move from cream to grey (bg `#b9c0c2`→`#9ba3a7`, fog `#b3babc`→`#99a1a5`, ambient 1.02→0.92), and the archive sits inside an inward-facing faceted shell (radius 30, z −58…−104) with a 6.4×40 light slit in the far wall and a floor at y −15. `world.html` keeps the previous light field. Candidate for author review; no art acceptance claimed.

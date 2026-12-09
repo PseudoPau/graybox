@@ -32,6 +32,8 @@ node scripts/preview-final.mjs
 | --- | --- |
 | [D032 最新完整世界](http://127.0.0.1:4350/final/studies/production-recollection/world.html) | 生成对应、稳定配准、E→F 轻媒介与进入故事 |
 | [D032 审查与录屏](http://127.0.0.1:4350/final/studies/production-recollection/index.html) | 实机停留／往返、D031 对照、技术与来源 |
+| [深处的信件试样](http://127.0.0.1:4350/final/studies/production-recollection/spatial-review.html#inside) | 三维纸张、挂接、岸边叠压与贴水近景 |
+| [沿折边进入湿信（试验）](http://127.0.0.1:4350/final/studies/production-recollection/letter-entry.html) | W/S 前进后退，可停；从水边经折边进入纸内 |
 | [D031 保留完整世界](http://127.0.0.1:4350/final/studies/production-world/world.html) | 双向航行、独立世界运动、真实资料与稳定原件阅读 |
 | [D031 审查／对照／录屏](http://127.0.0.1:4350/final/studies/production-world/index.html) | A/C/B/D/E/F 实机、构造、性能与 D030 比较 |
 | [D032 原始资料](http://127.0.0.1:4350/final/studies/production-recollection/sources.html) | 十一份来源、署名／版权及实际决策 |
