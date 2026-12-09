@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox · G04 · Fold Lab</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden;
+    background: #ece9e1; color: #22261f;
+    font: 13px/1.55 Inter, system-ui, "PingFang SC", sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: fixed; top: 14px; right: 14px; width: 306px; max-height: calc(100% - 28px);
+    overflow: auto; padding: 14px 16px 16px; background: #f7f5efee; border: 1px solid #c9c4b6;
+    border-radius: 3px; backdrop-filter: blur(6px); }
+  body.ui-hidden #hud { display: none; }
+  #hud h1 { margin: 0 0 2px; font: 500 15px/1.3 Georgia, "Songti SC", serif; letter-spacing: -.01em; }
+  #hud .sub { margin: 0 0 10px; font: 10px/1.5 ui-monospace, monospace; letter-spacing: .06em; color: #6f6a5f; }
+  fieldset { margin: 0 0 10px; padding: 8px 10px 9px; border: 1px solid #d8d3c6; border-radius: 2px; }
+  legend { padding: 0 4px; font: 10px/1 ui-monospace, monospace; letter-spacing: .1em; color: #8a8375; }
+  label { display: grid; grid-template-columns: 82px 1fr 46px; align-items: center; gap: 6px;
+    margin: 3px 0; font-size: 11.5px; color: #3f443c; }
+  label.wide { grid-template-columns: 82px 1fr; }
+  input[type=range] { width: 100%; margin: 0; accent-color: #7a5f2f; }
+  input[type=number] { width: 100%; padding: 2px 4px; border: 1px solid #cfc9bb; border-radius: 2px;
+    font: 11px ui-monospace, monospace; background: #fffdf8; color: #22261f; }
+  select { width: 100%; padding: 2px 4px; border: 1px solid #cfc9bb; border-radius: 2px;
+    font: 11px ui-monospace, monospace; background: #fffdf8; color: #22261f; }
+  output { font: 10.5px ui-monospace, monospace; color: #7a7264; text-align: right; }
+  .row { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .row.button-row > button { flex: 1 1 44%; }
+  button { padding: 4px 6px; border: 1px solid #bdb6a6; border-radius: 2px;
+    background: #fffdf8; color: #2b2f28; font: 11px/1.2 ui-monospace, monospace; cursor: pointer; }
+  button:hover { background: #efeade; }
+  button[aria-pressed=true] { background: #2b2f28; color: #f5f2e9; border-color: #2b2f28; }
+  button:disabled { opacity: .4; cursor: default; }
+  #stats { margin: 8px 0 0; font: 10px/1.7 ui-monospace, monospace; color: #6f6a5f; white-space: pre; }
+  #check { margin: 6px 0 0; font: 10px/1.6 ui-monospace, monospace; color: #4a5545; white-space: pre-wrap; }
+  #error { margin: 6px 0 0; font: 10px/1.5 ui-monospace, monospace; color: #8a2f22; white-space: pre-wrap; }
+  #config { display: none; width: 100%; height: 96px; margin-top: 6px; padding: 5px 6px;
+    border: 1px solid #cfc9bb; border-radius: 2px; background: #fffdf8; color: #3f443c;
+    font: 10px/1.5 ui-monospace, monospace; resize: vertical; }
+  #note { margin: 8px 0 0; font-size: 10.5px; line-height: 1.6; color: #8a8375; }
+  #note b { color: #5f5a4e; font-weight: 600; }
+  .hint { font: 10px/1.5 ui-monospace, monospace; color: #8a8375; margin: 4px 0 0; }
+  @media (max-width: 720px) { #hud { width: calc(100% - 20px); right: 10px; top: 10px; max-height: 46%; } }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+
+<aside id="hud" aria-label="G04 Fold controls">
+  <h1>Fold Lab · G04</h1>
+  <p class="sub">FOLD KERNEL v<span id="version">-</span> · 折 / 撕 / 卷 / 剥离 / 薄壳 · 研究页，非正式世界入口</p>
+
+  <fieldset>
+    <legend>PRESET</legend>
+    <label class="wide">预设 <select id="preset"></select></label>
+    <label class="wide">seed <input id="seed" type="number" min="0" max="4294967295" step="1"></label>
+    <label class="wide">grid <select id="quality">
+      <option value="low">low (轻)</option>
+      <option value="medium" selected>medium (默认)</option>
+      <option value="high">high (预算内最重)</option>
+    </select></label>
+    <label class="wide">surface print <select id="print">
+      <option value="auto" selected>auto (预设主视觉)</option>
+      <option value="test">test image / ink grid (UV evidence)</option>
+      <option value="landscape">printed landscape</option>
+      <option value="plain">plain (无贴图)</option>
+    </select></label>
+  </fieldset>
+
+  <fieldset id="params">
+    <legend>GEOMETRY</legend>
+  </fieldset>
+
+  <fieldset>
+    <legend>VIEW</legend>
+    <div class="row button-row" id="views"></div>
+    <label>travel <input id="travel" type="range" min="0" max="1" step="0.005"><output id="travel-v"></output></label>
+    <div class="row">
+      <button id="tour-enter" type="button">▶ enter / observe</button>
+      <button id="tour-exit" type="button">◀ exit / return</button>
+      <button id="tour-stop" type="button">■ stop</button>
+    </div>
+    <p class="hint">interior: E enter · X exit · Space stop</p>
+  </fieldset>
+
+  <fieldset>
+    <legend>CHECK</legend>
+    <div class="row">
+      <button id="export" type="button">export config</button>
+      <button id="check-basic" type="button">stats</button>
+      <button id="check-full" type="button">geometry check</button>
+      <button id="toggle-ui" type="button">hide UI</button>
+    </div>
+    <textarea id="config" readonly aria-label="current config JSON"></textarea>
+    <div id="check"></div>
+    <div id="error" role="alert"></div>
+  </fieldset>
+
+  <p id="stats">–</p>
+  <p id="note">所有几何由 <b>toolkit/fold/kernel.mjs</b> 实时生成：闭合薄壳（上表面 + 下表面 + 撕口侧壁）、
+  真实折痕/卷曲/剥离、保留原始 UV。截图与录屏只来自本页真实渲染。</p>
+</aside>
+
+<script type="importmap">
+{ "imports": { "three": "../../../exhibition/vendor/three.module.js" } }
+</script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
