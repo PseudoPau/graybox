@@ -1,6 +1,14 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D042 the +4 → +3 cut face rebuilt as 26 stacked sheets (no smooth face + hem).** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D043/D044 world-building plan and Study 001 — WP02 Visual Lab delivered by DSH against the WP01 paper-geology kernel.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+
+## DSH-WP02 / Study 001 Visual Lab — 2026-12-09
+
+- Study 001 WP02 (owner DSH): [Visual Lab](http://127.0.0.1:4350/final/studies/visual-lab/index.html) renders the WP01 paper-geology kernel v0.1 with fixed near/mid/far cameras plus drag-orbit, studio/flat light, material/raw-geometry and smooth/flat-shading modes, preset + seed + thickness/overhang/tear/curl/relief controls, reset, JSON config export, live stats and full GPU disposal on regeneration. The D042 comparison control is an explicitly labelled smooth-band approximation, not the diorama scene. [Step log, commands and stills](docs/final/evidence/study-001/README.md).
+- Infra fix: `graybox-mvp/server.mjs` serves `.mjs` as `text/javascript` (was `application/octet-stream`, which blocked ES-module kernels); the 4350 preview was restarted.
+- Checks run on this branch: `node scripts/check-paper-geology-lab.cjs` PASS — layer counts 13/13/17 for terraced/fractured/delaminated, sampled coordinates finite, same seed reproduces an identical geometry hash, near/far cameras travel, real slider input regenerates, GPU geometry bounded across six regenerations, zero console/page errors. `node --test graybox-mvp/tests/paper-geology.test.mjs` 6/6, `node --test graybox-mvp/tests/final-model.test.mjs` 11/11, `scripts/check-diorama.cjs` PASS. Environment: headless system Chrome 158.0.8127.108, macOS 15.8.3.
+- Limitations: kernel v0.1 is a height-field specimen — no undercut/cave, no folded-over curl, no torn fibres, no contact AO or textures; shared top/rim vertices soften rim creases; no Blender locally so no DCC/GLB sample; the material pass is flat sRGB colour + roughness only. No art acceptance.
+- Next: ChatGPT's S4 geometry critique from these renders; S5 materials A/B (author has approved adding three official example modules for extensibility — D045; Blender absent); S6 continuous near→far motion with an intermediate stop and reverse. Author set a methodology-validation DDL of 2026-12-11 and kept the +4 straight path (D045).
 
 ## D044 / Study 001 — 2026-12-09
 

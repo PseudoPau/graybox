@@ -373,3 +373,12 @@ D043 author clarification (same day): Graybox is also an important personal tool
 ## 2026-12-09 — D044 / parallel Making & Doing, Study 001
 
 Source: author agrees to the architecture and asks ChatGPT and DSH to work in parallel, documenting every key step in GitHub. Adopt [Study 001 work plan](docs/final/STUDY-001-PAPER-GEOLOGY.md): ChatGPT owns geometry kernel, DSH owns local Visual Lab and evidence; material/asset comparison follows. Start with bounded paper geology specimen, not world rewrite. D043 architecture and D040/D042 baseline remain. Exact v0.1 formulas, parameters and presets are engineering candidates, not art decisions. Kernel committed; isolated JS checks passed as recorded in STATUS; expanded Node test suite and visual evidence pending. DSH not launched from chat. No deployment/main change.
+=======
+
+## 2026-12-09 — D045 / author decisions on the world-building plan
+
+Source: the author's direct reply to the DSH review of `codex/world-building-system`: “时间不重要。重点在于方法论的验证。预期在2天内搞定吧。ddl定在12.11。B路线的three取舍，因为我们最后肯定是想要有好的拓展性，所以是要的。我们不要急着改+4。决策的话，保直线。但是在当下，这个场景和构成并不那么重要。不用急着立刻改。”
+
+Decisions recorded: (1) the goal is **methodology validation**, not production speed — a two-day window with **DDL 2026-12-11**; (2) the **B route is approved**: adding three official example modules (GLTFLoader / EffectComposer and their dependencies) is acceptable where it buys long-term extensibility; (3) the **+4 composition stays straight** — D040's straight forward path remains, and the current scene/composition should not be rushed into changes; (4) the existing +4 → +3 diorama is not the current priority — validating the kernel → lab → material pipeline is.
+
+Effects: Study 001 S5 may add the three example modules and a GLB/GLTF trial as part of the A/B; no camera-policy change and no diorama rework in this window; the 12.11 checkpoint is about whether the method produces a convincing specimen, not about finishing the world.
