@@ -1,6 +1,14 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D036 register the +4 cut slab into the +3 material landform as a runnable diorama.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+
+## D036 / +4 → +3 registration into a runnable diorama — 2026-12-09
+
+- The author approves the D035 flight storyboard and names the one open question: the +4 → +3 fault. Resolution: +4 (Woods cut slab, folded plate, exposed strata) and +3 (Finnegan terrace, groove, cave, seepage) are the same cut at two viewing distances, and the folded plate is the element that survives the handoff. The fixed registration chain is tower foot → diagonal brace → folded plate → terrace edge → cut groove + strata → cave mouth → seepage → pale water. [Decision](DECISIONS.md).
+- [Runnable +4 → +3 diorama](http://127.0.0.1:4350/final/studies/production-recollection/diorama.html) replaces the earlier straight through-channel with a groove that dead-ends at a cave. The green tower stands on the west terrace (foot on the edge), its brace lands on the folded plate embedded in the terrace edge, coloured strata line the groove walls, and seepage runs from the cave mouth to the pale water. Rocks sit at the dry foot, pebbles at the water line, a platform reaches from the east shoulder, and paper shards drift on the water.
+- Camera path is a single continuous descent from the tower/slab view (`[-26,13,-28]`) into the groove and on to the cave (`[1.6,-5.5,-52]`), so the folded plate is first read from above (slab scale) and then from below (platform over the cave). Controls are the shared `core/rig.js` W/S/wheel axis with R return; stops are labelled 切面·塔脚 / 折板 / 槽内 / 洞口.
+- Checked with a headless system Chrome against the running 4350 preview: no console or page errors, the rig advances on W, and the camera settles to both path endpoints exactly. This is a provisional static slice with deterministic scatter; plate angle, brace landing, strata heights and the cave interior remain provisional, and no art acceptance is claimed.
+
 ## D035 / first-person static flight storyboard — 2026-12-09
 
 - [Flight storyboard +9 to −9](http://127.0.0.1:4350/final/studies/continuous-scroll/flight-storyboard.html) is the main visual review. It presents four six-view AI-assisted sheets as 24 ordered frames, covering all 19 named positions and five fractional shots. The construction scroll is linked for reference.

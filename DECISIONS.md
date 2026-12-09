@@ -292,3 +292,14 @@ The proposed links are survey path to conduit/host tower; torn framing into the 
 ## 2026-12-09 — D035 / review continuity from the actual viewing direction
 
 Source: the author asks why the long scroll should define the route when flight does not follow a scroll, then explicitly agrees with the distinction and asks for a complete, smooth journey and direct drawing. The scroll remains a construction reference. The main static material is an ordered first-person storyboard with fractional-scale midpoints, visible landmark handoffs and a quiet terminal view. Frame positions and framing are proposed compositions. In the stills, the endpoint references the material on the shell and the D032 reading character; no endpoint runtime change is implied. Technical travel details remain subject to a later runtime pass.
+
+
+## 2026-12-09 — D036 / register +4 cut slab into +3 material landform
+
+Source: the author approves the flight storyboard ("我觉得很好，而且很浪漫，很整体…延续这种视觉风格") and names the one open question — "现在唯一的不确认是 +4 → +3 的断层要怎么解决。解决问题后，把这个场景搭建出来。" The static sheets draw +4 (Woods cut slab, folded plate, exposed strata) and +3 (Finnegan terrace, groove, cave mouth, seepage) in two separate images, so the green tower's foot and the folded plate land at different positions across the handoff and the view "jumps."
+
+Resolution: +4 and +3 are the same cut, seen at two adjacent viewing distances, and the folded plate is the single element that survives the handoff. At +4 it reads as the plate embedded in the punctured slab; at +3 it reads as the terrace-edge platform jutting over the cave. The registration is a fixed spatial chain on one terrain:
+
+tower foot → diagonal brace → folded plate → terrace edge → cut groove + coloured strata → cave mouth → seepage → pale water.
+
+Every link has one fixed (x,z). The tower stands on the terrace (not in the channel), its brace lands on the folded plate, the plate is embedded at the terrace edge directly above the cut groove, the strata line the groove walls, and the cave opens at the groove's dead end with seepage running to the water. The runnable scene therefore descends from the slab/tower view into the groove/cave view, and the same plate is first read from above (slab scale) and then from below (platform over the cave). This replaces the earlier straight through-channel diorama with a groove that dead-ends at a cave, and fixes the tower foot on the terrace edge instead of in the water. Provisional choices remain the exact plate angle, brace landing and strata heights.

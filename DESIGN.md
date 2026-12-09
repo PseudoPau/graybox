@@ -1,10 +1,14 @@
 # Graybox — Final Edition
 
-Effective 2026-12-05; updated by D035 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
+Effective 2026-12-05; updated by D036 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
 ## Design Constitution v1.0 — effective 2026-12-06
 
 [Relational Morphogenesis / 关系式形态发生](docs/final/DESIGN-CONSTITUTION.md) is the authoritative spatial/art direction. It supersedes conflicting construction assumptions in earlier studies. D024 is the later explicit author amendment for the Phase B gate, visual direction and Reference Book endpoint; it supersedes the constitution’s earlier message-board requirement while retaining navigation and spatial principles. Black Square is origin/source, not a compulsory center; world organization exists independently of observation. Use attraction/repulsion/motion, composition/transformation/transcription and condition-bound morphogenesis. Prioritize nested scale contrast, actual relationships, authored composition, and spatially continuous transitions without main-geometry crossfades. Existing artifact families, K and the seven-world construction are provisional means, not compulsory motifs. Read the constitution before any further art production. Author acceptance of Iteration 10 has not occurred.
+
+## +4 → +3 registration / D036
+
+The +4 cut slab (Woods) and the +3 material landform (Finnegan) are the same cut at two adjacent viewing distances, and the folded plate is the element that survives the handoff: embedded in the punctured slab at +4, it reads as the terrace-edge platform jutting over the cave at +3. The registration is one fixed chain on one terrain — tower foot → diagonal brace → folded plate → terrace edge → cut groove + coloured strata → cave mouth → seepage → pale water — and the runnable diorama descends along it so the plate is read from above and then from below. Provisional choices (plate angle, brace landing, strata heights, cave interior) remain implementation-level and are not author art decisions.
 
 ## First-person flight storyboard / D035
 
