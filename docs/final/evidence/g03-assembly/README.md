@@ -13,7 +13,7 @@
 | 项 | 值 |
 | --- | --- |
 | 分支 | `study/g03-assembly` |
-| commit SHA | 视觉 pass 3 提交：`56482191465cae66aade78e8caec48d2790be0c5`（pass 1/2 为 `46455b1` 加其前缀提交；本 README 的 SHA 补记提交见 `git log -1`） |
+| commit SHA | 视觉 pass 3 提交：`191350a3ce0cecd67bcd1d100ffb9fe66f051b35`（单提交，含压缩后证据；pass 1/2 为 `46455b1` 及其前缀） |
 | 基线 SHA | `f8c391ab7696cf4030893f21d0ecd96be796bede` |
 | 是否已 push | 已 push：`origin/study/g03-assembly`（普通 push，未强推、未合并） |
 | 改动目录 | `graybox-mvp/public/final/toolkit/assembly/`、`graybox-mvp/public/final/studies/g03-assembly/`、`graybox-mvp/tests/assembly.test.mjs`、`graybox-mvp/tests/g03-assembly-browser.mjs`、`docs/final/evidence/g03-assembly/` |
