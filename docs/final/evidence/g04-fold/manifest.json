@@ -1,0 +1,1323 @@
+{
+  "generator": "G04 — Fold",
+  "kernelVersion": "0.1.0",
+  "branch": "study/g04-fold",
+  "deliveryCommit": "this evidence is committed together with the code; see git log study/g04-fold -1",
+  "baselineSha": "f8c391ab7696cf4030893f21d0ecd96be796bede",
+  "pageUrl": "http://127.0.0.1:4363/final/studies/g04-fold/index.html",
+  "startCommand": "cd /Users/zhwei/Documents/dev/graybox-worktrees/g04-fold && GRAYBOX_FINAL_PORT=4363 node scripts/preview-final.mjs",
+  "browser": "system Google Chrome (headless) via Playwright",
+  "chrome": "system Google Chrome (headless) on macOS",
+  "viewport": {
+    "width": 1440,
+    "height": 960
+  },
+  "outputFormats": {
+    "screenshots": "PNG 1440×960, deviceScaleFactor 1, real WebGL render",
+    "recording": "VP8 WebM 1280×854, 30 fps resampled from a real Chrome CDP JPEG screencast",
+    "tourStills": "PNG frames extracted from recording/paper-interior-enter-exit.webm at 1 s / 8 s / 16 s"
+  },
+  "presets": {
+    "peeling-square": {
+      "params": {
+        "seed": 20261209,
+        "width": 9,
+        "height": 7,
+        "thickness": 0.26,
+        "foldAngle": 0.42,
+        "foldWidth": 0.4,
+        "bend": 0.35,
+        "curl": 0.6,
+        "peel": 0.8,
+        "tearPos": 0.55,
+        "tearExtent": 0.64,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "camera": {
+        "position": [
+          7.6,
+          5,
+          13.8
+        ],
+        "target": [
+          0.2,
+          3.15,
+          0.25
+        ],
+        "fov": 34
+      },
+      "stats": {
+        "vertices": 38044,
+        "triangles": 70380,
+        "boundaryLoops": 3,
+        "boundaryLength": 67.135,
+        "grid": {
+          "board": {
+            "cells": 5984,
+            "keptCells": 5964,
+            "removedCells": 20
+          },
+          "ink-skin": {
+            "cells": 11832,
+            "keptCells": 11216,
+            "removedCells": 616
+          }
+        },
+        "surfaces": [
+          {
+            "id": "board",
+            "triangles": 24496,
+            "keptCells": 5964,
+            "removedCells": 20,
+            "boundaryLoops": 1
+          },
+          {
+            "id": "ink-skin",
+            "triangles": 45884,
+            "keptCells": 11216,
+            "removedCells": 616,
+            "boundaryLoops": 2
+          }
+        ],
+        "buildMs": 77.4
+      },
+      "bounds": {
+        "min": [
+          -4.501258373260498,
+          -0.006575296632945538,
+          -0.7910757660865784
+        ],
+        "max": [
+          4.501518726348877,
+          7.0255584716796875,
+          1.2250279188156128
+        ]
+      },
+      "fullCheck": {
+        "mode": "full",
+        "surfaces": [
+          {
+            "id": "board",
+            "degenerateTriangles": 0,
+            "signedVolume": 16.321077085796265,
+            "positiveOrientation": true,
+            "boundaryLoops": 1,
+            "weldedVertices": 12250,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "inconsistentEdges": 0,
+            "selfIntersection": {
+              "method": "bounded spatial-hash triangle-pair scan; coplanar contacts not counted; approximate, not a proof",
+              "cellSize": 0.55,
+              "triangles": 24496,
+              "candidatePairs": 120000,
+              "pairBudget": 120000,
+              "hits": 0,
+              "samples": []
+            }
+          },
+          {
+            "id": "ink-skin",
+            "degenerateTriangles": 0,
+            "signedVolume": 1.5083263294728033,
+            "positiveOrientation": true,
+            "boundaryLoops": 2,
+            "weldedVertices": 22942,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "inconsistentEdges": 0,
+            "selfIntersection": {
+              "method": "bounded spatial-hash triangle-pair scan; coplanar contacts not counted; approximate, not a proof",
+              "cellSize": 0.55,
+              "triangles": 45884,
+              "candidatePairs": 120000,
+              "pairBudget": 120000,
+              "hits": 0,
+              "samples": []
+            }
+          }
+        ]
+      }
+    },
+    "folded-image": {
+      "params": {
+        "seed": 20261209,
+        "width": 7.8,
+        "height": 9.6,
+        "thickness": 0.055,
+        "foldAngle": 0.72,
+        "foldWidth": 0.32,
+        "bend": 0.55,
+        "curl": 0.52,
+        "peel": 0,
+        "tearPos": 0.7,
+        "tearExtent": 0.3,
+        "relief": 0.5,
+        "quality": "medium"
+      },
+      "camera": {
+        "position": [
+          4.8,
+          6,
+          15.4
+        ],
+        "target": [
+          0,
+          5.2,
+          0.8
+        ],
+        "fov": 33
+      },
+      "stats": {
+        "vertices": 23106,
+        "triangles": 44312,
+        "boundaryLoops": 1,
+        "boundaryLength": 37.595,
+        "grid": {
+          "print": {
+            "cells": 10904,
+            "keptCells": 10859,
+            "removedCells": 45
+          }
+        },
+        "surfaces": [
+          {
+            "id": "print",
+            "triangles": 44312,
+            "keptCells": 10859,
+            "removedCells": 45,
+            "boundaryLoops": 1
+          }
+        ],
+        "buildMs": 28.5
+      },
+      "bounds": {
+        "min": [
+          -4.217067241668701,
+          1.8494666814804077,
+          0.0074591925367712975
+        ],
+        "max": [
+          4.230127334594727,
+          9.600162506103516,
+          4.641684055328369
+        ]
+      },
+      "fullCheck": {
+        "mode": "full",
+        "surfaces": [
+          {
+            "id": "print",
+            "degenerateTriangles": 0,
+            "signedVolume": 4.307249013594092,
+            "positiveOrientation": true,
+            "boundaryLoops": 1,
+            "weldedVertices": 22158,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "inconsistentEdges": 0,
+            "selfIntersection": {
+              "method": "bounded spatial-hash triangle-pair scan; coplanar contacts not counted; approximate, not a proof",
+              "cellSize": 0.55,
+              "triangles": 44312,
+              "candidatePairs": 120000,
+              "pairBudget": 120000,
+              "hits": 0,
+              "samples": []
+            }
+          }
+        ]
+      }
+    },
+    "paper-interior": {
+      "params": {
+        "seed": 20261209,
+        "width": 19,
+        "height": 6.2,
+        "thickness": 0.16,
+        "foldAngle": 0.55,
+        "foldWidth": 0.2,
+        "bend": 0.5,
+        "curl": 0.3,
+        "peel": 0.55,
+        "tearPos": 0.5,
+        "tearExtent": 0.6,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "camera": {
+        "position": [
+          -10,
+          7,
+          -18
+        ],
+        "target": [
+          0,
+          3.4,
+          -1
+        ],
+        "fov": 34
+      },
+      "stats": {
+        "vertices": 33286,
+        "triangles": 55972,
+        "boundaryLoops": 2,
+        "boundaryLength": 108.586,
+        "grid": {
+          "rolled-shell": {
+            "cells": 11904,
+            "keptCells": 10909,
+            "removedCells": 995
+          },
+          "lining-flap": {
+            "cells": 3696,
+            "keptCells": 2736,
+            "removedCells": 960
+          }
+        },
+        "surfaces": [
+          {
+            "id": "rolled-shell",
+            "triangles": 44532,
+            "keptCells": 10909,
+            "removedCells": 995,
+            "boundaryLoops": 1
+          },
+          {
+            "id": "lining-flap",
+            "triangles": 11440,
+            "keptCells": 2736,
+            "removedCells": 960,
+            "boundaryLoops": 1
+          }
+        ],
+        "buildMs": 40.9
+      },
+      "bounds": {
+        "min": [
+          -9.399712562561035,
+          -0.004444893915206194,
+          -9.512331008911133
+        ],
+        "max": [
+          9.981902122497559,
+          6.225809097290039,
+          9.511846542358398
+        ]
+      },
+      "fullCheck": {
+        "mode": "full",
+        "surfaces": [
+          {
+            "id": "rolled-shell",
+            "degenerateTriangles": 0,
+            "signedVolume": 68.08053311646661,
+            "positiveOrientation": true,
+            "boundaryLoops": 1,
+            "weldedVertices": 22268,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "inconsistentEdges": 0,
+            "selfIntersection": {
+              "method": "bounded spatial-hash triangle-pair scan; coplanar contacts not counted; approximate, not a proof",
+              "cellSize": 0.55,
+              "triangles": 44532,
+              "candidatePairs": 120000,
+              "pairBudget": 120000,
+              "hits": 0,
+              "samples": []
+            }
+          },
+          {
+            "id": "lining-flap",
+            "degenerateTriangles": 0,
+            "signedVolume": 0.8449469597207674,
+            "positiveOrientation": true,
+            "boundaryLoops": 1,
+            "weldedVertices": 5722,
+            "boundaryEdges": 0,
+            "nonManifoldEdges": 0,
+            "inconsistentEdges": 0,
+            "selfIntersection": {
+              "method": "bounded spatial-hash triangle-pair scan; coplanar contacts not counted; approximate, not a proof",
+              "cellSize": 0.55,
+              "triangles": 11440,
+              "candidatePairs": 120000,
+              "pairBudget": 120000,
+              "hits": 0,
+              "samples": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "screenshots": [
+    {
+      "file": "screenshots/peeling-square-far.png",
+      "bytes": 937751,
+      "preset": "peeling-square",
+      "view": "far",
+      "print": "auto",
+      "camera": {
+        "position": [
+          7.6,
+          5,
+          13.8
+        ],
+        "target": [
+          0.2,
+          3.15,
+          0.25
+        ],
+        "fov": 34
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 9,
+        "height": 7,
+        "thickness": 0.26,
+        "foldAngle": 0.42,
+        "foldWidth": 0.4,
+        "bend": 0.35,
+        "curl": 0.6,
+        "peel": 0.8,
+        "tearPos": 0.55,
+        "tearExtent": 0.64,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 38044,
+        "triangles": 70380,
+        "boundaryLoops": 3
+      },
+      "render": {
+        "calls": 9,
+        "triangles": 70386,
+        "geometries": 5,
+        "textures": 7
+      }
+    },
+    {
+      "file": "screenshots/peeling-square-near.png",
+      "bytes": 971343,
+      "preset": "peeling-square",
+      "view": "near",
+      "print": "auto",
+      "camera": {
+        "position": [
+          5.3,
+          2.7,
+          6.2
+        ],
+        "target": [
+          2,
+          1.6,
+          0.85
+        ],
+        "fov": 40
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 9,
+        "height": 7,
+        "thickness": 0.26,
+        "foldAngle": 0.42,
+        "foldWidth": 0.4,
+        "bend": 0.35,
+        "curl": 0.6,
+        "peel": 0.8,
+        "tearPos": 0.55,
+        "tearExtent": 0.64,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 38044,
+        "triangles": 70380,
+        "boundaryLoops": 3
+      },
+      "render": {
+        "calls": 9,
+        "triangles": 70386,
+        "geometries": 5,
+        "textures": 7
+      }
+    },
+    {
+      "file": "screenshots/peeling-square-scroll.png",
+      "bytes": 1080408,
+      "preset": "peeling-square",
+      "view": "scroll",
+      "print": "auto",
+      "camera": {
+        "position": [
+          4.9,
+          1.65,
+          4.2
+        ],
+        "target": [
+          2.6,
+          1.45,
+          0.85
+        ],
+        "fov": 44
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 9,
+        "height": 7,
+        "thickness": 0.26,
+        "foldAngle": 0.42,
+        "foldWidth": 0.4,
+        "bend": 0.35,
+        "curl": 0.6,
+        "peel": 0.8,
+        "tearPos": 0.55,
+        "tearExtent": 0.64,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 38044,
+        "triangles": 70380,
+        "boundaryLoops": 3
+      },
+      "render": {
+        "calls": 9,
+        "triangles": 70386,
+        "geometries": 5,
+        "textures": 7
+      }
+    },
+    {
+      "file": "screenshots/peeling-square-hem.png",
+      "bytes": 1001343,
+      "preset": "peeling-square",
+      "view": "hem",
+      "print": "auto",
+      "camera": {
+        "position": [
+          -0.8,
+          8.6,
+          8.4
+        ],
+        "target": [
+          0.5,
+          5.4,
+          -0.2
+        ],
+        "fov": 36
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 9,
+        "height": 7,
+        "thickness": 0.26,
+        "foldAngle": 0.42,
+        "foldWidth": 0.4,
+        "bend": 0.35,
+        "curl": 0.6,
+        "peel": 0.8,
+        "tearPos": 0.55,
+        "tearExtent": 0.64,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 38044,
+        "triangles": 70380,
+        "boundaryLoops": 3
+      },
+      "render": {
+        "calls": 9,
+        "triangles": 70386,
+        "geometries": 5,
+        "textures": 7
+      }
+    },
+    {
+      "file": "screenshots/folded-image-far.png",
+      "bytes": 1227650,
+      "preset": "folded-image",
+      "view": "far",
+      "print": "auto",
+      "camera": {
+        "position": [
+          4.8,
+          6,
+          15.4
+        ],
+        "target": [
+          0,
+          5.2,
+          0.8
+        ],
+        "fov": 33
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 7.8,
+        "height": 9.6,
+        "thickness": 0.055,
+        "foldAngle": 0.72,
+        "foldWidth": 0.32,
+        "bend": 0.55,
+        "curl": 0.52,
+        "peel": 0,
+        "tearPos": 0.7,
+        "tearExtent": 0.3,
+        "relief": 0.5,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 23106,
+        "triangles": 44312,
+        "boundaryLoops": 1
+      },
+      "render": {
+        "calls": 10,
+        "triangles": 45174,
+        "geometries": 8,
+        "textures": 8
+      }
+    },
+    {
+      "file": "screenshots/folded-image-near.png",
+      "bytes": 1344641,
+      "preset": "folded-image",
+      "view": "near",
+      "print": "auto",
+      "camera": {
+        "position": [
+          3.6,
+          4.8,
+          7.2
+        ],
+        "target": [
+          0.8,
+          4.1,
+          1.2
+        ],
+        "fov": 40
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 7.8,
+        "height": 9.6,
+        "thickness": 0.055,
+        "foldAngle": 0.72,
+        "foldWidth": 0.32,
+        "bend": 0.55,
+        "curl": 0.52,
+        "peel": 0,
+        "tearPos": 0.7,
+        "tearExtent": 0.3,
+        "relief": 0.5,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 23106,
+        "triangles": 44312,
+        "boundaryLoops": 1
+      },
+      "render": {
+        "calls": 6,
+        "triangles": 44318,
+        "geometries": 8,
+        "textures": 8
+      }
+    },
+    {
+      "file": "screenshots/folded-image-detail.png",
+      "bytes": 1351206,
+      "preset": "folded-image",
+      "view": "detail",
+      "print": "auto",
+      "camera": {
+        "position": [
+          2.4,
+          4.7,
+          4.7
+        ],
+        "target": [
+          0.1,
+          3.8,
+          1.2
+        ],
+        "fov": 44
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 7.8,
+        "height": 9.6,
+        "thickness": 0.055,
+        "foldAngle": 0.72,
+        "foldWidth": 0.32,
+        "bend": 0.55,
+        "curl": 0.52,
+        "peel": 0,
+        "tearPos": 0.7,
+        "tearExtent": 0.3,
+        "relief": 0.5,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 23106,
+        "triangles": 44312,
+        "boundaryLoops": 1
+      },
+      "render": {
+        "calls": 6,
+        "triangles": 44318,
+        "geometries": 8,
+        "textures": 8
+      }
+    },
+    {
+      "file": "screenshots/folded-image-pins.png",
+      "bytes": 983546,
+      "preset": "folded-image",
+      "view": "pins",
+      "print": "auto",
+      "camera": {
+        "position": [
+          -3.8,
+          10.4,
+          7.6
+        ],
+        "target": [
+          -1.5,
+          9.4,
+          0.3
+        ],
+        "fov": 38
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 7.8,
+        "height": 9.6,
+        "thickness": 0.055,
+        "foldAngle": 0.72,
+        "foldWidth": 0.32,
+        "bend": 0.55,
+        "curl": 0.52,
+        "peel": 0,
+        "tearPos": 0.7,
+        "tearExtent": 0.3,
+        "relief": 0.5,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 23106,
+        "triangles": 44312,
+        "boundaryLoops": 1
+      },
+      "render": {
+        "calls": 10,
+        "triangles": 45174,
+        "geometries": 8,
+        "textures": 8
+      }
+    },
+    {
+      "file": "screenshots/folded-image-test-grid.png",
+      "preset": "folded-image",
+      "view": "uv",
+      "print": "test",
+      "note": "calibration grid used as UV continuity evidence"
+    },
+    {
+      "file": "screenshots/paper-interior-far.png",
+      "bytes": 1111174,
+      "preset": "paper-interior",
+      "view": "far",
+      "print": "auto",
+      "camera": {
+        "position": [
+          -10,
+          7,
+          -18
+        ],
+        "target": [
+          0,
+          3.4,
+          -1
+        ],
+        "fov": 34
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 19,
+        "height": 6.2,
+        "thickness": 0.16,
+        "foldAngle": 0.55,
+        "foldWidth": 0.2,
+        "bend": 0.5,
+        "curl": 0.3,
+        "peel": 0.55,
+        "tearPos": 0.5,
+        "tearExtent": 0.6,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 33286,
+        "triangles": 55972,
+        "boundaryLoops": 2
+      },
+      "render": {
+        "calls": 27,
+        "triangles": 56919,
+        "geometries": 23,
+        "textures": 15
+      }
+    },
+    {
+      "file": "screenshots/paper-interior-entry.png",
+      "bytes": 1262472,
+      "preset": "paper-interior",
+      "view": "entry",
+      "print": "auto",
+      "camera": {
+        "position": [
+          0.4,
+          2.8,
+          -14.5
+        ],
+        "target": [
+          0.35,
+          3,
+          -5.5
+        ],
+        "fov": 40
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 19,
+        "height": 6.2,
+        "thickness": 0.16,
+        "foldAngle": 0.55,
+        "foldWidth": 0.2,
+        "bend": 0.5,
+        "curl": 0.3,
+        "peel": 0.55,
+        "tearPos": 0.5,
+        "tearExtent": 0.6,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 33286,
+        "triangles": 55972,
+        "boundaryLoops": 2
+      },
+      "render": {
+        "calls": 27,
+        "triangles": 56919,
+        "geometries": 23,
+        "textures": 15
+      }
+    },
+    {
+      "file": "screenshots/paper-interior-inside.png",
+      "bytes": 962014,
+      "preset": "paper-interior",
+      "view": "inside",
+      "print": "auto",
+      "camera": {
+        "position": [
+          2.4,
+          2.7,
+          -2.8
+        ],
+        "target": [
+          -2.4,
+          3.2,
+          5.2
+        ],
+        "fov": 50
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 19,
+        "height": 6.2,
+        "thickness": 0.16,
+        "foldAngle": 0.55,
+        "foldWidth": 0.2,
+        "bend": 0.5,
+        "curl": 0.3,
+        "peel": 0.55,
+        "tearPos": 0.5,
+        "tearExtent": 0.6,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 33286,
+        "triangles": 55972,
+        "boundaryLoops": 2
+      },
+      "render": {
+        "calls": 27,
+        "triangles": 56919,
+        "geometries": 23,
+        "textures": 15
+      }
+    },
+    {
+      "file": "screenshots/paper-interior-flap.png",
+      "bytes": 1156562,
+      "preset": "paper-interior",
+      "view": "flap",
+      "print": "auto",
+      "camera": {
+        "position": [
+          3.6,
+          2.7,
+          3.8
+        ],
+        "target": [
+          -3.4,
+          2.9,
+          0.9
+        ],
+        "fov": 50
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 19,
+        "height": 6.2,
+        "thickness": 0.16,
+        "foldAngle": 0.55,
+        "foldWidth": 0.2,
+        "bend": 0.5,
+        "curl": 0.3,
+        "peel": 0.55,
+        "tearPos": 0.5,
+        "tearExtent": 0.6,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 33286,
+        "triangles": 55972,
+        "boundaryLoops": 2
+      },
+      "render": {
+        "calls": 19,
+        "triangles": 56775,
+        "geometries": 23,
+        "textures": 15
+      }
+    },
+    {
+      "file": "screenshots/paper-interior-threshold.png",
+      "bytes": 1313238,
+      "preset": "paper-interior",
+      "view": "threshold",
+      "print": "auto",
+      "camera": {
+        "position": [
+          0.6,
+          1.3,
+          -11.4
+        ],
+        "target": [
+          0.5,
+          1.9,
+          -7.9
+        ],
+        "fov": 42
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 19,
+        "height": 6.2,
+        "thickness": 0.16,
+        "foldAngle": 0.55,
+        "foldWidth": 0.2,
+        "bend": 0.5,
+        "curl": 0.3,
+        "peel": 0.55,
+        "tearPos": 0.5,
+        "tearExtent": 0.6,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 33286,
+        "triangles": 55972,
+        "boundaryLoops": 2
+      },
+      "render": {
+        "calls": 27,
+        "triangles": 56919,
+        "geometries": 23,
+        "textures": 15
+      }
+    },
+    {
+      "file": "screenshots/paper-interior-exit.png",
+      "bytes": 871991,
+      "preset": "paper-interior",
+      "view": "exit",
+      "print": "auto",
+      "camera": {
+        "position": [
+          8.5,
+          5,
+          16.5
+        ],
+        "target": [
+          0.2,
+          3.2,
+          2.5
+        ],
+        "fov": 42
+      },
+      "params": {
+        "seed": 20261209,
+        "width": 19,
+        "height": 6.2,
+        "thickness": 0.16,
+        "foldAngle": 0.55,
+        "foldWidth": 0.2,
+        "bend": 0.5,
+        "curl": 0.3,
+        "peel": 0.55,
+        "tearPos": 0.5,
+        "tearExtent": 0.6,
+        "relief": 0.35,
+        "quality": "medium"
+      },
+      "stats": {
+        "vertices": 33286,
+        "triangles": 55972,
+        "boundaryLoops": 2
+      },
+      "render": {
+        "calls": 27,
+        "triangles": 56919,
+        "geometries": 23,
+        "textures": 15
+      }
+    },
+    {
+      "file": "screenshots/lab-ui.png",
+      "preset": "peeling-square",
+      "view": "far",
+      "note": "study page with HUD"
+    }
+  ],
+  "recording": {
+    "file": "/Users/zhwei/Documents/dev/graybox-worktrees/g04-fold/docs/final/evidence/g04-fold/recording/paper-interior-enter-exit.webm",
+    "frames": 997,
+    "seconds": 16.6,
+    "source": "actual Chrome JPEG screencast; original timestamps resampled to 30 fps for encoding; not a GPU frame-rate measurement",
+    "tour": {
+      "duration": 16,
+      "samples": [
+        {
+          "t": 0.36,
+          "progress": 0.0218,
+          "active": true,
+          "camera": [
+            -5.8869,
+            4.8936,
+            -16.3538
+          ]
+        },
+        {
+          "t": 1.43,
+          "progress": 0.0885,
+          "active": true,
+          "camera": [
+            -4.0117,
+            3.9465,
+            -14.3812
+          ]
+        },
+        {
+          "t": 2.5,
+          "progress": 0.1551,
+          "active": true,
+          "camera": [
+            -2.1023,
+            3.2623,
+            -12.3381
+          ]
+        },
+        {
+          "t": 3.56,
+          "progress": 0.2218,
+          "active": true,
+          "camera": [
+            -0.3754,
+            2.8358,
+            -10.0859
+          ]
+        },
+        {
+          "t": 4.63,
+          "progress": 0.2884,
+          "active": true,
+          "camera": [
+            0.4187,
+            2.616,
+            -7.3364
+          ]
+        },
+        {
+          "t": 5.69,
+          "progress": 0.3551,
+          "active": true,
+          "camera": [
+            0.7023,
+            2.5998,
+            -4.4695
+          ]
+        },
+        {
+          "t": 6.76,
+          "progress": 0.4218,
+          "active": true,
+          "camera": [
+            0.8188,
+            2.5853,
+            -1.5903
+          ]
+        },
+        {
+          "t": 7.82,
+          "progress": 0.4884,
+          "active": true,
+          "camera": [
+            0.8589,
+            2.6168,
+            1.2908
+          ]
+        },
+        {
+          "t": 8.89,
+          "progress": 0.5551,
+          "active": true,
+          "camera": [
+            0.856,
+            2.7172,
+            4.1711
+          ]
+        },
+        {
+          "t": 9.95,
+          "progress": 0.6207,
+          "active": true,
+          "camera": [
+            0.7713,
+            2.8051,
+            7.0044
+          ]
+        },
+        {
+          "t": 11.02,
+          "progress": 0.6874,
+          "active": true,
+          "camera": [
+            0.9496,
+            3.0735,
+            9.8634
+          ]
+        },
+        {
+          "t": 12.08,
+          "progress": 0.7541,
+          "active": true,
+          "camera": [
+            1.6404,
+            3.6278,
+            12.5925
+          ]
+        },
+        {
+          "t": 13.15,
+          "progress": 0.8207,
+          "active": true,
+          "camera": [
+            3.1903,
+            4.6385,
+            15.0075
+          ]
+        },
+        {
+          "t": 14.21,
+          "progress": 0.8874,
+          "active": true,
+          "camera": [
+            4.8907,
+            5.5586,
+            16.9069
+          ]
+        },
+        {
+          "t": 15.27,
+          "progress": 0.954,
+          "active": true,
+          "camera": [
+            7.0062,
+            6.1918,
+            18.7558
+          ]
+        },
+        {
+          "t": 16.34,
+          "progress": 1,
+          "active": false,
+          "camera": [
+            8.5,
+            6.6,
+            20
+          ]
+        }
+      ],
+      "startedOutside": true,
+      "passedInterior": true,
+      "exitedFarOpening": true
+    }
+  },
+  "checks": [
+    "Study page loaded, kernel built, WebGL rendered and window.g04fold.ready became true.",
+    "peeling-square: full geometry check passed (closed shells, consistent winding, 0 degenerate, 0 sampled self-intersections).",
+    "folded-image: full geometry check passed (closed shells, consistent winding, 0 degenerate, 0 sampled self-intersections).",
+    "Folded Image hero uses the printed landscape; the calibration grid is captured separately as UV evidence (folded-image-test-grid.png).",
+    "paper-interior: full geometry check passed (closed shells, consistent winding, 0 degenerate, 0 sampled self-intersections).",
+    "Paper Interior entry/exit camera path: min clearance 2.518 m to the nearest surface over 97 samples.",
+    "Determinism: rebuilding the same preset through the page returns identical bounds/stats.",
+    "Recording: 997 real frames over 16.6s of the continuous outside→inside→outside camera path.",
+    "No console errors, page errors or failed HTTP responses."
+  ],
+  "errors": [],
+  "files": [
+    {
+      "path": "iteration-1/r1-folded-image-far.png",
+      "bytes": 1080423,
+      "sha256_16": "10a30d5c5c99aaa7"
+    },
+    {
+      "path": "iteration-1/r1-paper-interior-far.png",
+      "bytes": 867056,
+      "sha256_16": "cbd94ac94b81d54f"
+    },
+    {
+      "path": "iteration-1/r1-paper-interior-inside.png",
+      "bytes": 971935,
+      "sha256_16": "3c123d3165f04632"
+    },
+    {
+      "path": "iteration-1/r1-peeling-square-far.png",
+      "bytes": 706920,
+      "sha256_16": "b63d3a41cff13449"
+    },
+    {
+      "path": "recording/paper-interior-enter-exit.webm",
+      "bytes": 2064426,
+      "sha256_16": "093ec60df337261e"
+    },
+    {
+      "path": "screenshots/folded-image-detail.png",
+      "bytes": 1351206,
+      "sha256_16": "d48b7d5829bb7995"
+    },
+    {
+      "path": "screenshots/folded-image-far.png",
+      "bytes": 1227650,
+      "sha256_16": "235d7d15f09a5343"
+    },
+    {
+      "path": "screenshots/folded-image-near.png",
+      "bytes": 1344641,
+      "sha256_16": "b4e98977e653518b"
+    },
+    {
+      "path": "screenshots/folded-image-pins.png",
+      "bytes": 983546,
+      "sha256_16": "e2bea525aa7312d5"
+    },
+    {
+      "path": "screenshots/folded-image-test-grid.png",
+      "bytes": 1198646,
+      "sha256_16": "10bcae778567ee8f"
+    },
+    {
+      "path": "screenshots/lab-ui.png",
+      "bytes": 1026827,
+      "sha256_16": "7112adc0f3ca1d85"
+    },
+    {
+      "path": "screenshots/paper-interior-entry.png",
+      "bytes": 1262472,
+      "sha256_16": "c61ccbbfabf191d8"
+    },
+    {
+      "path": "screenshots/paper-interior-exit.png",
+      "bytes": 871991,
+      "sha256_16": "62c6c65966fe9439"
+    },
+    {
+      "path": "screenshots/paper-interior-far.png",
+      "bytes": 1111174,
+      "sha256_16": "144cc4141664a6b1"
+    },
+    {
+      "path": "screenshots/paper-interior-flap.png",
+      "bytes": 1156562,
+      "sha256_16": "e3050a8c9758725d"
+    },
+    {
+      "path": "screenshots/paper-interior-inside.png",
+      "bytes": 962014,
+      "sha256_16": "5bc1c094e3da8762"
+    },
+    {
+      "path": "screenshots/paper-interior-threshold.png",
+      "bytes": 1313238,
+      "sha256_16": "e8d455443a403288"
+    },
+    {
+      "path": "screenshots/peeling-square-far.png",
+      "bytes": 937751,
+      "sha256_16": "b8e7e82a931f25a7"
+    },
+    {
+      "path": "screenshots/peeling-square-hem.png",
+      "bytes": 1001343,
+      "sha256_16": "0425ba774d7a3e22"
+    },
+    {
+      "path": "screenshots/peeling-square-near.png",
+      "bytes": 971343,
+      "sha256_16": "2e8b430eb718a404"
+    },
+    {
+      "path": "screenshots/peeling-square-scroll.png",
+      "bytes": 1080408,
+      "sha256_16": "a7f30248bb4cb153"
+    },
+    {
+      "path": "screenshots/tour-01-outside-approach.png",
+      "bytes": 518010,
+      "sha256_16": "b8cf36b671c64576"
+    },
+    {
+      "path": "screenshots/tour-02-inside.png",
+      "bytes": 339801,
+      "sha256_16": "e5030bf8c44ea7e7"
+    },
+    {
+      "path": "screenshots/tour-03-outside-return.png",
+      "bytes": 283757,
+      "sha256_16": "b490feecb0be938e"
+    }
+  ]
+}
