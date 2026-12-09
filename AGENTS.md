@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D046 / CURRENT TASK — S5–S6 Material System & Motion
+## D048 / CURRENT TASK — World Backbone + Composite Space
+
+Read [D048 plan and ownership](docs/final/D048-WORLD-BACKBONE-COMPOSITE-SPACE.md) and [S7 interim review](docs/final/STUDY-001-S7-REVIEW.md). Author approved parallel complete-world and high-quality slice tracks; one targeted material v0.2 round, then prioritize actual composition. DSH starts WB01 nineteen-state audit and WB02 local DCC feasibility immediately, owns isolated scene construction after ChatGPT's WB04 authored brief. ChatGPT owns WB03 material v2 candidate and WB04 spatial design; new generators only as needed. Preserve v0.1, existing world, D045 straight path and Dec 11 methodology checkpoint. Homepage is a separate conversation/workstream: [handoff](docs/final/HOMEPAGE-DESIGN-HANDOFF.md). No main merge, release or runtime rewrite. Fetch before writes, keep disjoint file ownership and document actual evidence; no invented acceptance.
+
+## D046 / prior task — S5–S6 Material System & Motion
 
 DSH: read [S5–S6 implementation handoff](docs/final/STUDY-001-S5-S6-IMPLEMENTATION.md) first. Author requests implementation of this next phase. Preserve WP01 kernel v0.1 and D042; correct near/far evidence, implement matched untextured/mineral/paper material comparison, independent light/depth study, reuse on a second configuration and reversible lab motion. DSH owns this bounded prototype including material recipes; ChatGPT reviews actual output. D045 Dec 11 methodology checkpoint and straight world path govern; no +4 rework, main merge, deployment or new paid services. Record actual evidence and limitations. No additional approval needed for bounded work.
 
