@@ -9,6 +9,12 @@ Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Curr
 - G02–G05 separate research threads under D052 scope; no remote branches observed during D051 review, no delivery claimed. Homepage separate. D045 straight world path/no +4 rush and Dec 11 method checkpoint remain.
 - Plan committed; C1–C3 and D1–D3 implementation pending. Remote inspection findings not independently reproduced; no tests rerun or new runtime files in this pass.
 
+## DSH-WI02 / D1 Composite Space stabilisation — 2026-12-09
+
+- Per D052's immediate instruction, implemented D1 only: awaited config export via the real UI click (hashes checked), single-owner reload lifecycle that stages before swapping and keeps the old scene on failure, per-camera asserted captures (D051 stills preserved with a correction note), named local anchors resolved through the full object matrix with synthetic/legacy marking and distance recomputation, complete resource disposal (3 reloads: geometries 41→41, textures 3→3), one continuous W/S stop/reverse trip with 2.42-unit rail clearance (61 AABB samples, approximation), full geometry SHA-256 per kernel object plus validated GLB hash, and actual frame-interval timing separate from clamped dt.
+- `check-composite-space.cjs` PASS. [Evidence](docs/final/evidence/composite-space/README.md) · [WI02 log](docs/final/evidence/composite-space/wi02/README.md).
+- C1 authored layout is not committed at this base (fetch blocked by network at the time of writing), so D2 waits; C2/C3 remain ChatGPT's. No world changes, no material v0.1 changes, no G02–G05 work, no main merge or publication.
+
 ## DSH-WI01 / Composite Space Lab, DCC evidence, world verification — 2026-12-09
 
 - **P0 Composite Space Lab** — [study](graybox-mvp/public/final/studies/composite-space/index.html), [evidence](docs/final/evidence/composite-space/README.md): config-driven assembly of two G01 kernels + one GLB with two anchor connections, one light/fog/water/background, fixed near/mid/far cameras and a W/S travel rail (stop/reverse). Check PASS (3 objects, 41 meshes, 156,732 triangles, hashes bound, no console errors). Test layout only; WB04 authors composition.

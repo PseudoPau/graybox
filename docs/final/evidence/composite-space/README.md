@@ -56,3 +56,15 @@ PLAYWRIGHT_MODULE=$PWD/eyes/node_modules/playwright node scripts/check-composite
 - G02–G05 generators are not present and must not be re-implemented here.
 - Headless fps is diagnostic, not a performance claim. No world integration,
   main merge or publication.
+
+
+## D1 correction and WI02 (2026-12-09)
+
+The D051 captures above are preserved in `legacy-d051/` with a correction note:
+the near still there was taken from the far camera because the check did not
+re-select near before capturing. Corrected, camera-asserted captures and the D1
+stabilisation evidence are in [`wi02/`](wi02/README.md): awaited config export
+through the real UI click, single-owner reload lifecycle, named anchors resolved
+through the full object matrix, bounded resources across reloads (41/3
+geometries/textures unchanged), continuous W/S stop/reverse with 2.42-unit rail
+clearance, full geometry SHA-256, and frame-interval timing.

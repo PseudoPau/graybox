@@ -1,0 +1,144 @@
+{
+  "glbSha": "0335ba9f7633ed49f47205a717688c2feecf3ee5eb3ebcb3b4e918c6fd705f53",
+  "layoutSha": "6385df56b4caec8bd9932f6bdf4b1ef833313e852aed282c5c0e08980ba38e12",
+  "manifest": [
+    {
+      "name": "01-near",
+      "stats": {
+        "objects": 3,
+        "meshes": 41,
+        "geometries": 43,
+        "textures": 3,
+        "calls": 43,
+        "plannedTriangles": 156732,
+        "fps": 37,
+        "layoutHash": "0.1.0-test",
+        "camera": {
+          "mode": "far",
+          "position": [
+            0,
+            4.4,
+            24
+          ],
+          "fov": 34,
+          "travel": 0
+        }
+      }
+    },
+    {
+      "name": "02-mid",
+      "stats": {
+        "objects": 3,
+        "meshes": 41,
+        "geometries": 43,
+        "textures": 3,
+        "calls": 43,
+        "plannedTriangles": 156732,
+        "fps": 46,
+        "layoutHash": "0.1.0-test",
+        "camera": {
+          "mode": "mid",
+          "position": [
+            0,
+            3.2,
+            14.5
+          ],
+          "fov": 40,
+          "travel": 0
+        }
+      }
+    },
+    {
+      "name": "03-far",
+      "stats": {
+        "objects": 3,
+        "meshes": 41,
+        "geometries": 43,
+        "textures": 3,
+        "calls": 43,
+        "plannedTriangles": 156732,
+        "fps": 51,
+        "layoutHash": "0.1.0-test",
+        "camera": {
+          "mode": "far",
+          "position": [
+            0,
+            4.4,
+            24
+          ],
+          "fov": 34,
+          "travel": 0
+        }
+      }
+    },
+    {
+      "name": "04-travel-forward",
+      "stats": {
+        "objects": 3,
+        "meshes": 41,
+        "geometries": 43,
+        "textures": 3,
+        "calls": 43,
+        "plannedTriangles": 156732,
+        "fps": 49,
+        "layoutHash": "0.1.0-test",
+        "camera": {
+          "mode": "travel",
+          "position": [
+            0,
+            2.68,
+            10.543
+          ],
+          "fov": 40,
+          "travel": 0.23330000000000017
+        }
+      }
+    },
+    {
+      "name": "05-travel-stop042",
+      "stats": {
+        "objects": 3,
+        "meshes": 41,
+        "geometries": 43,
+        "textures": 3,
+        "calls": 43,
+        "plannedTriangles": 156732,
+        "fps": 48,
+        "layoutHash": "0.1.0-test",
+        "camera": {
+          "mode": "travel",
+          "position": [
+            0,
+            2.904,
+            9.778
+          ],
+          "fov": 40,
+          "travel": 0.42
+        }
+      }
+    },
+    {
+      "name": "06-travel-reverse",
+      "stats": {
+        "objects": 3,
+        "meshes": 41,
+        "geometries": 43,
+        "textures": 3,
+        "calls": 43,
+        "plannedTriangles": 156732,
+        "fps": 49,
+        "layoutHash": "0.1.0-test",
+        "camera": {
+          "mode": "travel",
+          "position": [
+            0,
+            3.26,
+            8.561
+          ],
+          "fov": 40,
+          "travel": 0.7167500000000001
+        }
+      }
+    }
+  ]
+}

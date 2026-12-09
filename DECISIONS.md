@@ -440,3 +440,15 @@ Effects: integration scaffolding and measured evidence exist for the parallel wo
 ## 2026-12-09 — D052 / parallel authored making and integration stabilization
 
 Source: author asks ChatGPT and DSH to continue in parallel and commit the plan following D051 review. [D052 handoff](docs/final/D052-COMPOSITE-SPACE-MAKING.md) records the review, targeted issues, explicit ownership, minimal anchor interface, evidence and exit gates. ChatGPT owns authored layout/spatial design C1, material candidate C2, interface C3; DSH main owns D1 stabilization and D2 integration/runtime tests. D051 technical round trip passes its stated tolerance; no final visual acceptance. Preserve D032/D042 and v0.1, do not expand lab into framework or repeat DCC/world audit without need. Allow the four previously requested G02–G05 independent research branches/worktrees as scoped exception to codex/*; selective review/integration, not an all-generator gate. D048 remains overall direction, D045 remains interaction/checkpoint. No main merge or publication. The plan and suggested contract are not implemented or tested in this pass.
+
+
+## 2026-12-09 — D053 / D1 Composite Space stabilisation
+
+Source: D052 immediate DSH instruction — implement D1 (targeted stabilisation) first, push evidence, then load C1 when committed. No framework expansion; C1/C2/C3 remain ChatGPT's.
+
+- Config export is now awaited through the real UI click and its JSON is checked against file hashes; reload binds UI/listeners once, keeps one RAF owner, stages before swapping (failed loads keep the previous scene) and cancels overlapping reloads; captures explicitly select and assert each camera; the D051 mislabelled stills are preserved with a correction note.
+- Named local anchors are resolved through the full object matrix, synthetic anchors are marked, missing/duplicate references are reported, legacy string connections resolve to synthetic anchors and connection distances are recomputed after moving an endpoint.
+- Resource ownership now tracks object meshes, materials, texture maps, floor/water, connection lines and light shadow maps; three real reloads leave geometries/textures at 41/3 instead of growing to 158/12.
+- Travel is exercised as one continuous trip (W advance, release, stable stop, S reverse from that state, no setter); rail clearance is 2.42 over 61 AABB samples, documented as an approximation. Kernel geometry identity is a full SHA-256 over all positions and indices; the GLB hash is validated against the layout. Frame intervals are recorded separately from the clamped simulation dt.
+
+Effects: D1 exit criteria met (`check-composite-space.cjs` PASS); the test layout still runs. C1 authored layout has not been committed at this base, so D2 waits. No world, material v0.1 or G02–G05 changes.

@@ -1,0 +1,89 @@
+{
+  "glbSha": "0335ba9f7633ed49f47205a717688c2feecf3ee5eb3ebcb3b4e918c6fd705f53",
+  "layoutSha": "345fd3bb0de6e216debf87e7a56c99df7a1401e7334eae5d4d2093502c798d2f",
+  "rateBefore": 0.2416,
+  "rateAfter": 0.2833,
+  "ratio": 1.173,
+  "resources": {
+    "before": {
+      "geometries": 41,
+      "textures": 3
+    },
+    "after": {
+      "geometries": 41,
+      "textures": 3
+    }
+  },
+  "railClearance": {
+    "min": 2.42,
+    "at": 0,
+    "samples": 61,
+    "approximation": "AABB-to-point distance over 61 rail samples; not a swept-volume proof"
+  },
+  "frameTiming": {
+    "samples": 60,
+    "meanMs": 58.61,
+    "p95Ms": 83.3
+  },
+  "manifest": [
+    {
+      "name": "01-near",
+      "camera": {
+        "mode": "near",
+        "position": [
+          0,
+          2.4,
+          8.4
+        ],
+        "fov": 44,
+        "travel": 0
+      },
+      "frameTiming": {
+        "samples": 55,
+        "meanMs": 87.27,
+        "p95Ms": 283.3
+      }
+    },
+    {
+      "name": "02-mid",
+      "camera": {
+        "mode": "mid",
+        "position": [
+          0,
+          3.2,
+          14.5
+        ],
+        "fov": 40,
+        "travel": 0
+      },
+      "frameTiming": {
+        "samples": 60,
+        "meanMs": 80.28,
+        "p95Ms": 183.3
+      }
+    },
+    {
+      "name": "03-far",
+      "camera": {
+        "mode": "far",
+        "position": [
+          0,
+          4.4,
+          24
+        ],
+        "fov": 34,
+        "travel": 0
+      },
+      "frameTiming": {
+        "samples": 60,
+        "meanMs": 76.94,
+        "p95Ms": 216.7
+      }
+    },
+    {
+      "name": "04-travel-stop-reverse",
+      "stop": 0.4166500000000007,
+      "back": 0.2666999999999998
+    }
+  ]
+}
