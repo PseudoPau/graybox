@@ -41,7 +41,7 @@ const DARK = '#22261f';
 // Plan of the cut face: one long S-curve wall on the west side of the canyon.
 function faceX(z) { return -17 + 6 * Math.sin(z * 0.045) + 2 * Math.sin(z * 0.11); }
 // The wall leans east as it rises: the colour layers curl over the canyon.
-function faceLean(y) { return Math.pow(clamp((y + 2) / 18, 0, 1), 1.9) * 7; }
+function faceLean(y) { return Math.pow(clamp((y + 2) / 18, 0, 1), 1.9) * 5; }
 
 // Fold / crease field for the paper-and-plaster surfaces: a few directional
 // creases (tanh steps) plus fine grain, applied along +x on the cut face.
@@ -177,7 +177,7 @@ function paperTextures(THREE) {
 
 // A vertical ribbon that follows the cut face plan/lean. Used for the white
 // face and for each colour band; bands sit a little east of the face.
-function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material) {
+function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material, foldScale = 1) {
   const pos = [];
   const idx = [];
   const col = [];
@@ -186,7 +186,7 @@ function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material) {
     for (let j = 0; j <= ySteps; j++) {
       const y = yFrom + (yTo - yFrom) * (j / ySteps);
       const fold = foldField(z, y);
-      pos.push(faceX(z) + faceLean(y) + offset + fold, y, z);
+      pos.push(faceX(z) + faceLean(y) + offset + fold * foldScale, y, z);
       // crease AO (valleys darker) + broad tint drift across the face
       const shade = 1 - 0.34 * Math.max(0, -fold)
         + 0.05 * Math.sin(z * 0.11 + 1.3) + 0.03 * Math.sin(y * 0.7 + z * 0.05);
@@ -216,6 +216,60 @@ function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material) {
   return new THREE.Mesh(g, material);
 }
 
+// The cut face is a stack of many overlapping sheets, not one smooth surface
+// with a hem. Each sheet has its own thickness, its own protrusion from the
+// wall (random walk, so neighbours never share a plane) and an irregular front
+// edge; its top ledge steps back to the wall. That reads as one sheet over the
+// next, like a tiered skirt or exposed strata.
+function tieredFace(THREE, materials, seed) {
+  const zFrom = -34, zTo = 46, ZS = 80;
+  const yFrom = -2, yTo = 15.8, COUNT = 26;
+  const step = (yTo - yFrom) / COUNT;
+  const rand = mulberry32(seed);
+  const group = new THREE.Group();
+  group.name = 'tieredFace';
+  const offsets = [0.2];
+  for (let s = 1; s <= COUNT; s++) {
+    offsets.push(clamp(offsets[s - 1] + (rand() - 0.5) * 0.7, 0.05, 1.0));
+  }
+  for (let s = 0; s < COUNT; s++) {
+    const y0 = yFrom + s * step;
+    const y1 = y0 + step;
+    const yMid = (y0 + y1) / 2;
+    const mat = yMid > 9.6 ? materials.pink : yMid > 4.0 ? materials.blue : yMid > -1.2 ? materials.tan : materials.white;
+    const off = offsets[s];
+    const pos = [], idx = [], uv = [], col = [];
+    for (let i = 0; i <= ZS; i++) {
+      const z = zFrom + (zTo - zFrom) * (i / ZS);
+      const wave = 0.2 * Math.sin(z * 0.47 + s * 1.7) + 0.09 * Math.sin(z * 1.5 - s * 0.8);
+      const fOff = Math.max(0.03, off + wave);
+      const xB = faceX(z) + faceLean(y0 - 0.16);
+      const xT = faceX(z) + faceLean(y1);
+      // p0 bottom-front, p1 top-front, p2 ledge-front (dup), p3 ledge-back
+      pos.push(xB + fOff, y0 - 0.16, z, xT + fOff, y1, z, xT + fOff, y1, z, xT, y1, z);
+      col.push(1, 1, 1, 1, 1, 1, 0.76, 0.76, 0.76, 0.8, 0.8, 0.8);
+      uv.push(z / 18, 0, z / 18, 0.25, z / 18, 0.3, z / 18, 0.45);
+    }
+    const row = 4;
+    for (let i = 0; i < ZS; i++) {
+      const a = i * row, b = a + row;
+      idx.push(a, b, a + 1, a + 1, b, b + 1);          // front face
+      idx.push(a + 2, b + 2, a + 3, a + 3, b + 2, b + 3); // top ledge
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx);
+    g.computeVertexNormals();
+    const sheet = new THREE.Mesh(g, mat);
+    sheet.receiveShadow = true;
+    sheet.castShadow = true;
+    group.add(sheet);
+  }
+  return group;
+}
+
 function build(stage) {
   const { THREE, scene } = stage;
 
@@ -237,7 +291,8 @@ function build(stage) {
   const tanMat = surface(TAN);
 
   // ---- Cut face: white wall carrying three exposed colour layers ----
-  const face = faceRibbon(-34, 46, -2, 16, 96, 28, 0, whiteMat);
+  // Recessed backing wall so nothing shows through the gaps between sheets.
+  const face = faceRibbon(-34, 46, -2, 16.6, 96, 28, -0.42, whiteMat, 0.3);
   face.name = 'cutFace';
   face.receiveShadow = true;
   scene.add(face);
@@ -249,26 +304,9 @@ function build(stage) {
   creaseLines.name = 'creaseLines';
   scene.add(creaseLines);
 
-  // Colour layers, close to the +3 reference: pink above, blue in the middle,
-  // tan/ochre low, separated by thin white bands.
-  const layers = [
-    { mat: pinkMat, y0: 9.8, y1: 15.4, name: 'strataPink' },
-    { mat: blueMat, y0: 3.6, y1: 8.8, name: 'strataBlue' },
-    { mat: tanMat, y0: -1.9, y1: 2.6, name: 'strataTan' },
-  ];
-  for (const band of layers) {
-    const ribbon = faceRibbon(-34, 46, band.y0, band.y1, 96, 8, 0.18, band.mat);
-    ribbon.name = band.name;
-    ribbon.receiveShadow = true;
-    scene.add(ribbon);
-  }
-  // Each layer hangs over the next as an irregular scalloped hem.
-  for (const [index, band] of layers.entries()) {
-    const hem = frillRibbon(-34, 46, band.y0, 96, 6, 0.3, band.mat, index + 1);
-    hem.name = 'hem' + index;
-    hem.receiveShadow = true;
-    scene.add(hem);
-  }
+  // The visible cut face: 26 overlapping sheets, pink above, blue mid, tan low.
+  const tiered = tieredFace(THREE, { pink: pinkMat, blue: blueMat, tan: tanMat, white: whiteMat }, 7);
+  scene.add(tiered);
 
   // ---- Canyon floor: white terraced ground under pale water ----
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(150, 190), whiteMat);
@@ -489,11 +527,11 @@ function build(stage) {
   // One straight forward axis: no turn, and far enough east of the cut face
   // (face x ~ -10.7..-13.6) that the camera never clips its folds.
   const path = [
-    [-4, 8.5, 46],
-    [-4, 8.5, 40],
-    [-4, 8.5, 34],
-    [-4, 8.5, 28],
-    [-4, 8.5, 22],
+    [-2, 8.5, 46],
+    [-2, 8.5, 40],
+    [-2, 8.5, 34],
+    [-2, 8.5, 28],
+    [-2, 8.5, 22],
   ];
   // Look forward along the path (the shared rig's default intent). If the look
   // point collapses onto the camera at the last sample, keep facing north.

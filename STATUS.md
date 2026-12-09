@@ -1,6 +1,12 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D041 layered cake-skirt hems and a straight forward path on the +4 → +3 slice.** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D042 the +4 → +3 cut face rebuilt as 26 stacked sheets (no smooth face + hem).** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+
+## D042 / cut face as stacked sheets — 2026-12-09
+
+- The author rejects D041: it kept a smooth surface and added an upturned hem ring beneath it, instead of many pieces stacked on one another. The smooth bands and hem add-on are removed; the visible cut face is now 26 overlapping sheets, each with its own thickness, random-walk protrusion, waving front edge and a top ledge stepping back to the wall. Colour follows height (pink / blue / tan / white). A recessed fold-damped backing wall prevents see-through. [Decision](DECISIONS.md).
+- Overhang reduced (lean max 7 → 5) and the flight line moved east (x = −4 → −2) so the stacked sheets cannot be grazed: tiered face east extent x ≈ −5.5 against the camera line, about 3.5 units clearance.
+- Verified in headless Chrome: 26 sheets / 8,320 triangles present, no console/page errors, real `W` advances; distinct 16-step colour buckets 152/141 at the two stops; stills refreshed in `docs/final/evidence/diorama/`. No art acceptance.
 
 ## D041 / layered hems in place of even folds — 2026-12-09
 

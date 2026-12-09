@@ -352,3 +352,12 @@ Source: the author on the reference: the folds are not even — they read like a
 The cut face no longer ends its colour layers on straight lines. Each layer now hangs over the one below as an irregular scalloped hem: `frillRibbon` attaches at the layer's lower edge and drops away from the wall with a lumpy drift, a faster scallop and a fine wrinkle, so the hem depth and flare vary along the face and no two tiers repeat. The crease field also gained per-line amplitude drift along z so its creases are unequally strong. This replaces the even tanh crease reading with overlapping tiers.
 
 Measured in headless Chrome: distinct 16-step colour buckets rose from about 125/133 to 151/155 across the two stops and the mid scanline now carries roughly 43/26 strong edge transitions, with no console/page errors. Still a procedural approximation of the reference's layered paper/clay surfaces; no art acceptance.
+
+
+## 2026-12-09 — D042 / the cut face is a stack of sheets, not a smooth face with a hem
+
+Source: the author rejects D041's construction: it kept the smooth surface and added one upturned hem ring underneath, instead of many pieces stacked on one another.
+
+The smooth colour bands and the hanging-hem add-on are removed. The visible cut face is now built as 26 overlapping sheets: each sheet has its own thickness, its own protrusion from the wall via a random walk (so neighbouring sheets never sit in one plane), an irregular waving front edge, and a top ledge that steps back to the wall. Colour follows height (pink above, blue mid, tan low, white below), so the whole face reads as stacked strata/skirt tiers rather than a smooth trace with a fringe. A recessed, fold-damped backing wall prevents see-through between sheets; the fold field and crease line work remain on that backing.
+
+The overhang is reduced and the flight line moved east so the stacked sheets cannot be grazed: the tiered face's east extent is x ≈ −5.5 against a camera line at x = −2 (about 3.5 units clearance). Headless Chrome: no console/page errors; 26 sheets / 8,320 triangles confirmed in scene; distinct 16-step colour buckets 152/141 at the two stops. Still a procedural approximation of the reference's stacked paper/clay; no art acceptance.
