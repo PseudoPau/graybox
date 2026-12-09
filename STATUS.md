@@ -14,6 +14,14 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Continuous-world entry and in-world installations — 2026-12-09
 
+### Enterable subspaces, first mechanism — 2026-12-09
+
+- Decision recorded: the three sections are **subspaces inside the continuous world** — you walk into them, not open them as pages.
+- `subspaces.js` adds an enter/exit mechanism to the world (mounted by `passage.js`): a prompt appears inside a place's radius, `E` enters, the camera leaves the world axis and follows that place's own path, `W/S` move along it, `S` at the start or `E` returns to the world exactly where you were. Flight `W` stays flight; entering is a separate key.
+- Working end to end for the letter subspace (enter at 10^0, walk to the fold, return to the world with no error). Grey (10^2) and hill (10^6) are wired with paths but their framing is not solved yet.
+- Known gap: at world scale the letter is ~1.2 units, so "inside" is currently a close-up of the sheet edge, not the paper interior of the standalone slice. A real interior needs a scale transition into the diorama (or a dedicated local scene mounted at the place) — the mechanism supports it, the content does not yet.
+
+
 - The project now starts from the continuous world with the new HUD (`hud-world.html`). The exhibition stays on disk and in the catalogue but is no longer an entry (#exhibits retired in the registry).
 - The three new scenes are being installed **inside** that world rather than opened as separate pages: `installations.js` adds a hill (10^6), a grey wall-gap structure (10^2) and the wet letter (10^0) at fixed world positions, using the same `woods.js` kit. `passage.js` mounts the layer and animates it.
 - Checked at e 0 / 2 / −2 with real positions: no console errors. The letter reads at 10^0; the grey installation at 10^2 is currently occluded by the world's own material sheets and the hill sits off-axis at 10^6 — the per-band placement table is not calibrated yet.
