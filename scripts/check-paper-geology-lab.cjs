@@ -124,6 +124,17 @@ const EXPECT_POS = { near: NEAR, mid: MID, far: FAR };
   await lab(() => window.paperGeologyLab.setSeed(20261209));
   await page.waitForTimeout(300);
 
+  // ---- E4 optional: Blender GLB smoke test (DCC route) -------------------
+  await page.evaluate(() => window.paperGeologyLab.setSpecimen('blender'));
+  await page.waitForTimeout(2500);
+  const s4 = await stats();
+  if (s4.geometryHash !== 'blender-glb') fail(`E4: GLB did not load (hash ${s4.geometryHash})`);
+  if (s4.layers < 13) fail(`E4: GLB layers ${s4.layers}, expected 13`);
+  await capture('E4-blender-glb-near', 'near');
+  await capture('E4-blender-glb-far', 'far');
+  await page.evaluate(() => window.paperGeologyLab.setSpecimen('kernel'));
+  await page.waitForTimeout(500);
+
   // ---- S6 travel: forward, non-keyframe stop, reverse --------------------
   await material('M01');
   await lab(() => window.paperGeologyLab.setTravel(0));

@@ -131,3 +131,30 @@ Environment: system Google Chrome 158.0.8127.108, headless, macOS 15.8.3,
 - S7 (Dec 11): author/ChatGPT review of E1/E2/E3 — distinct identities,
   believable material/depth at two distances, reusable interface.
 - Then decide deepen material, version the geometry, add DCC, or propagate.
+
+
+## E4 — optional DCC smoke test (Blender → GLB)
+
+Separate from the S5 material comparison, as D046 allows.
+
+- Blender: **4.2.9 LTS x86_64** (the author's 5.3.1 .dmg is arm64 and cannot run
+  on this Intel i9 machine; the LTS build was verified by MD5
+  `e8b969d78520c9ebc5b23d8b999eef02`).
+- `scripts/blender/make-paper-specimen.py` (headless `--background`): 13 sheets,
+  real thickness via solid-ify 0.22, irregular front edge, matched near/far
+  cameras (vertical FOV 40/32 at 1280×800) and Cycles 48 samples.
+- Outputs: `paper-specimen.glb` (1.40 MB, served next to the lab) and Cycles
+  reference stills `../e4/blender-near.png`, `../e4/blender-far.png`.
+- Vendored official three r180 example modules: `GLTFLoader.js` and
+  `utils/BufferGeometryUtils.js` from `three@0.180.0` (MIT), under
+  `graybox-mvp/public/exhibition/vendor/addons/`. The lab page adds an import
+  map so the bare `three` specifier resolves to the existing vendored
+  `three.module.js` (one three instance).
+- Lab specimen option "Blender GLB（E4）": loads 13 meshes / 25,688 triangles,
+  geometry hash `blender-glb`, no console errors; stills
+  `E4-blender-glb-near/far.png`.
+
+Limits: geometry/pipeline smoke test only — no baked AO/normal/curvature maps
+yet, Blender base colours are an approximation of the kernel palette, and no
+quality/time comparison was measured. Not part of the S5 material comparison and
+not an author acceptance.

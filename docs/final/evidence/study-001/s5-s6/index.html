@@ -57,6 +57,15 @@
     <figure><img src="E3-M01-seed812-far.png" alt="seed812 far"><figcaption>M01 seed 812 · far</figcaption></figure>
   </div>
 
+  <h2>E4 · optional DCC smoke test — Blender 4.2.9 LTS (x86_64) → GLB</h2>
+  <p>Separate from the material comparison. A 13-sheet specimen with real thickness and an irregular front edge was built in Blender, rendered with Cycles at the same near/far camera and FOV as the lab, and exported as GLB (1.40 MB). The lab loads it through the official three r180 GLTFLoader (vendored addon) — 13 meshes, 25,688 triangles, no console errors. It is a geometry/pipeline smoke test, not a quality comparison.</p>
+  <div class="row">
+    <figure><img src="E4-blender-glb-near.png" alt="GLB near"><figcaption>Blender GLB in lab · near</figcaption></figure>
+    <figure><img src="E4-blender-glb-far.png" alt="GLB far"><figcaption>Blender GLB in lab · far</figcaption></figure>
+    <figure><img src="../e4/blender-near.png" alt="Cycles near"><figcaption>Blender Cycles render · near (reference, offline)</figcaption></figure>
+    <figure><img src="../e4/blender-far.png" alt="Cycles far"><figcaption>Blender Cycles render · far (reference, offline)</figcaption></figure>
+  </div>
+
   <h2>S6 · travel — forward, stop, reverse</h2>
   <p>Single rail from near (0, 2.7, 9.6) to far (0, 4.7, 25), looking at the fixed target (0, 2.25, 0). W/S move along it; measured minimum rail-to-bounds clearance 6.65 units. Lab-only motion, not world flight.</p>
   <div class="row">

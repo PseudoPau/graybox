@@ -405,3 +405,14 @@ Effects: S5 evidence (E1/E2/E3) and S6 motion exist for the S7 review; M03 and a
 ## 2026-12-09 — D048 / parallel world completeness and high-quality composite slices
 
 Source: author explicitly confirms both directions in Graybox-chat and asks to write review, plans and division of work to GitHub. [S7 interim review](docs/final/STUDY-001-S7-REVIEW.md) records partial methodology validation and technical delivery, not aesthetic acceptance. [D048 implementation plan](docs/final/D048-WORLD-BACKBONE-COMPOSITE-SPACE.md) establishes World Backbone (19-state audit) and Study 002 Composite Space in parallel. Preserve Study 001, limit further material work to one targeted versioned candidate; prioritize composition, choose subsequent generators from actual spatial need rather than completing inventory. DSH owns audit/DCC feasibility and scene integration; ChatGPT owns material candidate/spatial design; author makes key art decisions. D045 straight path, no +4 rush and Dec 11 methodology checkpoint remain. [Homepage handoff](docs/final/HOMEPAGE-DESIGN-HANDOFF.md) separates conversation and implementation workstream; exact UI and deployment not approved. No main change, runtime implementation or new tests in planning pass.
+
+## 2026-12-09 — D049 / optional E4 DCC smoke test and vendored three addons
+
+Source: the author installed Blender (4.2.9 LTS x86_64; their 5.3.1 download is arm64 and cannot run on this Intel machine) and asked what it is for. D046 keeps DCC optional and separate from S5; D045 approved official three example modules where they buy extensibility.
+
+- `scripts/blender/make-paper-specimen.py` builds a 13-sheet specimen with real thickness and an irregular front edge, renders matched near/far Cycles stills, and exports `paper-specimen.glb` (1.40 MB).
+- Vendored official three r180 modules `GLTFLoader.js` and `utils/BufferGeometryUtils.js` (three@0.180.0, MIT) under `vendor/addons/`; the lab page maps the bare `three` specifier to the existing vendored `three.module.js` so one three instance is used.
+- Lab gains a "Blender GLB（E4）" specimen: 13 meshes / 25,688 triangles, geometry hash `blender-glb`, no console errors; near/far stills archived.
+
+Effects: a working DCC→GLB→lab pipeline exists for later use. This is a pipeline smoke test, not a quality or effort comparison; no baked AO/normal/curvature maps, no author acceptance, and the S5 material comparison stays kernel-only.
+

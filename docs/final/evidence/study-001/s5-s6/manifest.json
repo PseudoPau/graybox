@@ -23,7 +23,7 @@
       "geometries": 14,
       "textures": 1,
       "calls": 14,
-      "fps": 48,
+      "fps": 63,
       "recipe": "M00",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -97,7 +97,7 @@
         "geometries": 14,
         "textures": 1,
         "calls": 14,
-        "fps": 48,
+        "fps": 63,
         "recipe": "M00",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -129,7 +129,7 @@
       "geometries": 14,
       "textures": 1,
       "calls": 14,
-      "fps": 55,
+      "fps": 41,
       "recipe": "M00",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -203,7 +203,7 @@
         "geometries": 14,
         "textures": 1,
         "calls": 14,
-        "fps": 55,
+        "fps": 43,
         "recipe": "M00",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -235,7 +235,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 42,
+      "fps": 34,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -309,7 +309,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 42,
+        "fps": 34,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -341,7 +341,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 56,
+      "fps": 51,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -415,7 +415,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 56,
+        "fps": 51,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -447,7 +447,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 41,
+      "fps": 36,
       "recipe": "M02",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -521,7 +521,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 41,
+        "fps": 36,
         "recipe": "M02",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -553,7 +553,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 55,
+      "fps": 49,
       "recipe": "M02",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -627,7 +627,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 55,
+        "fps": 49,
         "recipe": "M02",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -659,7 +659,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 40,
+      "fps": 36,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -733,7 +733,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 40,
+        "fps": 36,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -765,7 +765,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 56,
+      "fps": 43,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -839,7 +839,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 56,
+        "fps": 43,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -977,7 +977,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 56,
+      "fps": 51,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -1051,7 +1051,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 56,
+        "fps": 51,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -1083,7 +1083,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 44,
+      "fps": 36,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -1157,7 +1157,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 44,
+        "fps": 36,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -1189,7 +1189,7 @@
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 57,
+      "fps": 47,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -1263,7 +1263,7 @@
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 57,
+        "fps": 45,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -1281,6 +1281,112 @@
         9.6
       ],
       "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 65520,
+      "vertices": 32786,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 35,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "828b3b656f88b59f",
+      "specimen": "0.1.0"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "kernel",
+      "params": {
+        "preset": "terraced",
+        "seed": 812,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "828b3b656f88b59f",
+      "actual": {
+        "seed": 812,
+        "width": 12,
+        "depth": 5,
+        "layers": 13,
+        "samples": 96,
+        "rows": 12,
+        "spacing": 0.34,
+        "thickness": 0.22,
+        "relief": 0.34,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "preset": "terraced"
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 65520,
+        "vertices": 32786,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 35,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "828b3b656f88b59f",
+        "specimen": "0.1.0"
+      }
+    }
+  },
+  {
+    "name": "E3-M01-seed812-far",
+    "camera": {
+      "mode": "far",
+      "position": [
+        0,
+        4.7,
+        25
+      ],
+      "fov": 32,
       "target": [
         0,
         2.25,
@@ -1326,7 +1432,7 @@
         "cavity": false
       },
       "view": {
-        "camera": "near",
+        "camera": "far",
         "travel": 0,
         "lighting": "L0",
         "shading": "smooth",
@@ -1378,7 +1484,116 @@
     }
   },
   {
-    "name": "E3-M01-seed812-far",
+    "name": "E4-blender-glb-near",
+    "camera": {
+      "mode": "near",
+      "position": [
+        0,
+        2.7,
+        9.6
+      ],
+      "fov": 40,
+      "target": [
+        0,
+        2.25,
+        0
+      ],
+      "travel": 0
+    },
+    "stats": {
+      "layers": 13,
+      "triangles": 25688,
+      "vertices": 51374,
+      "geometries": 14,
+      "textures": 4,
+      "calls": 14,
+      "fps": 44,
+      "recipe": "M01",
+      "recipeVersion": "0.1.0",
+      "geometryHash": "blender-glb",
+      "specimen": "blender-glb"
+    },
+    "config": {
+      "study": "001-paper-geology",
+      "kernel": "0.1.0",
+      "recipeVersion": "0.1.0",
+      "specimen": "blender",
+      "params": {
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34
+      },
+      "material": {
+        "recipe": "M01",
+        "label": "mineral / layered salt",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "mapping": "triplanar-world",
+        "textureSource": "procedural (recipes.mjs)",
+        "textureSize": 256,
+        "cavity": false
+      },
+      "view": {
+        "camera": "near",
+        "travel": 0,
+        "lighting": "L0",
+        "shading": "smooth",
+        "near": [
+          0,
+          2.7,
+          9.6
+        ],
+        "far": [
+          0,
+          4.7,
+          25
+        ],
+        "target": [
+          0,
+          2.25,
+          0
+        ]
+      },
+      "geometryHash": "blender-glb",
+      "actual": {
+        "specimen": "blender",
+        "preset": "terraced",
+        "seed": 20261209,
+        "thickness": 0.22,
+        "overhang": 0.55,
+        "tear": 0.65,
+        "curl": 0.65,
+        "relief": 0.34,
+        "recipe": "M01",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "cavity": false,
+        "shading": "smooth",
+        "lighting": "L0",
+        "cameraMode": "far",
+        "travel": 0
+      },
+      "stats": {
+        "layers": 13,
+        "triangles": 25688,
+        "vertices": 51374,
+        "geometries": 14,
+        "textures": 4,
+        "calls": 14,
+        "fps": 44,
+        "recipe": "M01",
+        "recipeVersion": "0.1.0",
+        "geometryHash": "blender-glb",
+        "specimen": "blender-glb"
+      }
+    }
+  },
+  {
+    "name": "E4-blender-glb-far",
     "camera": {
       "mode": "far",
       "position": [
@@ -1396,25 +1611,25 @@
     },
     "stats": {
       "layers": 13,
-      "triangles": 65520,
-      "vertices": 32786,
+      "triangles": 25688,
+      "vertices": 51374,
       "geometries": 14,
       "textures": 4,
       "calls": 14,
-      "fps": 55,
+      "fps": 44,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
-      "geometryHash": "828b3b656f88b59f",
-      "specimen": "0.1.0"
+      "geometryHash": "blender-glb",
+      "specimen": "blender-glb"
     },
     "config": {
       "study": "001-paper-geology",
       "kernel": "0.1.0",
       "recipeVersion": "0.1.0",
-      "specimen": "kernel",
+      "specimen": "blender",
       "params": {
         "preset": "terraced",
-        "seed": 812,
+        "seed": 20261209,
         "thickness": 0.22,
         "overhang": 0.55,
         "tear": 0.65,
@@ -1452,34 +1667,37 @@
           0
         ]
       },
-      "geometryHash": "828b3b656f88b59f",
+      "geometryHash": "blender-glb",
       "actual": {
-        "seed": 812,
-        "width": 12,
-        "depth": 5,
-        "layers": 13,
-        "samples": 96,
-        "rows": 12,
-        "spacing": 0.34,
+        "specimen": "blender",
+        "preset": "terraced",
+        "seed": 20261209,
         "thickness": 0.22,
-        "relief": 0.34,
         "overhang": 0.55,
         "tear": 0.65,
         "curl": 0.65,
-        "preset": "terraced"
+        "relief": 0.34,
+        "recipe": "M01",
+        "mapScale": 1.8,
+        "mapStrength": 0.9,
+        "cavity": false,
+        "shading": "smooth",
+        "lighting": "L0",
+        "cameraMode": "far",
+        "travel": 0
       },
       "stats": {
         "layers": 13,
-        "triangles": 65520,
-        "vertices": 32786,
+        "triangles": 25688,
+        "vertices": 51374,
         "geometries": 14,
         "textures": 4,
         "calls": 14,
-        "fps": 55,
+        "fps": 44,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
-        "geometryHash": "828b3b656f88b59f",
-        "specimen": "0.1.0"
+        "geometryHash": "blender-glb",
+        "specimen": "blender-glb"
       }
     }
   },
@@ -1489,8 +1707,8 @@
       "mode": "travel",
       "position": [
         0,
-        3.3,
-        14.219
+        3.24,
+        13.757
       ],
       "fov": 36,
       "target": [
@@ -1498,16 +1716,16 @@
         2.25,
         0
       ],
-      "travel": 0.29992500000000005
+      "travel": 0.26995500000000067
     },
     "stats": {
       "layers": 13,
       "triangles": 65520,
       "vertices": 32786,
-      "geometries": 14,
+      "geometries": 27,
       "textures": 4,
       "calls": 14,
-      "fps": 48,
+      "fps": 41,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -1539,7 +1757,7 @@
       },
       "view": {
         "camera": "travel",
-        "travel": 0.29992500000000005,
+        "travel": 0.26995500000000067,
         "lighting": "L0",
         "shading": "smooth",
         "near": [
@@ -1578,10 +1796,10 @@
         "layers": 13,
         "triangles": 65520,
         "vertices": 32786,
-        "geometries": 14,
+        "geometries": 27,
         "textures": 4,
         "calls": 14,
-        "fps": 48,
+        "fps": 41,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -1610,10 +1828,10 @@
       "layers": 13,
       "triangles": 65520,
       "vertices": 32786,
-      "geometries": 14,
+      "geometries": 27,
       "textures": 4,
       "calls": 14,
-      "fps": 50,
+      "fps": 37,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -1684,10 +1902,10 @@
         "layers": 13,
         "triangles": 65520,
         "vertices": 32786,
-        "geometries": 14,
+        "geometries": 27,
         "textures": 4,
         "calls": 14,
-        "fps": 50,
+        "fps": 37,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -1710,16 +1928,16 @@
         2.25,
         0
       ],
-      "travel": 0.7074999999999992
+      "travel": 0.7074999999999998
     },
     "stats": {
       "layers": 13,
       "triangles": 65520,
       "vertices": 32786,
-      "geometries": 14,
+      "geometries": 27,
       "textures": 4,
       "calls": 14,
-      "fps": 56,
+      "fps": 50,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -1751,7 +1969,7 @@
       },
       "view": {
         "camera": "travel",
-        "travel": 0.7074999999999992,
+        "travel": 0.7074999999999998,
         "lighting": "L0",
         "shading": "smooth",
         "near": [
@@ -1790,10 +2008,10 @@
         "layers": 13,
         "triangles": 65520,
         "vertices": 32786,
-        "geometries": 14,
+        "geometries": 27,
         "textures": 4,
         "calls": 14,
-        "fps": 56,
+        "fps": 47,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",
@@ -1816,16 +2034,16 @@
         2.25,
         0
       ],
-      "travel": 0.7074999999999992
+      "travel": 0.7074999999999998
     },
     "stats": {
       "layers": 13,
       "triangles": 65520,
       "vertices": 32786,
-      "geometries": 14,
+      "geometries": 27,
       "textures": 4,
       "calls": 14,
-      "fps": 57,
+      "fps": 54,
       "recipe": "M01",
       "recipeVersion": "0.1.0",
       "geometryHash": "09f4ae22c5ebcc46",
@@ -1857,7 +2075,7 @@
       },
       "view": {
         "camera": "far",
-        "travel": 0.7074999999999992,
+        "travel": 0.7074999999999998,
         "lighting": "L0",
         "shading": "smooth",
         "near": [
@@ -1896,10 +2114,10 @@
         "layers": 13,
         "triangles": 65520,
         "vertices": 32786,
-        "geometries": 14,
+        "geometries": 27,
         "textures": 4,
         "calls": 14,
-        "fps": 57,
+        "fps": 54,
         "recipe": "M01",
         "recipeVersion": "0.1.0",
         "geometryHash": "09f4ae22c5ebcc46",

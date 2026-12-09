@@ -2,6 +2,7 @@ import * as THREE from '../../../exhibition/vendor/three.module.js';
 import { generatePaperGeology, DEFAULTS, PRESETS, KERNEL_VERSION } from '../../toolkit/paper-geology/kernel.mjs';
 import { RECIPES, RECIPE_VERSION, generateMaps } from '../../toolkit/materials/recipes.mjs';
 import { createRecipeTextures, disposeRecipeTextures, createTriplanarMaterial } from '../../toolkit/materials/triplanar-material.js';
+import { GLTFLoader } from '../../../exhibition/vendor/addons/loaders/GLTFLoader.js';
 
 // Study 001 / S5–S6 — Visual Lab.
 //
@@ -88,6 +89,28 @@ let specimen = null;
 let recipeTextures = null;
 let recipeTextureKey = '';
 let geometryHash = '';
+let glbRoot = null;
+let glbLoading = null;
+const gltfLoader = new GLTFLoader();
+
+function ensureGlb() {
+  if (glbRoot) return Promise.resolve(glbRoot);
+  if (!glbLoading) {
+    glbLoading = new Promise((resolve, reject) => {
+      gltfLoader.load('./paper-specimen.glb', (gltf) => {
+        glbRoot = gltf.scene;
+        glbRoot.traverse((o) => {
+          if (!o.isMesh) return;
+          o.castShadow = true;
+          o.receiveShadow = true;
+          o.userData.keep = true; // cached E4 asset, not owned by a rebuild
+        });
+        resolve(glbRoot);
+      }, undefined, reject);
+    });
+  }
+  return glbLoading;
+}
 
 const TRI_POINT_HASH = (() => {
   const seen = new Map();
@@ -168,7 +191,7 @@ function cavityColors(layers) {
 function disposeGroup(node) {
   if (!node) return;
   node.traverse((o) => {
-    if (o.isMesh) {
+    if (o.isMesh && !o.userData.keep) {
       o.geometry?.dispose();
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       for (const m of mats) m?.dispose();
@@ -255,6 +278,22 @@ function buildBaseline() {
 
 function rebuild(fast = false) {
   disposeGroup(group);
+  if (state.specimen === 'blender') {
+    group = new THREE.Group();
+    group.name = 'specimen';
+    scene.add(group);
+    specimen = { version: 'blender-glb', params: { ...state }, layers: [] };
+    geometryHash = 'blender-glb';
+    ensureGlb().then((root) => {
+      if (state.specimen !== 'blender' || !group) return;
+      group.add(root);
+      updateStats();
+    }).catch((err) => {
+      $('note').textContent = 'GLB 加载失败：' + err.message;
+    });
+    updateStats();
+    return;
+  }
   try {
     group = state.specimen === 'baseline' ? buildBaseline() : buildKernel(fast);
     $('note').textContent = 'Study 001 WP02/S5–S6：同几何材质 A/B 与 lab 移动轨；不是正式世界入口。';
@@ -381,16 +420,17 @@ function syncControls() {
 }
 
 function statsNow() {
-  let tris = 0, verts = 0;
+  let tris = 0, verts = 0, meshes = 0;
   group?.traverse((o) => {
     if (!o.isMesh) return;
+    meshes++;
     const idx = o.geometry.index;
     tris += idx ? idx.count / 3 : o.geometry.attributes.position.count / 3;
     verts += o.geometry.attributes.position.count;
   });
   const info = renderer.info;
   return {
-    layers: group?.children.length ?? 0,
+    layers: meshes,
     triangles: Math.round(tris),
     vertices: verts,
     geometries: info.memory.geometries,
