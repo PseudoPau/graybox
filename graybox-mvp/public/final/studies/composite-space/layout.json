@@ -1,0 +1,42 @@
+{
+  "layoutVersion": "0.1.0-test",
+  "note": "TEST layout only. Not the final spatial composition; ChatGPT WB04 will supply the authored arrangement. Objects exist to prove config-driven assembly, shared light/fog/water and travel.",
+  "background": "#edf0ea",
+  "fog": { "color": "#edf0ea", "near": 22, "far": 72 },
+  "light": {
+    "hemi": { "sky": "#ffffff", "ground": "#d6d3c8", "intensity": 1.15 },
+    "key": { "color": "#fff7ea", "intensity": 1.55, "position": [-8, 14, 10] },
+    "fill": { "color": "#e8eef0", "intensity": 0.4, "position": [10, 6, -6] }
+  },
+  "water": { "level": -0.02, "color": "#cfe3e6", "opacity": 0.9, "size": 70 },
+  "floor": { "color": "#f6f4ee", "y": -0.06 },
+  "objects": [
+    {
+      "id": "geo-a", "type": "paper-geology",
+      "preset": "terraced", "seed": 20261209,
+      "position": [-6.4, 0, -2.6], "rotation": [0, 0.42, 0], "scale": 1.0
+    },
+    {
+      "id": "geo-b", "type": "paper-geology",
+      "preset": "fractured", "seed": 812,
+      "position": [6.6, 0, -1.8], "rotation": [0, -0.36, 0], "scale": 0.82
+    },
+    {
+      "id": "glb-a", "type": "glb",
+      "src": "../visual-lab/paper-specimen.glb",
+      "position": [0, 0, -6.4], "rotation": [0, 0.24, 0], "scale": 1.0
+    }
+  ],
+  "connections": [
+    { "id": "c1", "from": "geo-a", "to": "glb-a", "color": "#a8562f" },
+    { "id": "c2", "from": "glb-a", "to": "geo-b", "color": "#6f7d4e" }
+  ],
+  "cameras": {
+    "near": { "position": [0, 2.4, 8.4], "target": [0, 1.9, -3.2], "fov": 44 },
+    "mid": { "position": [0, 3.2, 14.5], "target": [0, 1.9, -3.2], "fov": 40 },
+    "far": { "position": [0, 4.4, 24], "target": [0, 1.9, -3.2], "fov": 34 }
+  },
+  "travel": {
+    "from": [0, 2.4, 11.5], "to": [0, 3.6, 7.4], "target": [0, 1.9, -3.2]
+  }
+}

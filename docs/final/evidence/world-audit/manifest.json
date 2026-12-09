@@ -1,0 +1,466 @@
+{
+  "url": "http://127.0.0.1:4350/final/studies/production-recollection/world.html",
+  "startedAt": "2026-12-09T12:10:22.100Z",
+  "inward": [
+    {
+      "state": 9,
+      "name": "已知世界的边界",
+      "targetExponent": -6,
+      "actualExponent": -5.9937,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 164,
+        "triangles": 139182,
+        "textures": 7,
+        "geometries": 319,
+        "stage": "A / 世界的整体与作用场",
+        "exponent": -5.9921
+      },
+      "screenshot": "inward-9.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 8,
+      "name": "人造宇宙",
+      "targetExponent": -5.333,
+      "actualExponent": -5.327,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 50,
+        "calls": 170,
+        "triangles": 139228,
+        "textures": 7,
+        "geometries": 325,
+        "stage": "A / 世界的整体与作用场",
+        "exponent": -5.3255
+      },
+      "screenshot": "inward-8.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 7,
+      "name": "组织的外部",
+      "targetExponent": -4.667,
+      "actualExponent": -4.6557,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 50,
+        "calls": 194,
+        "triangles": 140794,
+        "textures": 7,
+        "geometries": 356,
+        "stage": "A / 地形与聚集网络",
+        "exponent": -4.6557
+      },
+      "screenshot": "inward-7.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 6,
+      "name": "巨构",
+      "targetExponent": -4,
+      "actualExponent": -3.9986,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 50,
+        "calls": 201,
+        "triangles": 133884,
+        "textures": 7,
+        "geometries": 380,
+        "stage": "A / 地形与聚集网络",
+        "exponent": -3.9986
+      },
+      "screenshot": "inward-6.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 5,
+      "name": "空间的编织",
+      "targetExponent": -3.333,
+      "actualExponent": -3.3272,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 50,
+        "calls": 220,
+        "triangles": 137064,
+        "textures": 7,
+        "geometries": 397,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -3.3272
+      },
+      "screenshot": "inward-5.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 4,
+      "name": "建筑的切面",
+      "targetExponent": -2.667,
+      "actualExponent": -2.6589,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 255,
+        "triangles": 424926,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -2.6573
+      },
+      "screenshot": "inward-4.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 3,
+      "name": "材料地貌",
+      "targetExponent": -2,
+      "actualExponent": -1.9875,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.2,
+        "calls": 214,
+        "triangles": 418198,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -1.986
+      },
+      "screenshot": "inward-3.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 2,
+      "name": "峡谷与切层",
+      "targetExponent": -1.333,
+      "actualExponent": -1.3209,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 195,
+        "triangles": 417716,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -1.3193
+      },
+      "screenshot": "inward-2.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 1,
+      "name": "场所的外部",
+      "targetExponent": -0.667,
+      "actualExponent": -0.6558,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 186,
+        "triangles": 423690,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": -0.6543
+      },
+      "screenshot": "inward-1.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": 0,
+      "name": "黑色方块",
+      "targetExponent": 0,
+      "actualExponent": 0.0108,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 173,
+        "triangles": 421892,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": 0.014
+      },
+      "screenshot": "inward-0.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -1,
+      "name": "表面成为空间",
+      "targetExponent": 0.667,
+      "actualExponent": 0.6711,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 164,
+        "triangles": 417128,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": 0.6727
+      },
+      "screenshot": "inward-m1.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -2,
+      "name": "印迹与纤维",
+      "targetExponent": 1.333,
+      "actualExponent": 1.3456,
+      "stats": {
+        "fps": 30,
+        "ms": 33.3,
+        "p95": 50.1,
+        "calls": 132,
+        "triangles": 312756,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "B → D / 材料缝隙",
+        "exponent": 1.3456
+      },
+      "screenshot": "inward-m2.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -3,
+      "name": "材料内部",
+      "targetExponent": 2,
+      "actualExponent": 2.0043,
+      "stats": {
+        "fps": 30,
+        "ms": 33.3,
+        "p95": 50,
+        "calls": 128,
+        "triangles": 305064,
+        "textures": 7,
+        "geometries": 403,
+        "stage": "D / 层间物质",
+        "exponent": 2.0043
+      },
+      "screenshot": "inward-m3.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -4,
+      "name": "纤维的断面",
+      "targetExponent": 2.667,
+      "actualExponent": 2.6772,
+      "stats": {
+        "fps": 59.5,
+        "ms": 16.8,
+        "p95": 33.4,
+        "calls": 130,
+        "triangles": 226252,
+        "textures": 7,
+        "geometries": 427,
+        "stage": "E / 位移与截取",
+        "exponent": 2.6788
+      },
+      "screenshot": "inward-m4.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -5,
+      "name": "晶体与颗粒",
+      "targetExponent": 3.333,
+      "actualExponent": 3.3455,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 151,
+        "triangles": 193928,
+        "textures": 11,
+        "geometries": 469,
+        "stage": "E / 位移与截取",
+        "exponent": 3.3502
+      },
+      "screenshot": "inward-m5.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -6,
+      "name": "表征与符号",
+      "targetExponent": 4,
+      "actualExponent": 4.0026,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 171,
+        "triangles": 140656,
+        "textures": 17,
+        "geometries": 523,
+        "stage": "E → F / 规则与生成",
+        "exponent": 4.0058
+      },
+      "screenshot": "inward-m6.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -7,
+      "name": "残余的痕迹",
+      "targetExponent": 4.667,
+      "actualExponent": 4.6692,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 146,
+        "triangles": 84448,
+        "textures": 22,
+        "geometries": 540,
+        "stage": "F / 运动中的表征",
+        "exponent": 4.6724
+      },
+      "screenshot": "inward-m7.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -8,
+      "name": "最后的表面",
+      "targetExponent": 5.333,
+      "actualExponent": 5.3438,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 37,
+        "triangles": 64896,
+        "textures": 22,
+        "geometries": 544,
+        "stage": "F / 运动中的表征",
+        "exponent": 5.347
+      },
+      "screenshot": "inward-m8.jpg",
+      "errorCount": 0
+    },
+    {
+      "state": -9,
+      "name": "留言处",
+      "targetExponent": 6,
+      "actualExponent": 6,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 26,
+        "triangles": 12672,
+        "textures": 24,
+        "geometries": 560,
+        "stage": "F / Reference Book",
+        "exponent": 6
+      },
+      "screenshot": "inward-m9.jpg",
+      "errorCount": 0
+    }
+  ],
+  "reverse": [
+    {
+      "targetExponent": 4,
+      "actualExponent": 3.989,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 183,
+        "triangles": 152616,
+        "textures": 24,
+        "geometries": 560,
+        "stage": "E → F / 规则与生成",
+        "exponent": 3.9874
+      },
+      "screenshot": "reverse-e4.jpg",
+      "errorCount": 0
+    },
+    {
+      "targetExponent": 0,
+      "actualExponent": -0.0107,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 66.6,
+        "calls": 173,
+        "triangles": 421892,
+        "textures": 24,
+        "geometries": 560,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": -0.0123
+      },
+      "screenshot": "reverse-e0.jpg",
+      "errorCount": 0
+    },
+    {
+      "targetExponent": -4,
+      "actualExponent": -4.0152,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 16.8,
+        "calls": 205,
+        "triangles": 135724,
+        "textures": 24,
+        "geometries": 560,
+        "stage": "A / 地形与聚集网络",
+        "exponent": -4.0152
+      },
+      "screenshot": "reverse-em4.jpg",
+      "errorCount": 0
+    }
+  ],
+  "start": {
+    "exponent": -6,
+    "stats": {
+      "fps": 59.9,
+      "ms": 16.7,
+      "p95": 33.4,
+      "calls": 175,
+      "triangles": 140006,
+      "textures": 7,
+      "geometries": 319,
+      "stage": "A / 世界的整体与作用场",
+      "exponent": -6
+    }
+  },
+  "inwardEnd": {
+    "exponent": 6,
+    "stats": {
+      "fps": 59.9,
+      "ms": 16.7,
+      "p95": 33.4,
+      "calls": 26,
+      "triangles": 12672,
+      "textures": 24,
+      "geometries": 560,
+      "stage": "F / Reference Book",
+      "exponent": 6
+    },
+    "seconds": "127.4"
+  },
+  "reverseEnd": {
+    "exponent": -5.981819047619395,
+    "stats": {
+      "fps": 59.9,
+      "ms": 16.7,
+      "p95": 50,
+      "calls": 175,
+      "triangles": 140006,
+      "textures": 24,
+      "geometries": 560,
+      "stage": "A / 世界的整体与作用场",
+      "exponent": -5.9818
+    },
+    "seconds": "129.6"
+  },
+  "errors": [],
+  "finishedAt": "2026-12-09T12:14:48.644Z"
+}

@@ -7,7 +7,7 @@ Sources read for this audit: `DESIGN.md`, `DESIGN-CONSTITUTION.md`, `STATUS.md`,
 model (`world-model.js`, `stage()`), the three contract slices, the +4→+3
 diorama, the Visual Lab, the continuous scroll and the 24-frame flight storyboard.
 
-Status vocabulary used below: **runnable** (entry opens), **inspected** (a run
+P1 measured pass (2026-12-09): all nineteen integer states were actually run with real keyboard input, forward and back; see §6 and [evidence](../evidence/world-audit/README.md). Status vocabulary used below: **runnable** (entry opens), **inspected** (a run
 was checked in a prior pass, evidence exists), **claimed** (docs only, not
 independently re-verified in this audit), **untested** (no evidence found).
 This is an audit, not an implementation pass; no formal world files changed.
@@ -94,10 +94,30 @@ dedicated runnable study (the diorama).
 | flight storyboard / continuous scroll | art direction and continuity reference | reference only, not runtime requirements |
 | D030/D031 worlds, P0.1/BDE/material/continuum studies | historical evidence | keep read-only |
 
-## 5. Limitations of this audit
+## 5. P1 measured verification (2026-12-09)
 
-Entries were checked from the repository, the scene registry and prior evidence;
-I did not re-open every legacy state in a browser in this pass, so `runnable`
+Ran `production-recollection/world.html` with real input: W held from the +9 end
+to the −9 end (127.4 s), then S held back (129.6 s, returned to exponent −5.98).
+One still and the world's own stats per integer scale; zero console/page errors.
+
+| finding | detail |
+| --- | --- |
+| all 19 states runnable | yes, measured this pass; one still per scale in `evidence/world-audit/` |
+| stage bands | A (world field) → A (terrain/network) → C (constructed groups) → B (black face/parallax seam) → B→D → D (inter-layer matter) → E (displacement/section) → E→F → F (moving representation) → F / Reference Book |
+| performance dip | **fps 30.0 at −2 and −3** (else 59.9); cause not diagnosed |
+| geometry peak | 424,926 triangles and 255 draw calls at +4 |
+| inward growth | textures 7 → 24, geometries 319 → 560 as source media load |
+| end | Reference Book at 6.0; reverse reached −5.98 (the +9 end) |
+
+This confirms runnability and gives per-scale numbers; it does **not** judge
+art-direction fidelity against the flight storyboard (needs visual review), nor
+prove motion continuity between marks. The atlas table's "claim: legacy" entries
+are now measured-run but still legacy in visual language.
+
+## 6. Limitations of this audit
+
+Runnability of all nineteen states was measured in the P1 pass (§6). Art-direction
+fidelity was not judged; prior passes had not re-opened every legacy state, so `runnable`
 states are marked "claim: legacy" unless they were checked today. Qualitative
 fidelity statements are comparisons against the storyboard language, not an
 author review. No new tests or world changes were made here.

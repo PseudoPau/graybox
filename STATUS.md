@@ -2,6 +2,13 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## DSH-WI01 / Composite Space Lab, DCC evidence, world verification — 2026-12-09
+
+- **P0 Composite Space Lab** — [study](graybox-mvp/public/final/studies/composite-space/index.html), [evidence](docs/final/evidence/composite-space/README.md): config-driven assembly of two G01 kernels + one GLB with two anchor connections, one light/fog/water/background, fixed near/mid/far cameras and a W/S travel rail (stop/reverse). Check PASS (3 objects, 41 meshes, 156,732 triangles, hashes bound, no console errors). Test layout only; WB04 authors composition.
+- **P0 DCC evidence** — [log](docs/final/evidence/asset-pipeline/p0-dcc/README.md): GLB SHA-256 `0335ba9f…` (1.89 MB) bound with version; normal/roughness maps linear (`flipY=false`); side UV defect measured (~11% of triangles extreme, p10≈0); Cycles↔Web comparison recorded without parity claim.
+- **P1 world verification** — [log](docs/final/evidence/world-audit/README.md): real-input W run captured all 19 scales in 127.4 s, real S returned to −5.98 in 129.6 s, zero console errors; fps 30 at −2/−3, triangle/call peak at +4. [WORLD-ATLAS.md](docs/final/WORLD-ATLAS.md) updated with a measured section.
+- No world changes, no material v0.1 changes, no G02–G05 work, no main merge/publication. WB03/WB04 arrive from ChatGPT; then integrate.
+
 ## DSH-WB01/WB02 / world atlas and DCC feasibility — 2026-12-09
 
 - Per the D048 immediate instruction, started both independent DSH packages without waiting for ChatGPT.

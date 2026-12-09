@@ -1,0 +1,342 @@
+{
+  "generatedAt": "2026-12-09T12:09:42.070Z",
+  "asset": {
+    "path": "graybox-mvp/public/final/studies/visual-lab/paper-specimen.glb",
+    "sha256": "0335ba9f7633ed49f47205a717688c2feecf3ee5eb3ebcb3b4e918c6fd705f53",
+    "bytes": 1892340
+  },
+  "version": {
+    "blender": "4.2.9 LTS x86_64",
+    "gltfLoader": "three@0.180.0 examples/jsm GLTFLoader (MIT)",
+    "three": "vendored r180",
+    "script": "scripts/blender/make-paper-specimen.py"
+  },
+  "report": {
+    "specimen": "blender-glb",
+    "geometryHash": "blender-glb",
+    "meshes": 13,
+    "triangles": 25688,
+    "uvMeshes": 13,
+    "maps": [
+      {
+        "material": "mat-00",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-01",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-02",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-03",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-04",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-05",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-06",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-07",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-08",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-09",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-10",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-11",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      },
+      {
+        "material": "mat-12",
+        "normalMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ],
+          "flipY": false
+        },
+        "roughnessMap": {
+          "colorSpace": "",
+          "repeat": [
+            1,
+            1
+          ]
+        },
+        "map": null,
+        "roughness": 1,
+        "metalness": 0
+      }
+    ],
+    "uv": {
+      "samples": 25688,
+      "p10": 0,
+      "median": 0.015917285646006786,
+      "p90": 0.01622940828923808,
+      "extreme": 2808,
+      "spread": 16229408289.23808
+    }
+  },
+  "shots": [
+    {
+      "name": "web-glb-near",
+      "camera": {
+        "mode": "near",
+        "position": [
+          0,
+          2.7,
+          9.6
+        ],
+        "fov": 40,
+        "target": [
+          0,
+          2.25,
+          0
+        ],
+        "travel": 0
+      }
+    },
+    {
+      "name": "web-glb-far",
+      "camera": {
+        "mode": "far",
+        "position": [
+          0,
+          4.7,
+          25
+        ],
+        "fov": 32,
+        "target": [
+          0,
+          2.25,
+          0
+        ],
+        "travel": 0
+      }
+    }
+  ]
+}
