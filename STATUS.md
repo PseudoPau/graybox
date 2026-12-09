@@ -3,6 +3,16 @@
 Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 ## D033 / Inside letter study — 2026-12-09
 
+### Review sections running as slices — 2026-12-09
+
+- Three runnable entries now correspond to the approved review sections, each with one reversible W/S axis and a stop anywhere:
+  - **hill** — [hill-slice.html](http://127.0.0.1:4350/final/studies/production-recollection/hill-slice.html). One terrain function carries the cave mouth, the seep running down it, the shallow basin and the shore platform on four posts; large rocks at the dry foot, pebbles at the water line. Walk from the open water up the slope to the mouth and back.
+  - **grey** — [grey-slice.html](http://127.0.0.1:4350/final/studies/production-recollection/grey-slice.html). One water level, two offset walls with a single gap, one folded plate lodged in the gap and three braces landing on the wall feet. Walking out and back shows the same plate and the same braces from both sides.
+  - **inside** — [letter-entry.html](http://127.0.0.1:4350/final/studies/production-recollection/letter-entry.html), recorded above.
+- Running vs still drawing: the three SVG plates stay the authority for composition; the slices implement only the listed relations. Hill and grey are local meshes built for the slice — they do not reuse the World's terrain or the B/D geometry, and `world.html` is unchanged.
+- Checks: real W/S walks on both new pages, stop at 0.45 and 0.95, then back to 0 with drift 0.01; no console/page errors; screenshots at start, middle and end for each section. Letter section re-checked as recorded above.
+
+
 ### Entry experiment — approach through the fold (2026-12-09)
 
 - Local entry: [letter-entry.html](http://127.0.0.1:4350/final/studies/production-recollection/letter-entry.html). Independent page; the review entry `spatial-review.html#inside` is unchanged.

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox / 山丘段 · 宽水面 · 错墙夹缝 · 重新放开</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0f1517; color: #ece7d8;
+    font: 13px/1.6 Inter, "Segoe UI", "Microsoft Yahei", sans-serif; overflow: hidden; }
+  .slice-stage { position: fixed; inset: 0; }
+  .slice-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .slice-hud { position: fixed; inset: 0; pointer-events: none; }
+  .slice-label { position: absolute; left: 24px; top: 20px; max-width: 330px;
+    padding: 12px 16px 12px 14px; background: #0d1315cc; border: 1px solid #ece7d826;
+    backdrop-filter: blur(4px); }
+  .slice-label p { margin: 0 0 6px; }
+  .eyebrow { font-size: 9px; letter-spacing: .22em; color: #9aabae; }
+  .slice-label h1 { font-family: Georgia, "Songti SC", serif; font-weight: 400;
+    font-size: 20px; margin: 0 0 6px; letter-spacing: .02em; }
+  .slice-label .hint { font-size: 11px; color: #b9c2bd; line-height: 1.8; }
+  .slice-label kbd { border: 1px solid #ece7d866; border-radius: 2px; padding: 0 4px;
+    font: 10px ui-monospace, monospace; }
+  .slice-meter { position: absolute; left: 24px; right: 24px; bottom: 22px;
+    display: flex; align-items: center; gap: 14px; font: 10px ui-monospace, monospace;
+    letter-spacing: .08em; color: #9aabae; }
+  .slice-rail { position: relative; flex: 1; height: 1px; background: #ece7d833; }
+  .slice-rail i { position: absolute; top: -1px; left: 0; height: 3px; width: 0;
+    background: #e0b06a; box-shadow: 0 0 6px #e0b06a88; }
+  .slice-meter output { min-width: 44px; text-align: right; }
+  @media (max-width: 640px) {
+    .slice-label { left: 14px; top: 14px; max-width: 250px; }
+    .slice-meter { left: 14px; right: 14px; bottom: 14px; }
+  }
+</style>
+</head>
+<body>
+<main class="slice-stage"></main>
+<div class="slice-hud">
+  <div class="slice-label">
+    <p class="eyebrow">SPATIAL REVIEW · #GREY · 运行段</p>
+    <h1>宽水面 · 错墙夹缝 · 重新放开</h1>
+    <p class="hint"><kbd>W</kbd> / 滚轮 前进　<kbd>S</kbd> 后退　<kbd>R</kbd> 回到外部</p>
+  </div>
+  <div class="slice-meter">
+    <span id="mode">外部</span>
+    <div class="slice-rail"><i id="progress"></i></div>
+    <output id="position">0.00</output>
+  </div>
+</div>
+<script type="module" src="grey-slice.js"></script>
+</body>
+</html>
