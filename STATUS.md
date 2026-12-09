@@ -2,6 +2,13 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D052 / Composite Space parallel making — 2026-12-09
+
+- [Review and next implementation plan](docs/final/D052-COMPOSITE-SPACE-MAKING.md). D051 reviewed: full-axis W/S round trip passes stated tolerance, DCC evidence bound and side UV issue identified, integration fixture useful but not authored art.
+- ChatGPT C1/WB04 owns authored layout and spatial construction brief, C2/WB03 material v0.2, C3/WB08 named attachment interface. DSH main D1 fixes export/reload/capture/anchors/resource lifecycle/travel before D2 authored integration. Disjoint files; work independently, first render does not wait for all four generators.
+- G02–G05 separate research threads under D052 scope; no remote branches observed during D051 review, no delivery claimed. Homepage separate. D045 straight world path/no +4 rush and Dec 11 method checkpoint remain.
+- Plan committed; C1–C3 and D1–D3 implementation pending. Remote inspection findings not independently reproduced; no tests rerun or new runtime files in this pass.
+
 ## DSH-WI01 / Composite Space Lab, DCC evidence, world verification — 2026-12-09
 
 - **P0 Composite Space Lab** — [study](graybox-mvp/public/final/studies/composite-space/index.html), [evidence](docs/final/evidence/composite-space/README.md): config-driven assembly of two G01 kernels + one GLB with two anchor connections, one light/fog/water/background, fixed near/mid/far cameras and a W/S travel rail (stop/reverse). Check PASS (3 objects, 41 meshes, 156,732 triangles, hashes bound, no console errors). Test layout only; WB04 authors composition.
