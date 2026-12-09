@@ -10,6 +10,13 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 
 ### Hill cave arm and system design — 2026-12-09
 
+### Scene scripts rewritten on one contract — 2026-12-09
+
+- Added `core/stage.js` (renderer/scene/lights/fog/resize), `core/rig.js` (one reversible axis, W/S, wheel, R, stop anywhere) and `core/boot.js` (mount, HUD, frame loop). Added `scenes/hill.js`, `scenes/grey.js`, `scenes/letter.js`; the three entries are now four-line mounts and `slice-nav.js` is deleted.
+- The letter scene derives its path from the built paper after `buildLetterScene`, so the fold walk is unchanged; stops are declared per scene (`外部 / 近岸 / 洞口`, `宽水面 / 夹缝 / 重新放开`, `外部 / 折边 / 纸内`).
+- Checked after the rewrite: all three entries load without console/page errors; W/S to 0.45 and 0.95 and back to 0 gives drift 0.014 / 0.010 / 0.000. Review page and `letter-study.js` untouched.
+
+
 - `hill-slice.js` now uses the same generator: ten plates grow from the cave's rock band, braced back onto the slope foot, and the craft is pushed half out of the mouth. Walk still passes to the mouth and returns; drift 0.01, no console/page errors.
 - [SYSTEM-DESIGN.md](docs/final/SYSTEM-DESIGN.md) records the current layers, the seven structural problems (no scene contract, four input rigs, fused data/render, script-folder verification, heavy docs, coupled publication) and a five-step migration starting with a shared navigation rig.
 

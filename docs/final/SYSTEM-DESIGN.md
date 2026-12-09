@@ -95,3 +95,22 @@ rig, the HUD and the frame loop; the per-scene HTML shells disappear.
 Step 0 only. It is small, it removes the largest semantic risk (four input
 rigs), and it can be verified by walking the four existing entries and
 comparing stop positions and drift before and after.
+
+## Applied — three scenes rewritten on the contract
+
+2026-12-09. Steps 0–2 are in for the hill, grey and letter sections:
+
+- `core/stage.js` — renderer, scene, camera, lights, fog, resize.
+- `core/rig.js` — one reversible axis (W/S, wheel, R), stop anywhere, look
+  smoothing; the scene supplies the path and a look function.
+- `core/boot.js` — mounts a scene, owns the HUD and the frame loop.
+- `scenes/hill.js`, `scenes/grey.js`, `scenes/letter.js` — geometry, path,
+  stops and update only; the letter computes its path from the built paper, so
+  the camera still walks the real fold.
+- `hill-slice.js`, `grey-slice.js`, `letter-entry.js` are now four-line entries.
+- `slice-nav.js` is deleted; the four input implementations are down to one plus
+  the staging page's OrbitControls.
+
+Checks after the rewrite: all three entries load with no console/page errors;
+real W/S to 0.45 and 0.95 and back to 0 gives drift 0.014 / 0.010 / 0.000.
+The review page and `letter-study.js` are untouched.
