@@ -1,22 +1,38 @@
 # Graybox
 
-在连续尺度之间穿越的独立数字艺术作品。观者从黑色方块出发，进入材料、关系与生成规则；世界通过具体的包含、表征和生成关系彼此推导。
+**An ongoing world-building experiment.**
 
-## 最终作品与边界
+Graybox 是我的 World Building 实验地，一个仍在持续长大的开放世界。
 
-**Final Edition** 打开直接进入 The World，沿单一尺度轴前后航行、停止、折返，并作有限观察。保留 +9…−9 的十九个命名状态与七个语义世界；A→C→B→D→E→F 是当前视觉构造顺序，不用六个字母替换既有导航定义。
+我在这里尝试创造一种可以被进入、观察和逐渐认识的世界。文字、图像、材料、空间和规则彼此联系；当观察的尺度发生变化，一张图可以成为一处地貌，一道折痕可以成为一个房间，物质的内部又可能显露出生成它的关系和规则。
 
-黑方块是原初物质，不是传送门。相邻尺度共享实际几何、局部坐标、采样或参数；不靠整场淡入淡出连接独立场景。主要构造与构图由作者选择，PCG 在其上丰富局部。
+世界的生长也包含创造它的过程。新的空间、材料、算法和创作工具不断进入 Graybox，曾经的实验、失败与设计判断也作为创作的地层留在其中。它既是作品，也是我研究观看、表达、生成与工具如何共同塑造世界的场所。
 
-F 末端是非具象 **Reference Book**，用真实原稿、图稿、失败、决策与实机证据讲述创作。既有 Evidence Map 材料继续保留，重组暂缓。公共留言板是历史实现，已退出当前 P0。通用生成引擎、编辑器、自由漫游与游戏玩法均不在范围内。
+## The World
 
-## 当前阶段
+当前的体验沿一条可逆的尺度轴展开，从 +9 到 −9，在十九个尺度点之间前进、停留与折返。相邻空间通过真实的构造、材料、表征或生成关系延续。黑方块是其中的原初物质，而不是通向另一张地图的传送门。
 
-截至 2026-12-08，当前版本为 **D032 / Recognition & Ending**。F 的初段使用 A 的同一地形，随后转为截线与参数；E 有可停留的三点配准；E→F 加入轻薄的纸状物、坐标与环形媒介，深处 F 转向数据，终点聚焦入口演变。D031 的完整世界成果继续保留。向外从承托进入错位构造群、连续地形与多中心轨道，向内保留 D030 材料与数据继承，增加真实来源的图像、Diagram、公式及生成样本运动。世界运动独立于航行：松开停止尺度，世界继续；阅读原件时稳定冻结。
+世界持续生长是项目的长期方向；当前实现仍处于实验阶段。“开放”指创作与世界的演化保持开放，不代表已实现自由漫游或完整的自主生成。
 
-黑面按作者后续要求改为前后叠合窄缝，逼近才显露深度；外缘可拉伸，并与邻近真实图像发生有边界的液化式融合／局部 UV 干扰。完整通路、源图与创作路径、关键／非关键画面、双向实机及实际性能证据见[本轮制作记录](docs/final/WHOLE-WORLD-ENRICHMENT.md)和 [STATUS.md](STATUS.md)。
+[连续长卷](graybox-mvp/public/final/studies/continuous-scroll/continuous-scroll.html) · [航行分镜](graybox-mvp/public/final/studies/continuous-scroll/flight-storyboard.html) · [场景参考](docs/final/SCENE-REFERENCES.md)
 
-本轮直接推进完整作品，不新增研究或审批阶段，不返回 BDE 完美度门槛。D030、默认 Iteration 10、历史与保留目标仍在；最终艺术／体验验收、main 合并与发布单独决定。
+![Graybox continuous world — visual study](graybox-mvp/public/final/studies/continuous-scroll/continuous-scroll.jpg)
+
+*连续尺度的视觉试画，作为后续空间构建的艺术方向，并非实时渲染。*
+
+## Building the World
+
+Graybox 以网页为运行环境，探索程序化构造、精制资产与艺术编排的协作方式。生成器、算法、材质和可执行 Skill 从实际创作需求中产生；必要时借助 Blender 等 DCC 或 AI 生产资产，再进入网页中的世界。工具的能力随作品一起积累。
+
+创作过程中的图稿、实验、失败与判断通过 Evidence Map 和 Reference Book 保留。旧版本和分支作为历史材料存在，不要求所有实验都进入当前世界。
+
+## 当前研究 · 2026-12-09
+
+工作分支：`codex/world-building-system`，基于 D042 的 +4→+3 可运行切片（`2322c8c`）。现阶段研究可复用的纸质地层、材质和构造生成能力，比较网页原生实现与 DCC 辅助生产，逐步达到航行分镜的空间视觉品质。
+
+[生产计划、架构与协作协议](docs/final/WORLD-BUILDING-SYSTEM.md) · [当前状态](STATUS.md) · [设计与决策](DESIGN.md)
+
+现有 Final Edition 是历史延续的实现线，而非作品的终点。尚未完成新的生成器、视觉实验或最终艺术验收。
 
 ## 本地体验
 
@@ -33,7 +49,7 @@ node scripts/preview-final.mjs
 | [航行分镜 +9 → −9](http://127.0.0.1:4350/final/studies/continuous-scroll/flight-storyboard.html) | 第一人称静态分镜和尺度交接 |
 | [连续长卷 +9 → −9](http://127.0.0.1:4350/final/studies/continuous-scroll/continuous-scroll.html) | 连续静态目标与构造剖面 |
 | [+4 → +3 连续切片](http://127.0.0.1:4350/final/studies/production-recollection/diorama.html) | 按航行分镜重建：彩层切面—织网—洞口—白瀑—淡青水道—白拱—黑方块—悬挑盘；W/S 可停可退 |
-| [D032 最新完整世界](http://127.0.0.1:4350/final/studies/production-recollection/world.html) | 生成对应、稳定配准、E→F 轻媒介与进入故事 |
+| [D032 保留完整世界](http://127.0.0.1:4350/final/studies/production-recollection/world.html) | 生成对应、稳定配准、E→F 轻媒介与进入故事 |
 | [D032 审查与录屏](http://127.0.0.1:4350/final/studies/production-recollection/index.html) | 实机停留／往返、D031 对照、技术与来源 |
 | [深处的信件试样](http://127.0.0.1:4350/final/studies/production-recollection/spatial-review.html#inside) | 三维纸张、挂接、岸边叠压与贴水近景 |
 | [沿折边进入湿信（试验）](http://127.0.0.1:4350/final/studies/production-recollection/letter-entry.html) | W/S 前进后退，可停；从水边经折边进入纸内 |
@@ -64,6 +80,7 @@ node scripts/preview-final.mjs
 
 | 文档 | 权限与用途 |
 | --- | --- |
+| [WORLD-BUILDING-SYSTEM.md](docs/final/WORLD-BUILDING-SYSTEM.md) | D043 当前生产计划、架构与协作协议 |
 | [DESIGN.md](DESIGN.md) | 当前有效设计及后续修订 |
 | [设计宪章](docs/final/DESIGN-CONSTITUTION.md) | 空间与艺术原则；冲突处遵循后续明确作者决策 |
 | [Phase B 完整视觉说明](docs/final/PHASE-B-VISUAL-DESIGN-SPECIFICATION.md) / [方向与来源](docs/final/PHASE-B-VISUAL-DIRECTION.md) | D024 / D025 的原文与图稿依据 |
