@@ -23,16 +23,16 @@
         "id": "A.low",
         "kind": "clamp",
         "position": [
-          -3.5662596126480257,
+          -3.059931273411454,
           1.05,
-          -0.35107142596328245
+          -0.1944457164327725
         ],
         "normal": [
           0.9553364891256061,
           0,
           0.2955202066613396
         ],
-        "radius": 0.15,
+        "radius": 0.17,
         "attach": {
           "nodes": [
             0
@@ -43,16 +43,16 @@
         "id": "A.mid",
         "kind": "ring",
         "position": [
-          -3.9147692892074564,
+          -3.3702274904058607,
           1.9,
-          0.6402110793521503
+          0.8086575971491138
         ],
         "normal": [
           0.9553364891256061,
           0,
           0.2955202066613396
         ],
-        "radius": 0.17,
+        "radius": 0.19,
         "attach": {
           "nodes": [
             13
@@ -63,16 +63,16 @@
         "id": "A.top",
         "kind": "ring",
         "position": [
-          -3.8461118829839323,
+          -3.311123449073593,
           3.45,
-          0.4520989835936424
+          0.6175902993239926
         ],
         "normal": [
           0.9553364891256061,
           0,
           0.2955202066613396
         ],
-        "radius": 0.17,
+        "radius": 0.19,
         "attach": {
           "nodes": [
             28
@@ -196,23 +196,23 @@
       "cameraState": {
         "mode": "far",
         "position": [
-          1.35,
-          4.75,
-          16.2
+          4.6,
+          2.95,
+          11.8
         ],
         "target": [
-          -0.05,
-          1.95,
-          0.25
+          -0.55,
+          2,
+          0.05
         ],
-        "distance": 16.2543,
-        "fov": 34
+        "distance": 12.8642,
+        "fov": 36
       },
-      "membrane": 0,
+      "membrane": 0.55,
       "knots": false,
       "debug": false
     },
-    "geometryHash": "f766e1862aa0b47c",
+    "geometryHash": "c4cc8cd24928daa0",
     "stats": {
       "solver": "catenary-form-finding + local position relaxation",
       "layout": "banks",
@@ -230,14 +230,14 @@
       "stayFibers": 14,
       "cells": 1232,
       "triangles": 2464,
-      "maxAnchorError": 1.217599610344355e-7,
-      "meanAnchorError": 8.42614967042378e-8,
+      "maxAnchorError": 1.0948625496614109e-7,
+      "meanAnchorError": 7.39652714494363e-8,
       "slackExtra": 0.039335999999999996,
-      "maxStrain": 0.025821015180902143,
-      "meanStrain": 0.000051992875457732756,
-      "maxConstraintError": 0.0027377784373912722,
+      "maxStrain": 0.02582348505990668,
+      "meanStrain": 0.00008812989718464392,
+      "maxConstraintError": 0.0027379842681510697,
       "iterations": 1,
-      "residual": 0.0016867749706554168,
+      "residual": 0.0016867749705755711,
       "converged": true,
       "isolatedNodes": 0,
       "zeroLengthFibers": 0,
@@ -247,17 +247,17 @@
       "removedNodes": 0,
       "removedCells": 0,
       "holeBoundaryNodes": 0,
-      "sagDepth": 3.3030160784721376,
+      "sagDepth": 3.2396878570318224,
       "bounds": {
         "min": [
-          -3.914769172668457,
-          0.14698392152786255,
+          -3.370227575302124,
+          0.2103121429681778,
           -0.4803850054740906
         ],
         "max": [
           3.859682321548462,
           3.450000047683716,
-          0.6402111053466797
+          0.8086575865745544
         ]
       },
       "budget": {
@@ -266,11 +266,11 @@
         "nodes": 1305,
         "fibers": 2550
       },
-      "fps": 30,
-      "geometries": 203,
+      "fps": 52,
+      "geometries": 281,
       "textures": 1,
-      "calls": 183,
-      "geometryHash": "f766e1862aa0b47c"
+      "calls": 255,
+      "geometryHash": "c4cc8cd24928daa0"
     }
   },
   "suspended-canopy": {
@@ -297,19 +297,19 @@
         "id": "A.mid",
         "kind": "ring",
         "position": [
-          -3.9493688339547597,
+          -3.4386189103652103,
           1.9,
-          0.8650262789873149
+          1.118076699957661
         ],
         "normal": [
           0.8960524975255252,
           0,
           0.44394810696551984
         ],
-        "radius": 0.17,
+        "radius": 0.19,
         "attach": {
           "nodes": [
-            16
+            15
           ]
         }
       },
@@ -317,19 +317,19 @@
         "id": "A.top",
         "kind": "ring",
         "position": [
-          -3.8516186875864005,
+          -3.3498292889721064,
           3.45,
-          0.6902552605518649
+          0.9388662004525561
         ],
         "normal": [
           0.8960524975255252,
           0,
           0.44394810696551984
         ],
-        "radius": 0.17,
+        "radius": 0.19,
         "attach": {
           "nodes": [
-            19
+            18
           ]
         }
       },
@@ -369,7 +369,7 @@
         "radius": 0.16,
         "attach": {
           "nodes": [
-            3
+            2
           ]
         }
       },
@@ -389,7 +389,7 @@
         "radius": 0.15,
         "attach": {
           "nodes": [
-            29
+            28
           ]
         }
       },
@@ -409,7 +409,7 @@
         "radius": 0.15,
         "attach": {
           "nodes": [
-            32
+            31
           ]
         }
       }
@@ -474,23 +474,23 @@
       "cameraState": {
         "mode": "far",
         "position": [
-          1.9,
-          4.5,
-          13.6
+          3.3,
+          3.15,
+          10.8
         ],
         "target": [
-          0.3,
-          2.35,
+          0.25,
+          2.2,
           -0.85
         ],
-        "distance": 14.6964,
-        "fov": 36
+        "distance": 12.08,
+        "fov": 37
       },
-      "membrane": 0.62,
+      "membrane": 0.6,
       "knots": false,
       "debug": false
     },
-    "geometryHash": "37e6b59c33b309bc",
+    "geometryHash": "c4d4e2b539ba13a3",
     "stats": {
       "solver": "catenary-form-finding + local position relaxation",
       "layout": "loop",
@@ -509,13 +509,13 @@
       "cells": 520,
       "triangles": 1040,
       "maxAnchorError": 2.0013789123337911e-7,
-      "meanAnchorError": 1.0151992183149089e-7,
+      "meanAnchorError": 8.789153777870235e-8,
       "slackExtra": 0.0705744,
-      "maxStrain": 0.013366845037180376,
-      "meanStrain": 0.00011526003009831675,
-      "maxConstraintError": 0.0029469109991676623,
+      "maxStrain": 0.0258277749273054,
+      "meanStrain": 0.0001789720489846828,
+      "maxConstraintError": 0.0028623200413828154,
       "iterations": 1,
-      "residual": 0.0013904983896973738,
+      "residual": 0.002181351343922969,
       "converged": true,
       "isolatedNodes": 0,
       "zeroLengthFibers": 0,
@@ -525,17 +525,17 @@
       "removedNodes": 0,
       "removedCells": 0,
       "holeBoundaryNodes": 0,
-      "sagDepth": 2.9251312494277952,
+      "sagDepth": 2.841913270950317,
       "bounds": {
         "min": [
-          -3.949368715286255,
-          1.0399967432022095,
+          -3.4386188983917236,
+          1.070132851600647,
           -3.7502498626708984
         ],
         "max": [
           3.9281740188598633,
           4.050000190734863,
-          0.8650262951850891
+          1.1180766820907593
         ]
       },
       "budget": {
@@ -544,11 +544,11 @@
         "nodes": 648,
         "fibers": 1186
       },
-      "fps": 30,
-      "geometries": 206,
+      "fps": 51,
+      "geometries": 284,
       "textures": 1,
-      "calls": 211,
-      "geometryHash": "37e6b59c33b309bc"
+      "calls": 288,
+      "geometryHash": "c4d4e2b539ba13a3"
     }
   },
   "broken-weave": {
@@ -603,16 +603,16 @@
         "id": "A.low",
         "kind": "clamp",
         "position": [
-          -3.7253271862699737,
+          -3.215967803965265,
           1.05,
-          -0.7556557107846151
+          -0.6091872170456349
         ],
         "normal": [
           0.961055438310771,
           0,
           0.2763556485641138
         ],
-        "radius": 0.15,
+        "radius": 0.17,
         "attach": {
           "nodes": [
             0
@@ -623,16 +623,16 @@
         "id": "A.mid",
         "kind": "ring",
         "position": [
-          -4.053942834794724,
+          -3.506141234957585,
           1.9,
-          0.24239827349912973
+          0.3999209931806746
         ],
         "normal": [
           0.961055438310771,
           0,
           0.2763556485641138
         ],
-        "radius": 0.17,
+        "radius": 0.19,
         "attach": {
           "nodes": [
             10
@@ -643,16 +643,16 @@
         "id": "A.high",
         "kind": "ring",
         "position": [
-          -3.608185502213407,
+          -3.1468788918242367,
           2.7,
-          -0.9821017879341023
+          -0.8494510766233276
         ],
         "normal": [
           0.961055438310771,
           0,
           0.2763556485641138
         ],
-        "radius": 0.17,
+        "radius": 0.19,
         "attach": {
           "nodes": [
             21
@@ -663,16 +663,16 @@
         "id": "A.top",
         "kind": "ring",
         "position": [
-          -3.989061150698794,
+          -3.450870105244762,
           3.45,
-          0.05295074232261665
+          0.20770990551852037
         ],
         "normal": [
           0.961055438310771,
           0,
           0.2763556485641138
         ],
-        "radius": 0.17,
+        "radius": 0.19,
         "attach": {
           "nodes": [
             30
@@ -695,7 +695,7 @@
         "radius": 0.14,
         "attach": {
           "nodes": [
-            1336
+            1297
           ]
         }
       },
@@ -715,7 +715,7 @@
         "radius": 0.16,
         "attach": {
           "nodes": [
-            1347
+            1308
           ]
         }
       },
@@ -735,7 +735,7 @@
         "radius": 0.16,
         "attach": {
           "nodes": [
-            1358
+            1319
           ]
         }
       },
@@ -755,7 +755,7 @@
         "radius": 0.16,
         "attach": {
           "nodes": [
-            1366
+            1327
           ]
         }
       }
@@ -820,81 +820,81 @@
       "cameraState": {
         "mode": "far",
         "position": [
-          1.7,
-          5.3,
-          16.8
+          4.5,
+          3,
+          11.9
         ],
         "target": [
-          -0.05,
+          -0.5,
           2,
-          0.35
+          0.15
         ],
-        "distance": 16.8688,
-        "fov": 34
+        "distance": 12.8087,
+        "fov": 36
       },
-      "membrane": 0.72,
+      "membrane": 0.65,
       "knots": false,
       "debug": false
     },
-    "geometryHash": "f10ad2e05e5594ce",
+    "geometryHash": "b6798f81b51c9da3",
     "stats": {
       "solver": "catenary-form-finding + local position relaxation",
       "layout": "banks",
       "anchorCount": 8,
-      "nodes": 1467,
-      "netNodes": 1367,
-      "fringeNodes": 100,
-      "freeNodes": 1459,
+      "nodes": 1512,
+      "netNodes": 1328,
+      "fringeNodes": 184,
+      "freeNodes": 1504,
       "pinnedNodes": 8,
-      "fibers": 2735,
-      "structureFibers": 2431,
+      "fibers": 2719,
+      "structureFibers": 2322,
       "cableFibers": 152,
-      "rimFibers": 32,
-      "fringeFibers": 100,
+      "rimFibers": 41,
+      "fringeFibers": 184,
       "stayFibers": 20,
-      "cells": 1245,
-      "triangles": 2490,
-      "maxAnchorError": 1.5630290866386104e-7,
-      "meanAnchorError": 9.280792660519791e-8,
+      "cells": 1184,
+      "triangles": 2368,
+      "maxAnchorError": 1.2785919991776633e-7,
+      "meanAnchorError": 8.94216166884265e-8,
       "slackExtra": 0.04295616,
-      "maxStrain": 0.1328013664723756,
-      "meanStrain": 0.00273996805226967,
-      "maxConstraintError": 0.023919424721576488,
-      "iterations": 11,
-      "residual": 0.004896991397975823,
-      "converged": false,
+      "maxStrain": 0.3241695247012654,
+      "meanStrain": 0.004891851369002683,
+      "maxConstraintError": 0.01985929572134168,
+      "iterations": 9,
+      "residual": 0.004318686515115491,
+      "converged": true,
       "isolatedNodes": 0,
       "zeroLengthFibers": 0,
       "components": 1,
       "droppedNodes": 0,
       "holes": 4,
-      "removedNodes": 90,
-      "removedCells": 135,
-      "holeBoundaryNodes": 65,
-      "sagDepth": 3.327820260822773,
+      "removedNodes": 129,
+      "removedCells": 196,
+      "holeBoundaryNodes": 90,
+      "sagDepth": 3.2724611282348635,
       "bounds": {
         "min": [
-          -4.053942680358887,
-          -0.013065505772829056,
-          -0.9821017980575562
+          -3.506141185760498,
+          -0.21667684614658356,
+          -0.8530513048171997
         ],
         "max": [
           3.9982266426086426,
           3.450000047683716,
-          0.8727973699569702
+          0.8811059594154358
         ]
       },
       "budget": {
         "maxNodes": 24000,
         "maxFibers": 160000,
-        "nodes": 1467,
-        "fibers": 2735
+        "nodes": 1512,
+        "fibers": 2719
       },
-      "fps": 30,
-      "geometries": 206,
+      "fps": 55,
+      "geometries": 284,
       "textures": 1,
-      "calls": 187,
-      "geometryHash": "f10ad2e05e5594ce"
+      "calls": 258,
+      "geometryHash": "b6798f81b51c9da3"
     }
   }
 }

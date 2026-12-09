@@ -8,10 +8,11 @@ Status: implemented and technically checked. **No author/art acceptance is
 claimed.** This README reports actual renders, tests and failures; it is not a
 score sheet.
 
-- Commit of implementation + first evidence run: **`26eea94`**. The evidence
-  manifest and shots here were regenerated against that commit (`manifest.commit
-  = "26eea94"`); the final evidence commit SHA and push status are in the final
-  report.
+- Pass 1 commit: `26eea94` (+ evidence metadata `69bfbfe`).
+- **Pass 2 commit: `7d7fa31`** (lead-requested bounded visual pass). The evidence
+  manifest and shots in this directory were regenerated against `7d7fa31`
+  (`manifest.commit = "7d7fa31"`). The final evidence commit SHA and push status
+  are in the final report.
 - Push: normal push to `origin/study/g02-tension` (no force push, no merge into
   `codex/world-building-system` or main).
 
@@ -63,9 +64,9 @@ All shot/stat data is in [`manifest.json`](manifest.json); reproducible configs 
 
 | preset | topology | anchors | key params | actual stats |
 |---|---|---|---|---|
-| **A. Bridge Net** | banks quad net (44 × 28) | 6 = 3 (paper block) + 3 (steel frame) | seed 20261209, slack 0.50, pretension 0.42, fiberR 0.011, cableR 0.042 | 1305 nodes, 2550 fibres, 1232 cells, anchorErr 1.2e-7, slackExtra 3.9 %, max strain 2.6 %, sagDepth 3.30, intact (0 holes) |
-| **B. Suspended Canopy** | loop annular net (13 rings × 40 spokes) | 6 = 2 + 2 + 2 around block / frame / mast (non-coplanar) | seed 20261210, slack 0.78, pretension 0.30, fiberR 0.008, cableR 0.030, innerRadius 0.22, funnel 1.2 | 648 nodes, 1186 fibres, 520 cells, anchorErr 2.0e-7, slackExtra 7.1 %, max strain 1.3 %, sagDepth 2.93, intact |
-| **C. Broken Weave** | banks quad net (46 × 30) + damage | 8 = 4 + 4 | seed 20261211, slack 0.52, pretension 0.38, 4 irregular regions (strength 0.88, radius scale 1), rimSlack 0.22, fringe 0.72 | 1467 nodes, 2735 fibres, 1245 cells, **4 holes / 90 nodes / 135 cells removed**, rim fibres + fraying strands present, max strain 13.3 % (local rim redistribution), sagDepth 3.33 |
+| **A. Bridge Net** | banks quad net (44 × 28) | 6 = 3 (paper block) + 3 (steel frame) | seed 20261209, slack 0.50, pretension 0.42, fiberR 0.011, cableR 0.042 | 1305 nodes, 2550 fibres, 1232 cells, anchorErr 1.1e-7, slackExtra 3.9 %, max strain 2.6 %, sagDepth 3.24, intact (0 holes); local membrane patches |
+| **B. Suspended Canopy** | loop annular net (13 rings × 40 spokes) | 6 = 2 + 2 + 2 around block / frame / mast (non-coplanar) | seed 20261210, slack 0.78, pretension 0.30, fiberR 0.008, cableR 0.030, innerRadius 0.22, funnel 1.2 | 648 nodes, 1186 fibres, 520 cells, anchorErr 2.0e-7, slackExtra 7.1 %, max strain 2.6 %, sagDepth 2.84, intact; patchy membrane cover |
+| **C. Broken Weave** | banks quad net (46 × 30) + damage | 8 = 4 + 4 | seed 20261211, slack 0.52, pretension 0.38, 4 irregular regions (strength 0.88, radius scale 1), rimSlack 0.22, fringe 0.72 | 1512 nodes, 2719 fibres, 1184 cells, **4 ragged holes / 212 nodes / 196 cells removed**, rim fibres + gravity-hung fraying strands, max strain 32.4 % (local rim redistribution residual), sagDepth 3.27; torn paper patches |
 
 Cross-preset checks: `banks` vs `loop` topology, 6 / 6 / 8 anchors, different
 cell counts, damage only in C. Moving host B by `spread=1.0, lift=0.35` moves the
@@ -111,8 +112,8 @@ Actual passing checks:
 - moving host B re-finds the network; head ropes stay on the moved ring hardware (anchor error < 1e-4)
 - slack / pretension produce measured sag changes (bounds + slack extra length)
 - damage removes actual cells/fibres; the rim re-solves and fraying strands hang from it
-- bounded GPU resources across regenerations (geometries stable; textures ≤ 4)
-- recorded 12.2 s of actual continuous parameter changes (159 captured frames)
+- bounded GPU resources across regenerations (geometries stable at 251–284; textures 1; calls 255–288; ~48–50 fps headless at 1440×960)
+- recorded 12.2 s of actual continuous parameter changes (180 captured frames)
 - no console, page or HTTP errors during the run
 
 Failures hit and fixed while writing the check (not hidden): the `context`
@@ -155,13 +156,13 @@ Screenshot ↔ preset mapping: `bridge-net-*` = A; `suspended-canopy-*` = B;
 `context` is an extra evidence angle (test-only camera; not in the HUD):
 under-canopy view for B, side view for A/C.
 
-## 6. Recording (actual, 12.2 s)
+## 6. Recording (actual, 12.2 s, pass 2)
 
 ```
 /Users/zhwei/Documents/dev/graybox-worktrees/g02-tension/docs/final/evidence/g02-tension/recordings/parameter-drive.webm
 ```
 
-- 12.2 s, 1280×776, VP8, 30 fps, 159 actual `Page.startScreencast` JPEG frames
+- 12.2 s, 1280×776, VP8, 30 fps, 180 actual `Page.startScreencast` JPEG frames
   resampled to 30 fps (an earlier 18.2 s run was superseded by the bounded-timing
   run described above). Actual frame capture, not a synthetic animation and not a
   GPU-frame-rate measurement.
@@ -206,6 +207,59 @@ was driven by looking at the output and at failure statistics.
   and is the method that ships. This is a real limitation of the current approach,
   not a hidden success.
 
+## 7b. Visual pass 2 (lead brief, 2026-12-09, commit `7d7fa31`)
+
+The lead reviewed pass 1 and requested a bounded visual pass without rewriting
+the solver, with six concrete items. Actual outcome per item:
+
+1. **Topology density / non-parallel rows / diagonal stays — done.**
+   Kernel parameter `densityField` (deterministic sin-warp of the u sampling and
+   of the canopy radial sampling): cells are smaller near the anchor banks/edges
+   and larger mid-span; each row has its own amplitude so rows are not parallel.
+   Anchor stays are now 2–4 real straight fibres from each anchor's pinned node to
+   a net node 2–4 cells inside/sideways (rust colour, traceable path), replacing
+   the earlier short generic fan.
+2. **Membrane patches — done, with one deliberate deviation.** Bridge Net and
+   Broken Weave now get sagging paper patches over a deterministic subset of
+   surviving cells, with real cell boundaries, membrane-only tears and a smooth
+   global drape field; Canopy keeps a patchy cover instead of a uniform sheet.
+   *Deviation:* the patches are rendered as thin **opaque** paper, not
+   semi-transparent. A transparent double-sided sheet at far/grazing angles
+   produced mushy self-overlap artefacts (visible in intermediate captures), so
+   for readability this pass uses opaque paper with a warm tone. The material can
+   be switched back to transparency but needs a better sorting/render-order
+   solution first; recorded as a limitation.
+3. **Hosts — done.** Host A was rebuilt as three stepped cut blocks with a
+   broad-band cut face (grey-pink / grey-blue / sand bands share one stepped front
+   per band), irregular cut outline, side cut face, torn top edge and proud anchor
+   brackets; the loose floor shards were removed. Host B gained bolted base
+   plates, diamond gussets, a tie beam and node plates. The backdrop now has a
+   distant layered cut-face wall, a shallow water sheet and stronger fog instead
+   of white void.
+4. **Anchor rings / rope ends — done.** Ring hardware now has a mounting plate,
+   6-bolt circle, weld collar, clamp stirrup and a head-rope wrap; the rope end
+   gets a swage socket plus two lashing wraps generated from the actual head-rope
+   direction at each anchor, so the rope terminates at the hardware instead of
+   passing through a floating hoop.
+5. **Irregular holes — done.** Damage gets a second deterministic boundary-node
+   removal pass, and surviving hole-edge nodes are displaced towards the bitten
+   region so the outline is ragged rather than rectangular; fraying strands now
+   hang under gravity (mostly vertical, slight drift/curl). Side effect honestly
+   measured: local relaxation residual strain around the ragged rim rises to
+   ~32 % on rim-adjacent fibres (reported in `stats.maxStrain`); this is a
+   projection residual, not cable strain, and it is a known limitation.
+6. **Re-shoot — done.** All 12 evidence shots were recaptured with the same
+   correspondence: low 3/4 far shots (camera height ≈ 3 m, distance ≈ 12–13 m,
+   fov 36–37) and close near shots at ring / rope termination / membrane edge.
+   The 12.2 s parameter-drive recording was recaptured (180 frames).
+
+Not achieved / still limited in this pass: the paper block is a proxy and still
+reads as layered cardboard rather than real G01 strata; the net mesh remains
+fairly regular despite the density field; the near bridge shot is dominated by
+the ring and does not show the rope termination clearly; membrane patches are
+opaque; draw calls rose to 255–288 (hosts + patches + terminations) with ~48–50
+fps headless.
+
 ## 8. Acceptance-table self-assessment
 
 | item | self-assessment |
@@ -238,7 +292,10 @@ No row is claimed as author acceptance. Technical checks never imply art approva
   show the driven values); it is not a clean cinematic.
 - Resource count is high for a lab page (hosts contribute ≈200 geometries ≈200
   draw calls, FPS ≈47–76 headless at 1440×960). Host geometry is not shared/merged.
-- No author review of Silhouette/taste; the visual claims above are the agent's
+- Pass-2: membrane patches are opaque paper (transparency produced grazing-angle
+  artefacts); the block is still a proxy; ragged-rim relaxation leaves up to
+  ~32 % local residual strain around Broken Weave holes.
+- No author review of silhouette/taste; the visual claims above are the agent's
   own reading of its screenshots.
 
 ## 10. Next steps if continued

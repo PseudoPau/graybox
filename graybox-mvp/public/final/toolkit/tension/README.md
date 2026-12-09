@@ -40,9 +40,12 @@ studies/g02-tension/         — host proxies, Three.js adapter, lab page
    `slack` increases the available length (deeper hang); `pretension` removes
    most of it (tighter net). Boundary/head ropes use a lower fraction so the
    perimeter reads as a pretensioned edge cable. Per-row deterministic variation
-   (`wobble`) and a small positional jitter keep the net from reading as a
-   machined extruded sheet; rest lengths are measured **after** the jitter, so it
-   is part of the built geometry rather than artificial strain.
+   (`wobble`), a small positional jitter and a deterministic **density field**
+   (`densityField`, v0.2) keep the net from reading as a machined lattice: cells
+   are smaller near the anchor banks/edges and larger towards the middle, and
+   per-row amplitude makes the rows non-parallel. Rest lengths are measured
+   **after** the jitter, so it is part of the built geometry rather than
+   artificial strain.
 3. **Local relaxation.** A fixed-order Gauss-Seidel position-projection pass
    (distance constraints, per-node gravity step, iteration/tolerance caps) starts
    from the constructed, already near-equilibrium geometry. Its job is to remove
@@ -55,9 +58,15 @@ studies/g02-tension/         — host proxies, Three.js adapter, lab page
    extra rest length (`damage.rimSlack`) and short analytic fraying strands hang
    from real rim nodes. Holes therefore change the actual network and the
    reported fibre/cell counts.
-5. **Anchor fans.** Short reinforcement fibres are added from each anchor into
-   the adjacent cells *after* solving (`FIBER_KIND.STAY`). They are authored
-   reinforcement lines, not load-solved members.
+5. **Diagonal stays / anchor fans.** Each anchor gets 2–4 authored stay cables
+   (`FIBER_KIND.STAY`) to net nodes 2–4 cells inside or sideways (`reinforcement`
+   controls how many). Every stay is a straight fibre between a specific anchor's
+   pinned node and a specific net node, so the load path is traceable. Stays are
+   added after solving; they are authored reinforcement, not load-solved members.
+6. **Ragged damage.** Besides the noisy removal field, a second deterministic
+   pass removes extra boundary nodes at the one-cell scale, and surviving
+   hole-edge nodes are displaced towards the bitten region. Fraying strands are
+   laid out under gravity (mostly vertical with slight drift/curl).
 
 Randomness comes only from integer hashing of the explicit `seed`; there is no
 `Math.random()`. Identical input produces bit-identical typed-array output.
@@ -173,6 +182,7 @@ reinforcement). Radii are authored per kind and returned per fibre in `radius`.
 | `fringeSegments` | integer 1…6 | fraying strand segments |
 | `reinforcement` | 0…1 | anchor fan lines per anchor (0–3) |
 | `wobble` | 0…1 | deterministic row/jitter irregularity |
+| `densityField` | 0…1 | cell-size field: denser near anchor banks/edges, larger mid-span; rows non-parallel |
 | `funnel` | 0…2 | loop topology funnel-depth multiplier (authored) |
 | `maxNodes` / `maxFibers` | integer | hard budgets; exceeding them throws |
 | `damage` | `null` or object | broken weave only |
@@ -200,7 +210,13 @@ reinforcement). Radii are authored per kind and returned per fibre in `radius`.
   expose them). This is a known inconsistency to resolve in v0.2.
 - Damage is `banks`-only; a damaged `loop` throws rather than producing a partial
   funnel.
+- Ragged-rim node displacement is applied after the stiffness of the original
+  geometry; the bounded local relaxation leaves a residual local strain around
+  holes (up to ~32 % on rim-adjacent fibres in the Broken Weave preset). That is
+  a residual of the projection, not a cable strain.
 - Fraying strands are analytic decorations attached to real rim nodes, not
   relaxed ropes.
+- Membrane patches (sagging paper with real cell boundaries and tears) are an
+  adapter-side feature; the kernel only returns surviving quads.
 - Membrane/cloth rendering is an adapter decision; the kernel only returns the
   surviving quads.

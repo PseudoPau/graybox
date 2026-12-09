@@ -37,9 +37,9 @@ damage:
 
 | preset | topology | anchors | look |
 |---|---|---|---|
-| `bridge-net` | banks quad net | 6 (3 + 3) | hammock-spanned net between the paper block and the steel frame; no membrane |
-| `suspended-canopy` | loop annular net | 6 (2 + 2 + 2) around three supports | open-centre funnel/canopy with translucent paper membrane and a frayed inner rim |
-| `broken-weave` | banks quad net + real damage | 8 (4 + 4) | four irregular holes of different sizes, drooping torn rims, fraying strands, torn paper patches |
+| `bridge-net` | banks quad net | 6 (3 + 3) | hammock-spanned net between the paper cut block and the steel frame; a few local sagging paper patches on the block half |
+| `suspended-canopy` | loop annular net | 6 (2 + 2 + 2) around three supports | open-centre funnel/canopy; patchy sagging paper cover (not a uniform sheet) and a frayed inner rim |
+| `broken-weave` | banks quad net + real damage | 8 (4 + 4) | four irregular ragged holes, drooping torn rims, gravity-hung fraying strands, torn paper patches with membrane-only tears |
 
 Parameter defaults, actual camera/FOV and stats per preset are in
 [`docs/final/evidence/g02-tension/presets.json`](../../../docs/final/evidence/g02-tension/presets.json)
@@ -48,11 +48,14 @@ and `manifest.json`.
 ## Controls
 
 - preset / seed
-- slack (松垂), pretension (预张力), gravity (重力), density (密度), wobble (不规则)
+- slack (松垂), pretension (预张力), gravity (重力), density (密度), wobble (不规则) —
+  the kernel also uses a deterministic density field so cells are smaller near
+  the anchor banks/edges and larger mid-span (rows are not parallel)
+- membrane amount: local paper patches (Bridge/Broken) and patchy cover (Canopy)
 - fibre thickness, membrane amount, knots toggle, anchors/edges debug layer
 - damage strength / radius / centre (broken weave only)
 - host spread / lift (moves host B / C → the net re-finds its shape)
-- cameras far / mid / near / orbit, light L0 (contrast) / L1 (soft)
+- low-3/4 far/mid cameras, close near camera at ring / rope termination / membrane edge, orbit; light L0 (contrast) / L1 (soft)
 - export config JSON; live stats block (anchor error, strain, iterations,
   residual, holes, sag, budget)
 
@@ -66,9 +69,19 @@ The page exposes `window.g02TensionLab` for automation:
 - Ropes are 5–6-sided prisms merged into one `BufferGeometry` per fibre kind, with
   a deterministic per-fibre tone attribute. Knots are small octahedra and are
   **off** by default (the first visual round showed they read as beads).
-- The membrane is adapter-side: full translucent fabric on the canopy, torn
-  patches on a subset of cells for the broken weave, none for the bridge net.
-  The kernel only reports surviving quads.
+- The membrane is adapter-side: sagging paper **patches** on a deterministic
+  subset of surviving cells, with real cell boundaries and membrane-only tears.
+  Bridge Net keeps a few local patches; Broken Weave covers part of the torn net;
+  Canopy is patchy rather than a uniform sheet. The kernel only reports quads.
+- Anchor rings carry a mounting plate, 6-bolt circle, clamp stirrup and head-rope
+  wrap. Rope terminations (swage socket + lashing wraps) are generated from the
+  actual head-rope direction at every anchor, so the rope visibly terminates at
+  the hardware instead of passing through a floating hoop.
+- Hosts: a stepped paper cut block with broad grey-pink/grey-blue/sand bands,
+  irregular cut outline, side cut face and torn top edge; a sage steel frame with
+  bolted base plates, gussets, bracing, pipe couplings, platform and rail. A
+  distant layered cut-face wall, shallow water sheet and fog close the backdrop;
+  no loose debris on the floor.
 - Cameras and the animation are the lab's; nothing here is wired into the world
   runtime.
 

@@ -7,8 +7,8 @@
     "Moving host B re-finds the network; head ropes stay on the moved ring hardware (anchor error < 1e-4)",
     "slack / pretension produce explainable sag changes (measured bounds and slack extra length)",
     "Damage removes actual cells/fibres (not hidden faces), the rim re-solves and fraying strands hang from it",
-    "Bounded GPU resources across regenerations (geometries 206 -> 206, textures 1, calls 187)",
-    "Recorded 12.2 s of actual continuous parameter changes (159 captured frames)",
+    "Bounded GPU resources across regenerations (geometries 284 -> 284, textures 1, calls 258)",
+    "Recorded 12.2 s of actual continuous parameter changes (180 captured frames)",
     "No console, page or HTTP errors during the whole run"
   ],
   "failures": [],
@@ -31,14 +31,14 @@
       "stayFibers": 14,
       "cells": 1232,
       "triangles": 2464,
-      "maxAnchorError": 1.217599610344355e-7,
-      "meanAnchorError": 8.42614967042378e-8,
+      "maxAnchorError": 1.0948625496614109e-7,
+      "meanAnchorError": 7.39652714494363e-8,
       "slackExtra": 0.039335999999999996,
-      "maxStrain": 0.025821015180902143,
-      "meanStrain": 0.000051992875457732756,
-      "maxConstraintError": 0.0027377784373912722,
+      "maxStrain": 0.02582348505990668,
+      "meanStrain": 0.00008812989718464392,
+      "maxConstraintError": 0.0027379842681510697,
       "iterations": 1,
-      "residual": 0.0016867749706554168,
+      "residual": 0.0016867749705755711,
       "converged": true,
       "isolatedNodes": 0,
       "zeroLengthFibers": 0,
@@ -48,17 +48,17 @@
       "removedNodes": 0,
       "removedCells": 0,
       "holeBoundaryNodes": 0,
-      "sagDepth": 3.3030160784721376,
+      "sagDepth": 3.2396878570318224,
       "bounds": {
         "min": [
-          -3.914769172668457,
-          0.14698392152786255,
+          -3.370227575302124,
+          0.2103121429681778,
           -0.4803850054740906
         ],
         "max": [
           3.859682321548462,
           3.450000047683716,
-          0.6402111053466797
+          0.8086575865745544
         ]
       },
       "budget": {
@@ -86,13 +86,13 @@
       "cells": 520,
       "triangles": 1040,
       "maxAnchorError": 2.0013789123337911e-7,
-      "meanAnchorError": 1.0151992183149089e-7,
+      "meanAnchorError": 8.789153777870235e-8,
       "slackExtra": 0.0705744,
-      "maxStrain": 0.013366845037180376,
-      "meanStrain": 0.00011526003009831675,
-      "maxConstraintError": 0.0029469109991676623,
+      "maxStrain": 0.0258277749273054,
+      "meanStrain": 0.0001789720489846828,
+      "maxConstraintError": 0.0028623200413828154,
       "iterations": 1,
-      "residual": 0.0013904983896973738,
+      "residual": 0.002181351343922969,
       "converged": true,
       "isolatedNodes": 0,
       "zeroLengthFibers": 0,
@@ -102,17 +102,17 @@
       "removedNodes": 0,
       "removedCells": 0,
       "holeBoundaryNodes": 0,
-      "sagDepth": 2.9251312494277952,
+      "sagDepth": 2.841913270950317,
       "bounds": {
         "min": [
-          -3.949368715286255,
-          1.0399967432022095,
+          -3.4386188983917236,
+          1.070132851600647,
           -3.7502498626708984
         ],
         "max": [
           3.9281740188598633,
           4.050000190734863,
-          0.8650262951850891
+          1.1180766820907593
         ]
       },
       "budget": {
@@ -126,61 +126,61 @@
       "solver": "catenary-form-finding + local position relaxation",
       "layout": "banks",
       "anchorCount": 8,
-      "nodes": 1467,
-      "netNodes": 1367,
-      "fringeNodes": 100,
-      "freeNodes": 1459,
+      "nodes": 1512,
+      "netNodes": 1328,
+      "fringeNodes": 184,
+      "freeNodes": 1504,
       "pinnedNodes": 8,
-      "fibers": 2735,
-      "structureFibers": 2431,
+      "fibers": 2719,
+      "structureFibers": 2322,
       "cableFibers": 152,
-      "rimFibers": 32,
-      "fringeFibers": 100,
+      "rimFibers": 41,
+      "fringeFibers": 184,
       "stayFibers": 20,
-      "cells": 1245,
-      "triangles": 2490,
-      "maxAnchorError": 1.5630290866386104e-7,
-      "meanAnchorError": 9.280792660519791e-8,
+      "cells": 1184,
+      "triangles": 2368,
+      "maxAnchorError": 1.2785919991776633e-7,
+      "meanAnchorError": 8.94216166884265e-8,
       "slackExtra": 0.04295616,
-      "maxStrain": 0.1328013664723756,
-      "meanStrain": 0.00273996805226967,
-      "maxConstraintError": 0.023919424721576488,
-      "iterations": 11,
-      "residual": 0.004896991397975823,
-      "converged": false,
+      "maxStrain": 0.3241695247012654,
+      "meanStrain": 0.004891851369002683,
+      "maxConstraintError": 0.01985929572134168,
+      "iterations": 9,
+      "residual": 0.004318686515115491,
+      "converged": true,
       "isolatedNodes": 0,
       "zeroLengthFibers": 0,
       "components": 1,
       "droppedNodes": 0,
       "holes": 4,
-      "removedNodes": 90,
-      "removedCells": 135,
-      "holeBoundaryNodes": 65,
-      "sagDepth": 3.327820260822773,
+      "removedNodes": 129,
+      "removedCells": 196,
+      "holeBoundaryNodes": 90,
+      "sagDepth": 3.2724611282348635,
       "bounds": {
         "min": [
-          -4.053942680358887,
-          -0.013065505772829056,
-          -0.9821017980575562
+          -3.506141185760498,
+          -0.21667684614658356,
+          -0.8530513048171997
         ],
         "max": [
           3.9982266426086426,
           3.450000047683716,
-          0.8727973699569702
+          0.8811059594154358
         ]
       },
       "budget": {
         "maxNodes": 24000,
         "maxFibers": 160000,
-        "nodes": 1467,
-        "fibers": 2735
+        "nodes": 1512,
+        "fibers": 2719
       }
     }
   },
   "video": {
     "file": "recordings/parameter-drive.webm",
     "seconds": 12.206,
-    "capturedFrames": 159,
+    "capturedFrames": 180,
     "source": "actual Chrome Page.startScreencast JPEG frames, resampled to 30 fps; not a GPU frame-rate measurement",
     "drive": "real mouse drags on slack / pretension / damage / host-spread sliders; the net re-forms continuously"
   },
