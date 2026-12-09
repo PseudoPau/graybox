@@ -6,6 +6,12 @@ Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Curren
 ### Review sections running as slices — 2026-12-09
 
 ### Woods vocabulary in the grey slice — 2026-12-09
+### Woods growth as a reusable module — 2026-12-09
+
+- `woods.js`: seeded growth generator (`createWoods`) and craft (`createCraft`). Growth only starts at anchors that already exist and only braces back onto old feet within reach; every plate carries ink edges over a procedural concrete surface, which is the line-work + local material hybrid.
+- Grey section rebuilt on the generator: five anchors, six feet, fourteen plates plus struts and cables; the craft is sized by the gap and hangs beside the spill. Wide and in-gap stops checked with real keys; drift 0.01, no console/page errors.
+- Not yet: hill cave arm, letter paper growth, World B/D attachment.
+
 
 - First embedding pass, [grey-slice.html](http://127.0.0.1:4350/final/studies/production-recollection/grey-slice.html): six torn plates erupt from the wall ends and the folded plate, four cables anchor the new tips back into the old wall feet, and a craft (cabin, cockpit, struts, hoop, tether) hangs in the channel and hovers slowly. The walk still passes under it and reads the same cluster from the far side.
 - Rules and the next targets are in [WOODS-EMBEDDING.md](docs/final/WOODS-EMBEDDING.md). Nothing else in the review or the World was changed; hill and letter keep their previous state.

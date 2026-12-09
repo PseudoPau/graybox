@@ -43,3 +43,25 @@ Implemented in `grey-slice.js`, inside the `#grey` gap:
   lifts into a floating collage as the camera nears the fold.
 - World B/D: the same parasitic rule can hang structures off the black face's
   existing seams; not started.
+
+## Second pass — a reusable growth module
+
+`woods.js` now holds the generator, so the vocabulary is a project tool rather
+than a one-off scene:
+
+- `createWoods({anchors, feet, seed, budget, scale})` grows torn plates from
+  anchors only; each plate is bent, its edges are drawn with ink lines, and it
+  falls back onto an existing foot with one strut (only when the foot is within
+  reach) and one or two cables.
+- `createCraft({scale, seed})` builds the hovering machine: cabin, cockpit,
+  three struts, a hoop and a tether, with the same ink edges.
+- Materials are procedural: a canvas concrete texture (colour and grain) for the
+  surfaces plus dark line materials for every edge. That is the accepted hybrid:
+  locally shaded material, line-work everywhere else.
+- The grey section uses five anchors (two wall ends, the folded plate, two wall
+  shoulders) and six feet. The craft is sized by the gap and hangs beside the
+  spill, so the walk passes under the structure and reads the machine from both
+  ends.
+
+Still open: the hill cave arm, the letter's paper growth, and the World B/D
+attachments.

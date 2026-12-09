@@ -1,5 +1,6 @@
 import * as THREE from '../../../exhibition/vendor/three.module.js';
 import { createSlice } from './slice-nav.js';
+import { createWoods, createCraft } from './woods.js';
 
 // #grey section, running: one water level, two walls with a single gap, one
 // folded plate lodged in that gap and two braces landing on the wall feet.
@@ -118,69 +119,33 @@ const braceA = brace([2.4, WATER + 4.2, 0], [2.4, WATER + .2, 5.65]);
 const braceB = brace([-2.4, WATER + 4.2, 0], [-2.4, WATER + .2, -5.65]);
 const braceC = brace([4.6, WATER + 3.4, 0], [5.2, WATER + .2, 5.65]);
 
-// Woods pass: a structure is grown out of the gap rather than placed in it.
-// Every element lands on an existing member: plates burst from the wall ends,
-// cables tie the tips back to the wall feet, and the craft hangs off the plate.
-const steel = new THREE.MeshStandardMaterial({color: '#b9b4a2', roughness: .82, metalness: .12, side: THREE.DoubleSide, flatShading: true});
-const frameSteel = new THREE.MeshStandardMaterial({color: '#3e4442', roughness: .9});
-const cableMaterial = new THREE.LineBasicMaterial({color: '#2f3433', transparent: true, opacity: .85});
+// Woods pass: the growth module builds only from anchors that already exist —
+// the two wall ends and the folded plate — and every plate falls back onto a
+// wall foot with one strut and one cable.
+const woods = createWoods({
+  seed: 21,
+  budget: 14,
+  scale: 1.5,
+  anchors: [
+    {p: [3.2, WATER + 6.4, 4.6], n: [-.7, .7, -.3]},
+    {p: [-3.2, WATER + 6.0, -4.6], n: [.7, .7, .3]},
+    {p: [.4, WATER + 6.6, .2], n: [.2, .9, -.2]},
+    {p: [5.4, WATER + 4.6, .6], n: [-.4, .8, .2]},
+    {p: [-5.2, WATER + 4.6, -.6], n: [.4, .8, -.2]},
+  ],
+  feet: [
+    [6.4, WATER + .2, 5.6], [-6.4, WATER + .2, -5.6],
+    [2.4, WATER + .2, 5.6], [-4.4, WATER + .2, -5.6],
+    [9.2, WATER + .2, 6.0], [-9.2, WATER + .2, -6.0],
+  ],
+});
+scene.add(woods.group);
 
-function shard(x, y, z, w, h, rx, ry, rz) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, .12, h), steel);
-  mesh.position.set(x, y, z);
-  mesh.rotation.set(rx, ry, rz);
-  mesh.castShadow = true;
-  scene.add(mesh);
-  return mesh;
-}
-const growth = [
-  shard(1.2, WATER + 4.6, 1.1, 3.6, 2.2, .38, .5, .22),
-  shard(-1.4, WATER + 4.2, -1.3, 3.2, 2.0, -.34, -.6, -.18),
-  shard(.6, WATER + 5.5, -.6, 2.6, 1.6, .62, .2, .35),
-  shard(-2.2, WATER + 3.4, 1.9, 2.4, 1.5, .2, .9, -.4),
-  shard(2.4, WATER + 3.0, -1.7, 2.2, 1.4, -.5, .4, .28),
-  shard(0, WATER + 2.4, 2.2, 1.8, 1.2, .5, -.3, -.2),
-];
-
-// Cables from the new tips back to the old wall feet: tension, not decoration.
-function cable(a, b) {
-  const points = [new THREE.Vector3(...a), new THREE.Vector3(...b)];
-  scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), cableMaterial));
-}
-cable([4.0, WATER + 5.4, 1.2], [6.4, WATER + .2, 5.6]);
-cable([-3.8, WATER + 5.0, -1.1], [-6.4, WATER + .2, -5.6]);
-cable([0.6, WATER + 6.1, -0.4], [2.4, WATER + .2, 5.6]);
-cable([-2.4, WATER + 4.0, 2.1], [-4.4, WATER + .2, 5.6]);
-
-// The craft: a braced frame, a cabin and a ring, hanging under the plate.
-const craft = new THREE.Group();
-craft.position.set(-1.2, WATER + 2.15, 1.6);
-craft.scale.setScalar(1.35);
-craft.rotation.set(.16, .7, .1);
-scene.add(craft);
-const cabin = new THREE.Mesh(new THREE.CylinderGeometry(.62, .48, 1.5, 12, 1, false), steel);
-cabin.rotation.z = Math.PI / 2;
-cabin.castShadow = true;
-craft.add(cabin);
-const cockpit = new THREE.Mesh(new THREE.SphereGeometry(.5, 14, 10, 0, Math.PI * 2, 0, Math.PI * .62), steel);
-cockpit.position.x = .95;
-cockpit.castShadow = true;
-craft.add(cockpit);
-for (const [len, angle] of [[2.6, .36], [2.2, -.5], [1.8, 1.2]]) {
-  const strut = new THREE.Mesh(new THREE.BoxGeometry(len, .08, .08), frameSteel);
-  strut.position.set(-.2, Math.sin(angle) * .6, Math.cos(angle) * .6);
-  strut.rotation.set(0, angle, .18);
-  craft.add(strut);
-}
-const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, .045, 8, 28), frameSteel);
-ring.rotation.set(Math.PI / 2, .2, 0);
-ring.position.set(-.9, .3, 0);
-craft.add(ring);
-const tether = new THREE.Line(
-  new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0, .6, 0), new THREE.Vector3(.4, 2.6, .2)]),
-  cableMaterial
-);
-craft.add(tether);
+// The craft is sized by the gap: it barely clears the walls.
+const craft = createCraft({scale: 1.25, seed: 5});
+craft.group.position.set(1.4, WATER + 2.7, -2.9);
+craft.group.rotation.set(.1, .9, .14);
+scene.add(craft.group);
 
 // A far landing so the exit is a place, not a cut.
 const landing = new THREE.Mesh(new THREE.BoxGeometry(8, .4, 12), new THREE.MeshStandardMaterial({color: '#9c937c', roughness: .95}));
@@ -188,17 +153,22 @@ landing.position.set(-22, WATER + .1, 0);
 landing.receiveShadow = true;
 scene.add(landing);
 
-function hover(now) {
+let clock = 0;
+function drift(now) {
   const t = now / 1000;
-  craft.position.y = WATER + 2.15 + Math.sin(t * .6) * .09;
-  craft.rotation.y = .7 + Math.sin(t * .23) * .12;
-  requestAnimationFrame(hover);
+  clock = t;
+  woods.update(t);
+  craft.group.position.y = WATER + 2.7 + Math.sin(t * .55) * .08;
+  craft.group.rotation.y = .8 + Math.sin(t * .21) * .14;
+  craft.group.rotation.z = .16 + Math.sin(t * .37) * .05;
+  requestAnimationFrame(drift);
 }
-requestAnimationFrame(hover);
+requestAnimationFrame(drift);
 
 window.greySlice = {
   get progress() { return slice.progress; },
   get camera() { return slice.camera.position.toArray(); },
   plate: [0, WATER + 5, 0],
+  woodsCount: woods.group.children.length,
   braces: [braceA.position.toArray(), braceB.position.toArray(), braceC.position.toArray()],
 };
