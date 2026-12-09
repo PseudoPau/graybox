@@ -26,17 +26,17 @@ Module `/final/toolkit/paper-geology/kernel.mjs`: named exports `generatePaperGe
 | Step | Owner | Exit evidence | Status at handoff |
 | --- | --- | --- | --- |
 | S0 baseline + scope | ChatGPT | D043 base, this document, D042 route retained | plan recorded |
-| S1 baseline checks | DSH | preview 4350, existing check-diorama and final-model commands, exact outputs | not run in this pass |
-| S2 kernel/fixture | ChatGPT / DSH respectively | pure module & tests; lab scaffold imports fixture or kernel | WP01 v0.1 committed; WP02 awaiting local launch |
-| S3 lab comparison | DSH | same camera/light/scale baseline vs new, near/far, 3 seeds, config export, screenshot and console checks | pending |
-| S4 geometry review | ChatGPT | critique from actual renders: thickness, edge hierarchy, curl, layer coherence, silhouette | pending |
-| S5 materials A/B | shared | untextured control, paper maps + cavity/AO, soft light, optional offline Blender/GLB trial with time/quality/limits | pending |
-| S6 continuous motion | DSH | independent lab near→far path, intermediate stop, reverse, no clipping in bounded camera path; not yet new world | pending |
+| S1 baseline checks | DSH | preview 4350, existing check-diorama and final-model commands, exact outputs | WP02 reports PASS |
+| S2 kernel/fixture | ChatGPT / DSH respectively | pure module & tests; lab scaffold imports fixture or kernel | WP01/WP02 delivered; DSH reports 6/6 kernel tests |
+| S3 lab comparison | DSH | same camera/light/scale baseline vs new, near/far, 3 seeds, config export, screenshot and console checks | delivered; near evidence correction pending |
+| S4 geometry review | ChatGPT | critique from actual renders: thickness, edge hierarchy, curl, layer coherence, silhouette | [reviewed](STUDY-001-S4-REVIEW.md); provisional positive author feedback |
+| S5 materials A/B | DSH prototype, ChatGPT review | control/mineral/paper, independent lighting, reuse | [D046 implementation task](STUDY-001-S5-S6-IMPLEMENTATION.md) ready |
+| S6 continuous motion | DSH | independent lab near→far path, intermediate stop, reverse, no clipping in bounded camera path; not yet new world | D046 task ready |
 | S7 decision & reuse | author + ChatGPT | visual review and recorded accept/reject/iterate; reusable preset and limitations; only then candidate +4→+3 integration | pending |
 
 Every step: note actual commit, entry, command, seed/config, result, limitations, evidence links, next action. Evidence folders must contain real results only. No generated placeholder screenshots posing as render. Tech pass ≠ author aesthetic approval. Use `docs/final/evidence/study-001/README.md` for DSH's dated step log; ChatGPT keeps kernel README and updates shared STATUS/DECISIONS at handoff.
 
-## DSH start instruction
+## DSH start instruction (historical WP02; superseded for next phase by D046)
 
 Fetch and switch to `codex/world-building-system` without overwriting local changes. Read AGENTS, DESIGN, STATUS, D043/D044, this file, and the +4/+3 storyboard. Run existing baseline checks: `node scripts/preview-final.mjs` (if port free), `PLAYWRIGHT_MODULE=$PWD/eyes/node_modules/playwright node scripts/check-diorama.cjs`, `node --test graybox-mvp/tests/final-model.test.mjs`. Build only WP02. Reuse vendored Three, existing static preview, no dependencies or new service unless approved. Fixed near/far cameras and lighting, matched baseline (extract actual D042 sheet specimen if feasible without modifying scene, otherwise label an approximation clearly). Controls: preset, seed, thickness, overhang, tear, curl, relief, light toggle; camera mode, reset, config export; avoid complex editor. Show raw geometry vs material pass. Check finite geometry/console, resource disposal after regeneration, actual input, screenshot at intermediate and both distances. Record browser/device, render stats/frame timing method, limitations. Check local Blender availability without installing; if available later make optional DCC sample, no required integration/plugin. Push code and evidence. Do not implement WP01 alternative as permanent fork, rewrite the world, change camera policy, publish, or commit eyes/launcher. Ask author only for substantive art choices; report blockers.
 
@@ -50,3 +50,7 @@ Taste, diversity, controllability, composability, scale readability, transferabi
 - Kernel [4261ddf](https://github.com/PseudoPau/graybox/commit/4261ddf8835286b34cd6c91b58ad78adf86aca94), test suite 3ee20c4, API/limits README 8642852. Files in assigned WP01 paths; no runtime changes.
 - Same function definitions ran in isolated V8 before upload: three presets passed deterministic/finite/index/oriented-manifold-edge checks. Terraced/fractured each 32,786 vertices and 65,520 triangles; delaminated 42,874 vertices and 85,680 triangles. Expanded Node suite committed but not run; no render or art acceptance. Height-field only, curl constrained, side UV limitation, no exhaustive inter-sheet collision proof, AO or textures yet.
 - DSH can now import actual module instead of fixture. Run Node suite first, report any failure without overwriting kernel; proceed with S1/S3. Local DSH has not been started by ChatGPT.
+
+## Current next phase / D046
+
+WP02 delivered at 406f255; S4 review at 0e8e1e9. The active DSH task is [S5–S6 Material System and Motion](STUDY-001-S5-S6-IMPLEMENTATION.md). D045 sets 2026-12-11 methodology checkpoint and retains straight world path. Follow D046 rather than the historical WP02 start instruction; implementation pending.
