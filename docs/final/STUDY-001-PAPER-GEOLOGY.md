@@ -27,7 +27,7 @@ Module `/final/toolkit/paper-geology/kernel.mjs`: named exports `generatePaperGe
 | --- | --- | --- | --- |
 | S0 baseline + scope | ChatGPT | D043 base, this document, D042 route retained | plan recorded |
 | S1 baseline checks | DSH | preview 4350, existing check-diorama and final-model commands, exact outputs | not run in this pass |
-| S2 kernel/fixture | ChatGPT / DSH respectively | pure module & tests; lab scaffold imports fixture or kernel | ready to start |
+| S2 kernel/fixture | ChatGPT / DSH respectively | pure module & tests; lab scaffold imports fixture or kernel | WP01 v0.1 committed; WP02 awaiting local launch |
 | S3 lab comparison | DSH | same camera/light/scale baseline vs new, near/far, 3 seeds, config export, screenshot and console checks | pending |
 | S4 geometry review | ChatGPT | critique from actual renders: thickness, edge hierarchy, curl, layer coherence, silhouette | pending |
 | S5 materials A/B | shared | untextured control, paper maps + cavity/AO, soft light, optional offline Blender/GLB trial with time/quality/limits | pending |
@@ -44,3 +44,9 @@ Fetch and switch to `codex/world-building-system` without overwriting local chan
 
 Taste, diversity, controllability, composability, scale readability, transferability, agent usability. Compare same setup and actual time/effort; no claim that counts or tests measure taste. The user approved this work split, not a specific aesthetic result. ChatGPT can commit its package directly, but cannot start DSH or inspect local browser; author must launch DSH once. Subsequent collaboration uses pushed evidence.
 
+
+## 2026-12-09 / WP01 first delivery
+
+- Kernel [4261ddf](https://github.com/PseudoPau/graybox/commit/4261ddf8835286b34cd6c91b58ad78adf86aca94), test suite 3ee20c4, API/limits README 8642852. Files in assigned WP01 paths; no runtime changes.
+- Same function definitions ran in isolated V8 before upload: three presets passed deterministic/finite/index/oriented-manifold-edge checks. Terraced/fractured each 32,786 vertices and 65,520 triangles; delaminated 42,874 vertices and 85,680 triangles. Expanded Node suite committed but not run; no render or art acceptance. Height-field only, curl constrained, side UV limitation, no exhaustive inter-sheet collision proof, AO or textures yet.
+- DSH can now import actual module instead of fixture. Run Node suite first, report any failure without overwriting kernel; proceed with S1/S3. Local DSH has not been started by ChatGPT.
