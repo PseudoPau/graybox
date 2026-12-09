@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D044 / CURRENT TASK — Study 001
+## D046 / CURRENT TASK — S5–S6 Material System & Motion
+
+DSH: read [S5–S6 implementation handoff](docs/final/STUDY-001-S5-S6-IMPLEMENTATION.md) first. Author requests implementation of this next phase. Preserve WP01 kernel v0.1 and D042; correct near/far evidence, implement matched untextured/mineral/paper material comparison, independent light/depth study, reuse on a second configuration and reversible lab motion. DSH owns this bounded prototype including material recipes; ChatGPT reviews actual output. D045 Dec 11 methodology checkpoint and straight world path govern; no +4 rework, main merge, deployment or new paid services. Record actual evidence and limitations. No additional approval needed for bounded work.
+
+## D044 / Study 001 — prior work allocation
 
 Read [Study 001 work plan and DSH handoff](docs/final/STUDY-001-PAPER-GEOLOGY.md). WP01 ChatGPT owns toolkit/paper-geology and paper-geology.test.mjs; WP02 DSH owns studies/visual-lab, its checks and evidence. Work in parallel on disjoint paths; fetch before shared-doc edits, no force push. Kernel v0.1 exists; DSH can import it and run tests. Preserve D042 world slice. No aesthetic acceptance claimed.
 
