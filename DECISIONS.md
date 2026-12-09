@@ -416,3 +416,12 @@ Source: the author installed Blender (4.2.9 LTS x86_64; their 5.3.1 download is 
 
 Effects: a working DCC→GLB→lab pipeline exists for later use. This is a pipeline smoke test, not a quality or effort comparison; no baked AO/normal/curvature maps, no author acceptance, and the S5 material comparison stays kernel-only.
 
+
+
+## 2026-12-09 — D050 / WB01 world atlas and WB02 DCC feasibility delivered
+
+Source: the D048 immediate DSH instruction — start WB01 (19-state inventory) and WB02 (bounded DCC test) in parallel, without waiting for ChatGPT's material v0.2 or Study 002 brief. The S7 interim review is accepted as the basis for the parallel workstreams.
+
+- **WB01** — [WORLD-ATLAS.md](docs/final/WORLD-ATLAS.md): the nineteen integer states named in SCENE-REFERENCES with their runtime entry, status vocabulary (runnable / inspected / claimed / untested), shared relation, and gap/priority; fractional transitions listed separately. Findings: the axis is complete only in the D032 complete world (legacy visual language); hill +3, grey +2 and letter −1 are reviewed contract slices; +4→+3 has a provisional diorama; the flight storyboard is art direction, not a nineteen-scene requirement; the plates/storyboard/diorama discrepancies are recorded rather than smoothed. Minimal route to full coverage is backbone + in-place upgrades, not a rewrite.
+- **WB02** — [asset-pipeline evidence](docs/final/evidence/asset-pipeline/README.md): Blender 4.2.9 LTS x86_64 produces a 13-sheet specimen with real thickness, planar UVs, base colour plus 256² normal and roughness maps; GLB (1.89 MB) carries 13 materials / 2 images / 26 textures and loads in the lab through the vendored official three r180 GLTFLoader (import map keeps one three instance). Axes/scale match the kernel (width 12.0→12.03, height 4.75); map textures upload; no console/page errors. Shader graphs are not claimed to survive; runtime editability is limited to transforms/materials.
+- Effects: the DCC route is verified as a workable pipeline for later use; the world backbone is now inventoried and can drive prioritisation. Neither is a quality comparison, world integration or author acceptance; no formal world files were changed.

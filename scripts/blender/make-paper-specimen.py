@@ -42,6 +42,9 @@ PALETTE = [
     (0.63, 0.71, 0.75), (0.84, 0.66, 0.68), (0.91, 0.89, 0.83),
 ]
 
+NORMAL_IMG = None
+ROUGH_IMG = None
+
 
 def height(x, y):
     # shared slow relief, same shape family as the kernel
@@ -56,6 +59,55 @@ def front_offset(x, layer):
             + 0.28 * math.sin(x * 1.1 - layer * 0.7)
             + 0.18 * math.sin(x * 2.3 + 0.9))
 
+
+def make_normal_image(name, size=256):
+    img = bpy.data.images.new(name, size, size, alpha=False)
+    px = [0.0] * (size * size * 4)
+    for y in range(size):
+        for x in range(size):
+            u = x / size
+            v = y / size
+            hx = 0.5 * math.cos(u * math.pi * 8) * math.sin(v * math.pi * 3)
+            hy = 0.5 * math.cos(v * math.pi * 8) * math.sin(u * math.pi * 3)
+            gx, gy = -hx * 0.35, -hy * 0.35
+            ln = math.sqrt(gx * gx + gy * gy + 1.0)
+            nx, ny, nz = gx / ln, gy / ln, 1.0 / ln
+            i = (y * size + x) * 4
+            px[i] = nx * 0.5 + 0.5
+            px[i + 1] = ny * 0.5 + 0.5
+            px[i + 2] = nz * 0.5 + 0.5
+            px[i + 3] = 1.0
+    img.pixels = px
+    return img
+
+
+def make_rough_image(name, size=256):
+    img = bpy.data.images.new(name, size, size, alpha=False)
+    px = [0.0] * (size * size * 4)
+    for y in range(size):
+        for x in range(size):
+            u = x / size
+            v = y / size
+            r = 0.62 + 0.20 * (0.5 + 0.5 * math.sin(u * 23 + v * 17)) + 0.10 * (0.5 + 0.5 * math.sin(u * 61 - v * 47))
+            i = (y * size + x) * 4
+            px[i] = px[i + 1] = px[i + 2] = r
+            px[i + 3] = 1.0
+    img.pixels = px
+    return img
+
+
+def save_image(img, path):
+    img.filepath_raw = path
+    img.file_format = 'PNG'
+    img.save()
+
+
+def planar_uv(mesh):
+    layer = mesh.uv_layers.new(name='UVMap')
+    for poly in mesh.polygons:
+        for li in poly.loop_indices:
+            co = mesh.vertices[mesh.loops[li].vertex_index].co
+            layer.data[li].uv = ((co.x + 6.0) / 12.0, (co.y + 2.6) / 5.2)
 
 def build_sheet(layer):
     verts = []
@@ -95,10 +147,28 @@ def build_sheet(layer):
     bsdf.inputs['Base Color'].default_value = (c[0], c[1], c[2], 1.0)
     bsdf.inputs['Roughness'].default_value = 0.86
     bsdf.inputs['Metallic'].default_value = 0.0
+    planar_uv(mesh)
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    ntex = nodes.new('ShaderNodeTexImage')
+    ntex.image = NORMAL_IMG
+    ntex.interpolation = 'Linear'
+    nmap = nodes.new('ShaderNodeNormalMap')
+    nmap.inputs['Strength'].default_value = 0.55
+    links.new(ntex.outputs['Color'], nmap.inputs['Color'])
+    links.new(nmap.outputs['Normal'], bsdf.inputs['Normal'])
+    rtex = nodes.new('ShaderNodeTexImage')
+    rtex.image = ROUGH_IMG
+    rtex.interpolation = 'Linear'
+    links.new(rtex.outputs['Color'], bsdf.inputs['Roughness'])
     obj.data.materials.append(mat)
     return obj
 
 
+NORMAL_IMG = make_normal_image('gb-normal')
+ROUGH_IMG = make_rough_image('gb-rough')
+save_image(NORMAL_IMG, os.path.join(OUT, 'gb-normal.png'))
+save_image(ROUGH_IMG, os.path.join(OUT, 'gb-rough.png'))
 sheets = [build_sheet(l) for l in range(LAYERS)]
 
 # ground plane (subtle, receives shadow) -----------------------------------

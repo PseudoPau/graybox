@@ -2,6 +2,14 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## DSH-WB01/WB02 / world atlas and DCC feasibility — 2026-12-09
+
+- Per the D048 immediate instruction, started both independent DSH packages without waiting for ChatGPT.
+- **WB01** — [WORLD-ATLAS.md](docs/final/WORLD-ATLAS.md): 19-state inventory with name/source, runtime entry, runnable/inspected/claimed/untested status, shared relation and gap/priority; fractional frames separated; discrepancies (D032 world vs HUD, plates vs storyboard, diorama +4 framing) recorded. Conclusion: the axis is complete only in the legacy D032 world; +3/+2/−1 are reviewed contract slices; +4→+3 is provisional; the minimal route is backbone plus in-place upgrades.
+- **WB02** — [asset-pipeline evidence](docs/final/evidence/asset-pipeline/README.md): Blender 4.2.9 LTS x86_64 → 13-sheet specimen with base colour + normal + roughness maps → 1.89 MB GLB → lab via vendored official three r180 GLTFLoader. Axes/scale match the kernel, textures upload, no console/page errors. Shader-graph portability and runtime editability explicitly not claimed.
+- No geometry/material v0.1 changes, no formal world changes, no main merge or publication.
+- Next: WB05 after ChatGPT pushes the Study 002 brief; W2 matched v0.2 material round is ChatGPT's WB03. Dec 11 checkpoint reports actual state.
+
 ## D048 / World Backbone + Composite Space — 2026-12-09
 
 - Author approved both proposed directions: preserve complete-world work and high-quality slices in parallel; bound Study 001 to one targeted material improvement and begin spatial composition. [S7 interim review](docs/final/STUDY-001-S7-REVIEW.md) of D047 b854667: H1/H2 partial, H3 technical pass/experience pending, H4 initial same-family reuse; actual screenshots and source reviewed, DSH reported tests not independently rerun. No D047 aesthetic acceptance.
