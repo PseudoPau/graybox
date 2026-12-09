@@ -95,8 +95,8 @@ function anchors() {
   const out = outward();
   const edge = surface(1, .5);
   const a0 = new THREE.Vector3(1.55, .94, 2.38);
-  const a1 = edge.clone().addScaledVector(out, .48).add(new THREE.Vector3(0, .13, 0));
-  const a2 = edge.clone().addScaledVector(out, .11).add(new THREE.Vector3(0, -.02, 0));
+  const a1 = edge.clone().addScaledVector(out, .55).add(new THREE.Vector3(0, .30, 0));
+  const a2 = edge.clone().addScaledVector(out, .13).add(new THREE.Vector3(0, .05, 0));
   const a3 = surface(.95, .5);
   a3.y = Math.max(a3.y - .15, waterLevel + .12);
   const a4 = surface(.88, .5);
@@ -162,8 +162,8 @@ function updateCamera(dt) {
   const alongFold = surface(1.005, .97);
   const opening = surface(1.07, .38);
   lookTarget.copy(ahead);
-  if (t < .18) lookTarget.lerp(stamp, 1 - smooth(t / .18) * .9);
-  else if (t < .44) lookTarget.lerp(rim.clone().add(new THREE.Vector3(0, -.01, 0)), smooth((t - .18) / .26) * .92);
+  if (t < .10) lookTarget.lerp(stamp, 1 - smooth(t / .10) * .9);
+  else if (t < .44) lookTarget.lerp(rim.clone().add(new THREE.Vector3(0, -.02, 0)), .35 + .55 * smooth((t - .10) / .3));
   else {
     // Inside: turn back to the opening so the same lip reads as the doorway.
     lookTarget.lerp(alongFold.clone().add(new THREE.Vector3(0, .01, 0)), smooth((t - .44) / .18) * .9);
