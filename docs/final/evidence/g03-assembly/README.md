@@ -70,6 +70,8 @@ PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/graybox/eyes/node_modules/playwrigh
 
 真实结果：`status: PASS`，浏览器 = 系统 Chrome 158.0.8127.108（`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`，headless），viewport 1440×960 @1x，0 console/page error。完整输出见 [`test-results-browser.txt`](test-results-browser.txt)、[`result.json`](result.json)、[`manifest.json`](manifest.json)。
 
+注：`manifest.json` 的 `workingHead` 记录的是证据生成时的 HEAD（基线 `f8c391a`），因为截图/录屏在提交前生成；代码与证据的实际提交 SHA 为 `46455b1`（本 README 的 SHA 补记提交见 `git log -1`）。
+
 浏览器检查项：三预设均生成 >150 parts / >5000 tris、真实渲染出 InstancedMesh、渲染 instance 数不超过内核统计；三预设 far/near 机位；锚点 JSON 格式/有限/单位法线/在包络内；参数传播（keySway 后 key node 与关联杆件改变，非法 span 被拒绝，回到原参数得到相同构造 hash）；刷新页面同 seed/参数复现同一构造 hash；15.2 s 参数变化录屏（423 真实捕获帧，148 个参数采样点）。
 
 ---
