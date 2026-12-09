@@ -1,6 +1,14 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D037 rebuild the +4 → +3 slice directly from the flight storyboard frames.** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-09, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D038 one forward navigation axis with a first paper/fold surface pass on the +4 → +3 slice.** Direct production; no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+
+## D038 / one forward axis + paper/fold surface pass — 2026-12-09
+
+- The author asks why the move turned instead of going forward/backward, why the storyboard's visual character is missing, and notes the modelled folds are far less rich than the storyboard. [Decision](DECISIONS.md).
+- Axis corrected to Graybox's one scale axis: the camera now always looks forward along the path and the +4 → +3 change of view comes from the path curving north past the cut face, not a camera swing. The cut face sits closer to the flight axis and the FOV is widened so the +3 stop keeps cave/fall (left), arches + black square (centre) and cantilever + strut (right) in one forward view. Anchor projection at both stops confirms each storyboard element is in frame at its intended side. The `lookAt` writes into the passed `Vector3` (array returns are ignored by `core/rig.js`).
+- Surface pass: directional fold/crease field on the cut face with higher subdivision, UVs on the ribbons, procedural paper colour+bump texture on white and colour-layer materials, cloth folds and wrinkles on the net. Colours retuned so the pink/blue/tan layers read instead of washing to grey.
+- Honest limit recorded, not claimed: the storyboard frames are AI-generated images rather than renders of this scene. Post-processing is a small part of the gap; the bulk is sculpted/textured material, soft GI/AO and depth detail. Closing it needs an AI-texture and/or Blender/baked asset path — a production-method decision for the author, not more procedural noise.
+- Checked: headless system Chrome, no console/page errors, real `W` advances, stills refreshed in `docs/final/evidence/diorama/`. No art acceptance.
 
 ## D037 / +4 → +3 rebuilt from the flight storyboard — 2026-12-09
 

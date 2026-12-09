@@ -28,9 +28,9 @@ function mulberry32(seed) {
 const rand = mulberry32(20261209);
 
 const WHITE = '#f6f4ee';
-const PINK = '#e6bfc2';
-const BLUE = '#b8ccd6';
-const TAN = '#dcc5a3';
+const PINK = '#dfa0a8';
+const BLUE = '#9dbcca';
+const TAN = '#cfb083';
 const GREY = '#d9d8d0';
 const WATER = '#bfe0e2';
 const HILL = '#c7c2d2';
@@ -39,9 +39,67 @@ const RUST = '#a8562f';
 const DARK = '#22261f';
 
 // Plan of the cut face: one long S-curve wall on the west side of the canyon.
-function faceX(z) { return -24 + 7 * Math.sin(z * 0.045) + 2 * Math.sin(z * 0.11); }
+function faceX(z) { return -17 + 6 * Math.sin(z * 0.045) + 2 * Math.sin(z * 0.11); }
 // The wall leans east as it rises: the colour layers curl over the canyon.
 function faceLean(y) { return Math.pow(clamp((y + 2) / 18, 0, 1), 1.9) * 7; }
+
+// Fold / crease field for the paper-and-plaster surfaces: a few directional
+// creases (tanh steps) plus fine grain, applied along +x on the cut face.
+const FOLD_LINES = [
+  { a: 0.22, b: 1.0, c: 3.1, amp: 0.55, k: 2.2 },
+  { a: -0.35, b: 1.0, c: -6.4, amp: 0.42, k: 3.0 },
+  { a: 0.5, b: 0.6, c: 1.0, amp: 0.3, k: 4.0 },
+  { a: -0.15, b: 1.0, c: 9.5, amp: 0.22, k: 5.0 },
+];
+function foldField(z, y) {
+  let d = 0;
+  for (const line of FOLD_LINES) {
+    d += line.amp * Math.tanh(line.k * (line.a * z + line.b * y + line.c));
+  }
+  // fine paper grain
+  d += 0.045 * Math.sin(z * 2.3 + y * 1.7) + 0.03 * Math.sin(z * 4.1 - y * 2.9 + 1.2);
+  return d;
+}
+
+// Procedural paper texture: faint crease streaks + grain for colour and bump.
+function paperTextures(THREE) {
+  const size = 256;
+  const colorCanvas = document.createElement('canvas');
+  const bumpCanvas = document.createElement('canvas');
+  colorCanvas.width = colorCanvas.height = size;
+  bumpCanvas.width = bumpCanvas.height = size;
+  const gc = colorCanvas.getContext('2d');
+  const gb = bumpCanvas.getContext('2d');
+  gc.fillStyle = '#f5f3ee'; gc.fillRect(0, 0, size, size);
+  gb.fillStyle = '#808080'; gb.fillRect(0, 0, size, size);
+  for (let i = 0; i < 8000; i++) {
+    const x = Math.random() * size, y = Math.random() * size;
+    gc.fillStyle = `rgba(96,90,82,${Math.random() * 0.06})`;
+    gc.fillRect(x, y, 1, 1);
+    const v = 128 + ((Math.random() - 0.5) * 46) | 0;
+    gb.fillStyle = `rgb(${v},${v},${v})`;
+    gb.fillRect(x, y, 1, 1);
+  }
+  for (let i = 0; i < 12; i++) {
+    const y0 = Math.random() * size, amp = 5 + Math.random() * 22;
+    const freq = 0.01 + Math.random() * 0.02, ph = Math.random() * 6;
+    gc.strokeStyle = 'rgba(82,76,68,0.10)'; gc.lineWidth = 1 + Math.random() * 2;
+    gb.strokeStyle = 'rgba(52,52,52,0.32)'; gb.lineWidth = 1 + Math.random() * 2;
+    gc.beginPath(); gb.beginPath();
+    for (let x = 0; x <= size; x += 4) {
+      const y = y0 + Math.sin(x * freq + ph) * amp;
+      if (x === 0) { gc.moveTo(x, y); gb.moveTo(x, y); } else { gc.lineTo(x, y); gb.lineTo(x, y); }
+    }
+    gc.stroke(); gb.stroke();
+  }
+  const wrap = t => {
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(5, 5);
+    t.anisotropy = 4;
+    return t;
+  };
+  return { color: wrap(new THREE.CanvasTexture(colorCanvas)), bump: wrap(new THREE.CanvasTexture(bumpCanvas)) };
+}
 
 // A vertical ribbon that follows the cut face plan/lean. Used for the white
 // face and for each colour band; bands sit a little east of the face.
@@ -52,7 +110,7 @@ function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material) {
     const z = zFrom + (zTo - zFrom) * (i / zSteps);
     for (let j = 0; j <= ySteps; j++) {
       const y = yFrom + (yTo - yFrom) * (j / ySteps);
-      pos.push(faceX(z) + faceLean(y) + offset, y, z);
+      pos.push(faceX(z) + faceLean(y) + offset + foldField(z, y), y, z);
     }
   }
   const row = ySteps + 1;
@@ -62,8 +120,16 @@ function faceRibbon(zFrom, zTo, yFrom, yTo, zSteps, ySteps, offset, material) {
       idx.push(a, c, b, b, c, d);
     }
   }
+  const uv = [];
+  for (let i = 0; i <= zSteps; i++) {
+    const u = (zFrom + (zTo - zFrom) * (i / zSteps)) / 18;
+    for (let j = 0; j <= ySteps; j++) {
+      uv.push(u, (yFrom + (yTo - yFrom) * (j / ySteps)) / 18);
+    }
+  }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
   return new THREE.Mesh(g, material);
@@ -77,13 +143,18 @@ function build(stage) {
   // colour layers read bright, as in the storyboard frames.
   stage.lights.sun.position.set(22, 38, 26);
 
-  const whiteMat = new THREE.MeshStandardMaterial({ color: WHITE, roughness: 0.95, side: THREE.DoubleSide });
-  const pinkMat = new THREE.MeshStandardMaterial({ color: PINK, roughness: 0.95, side: THREE.DoubleSide });
-  const blueMat = new THREE.MeshStandardMaterial({ color: BLUE, roughness: 0.95, side: THREE.DoubleSide });
-  const tanMat = new THREE.MeshStandardMaterial({ color: TAN, roughness: 0.95, side: THREE.DoubleSide });
+  const paper = paperTextures(THREE);
+  const surface = color => new THREE.MeshStandardMaterial({
+    color, roughness: 0.95, side: THREE.DoubleSide,
+    map: paper.color, bumpMap: paper.bump, bumpScale: 0.05,
+  });
+  const whiteMat = surface(WHITE);
+  const pinkMat = surface(PINK);
+  const blueMat = surface(BLUE);
+  const tanMat = surface(TAN);
 
   // ---- Cut face: white wall carrying three exposed colour layers ----
-  const face = faceRibbon(-34, 46, -2, 16, 48, 14, 0, whiteMat);
+  const face = faceRibbon(-34, 46, -2, 16, 96, 28, 0, whiteMat);
   face.name = 'cutFace';
   face.receiveShadow = true;
   scene.add(face);
@@ -91,12 +162,12 @@ function build(stage) {
   // Colour layers, close to the +3 reference: pink above, blue in the middle,
   // tan/ochre low, separated by thin white bands.
   const layers = [
-    { mat: pinkMat, y0: 10.6, y1: 14.8, name: 'strataPink' },
-    { mat: blueMat, y0: 4.4, y1: 8.6, name: 'strataBlue' },
-    { mat: tanMat, y0: -1.6, y1: 2.4, name: 'strataTan' },
+    { mat: pinkMat, y0: 9.8, y1: 15.4, name: 'strataPink' },
+    { mat: blueMat, y0: 3.6, y1: 8.8, name: 'strataBlue' },
+    { mat: tanMat, y0: -1.9, y1: 2.6, name: 'strataTan' },
   ];
   for (const band of layers) {
-    const ribbon = faceRibbon(-34, 46, band.y0, band.y1, 48, 4, 0.18, band.mat);
+    const ribbon = faceRibbon(-34, 46, band.y0, band.y1, 96, 8, 0.18, band.mat);
     ribbon.name = band.name;
     ribbon.receiveShadow = true;
     scene.add(ribbon);
@@ -128,10 +199,11 @@ function build(stage) {
     const w = 4 + rand() * 9;
     const d = 4 + rand() * 10;
     const h = 0.5 + rand() * 1.4;
-    const x = (rand() - 0.5) * 46;
+    const x = (rand() - 0.5) * 40 + 5;
     const z = 20 - rand() * 70;
-    // keep a clear water channel through the middle
+    // keep a clear water channel through the middle, and stay east of the face
     if (Math.abs(x) < 9 && rand() < 0.65) continue;
+    if (x < faceX(z) + 2) continue;
     const step = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), whiteMat);
     step.position.set(x, -2.1 + h / 2, z);
     step.rotation.y = (rand() - 0.5) * 0.4;
@@ -215,7 +287,11 @@ function build(stage) {
     for (let j = 0; j <= ny; j++) {
       const u = i / nx, v = j / ny;
       const p = origin.clone().addScaledVector(ax, u).addScaledVector(ay, v);
-      p.y -= Math.sin(u * Math.PI) * 2.2 * (1 - v * 0.4);
+      p.y -= Math.sin(u * Math.PI) * 2.4 * (1 - v * 0.4);
+      // creased cloth: a few long folds plus fine wrinkles
+      p.x += 0.28 * Math.sin(u * 7.3 + v * 2.1);
+      p.y += 0.20 * Math.sin(u * 11.0 + v * 5.4) + 0.12 * Math.sin(v * 9.5 - u * 3.0);
+      p.z += 0.18 * Math.sin(v * 8.2 + u * 1.7);
       netGrid[i][j] = p;
     }
   }
@@ -302,23 +378,34 @@ function build(stage) {
   scene.add(hills);
 
   // ---- White step platforms right at the +4 close view (foreground-left) ----
-  for (const [x, z, w, d] of [[-30, 20, 12, 8], [-30, 8, 10, 7], [-34, 32, 14, 9]]) {
+  for (const [x, z, w, d] of [[-8, 22, 10, 7], [-7, 12, 9, 6], [-9, 32, 11, 8]]) {
     const step = new THREE.Mesh(new THREE.BoxGeometry(w, 1.2, d), whiteMat);
     step.position.set(x, -1.8, z);
     step.receiveShadow = true;
     scene.add(step);
   }
 
-  // ---- Camera: +4 close on the cut face, pulling back to +3 wide ----
+  // ---- Single forward axis: fly in along the cut face, no independent turn ----
+  // Graybox navigates one axis (W in / S out). The camera always looks forward
+  // along the path; the +4 -> +3 change of view comes from the path curving
+  // north around the face, not from a camera swing.
   const path = [
-    [-0.5, 9.6, 22],
-    [0, 9.5, 25],
-    [1, 9.1, 31],
-    [2, 8.2, 44],
+    [-9, 9.2, 44],
+    [-11, 9.1, 40],
+    [-12, 8.9, 36],
+    [-11, 8.6, 32],
+    [-8, 8.3, 29],
+    [-5, 8.1, 27],
+    [-3, 8.0, 25],
+    [-2, 8.0, 23],
+    [-1.5, 8.0, 19],
   ];
-  // core/rig.js passes a reusable target Vector3; write into it and return it.
+  // Look forward along the path (the shared rig's default intent). If the look
+  // point collapses onto the camera at the last sample, keep facing north.
   function lookAt(p, ahead, target) {
-    target.set(-16 + 14 * p, 10 - 7.5 * p, 12 - 30 * p);
+    target.copy(ahead);
+    const cam = stage.camera.position;
+    if (target.distanceToSquared(cam) < 4) target.set(cam.x, cam.y - 0.6, cam.z - 24);
     return target;
   }
 
@@ -356,18 +443,18 @@ export default {
   id: 'diorama',
   stops: [
     { at: 0, name: '切面 · 织网' },
-    { at: 0.55, name: '退开' },
-    { at: 0.92, name: '材料地貌' },
+    { at: 0.55, name: '转过切面' },
+    { at: 0.85, name: '材料地貌' },
   ],
   fog: { color: '#f4f3ee', near: 80, far: 260 },
   background: '#f4f3ee',
   sky: '#fbfaf6',
   ground: '#ded9cc',
-  hemi: 1.55,
-  sun: 1.9,
+  hemi: 1.15,
+  sun: 1.5,
   sunColor: '#fff7ea',
   shadow: { left: -90, right: 90, top: 70, bottom: -50, near: 1, far: 260 },
-  fov: 48,
+  fov: 68,
   near: 0.05,
   far: 420,
   speed: 0.045,
