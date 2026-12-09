@@ -2,6 +2,12 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D055 / Continuous storyboard design archive — 2026-12-09
+
+- [Archive](docs/final/D055-CONTINUOUS-STORYBOARD-DESIGN-ARCHIVE.md): author requirements, 37-frame candidate script, concrete handoffs, generated image experiments and three actual local geometry/render studies. No candidate has passed full visual acceptance; original art remains primary.
+- Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
+- Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
+
 ## D054 / storyboard construction and perception — 2026-12-09
 
 - Author asks for credible spatial behavior and object construction; identifies net tied to steel frame as implausible. [24-frame annotated redline](docs/final/D054-STORYBOARD-CONSTRUCTION-REDLINE.md) reviews actual original sheets and proposes alternatives; no original images changed.
