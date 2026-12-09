@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox · 连续长卷</title>
+<style>
+:root{color:#292b25;background:#f6f1e7;font:16px/1.6 system-ui,"PingFang SC",sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:#3b6256;text-underline-offset:4px}main>header,section>header,footer{max-width:1440px;margin:auto;padding:26px clamp(18px,4vw,62px)}
+small{color:#5a6c5d;font:12px/1.6 ui-monospace,monospace;letter-spacing:.08em}
+h1,h2,p,figure{margin:0}h1{font:500 clamp(44px,7vw,90px)/1.04 Georgia,"Songti SC",serif;letter-spacing:-.075em;margin:6px 0 9px}h2{font-size:clamp(24px,4vw,37px);font-weight:600;letter-spacing:-.05em}
+p{color:#536055;max-width:710px}figcaption{max-width:1440px;margin:auto;padding:8px clamp(18px,4vw,62px) 0;color:#57655b;font-size:13px}img{display:block;width:100%;height:auto}
+.hero{background:#f3ebe0}.hero img{max-width:2400px;margin:auto}
+section{border-top:1px solid #c7c8b6;margin-top:36px}section header p{margin-top:6px}
+.scroll{overflow-x:auto;background:#f4efe3;border-block:1px solid #c2bdad;overscroll-behavior-inline:contain}
+.drawing{width:max(100%,2780px);position:relative;padding-bottom:50px}
+.ruler{position:absolute;left:0;bottom:10px;width:100%;height:24px;border-top:1px solid #b9bcad;margin:0;padding:0;list-style:none;font:12px ui-monospace,monospace}
+.ruler li{position:absolute;left:var(--x);padding-top:9px;transform:translateX(-50%);white-space:nowrap}
+.ruler li::before{content:"";height:6px;border-left:1px solid #7a8c78;position:absolute;left:50%;top:0}
+.jumps{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:14px}
+.view-anchor{position:absolute;left:var(--x);top:0;height:1px;width:1px;scroll-margin-inline-start:32px}
+footer{font-size:13px;color:#58665b;padding-top:22px;padding-bottom:42px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <small>GRAYBOX / +9 → −9</small>
+  <h1>一条连续长卷</h1>
+  <p>从远处的测线看到峡谷、黑方块和纸的内部。越过一个尺度时，上一段的边、支撑、折痕或曲面还留在画里。</p>
+  <p><a href="./flight-storyboard.html">打开第一人称航行分镜</a></p>
+</header>
+<figure class="hero">
+  <img src="./continuous-scroll.jpg" width="2172" height="724" alt="连续景观长卷。左侧测线与管道穿过水边并接入绿塔，沿同一条剖开的地形到达黑方块。黑面撕角上的纸层向右张开成网，接到样本台和充气舱，再包住带水痕与风景的弧壁。">
+  <figcaption>视觉试画。参考作者提供的 Eilís Finnegan 图组与此前保留长卷。</figcaption>
+</figure>
+<section id="section">
+  <header>
+    <h2>看同一段构造怎么接下去</h2>
+    <p>横向滚动剖面。标尺上的十九个尺度点沿同一张画排开。</p>
+    <nav class="jumps" aria-label="看不同位置的构造">
+      <a href="#outer">测线与塔脚</a><a href="#bank">层面与水槽</a><a href="#fold">黑面撕角</a><a href="#fiber">断纤与材料</a><a href="#pressure">充气与插接</a><a href="#shell">曲面与壁画</a>
+    </nav>
+  </header>
+  <div class="scroll" role="region" aria-label="可横向滚动的全轴构造剖面" tabindex="0">
+    <div class="drawing">
+      <span class="view-anchor" style="--x:0%" id="outer"></span>
+      <span class="view-anchor" style="--x:27%" id="bank"></span>
+      <span class="view-anchor" style="--x:51%" id="fold"></span>
+      <span class="view-anchor" style="--x:53%" id="fiber"></span>
+      <span class="view-anchor" style="--x:67%" id="pressure"></span>
+      <span class="view-anchor" style="--x:89%" id="shell"></span>
+      <img src="./continuous-section.svg" width="3600" height="725" alt="同一水面连通山丘、峡谷和黑方块前。撕角曲线延伸为室内边缘，起皮中的墨纤经材料断面接到样本支撑。充气舱外膜延续为承载水痕和壁画的连续壳。">
+      <ol class="ruler" aria-label="十九个尺度点">
+        <li style="--x:4%">+9</li><li style="--x:10%">+8</li><li style="--x:17%">+7</li><li style="--x:23%">+6</li><li style="--x:25.5%">+5</li><li style="--x:28%">+4</li><li style="--x:32%">+3</li><li style="--x:40%">+2</li><li style="--x:43%">+1</li><li style="--x:48%">0</li><li style="--x:55%">−1</li><li style="--x:60%">−2</li><li style="--x:65%">−3</li><li style="--x:70%">−4</li><li style="--x:73.7%">−5</li><li style="--x:79%">−6</li><li style="--x:84%">−7</li><li style="--x:91%">−8</li><li style="--x:97%">−9</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<footer><a href="./continuous-section.svg">单独打开构造剖面</a></footer>
+</main>
+<script>
+const viewport = document.querySelector('.scroll');
+for (const link of document.querySelectorAll('.jumps a')) {
+  const anchor = document.querySelector(link.hash);
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    history.replaceState(null, '', link.hash);
+    viewport.scrollIntoView({block:'center'});
+    viewport.scrollLeft = anchor.offsetLeft - viewport.clientWidth * 0.55;
+  });
+  if (location.hash === link.hash) {
+    viewport.scrollLeft = anchor.offsetLeft - viewport.clientWidth * 0.55;
+  }
+}
+</script>
+</body>
+</html>

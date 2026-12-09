@@ -1,10 +1,20 @@
 # Graybox — Final Edition
 
-Effective 2026-12-05; updated by D033 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
+Effective 2026-12-05; updated by D035 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
 ## Design Constitution v1.0 — effective 2026-12-06
 
 [Relational Morphogenesis / 关系式形态发生](docs/final/DESIGN-CONSTITUTION.md) is the authoritative spatial/art direction. It supersedes conflicting construction assumptions in earlier studies. D024 is the later explicit author amendment for the Phase B gate, visual direction and Reference Book endpoint; it supersedes the constitution’s earlier message-board requirement while retaining navigation and spatial principles. Black Square is origin/source, not a compulsory center; world organization exists independently of observation. Use attraction/repulsion/motion, composition/transformation/transcription and condition-bound morphogenesis. Prioritize nested scale contrast, actual relationships, authored composition, and spatially continuous transitions without main-geometry crossfades. Existing artifact families, K and the seven-world construction are provisional means, not compulsory motifs. Read the constitution before any further art production. Author acceptance of Iteration 10 has not occurred.
+
+## First-person flight storyboard / D035
+
+The author agreed that the full-axis scroll should be read as a construction reference and asked for a complete, fluid journey. Review first-person stills from +9 to −9, including fractional-scale frames where an old landmark and the new enclosure are visible together. Track what stays fixed across each handoff and what falls out of frame as the view scales. The storyboard is the primary review artifact for this scope. Movement implementation and timing are deferred while these visual and spatial connections are reviewed.
+
+## Continuous still scroll / D034
+
+Review +9…−9 together in one continuous composition before 3D, travel or animation. Nineteen scale marks locate views within the same scroll. At each change of scale the previous structure supplies an actual edge, material, support, section or projection for the next. The author’s twenty-thumbnail Eilís Finnegan reference controls surfaces across the full range. The retained D026 scroll is a precedent for continuity, and the DeepSeek-era scene mapping in [SCENE-REFERENCES.md](docs/final/SCENE-REFERENCES.md) describes local spatial methods. Its standalone plates are secondary to the construction across boundaries.
+
+The still study uses an unbroken outward water section, a torn black-face corner that shares its edge with the paper enclosure, and a pressure capsule that joins the continuous shell. Webb’s −5/−6 emphasize physical inflation and attachment. Kiesler’s −7/−8 place the water stains and landscape on the same curved shell. The quiet final niche is a still-study proposal. The running D032 Reference Book remains the active endpoint specification.
 
 ## Inside letter study / D033
 

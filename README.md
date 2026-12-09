@@ -30,6 +30,8 @@ node scripts/preview-final.mjs
 
 | 审查入口（相对本地服务） | 用途 |
 | --- | --- |
+| [航行分镜 +9 → −9](http://127.0.0.1:4350/final/studies/continuous-scroll/flight-storyboard.html) | 第一人称静态分镜和尺度交接 |
+| [连续长卷 +9 → −9](http://127.0.0.1:4350/final/studies/continuous-scroll/continuous-scroll.html) | 连续静态目标与构造剖面 |
 | [D032 最新完整世界](http://127.0.0.1:4350/final/studies/production-recollection/world.html) | 生成对应、稳定配准、E→F 轻媒介与进入故事 |
 | [D032 审查与录屏](http://127.0.0.1:4350/final/studies/production-recollection/index.html) | 实机停留／往返、D031 对照、技术与来源 |
 | [深处的信件试样](http://127.0.0.1:4350/final/studies/production-recollection/spatial-review.html#inside) | 三维纸张、挂接、岸边叠压与贴水近景 |

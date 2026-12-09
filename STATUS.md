@@ -1,6 +1,18 @@
 # Graybox Final Edition — status
 
 Updated 2026-12-08, Asia/Shanghai. Branch: `codex/final-edition-slice`. **Current delivery: D032 complete-world continuation and the author's in-turn E→F / deep F / scene-text amendments.** Direct production, no new research/admission stage or BDE perfection gate. Earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+## D035 / first-person static flight storyboard — 2026-12-09
+
+- [Flight storyboard +9 to −9](http://127.0.0.1:4350/final/studies/continuous-scroll/flight-storyboard.html) is the main visual review. It presents four six-view AI-assisted sheets as 24 ordered frames, covering all 19 named positions and five fractional shots. The construction scroll is linked for reference.
+- Static checks passed for exact order, integer coverage, and all local image files and links. The local Edge preview loaded the four sheets, displayed 24 views and exercised all section links with no captured console errors. The interior material sheet was redrawn to remove outdoor structures that incorrectly reappeared after entering the paper.
+- Visual continuity remains provisional. The tower and slab placement need registration between +4 and +3. This is a static storyboard, with no claim about runtime camera, geometry continuity, pacing or author acceptance.
+
+## D034 / continuous static study — 2026-12-09
+
+- [Continuous visual scroll and construction drawing](http://127.0.0.1:4350/final/studies/continuous-scroll/continuous-scroll.html), one unbroken image and one horizontal construction section with nineteen scale marks. The visual is an AI-assisted Graybox target. The authored section traces where actual depicted edges, water, fibres and shell carry from one scale to the next. Both now await author review.
+- Separate local review directory. No 3D, movement or artwork runtime integration in this delivery.
+- Validated the static HTML links and referenced files, the 19 ordered marks and the SVG resource targets. The local Edge preview loaded both images, and the section could scroll to the fold, the curved shell and back to the outer extent. Inspected the fold and rectified the ruler clipping during browser review.
+
 ## D033 / Inside letter study — 2026-12-09
 ### Reset: experiments removed, published tree reduced — 2026-12-09
 
