@@ -1,0 +1,619 @@
+{
+  "kernel": "toolkit/assembly v0.1.0",
+  "note": "two independent calls per preset compared; SHA-256 over the full JSON output",
+  "presets": {
+    "pipe-assembly": {
+      "seed": 812,
+      "params": {
+        "seed": 812,
+        "span": 9,
+        "levels": 4,
+        "bayHeight": 2.1,
+        "memberScale": 1,
+        "pipeScale": 1,
+        "keySway": 0,
+        "keyLift": 0,
+        "plateScale": 1,
+        "flangeScale": 1,
+        "ringBolts": 6,
+        "platform": true,
+        "railing": true,
+        "ladder": true,
+        "bracket": true,
+        "detail": "high",
+        "preset": "pipe-assembly"
+      },
+      "bounds": {
+        "min": [
+          -6.418,
+          -0.000018,
+          -1.553
+        ],
+        "max": [
+          5.502,
+          3.995,
+          2.74
+        ]
+      },
+      "stats": {
+        "nodes": 15,
+        "edges": 14,
+        "joints": 15,
+        "attachments": 14,
+        "parts": 232,
+        "instances": 108,
+        "batches": 7,
+        "uniqueGeometries": 81,
+        "drawCallsEstimate": 131,
+        "triangles": 13520,
+        "vertices": 11790,
+        "anchors": 6,
+        "byMaterial": {
+          "pipeWarm": 20,
+          "steelSage": 14,
+          "steelSageMid": 3,
+          "steelSageLight": 30,
+          "rust": 9,
+          "steelDark": 96,
+          "steelSageDark": 37,
+          "concreteLight": 10,
+          "concrete": 7,
+          "concreteDark": 6
+        },
+        "byRole": {
+          "pipe": 8,
+          "column": 2,
+          "beam": 1,
+          "strut": 2,
+          "brace": 1
+        },
+        "boundsSize": [
+          11.92,
+          3.995018,
+          4.293
+        ],
+        "budget": {
+          "maxParts": 2600,
+          "maxTriangles": 420000,
+          "partsOk": true,
+          "trianglesOk": true
+        }
+      },
+      "anchors": [
+        {
+          "id": "pipe.clamp.00",
+          "kind": "clamp",
+          "position": [
+            -1.64,
+            2.93,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "radius": 0.3,
+          "meta": {
+            "host": "pipe-assembly",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe saddle clamp"
+          }
+        },
+        {
+          "id": "pipe.clamp.01",
+          "kind": "clamp",
+          "position": [
+            1.46,
+            2.93,
+            0
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "radius": 0.3,
+          "meta": {
+            "host": "pipe-assembly",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe saddle clamp"
+          }
+        },
+        {
+          "id": "pipe.clamp.02",
+          "kind": "clamp",
+          "position": [
+            3.883621,
+            2.366435,
+            0.965975
+          ],
+          "normal": [
+            0.290447,
+            0.894203,
+            0.340648
+          ],
+          "radius": 0.24,
+          "meta": {
+            "host": "pipe-assembly",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe hanger clamp"
+          }
+        },
+        {
+          "id": "pipe.ring.00",
+          "kind": "ring",
+          "position": [
+            3.364737,
+            2.923372,
+            0.357408
+          ],
+          "normal": [
+            0.290447,
+            0.894203,
+            0.340648
+          ],
+          "radius": 0.36,
+          "meta": {
+            "host": "pipe-assembly",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "elbow reducer coupling"
+          }
+        },
+        {
+          "id": "pipe.surface.00",
+          "kind": "surface",
+          "position": [
+            -5.039,
+            2.6,
+            0
+          ],
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "radius": null,
+          "meta": {
+            "host": "pipe-assembly",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe entry cast collar"
+          }
+        },
+        {
+          "id": "pipe.surface.01",
+          "kind": "surface",
+          "position": [
+            4.67942,
+            1.450448,
+            1.89932
+          ],
+          "normal": [
+            -0.580168,
+            0.447661,
+            -0.680444
+          ],
+          "radius": null,
+          "meta": {
+            "host": "pipe-assembly",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe entry cast collar"
+          }
+        }
+      ],
+      "fullOutputSha256": [
+        "ee2ca26318ac7142d630499084a0caae8cc9cd86e2bf34054138364263ba6b2b",
+        "ee2ca26318ac7142d630499084a0caae8cc9cd86e2bf34054138364263ba6b2b"
+      ],
+      "identical": true
+    },
+    "lattice-tower": {
+      "seed": 451,
+      "params": {
+        "seed": 451,
+        "span": 9,
+        "levels": 4,
+        "bayHeight": 2.1,
+        "memberScale": 1,
+        "pipeScale": 1,
+        "keySway": 0,
+        "keyLift": 0,
+        "plateScale": 1,
+        "flangeScale": 1,
+        "ringBolts": 6,
+        "platform": true,
+        "railing": true,
+        "ladder": true,
+        "bracket": true,
+        "detail": "high",
+        "preset": "lattice-tower"
+      },
+      "bounds": {
+        "min": [
+          -2.27,
+          0,
+          -2.704529
+        ],
+        "max": [
+          3.548798,
+          9.296,
+          2.704529
+        ]
+      },
+      "stats": {
+        "nodes": 26,
+        "edges": 70,
+        "joints": 31,
+        "attachments": 10,
+        "parts": 509,
+        "instances": 265,
+        "batches": 8,
+        "uniqueGeometries": 72,
+        "drawCallsEstimate": 252,
+        "triangles": 21340,
+        "vertices": 21426,
+        "anchors": 7,
+        "byMaterial": {
+          "steelSage": 50,
+          "steelSageMid": 21,
+          "steelSageLight": 109,
+          "pipeWarm": 8,
+          "concreteLight": 5,
+          "steelSageDark": 87,
+          "steelDark": 217,
+          "rust": 11,
+          "concrete": 1
+        },
+        "byRole": {
+          "leg": 16,
+          "beam": 20,
+          "brace": 29,
+          "pipe": 4,
+          "arm": 1
+        },
+        "boundsSize": [
+          5.818798,
+          9.296,
+          5.409058
+        ],
+        "budget": {
+          "maxParts": 2600,
+          "maxTriangles": 420000,
+          "partsOk": true,
+          "trianglesOk": true
+        }
+      },
+      "anchors": [
+        {
+          "id": "tower.clamp.00",
+          "kind": "clamp",
+          "position": [
+            2.029529,
+            2.07,
+            -1.589529
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "radius": 0.2,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe bracket clamp"
+          }
+        },
+        {
+          "id": "tower.clamp.01",
+          "kind": "clamp",
+          "position": [
+            2.029529,
+            2.07,
+            1.589529
+          ],
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "radius": 0.2,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "pipe bracket clamp"
+          }
+        },
+        {
+          "id": "tower.ring.00",
+          "kind": "ring",
+          "position": [
+            -1.503962,
+            8.198,
+            -1.503962
+          ],
+          "normal": [
+            -0.707107,
+            0,
+            -0.707107
+          ],
+          "radius": 0.107812,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "G02 eye lug"
+          }
+        },
+        {
+          "id": "tower.ring.01",
+          "kind": "ring",
+          "position": [
+            1.503962,
+            8.198,
+            -1.503962
+          ],
+          "normal": [
+            0.707107,
+            0,
+            -0.707107
+          ],
+          "radius": 0.08625,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "G02 eye lug"
+          }
+        },
+        {
+          "id": "tower.ring.02",
+          "kind": "ring",
+          "position": [
+            1.503962,
+            8.198,
+            1.503962
+          ],
+          "normal": [
+            0.707107,
+            0,
+            0.707107
+          ],
+          "radius": 0.107812,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "G02 eye lug"
+          }
+        },
+        {
+          "id": "tower.ring.03",
+          "kind": "ring",
+          "position": [
+            -1.503962,
+            8.198,
+            1.503962
+          ],
+          "normal": [
+            -0.707107,
+            0,
+            0.707107
+          ],
+          "radius": 0.08625,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "G02 eye lug"
+          }
+        },
+        {
+          "id": "tower.ring.04",
+          "kind": "ring",
+          "position": [
+            3.422637,
+            8.358,
+            -1.483855
+          ],
+          "normal": [
+            0.917486,
+            0,
+            -0.397768
+          ],
+          "radius": 0.116438,
+          "meta": {
+            "host": "lattice-tower",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "G02 eye lug"
+          }
+        }
+      ],
+      "fullOutputSha256": [
+        "4f9582bcb8a68d3bdef64b89256df3f7d814c6fc4cef2f6a5f9c54bd290f3509",
+        "4f9582bcb8a68d3bdef64b89256df3f7d814c6fc4cef2f6a5f9c54bd290f3509"
+      ],
+      "identical": true
+    },
+    "cantilever-platform": {
+      "seed": 1290,
+      "params": {
+        "seed": 1290,
+        "span": 9,
+        "levels": 4,
+        "bayHeight": 2.1,
+        "memberScale": 1,
+        "pipeScale": 1,
+        "keySway": 0,
+        "keyLift": 0,
+        "plateScale": 1,
+        "flangeScale": 1,
+        "ringBolts": 6,
+        "platform": true,
+        "railing": true,
+        "ladder": true,
+        "bracket": true,
+        "detail": "high",
+        "preset": "cantilever-platform"
+      },
+      "bounds": {
+        "min": [
+          -2.125,
+          0,
+          -3.46
+        ],
+        "max": [
+          2.125,
+          4.1728,
+          4.47
+        ]
+      },
+      "stats": {
+        "nodes": 18,
+        "edges": 18,
+        "joints": 20,
+        "attachments": 17,
+        "parts": 384,
+        "instances": 186,
+        "batches": 8,
+        "uniqueGeometries": 51,
+        "drawCallsEstimate": 206,
+        "triangles": 9776,
+        "vertices": 12000,
+        "anchors": 5,
+        "byMaterial": {
+          "steelSage": 60,
+          "steelSageMid": 8,
+          "rust": 6,
+          "concreteLight": 19,
+          "steelSageDark": 67,
+          "steelDark": 131,
+          "concrete": 11,
+          "steelSageLight": 81,
+          "paper": 1
+        },
+        "byRole": {
+          "column": 4,
+          "beam": 4,
+          "strut": 2,
+          "mast": 2,
+          "rod": 6
+        },
+        "boundsSize": [
+          4.25,
+          4.1728,
+          7.93
+        ],
+        "budget": {
+          "maxParts": 2600,
+          "maxTriangles": 420000,
+          "partsOk": true,
+          "trianglesOk": true
+        }
+      },
+      "anchors": [
+        {
+          "id": "platform.node.00",
+          "kind": "node",
+          "position": [
+            -1.483333,
+            2.646667,
+            3.913333
+          ],
+          "normal": [
+            -0.238095,
+            0.190476,
+            0.952381
+          ],
+          "radius": 0.1,
+          "meta": {
+            "host": "cantilever-platform",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "platform node"
+          }
+        },
+        {
+          "id": "platform.node.01",
+          "kind": "node",
+          "position": [
+            1.483333,
+            2.646667,
+            3.913333
+          ],
+          "normal": [
+            0.238095,
+            0.190476,
+            0.952381
+          ],
+          "radius": 0.1,
+          "meta": {
+            "host": "cantilever-platform",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "platform node"
+          }
+        },
+        {
+          "id": "platform.ring.00",
+          "kind": "ring",
+          "position": [
+            -1.65,
+            4.05,
+            -1.985
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.1035,
+          "meta": {
+            "host": "cantilever-platform",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "G02 eye lug"
+          }
+        },
+        {
+          "id": "platform.ring.01",
+          "kind": "ring",
+          "position": [
+            1.65,
+            4.05,
+            -1.985
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.1035,
+          "meta": {
+            "host": "cantilever-platform",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "G02 eye lug"
+          }
+        },
+        {
+          "id": "platform.ring.02",
+          "kind": "ring",
+          "position": [
+            0,
+            2.875656,
+            4.4
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "radius": 0.075,
+          "meta": {
+            "host": "cantilever-platform",
+            "note": "study construction anchor; not engineering capacity",
+            "attachment": "sample cradle ring"
+          }
+        }
+      ],
+      "fullOutputSha256": [
+        "136280ad6941edb33506a2351bce2f40c5d09156bf7a9b79ab141973ce49ffc4",
+        "136280ad6941edb33506a2351bce2f40c5d09156bf7a9b79ab141973ce49ffc4"
+      ],
+      "identical": true
+    }
+  }
+}

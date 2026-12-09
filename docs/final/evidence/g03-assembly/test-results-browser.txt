@@ -1,0 +1,36 @@
+# G03 browser evidence run (real Chrome, headless)
+
+command: PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/graybox/eyes/node_modules/playwright node graybox-mvp/tests/g03-assembly-browser.mjs
+page: http://127.0.0.1:4362/final/studies/g03-assembly/index.html
+browser: undefined 158.0.8127.108
+viewport: 1440x960 @1x
+
+result: PASS
+screenshots: 9
+video: {"file":"g03-assembly-params.webm","frames":423,"seconds":15.2,"source":"actual Chrome CDP JPEG screencast; timestamps resampled to 30 fps; not a GPU frame-rate measurement"}
+console/page errors: []
+
+checks:
+- screenshot 01-pipe-assembly-far.png (pipe-assembly, camera far)
+- screenshot 02-pipe-assembly-near.png (pipe-assembly, camera near)
+- screenshot 03-lattice-tower-far.png (lattice-tower, camera far)
+- screenshot 04-lattice-tower-near.png (lattice-tower, camera near)
+- screenshot 05-cantilever-platform-far.png (cantilever-platform, camera far)
+- screenshot 06-cantilever-platform-near.png (cantilever-platform, camera near)
+- screenshot 07-lattice-tower-anchors.png (lattice-tower, camera far)
+- screenshot 09-lattice-tower-anchors-near.png (lattice-tower, camera near)
+- screenshot 08-lab-ui-stats.png (lattice-tower, camera far)
+- parameter propagation: elbow node + incident member + rendered construction follow keySway; invalid span rejected; same hash on return
+- reload with same seed/params reproduces the same construction hash
+- screencast: 15.2s, 423 captured frames, 148 parameter samples
+
+shots:
+- shots/01-pipe-assembly-far.png | pipe-assembly | far | cam [9.675,6.327,13.578] | fov 34 | kernel tris 13520 | rendered tris 13520 | calls 133
+- shots/02-pipe-assembly-near.png | pipe-assembly | near | cam [5.483,3.025,4.092] | fov 40 | kernel tris 13520 | rendered tris 13520 | calls 123
+- shots/03-lattice-tower-far.png | lattice-tower | far | cam [13.178,9.962,17.395] | fov 34 | kernel tris 21340 | rendered tris 21340 | calls 254
+- shots/04-lattice-tower-near.png | lattice-tower | near | cam [5.105,9.055,1.574] | fov 40 | kernel tris 21340 | rendered tris 21340 | calls 102
+- shots/05-cantilever-platform-far.png | cantilever-platform | far | cam [12.325,5.258,4.864] | fov 34 | kernel tris 9776 | rendered tris 9776 | calls 208
+- shots/06-cantilever-platform-near.png | cantilever-platform | near | cam [1.923,3.673,6.299] | fov 40 | kernel tris 9776 | rendered tris 9776 | calls 203
+- shots/07-lattice-tower-anchors.png | lattice-tower | far | cam [13.178,9.962,17.395] | fov 34 | kernel tris 21340 | rendered tris 21340 | calls 275
+- shots/09-lattice-tower-anchors-near.png | lattice-tower | near | cam [5.105,9.055,1.574] | fov 40 | kernel tris 21340 | rendered tris 21340 | calls 111
+- shots/08-lab-ui-stats.png | lattice-tower | far | cam [13.178,9.962,17.395] | fov 34 | kernel tris 21340 | rendered tris 21340 | calls 254

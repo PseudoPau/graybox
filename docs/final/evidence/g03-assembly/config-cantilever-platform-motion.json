@@ -1,0 +1,77 @@
+{
+  "preset": "cantilever-platform",
+  "seed": 1290,
+  "params": {
+    "seed": 1290,
+    "span": 9,
+    "levels": 4,
+    "bayHeight": 2.1,
+    "memberScale": 1,
+    "pipeScale": 1,
+    "keySway": 0,
+    "keyLift": 0,
+    "plateScale": 1,
+    "flangeScale": 1,
+    "ringBolts": 6,
+    "platform": true,
+    "railing": true,
+    "ladder": true,
+    "bracket": true,
+    "detail": "high",
+    "preset": "cantilever-platform"
+  },
+  "animation": "keyLift -0.30 -> 0.55 -> 0.12; keySway 0 -> -0.85 -> 0.85 -> 0.20 over 15 s",
+  "views": {
+    "far": {
+      "target": [
+        0,
+        2.3,
+        0.756
+      ],
+      "dir": [
+        1.5,
+        0.36,
+        0.5
+      ],
+      "fov": 34
+    },
+    "near": {
+      "target": [
+        0.25,
+        3.115655737704918,
+        3.51
+      ],
+      "dir": [
+        0.72,
+        0.24,
+        1.2
+      ],
+      "fov": 40,
+      "distance": 3.3
+    }
+  },
+  "boundsStart": {
+    "min": [
+      -2.125,
+      0,
+      -3.46
+    ],
+    "max": [
+      2.125,
+      4.1728,
+      4.47
+    ]
+  },
+  "boundsEnd": {
+    "min": [
+      -2.125,
+      0,
+      -3.46
+    ],
+    "max": [
+      2.125,
+      4.1728,
+      4.47
+    ]
+  }
+}

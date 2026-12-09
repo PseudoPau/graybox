@@ -1,0 +1,25 @@
+✔ pipe-assembly: builds valid, bounded, deterministic construction (98.369459ms)
+✔ lattice-tower: builds valid, bounded, deterministic construction (80.377482ms)
+✔ cantilever-platform: builds valid, bounded, deterministic construction (37.465747ms)
+✔ graph references are complete: nodes, edges, joints, parts, sources (42.633426ms)
+✔ same preset keeps stable graph ids while parameters change (56.766397ms)
+✔ different seeds change authored layout but stay valid (314.492625ms)
+✔ standard anchors: unique, finite, unit normals, inside bounds, on geometry (100.962395ms)
+✔ exportAnchors returns JSON-safe standard anchor records (51.089019ms)
+✔ pipe assembly: key node drives members, joints and the portal (24.990514ms)
+✔ lattice tower: hoist-arm node moves with the key parameters (48.221869ms)
+✔ cantilever platform: beam tips tilt the deck, rods and cradle together (220.648959ms)
+✔ attachments can be switched off without breaking the graph (64.433497ms)
+✔ three presets differ in topology, members and connection types (37.808304ms)
+✔ invalid input is rejected instead of silently clamped (54.777586ms)
+✔ budget caps hold for the heaviest supported parameters (48.509108ms)
+✔ invalid results are caught by validateAssembly (49.060837ms)
+✔ materials and parameter domains are documented for consumers (2.132613ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2179.732143

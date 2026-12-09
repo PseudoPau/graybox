@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "study": "g03-assembly",
+  "generatedAt": "2026-12-09T12:25:53.098Z",
+  "kernelVersion": "0.1.0",
+  "screenshots": 9,
+  "failures": null,
+  "errors": [],
+  "checks": [
+    "screenshot 01-pipe-assembly-far.png (pipe-assembly, camera far)",
+    "screenshot 02-pipe-assembly-near.png (pipe-assembly, camera near)",
+    "screenshot 03-lattice-tower-far.png (lattice-tower, camera far)",
+    "screenshot 04-lattice-tower-near.png (lattice-tower, camera near)",
+    "screenshot 05-cantilever-platform-far.png (cantilever-platform, camera far)",
+    "screenshot 06-cantilever-platform-near.png (cantilever-platform, camera near)",
+    "screenshot 07-lattice-tower-anchors.png (lattice-tower, camera far)",
+    "screenshot 09-lattice-tower-anchors-near.png (lattice-tower, camera near)",
+    "screenshot 08-lab-ui-stats.png (lattice-tower, camera far)",
+    "parameter propagation: elbow node + incident member + rendered construction follow keySway; invalid span rejected; same hash on return",
+    "reload with same seed/params reproduces the same construction hash",
+    "screencast: 15.2s, 423 captured frames, 148 parameter samples"
+  ]
+}
