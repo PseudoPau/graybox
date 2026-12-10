@@ -1,0 +1,911 @@
+{
+  "study": "D057-field-block-06-03",
+  "scale": 6,
+  "t": 0,
+  "mode": "B",
+  "paused": false,
+  "planOn": false,
+  "samplesOn": false,
+  "sectionOn": false,
+  "rail": {
+    "from": [
+      0,
+      16.5,
+      46
+    ],
+    "to": [
+      6.5,
+      3.4,
+      -2
+    ],
+    "fov": 42,
+    "lookAt": [
+      0,
+      2.2,
+      -60
+    ]
+  },
+  "stops": [
+    {
+      "scale": 6,
+      "t": 0
+    },
+    {
+      "scale": 5.5,
+      "t": 0.16666666666666666
+    },
+    {
+      "scale": 5,
+      "t": 0.3333333333333333
+    },
+    {
+      "scale": 4.5,
+      "t": 0.5
+    },
+    {
+      "scale": 4,
+      "t": 0.6666666666666666
+    },
+    {
+      "scale": 3.5,
+      "t": 0.8333333333333334
+    },
+    {
+      "scale": 3,
+      "t": 1
+    }
+  ],
+  "anchors": [
+    {
+      "id": "W01-bank",
+      "world": [
+        -7,
+        -0.15,
+        2
+      ],
+      "meta": {
+        "type": "basin",
+        "role": "level surface"
+      }
+    },
+    {
+      "id": "F02-crest",
+      "world": [
+        -46,
+        9.5,
+        -54
+      ],
+      "meta": {}
+    },
+    {
+      "id": "F03-top",
+      "world": [
+        30,
+        12,
+        -46
+      ],
+      "meta": {
+        "type": "stepped mass"
+      }
+    },
+    {
+      "id": "C01-cut-face",
+      "world": [
+        -17,
+        3.5,
+        12
+      ],
+      "meta": {
+        "type": "cut",
+        "bands": 5
+      }
+    },
+    {
+      "id": "C02-cut-face",
+      "world": [
+        18,
+        2.5,
+        -2
+      ],
+      "meta": {
+        "type": "cut",
+        "bands": 4
+      }
+    },
+    {
+      "id": "S01-canopy-free-edge",
+      "world": [
+        -14,
+        10.6,
+        -25
+      ],
+      "meta": {
+        "type": "lifted skin"
+      }
+    },
+    {
+      "id": "S02-skin-free-edge",
+      "world": [
+        14,
+        6.6,
+        -27
+      ],
+      "meta": {
+        "type": "lifted skin"
+      }
+    },
+    {
+      "id": "A01-top",
+      "world": [
+        12.3,
+        9.44,
+        -20.7
+      ],
+      "meta": {
+        "type": "assembly"
+      }
+    },
+    {
+      "id": "R01-law-center",
+      "world": [
+        -15,
+        4.2,
+        14
+      ],
+      "meta": {
+        "type": "registration",
+        "source": "C01"
+      }
+    },
+    {
+      "id": "R02-law-center",
+      "world": [
+        24,
+        6,
+        -30
+      ],
+      "meta": {
+        "type": "registration",
+        "source": "F03"
+      }
+    },
+    {
+      "id": "B01-block",
+      "world": [
+        2.2,
+        2.5,
+        6.2
+      ],
+      "meta": {
+        "type": "sample block"
+      }
+    }
+  ],
+  "objects": [
+    {
+      "name": "F01-ground",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "LineSegments",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "W01-water",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "F03-step",
+      "position": [
+        30,
+        1.9,
+        -40
+      ]
+    },
+    {
+      "name": "F03-step",
+      "position": [
+        31,
+        4.18,
+        -42
+      ]
+    },
+    {
+      "name": "F03-step",
+      "position": [
+        29.5,
+        6.044,
+        -44
+      ]
+    },
+    {
+      "name": "F03-step",
+      "position": [
+        30.5,
+        7.664,
+        -46
+      ]
+    },
+    {
+      "name": "F03-step",
+      "position": [
+        29.8,
+        9.062,
+        -47.5
+      ]
+    },
+    {
+      "name": "F03-step",
+      "position": [
+        30.2,
+        10.202,
+        -49
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        30,
+        1.2,
+        -24.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        30,
+        2.7,
+        -25.8
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        30,
+        4.2,
+        -27
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        30,
+        5.7,
+        -28.2
+      ]
+    },
+    {
+      "name": "C01-cut-band-0",
+      "position": [
+        -17,
+        0.6,
+        12
+      ]
+    },
+    {
+      "name": "C01-cut-band-1",
+      "position": [
+        -16.65,
+        2.25,
+        12
+      ]
+    },
+    {
+      "name": "C01-cut-band-2",
+      "position": [
+        -16.3,
+        3.85,
+        12
+      ]
+    },
+    {
+      "name": "C01-cut-band-3",
+      "position": [
+        -15.95,
+        5.25,
+        12
+      ]
+    },
+    {
+      "name": "C01-cut-band-4",
+      "position": [
+        -15.6,
+        6.55,
+        12
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        -17,
+        0.9,
+        12.5
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        -17,
+        2.25,
+        12.5
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        -17,
+        3.6,
+        12.5
+      ]
+    },
+    {
+      "name": "C02-cut-band-0",
+      "position": [
+        18,
+        0.5,
+        -2
+      ]
+    },
+    {
+      "name": "C02-cut-band-1",
+      "position": [
+        18.35,
+        1.65,
+        -2
+      ]
+    },
+    {
+      "name": "C02-cut-band-2",
+      "position": [
+        18.7,
+        3.1,
+        -2
+      ]
+    },
+    {
+      "name": "C02-cut-band-3",
+      "position": [
+        19.05,
+        4.45,
+        -2
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        18,
+        0.9,
+        -1.5
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        18,
+        2.25,
+        -1.5
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        18,
+        3.6,
+        -1.5
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        -5.44,
+        3.6,
+        -8.06
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        4.76,
+        3.42,
+        -5.85
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        -4.32,
+        2.16,
+        -6.2
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        3.78,
+        2.052,
+        -4.5
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        4.6,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        0.09,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        2.6,
+        4.6,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        2.6,
+        0.09,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        4.6,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        0,
+        0.09,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        2.6,
+        4.6,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        2.6,
+        0.09,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        1.9,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        1.9,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        3.8,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        3.8,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        5.7,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        5.7,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        7.6,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        7.6,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        4.6,
+        0
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        4.6,
+        2.6
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        9.28,
+        1.3
+      ]
+    },
+    {
+      "name": "Mesh",
+      "position": [
+        1.3,
+        9.62,
+        1.3
+      ]
+    },
+    {
+      "name": "R01-law",
+      "position": [
+        -15,
+        4.2,
+        14
+      ]
+    },
+    {
+      "name": "LineSegments",
+      "position": [
+        -15,
+        4.2,
+        14
+      ]
+    },
+    {
+      "name": "R02-law",
+      "position": [
+        24,
+        6,
+        -30
+      ]
+    },
+    {
+      "name": "LineSegments",
+      "position": [
+        24,
+        6,
+        -30
+      ]
+    },
+    {
+      "name": "B01-base",
+      "position": [
+        2.2,
+        0.18,
+        6.2
+      ]
+    },
+    {
+      "name": "B01-block",
+      "position": [
+        2.2,
+        1.35,
+        6.2
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "id": "ground",
+      "color": "#efece2",
+      "roughness": 0.96,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "groundCool",
+      "color": "#e4e9e6",
+      "roughness": 0.96,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "crest",
+      "color": "#e6ebe7",
+      "roughness": 0.94,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "crestEdge",
+      "color": "#c4673f",
+      "roughness": 0.9,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "step",
+      "color": "#dfe3dd",
+      "roughness": 0.92,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "stepGreen",
+      "color": "#b3ae77",
+      "roughness": 0.9,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "stepOchre",
+      "color": "#c8ab74",
+      "roughness": 0.9,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "stepPink",
+      "color": "#dfb0b4",
+      "roughness": 0.9,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "bandWhite",
+      "color": "#f4efe4",
+      "roughness": 0.93,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "bandPink",
+      "color": "#e3b8bd",
+      "roughness": 0.92,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "bandCream",
+      "color": "#efdfc2",
+      "roughness": 0.92,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "bandBlue",
+      "color": "#aec4cf",
+      "roughness": 0.9,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "bandSalmon",
+      "color": "#dd9a8c",
+      "roughness": 0.92,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "canopyTop",
+      "color": "#f2eee4",
+      "roughness": 0.9,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "canopyUnder",
+      "color": "#c2a482",
+      "roughness": 0.95,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "skinTop",
+      "color": "#e2a3ae",
+      "roughness": 0.9,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "skinUnder",
+      "color": "#8c5f66",
+      "roughness": 0.95,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "water",
+      "color": "#9dc4d4",
+      "roughness": 0.08,
+      "metalness": 0.25,
+      "transparent": true,
+      "opacity": 0.8692389718720689
+    },
+    {
+      "id": "metal",
+      "color": "#7b7d78",
+      "roughness": 0.36,
+      "metalness": 0.65,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "plate",
+      "color": "#f4f0e5",
+      "roughness": 0.25,
+      "metalness": 0,
+      "transparent": true,
+      "opacity": 0.32
+    },
+    {
+      "id": "ink",
+      "color": "#6f6a5f",
+      "transparent": true,
+      "opacity": 0.55
+    },
+    {
+      "id": "inkSoft",
+      "color": "#8a8375",
+      "transparent": true,
+      "opacity": 0.35
+    },
+    {
+      "id": "block",
+      "color": "#26262a",
+      "roughness": 0.62,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "base",
+      "color": "#f2eee5",
+      "roughness": 0.94,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    },
+    {
+      "id": "white",
+      "color": "#f2f0ea",
+      "roughness": 0.55,
+      "metalness": 0,
+      "transparent": false,
+      "opacity": 1
+    }
+  ],
+  "stats": {
+    "scale": 6,
+    "t": 0,
+    "mode": "B",
+    "paused": false,
+    "camera": [
+      0,
+      16.5,
+      46
+    ],
+    "fov": 42,
+    "meshes": 70,
+    "triangles": 46800,
+    "calls": 65,
+    "geometries": 56,
+    "textures": 1,
+    "fps": 60,
+    "frameTiming": {
+      "samples": 60,
+      "meanMs": 16.67,
+      "p95Ms": 16.7
+    }
+  }
+}

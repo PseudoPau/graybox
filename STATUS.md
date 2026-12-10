@@ -22,6 +22,12 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D057 / Field Block +6→+3 production — 2026-12-10
+
+- Delivered one persistent field study at [studies/field-block-06-03](graybox-mvp/public/final/studies/field-block-06-03/index.html) per D057: F01 plate field + contour lines, F02 asymmetric crest, F03 stepped mass with green/ochre/pink zones, C01/C02 layered cuts, S01/S02 lifted skins with real gaps and supports, W01 sinuous level basin, A01 precise grounded frame, R01/R02 translucent registration plates with section lines, B01 charcoal block; straight rail through the seven stops (+6…+3, `t=(6−scale)/3`), fixed forward sight, real W/S + wheel, pause/reverse, A/B/C modes, orthographic plan, clipping section and material sample panel.
+- Actual checks PASS: elements present, seven stops correct, real W advance/hold/S reverse, rail clearance 3.511 over 81 point-to-AABB samples (3.391 above the near plane), finite matrices, bounded resources across reloads, zero console/page errors; short forward/back webm recorded. [Evidence](docs/final/evidence/field-block-06-03/index.html) and [production log](docs/final/evidence/field-block-06-03/README.md).
+- Honest limits: deterministic script is the source (no `.blend`/GLB in this pass); full-resolution reference pack absent, so blockout/lookdev used the 320×240 preview plus the D057 table; no baked AO/IBL; target-vs-actual is structural, not pixel; author aesthetic acceptance not claimed. Formal world untouched; no main merge or publication.
+
 ## D054 / storyboard construction and perception — 2026-12-09
 
 - Author asks for credible spatial behavior and object construction; identifies net tied to steel frame as implausible. [24-frame annotated redline](docs/final/D054-STORYBOARD-CONSTRUCTION-REDLINE.md) reviews actual original sheets and proposes alternatives; no original images changed.

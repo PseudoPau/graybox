@@ -1,0 +1,421 @@
+{
+  "stops": [
+    {
+      "scale": 6,
+      "t": 0,
+      "camera": [
+        0,
+        16.5,
+        46
+      ],
+      "fov": 42,
+      "stats": {
+        "scale": 6,
+        "t": 0,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          0,
+          16.5,
+          46
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 65,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.8
+        }
+      }
+    },
+    {
+      "scale": 5.5,
+      "t": 0.1667,
+      "camera": [
+        1.083,
+        14.317,
+        38
+      ],
+      "fov": 42,
+      "stats": {
+        "scale": 5.5,
+        "t": 0.1667,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          1.083,
+          14.317,
+          38
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 65,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.66,
+          "p95Ms": 16.7
+        }
+      }
+    },
+    {
+      "scale": 5,
+      "t": 0.3333,
+      "camera": [
+        2.167,
+        12.133,
+        30
+      ],
+      "fov": 42,
+      "stats": {
+        "scale": 5,
+        "t": 0.3333,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          2.167,
+          12.133,
+          30
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 60,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.7
+        }
+      }
+    },
+    {
+      "scale": 4.5,
+      "t": 0.5,
+      "camera": [
+        3.25,
+        9.95,
+        22
+      ],
+      "fov": 42,
+      "stats": {
+        "scale": 4.5,
+        "t": 0.5,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          3.25,
+          9.95,
+          22
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 54,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.8
+        }
+      }
+    },
+    {
+      "scale": 4,
+      "t": 0.6667,
+      "camera": [
+        4.333,
+        7.767,
+        14
+      ],
+      "fov": 42,
+      "stats": {
+        "scale": 4,
+        "t": 0.6667,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          4.333,
+          7.767,
+          14
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 47,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.8
+        }
+      }
+    },
+    {
+      "scale": 3.5,
+      "t": 0.8333,
+      "camera": [
+        5.417,
+        5.583,
+        6
+      ],
+      "fov": 42,
+      "stats": {
+        "scale": 3.5,
+        "t": 0.8333,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          5.417,
+          5.583,
+          6
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 45,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.8
+        }
+      }
+    },
+    {
+      "scale": 3,
+      "t": 1,
+      "camera": [
+        6.5,
+        3.4,
+        -2
+      ],
+      "fov": 42,
+      "stats": {
+        "scale": 3,
+        "t": 1,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          6.5,
+          3.4,
+          -2
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 43,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.8
+        }
+      }
+    }
+  ],
+  "modes": [
+    {
+      "mode": "A",
+      "stats": {
+        "scale": 6,
+        "t": 0,
+        "mode": "A",
+        "paused": false,
+        "camera": [
+          0,
+          16.5,
+          46
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 63,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.8
+        }
+      }
+    },
+    {
+      "mode": "B",
+      "stats": {
+        "scale": 6,
+        "t": 0,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          0,
+          16.5,
+          46
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 65,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.7
+        }
+      }
+    },
+    {
+      "mode": "C",
+      "stats": {
+        "scale": 6,
+        "t": 0,
+        "mode": "C",
+        "paused": false,
+        "camera": [
+          0,
+          16.5,
+          46
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 28,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.8
+        }
+      }
+    }
+  ],
+  "aids": [
+    {
+      "aid": "plan",
+      "stats": {
+        "scale": 6,
+        "t": 0,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          0,
+          16.5,
+          46
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 65,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 59,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.94,
+          "p95Ms": 16.8
+        }
+      }
+    },
+    {
+      "aid": "section",
+      "stats": {
+        "scale": 6,
+        "t": 0,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          0,
+          16.5,
+          46
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 65,
+        "geometries": 56,
+        "textures": 1,
+        "fps": 55.4,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 18.06,
+          "p95Ms": 33.3
+        }
+      }
+    },
+    {
+      "aid": "samples",
+      "stats": {
+        "scale": 6,
+        "t": 0,
+        "mode": "B",
+        "paused": false,
+        "camera": [
+          0,
+          16.5,
+          46
+        ],
+        "fov": 42,
+        "meshes": 70,
+        "triangles": 46800,
+        "calls": 69,
+        "geometries": 60,
+        "textures": 1,
+        "fps": 60,
+        "frameTiming": {
+          "samples": 60,
+          "meanMs": 16.67,
+          "p95Ms": 16.7
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "clearance": {
+    "min": 3.511,
+    "at": 0.863,
+    "who": "B01-block",
+    "nearPlane": 0.12,
+    "clearanceAboveNear": 3.391,
+    "samples": 81,
+    "approximation": "point-to-AABB distance over 81 rail samples; not a swept-volume proof"
+  },
+  "finiteTransforms": 0,
+  "resources": {
+    "before": {
+      "geometries": 60,
+      "textures": 1
+    },
+    "after": {
+      "geometries": 56,
+      "textures": 1
+    }
+  },
+  "videos": [
+    "23da35f0f246be55bf3ca9b09bf315ea.webm",
+    "92a1755b7bb8ab7fad84adc1244cbf89.webm",
+    "c6c7e1ff879cd99e61fd456c6638a56c.webm"
+  ]
+}
