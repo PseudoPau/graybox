@@ -607,3 +607,9 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 - Third attempt: built a continuous bank strip along the Chaikin-smoothed `T_sedge` boundary (3 approach loops, 4,944 quads, pale datum material). It added geometry but the serrated edge remained (pale-on-pale, the bank follows the same edge) → reverted.
 - Fourth attempt: lifted `T_sedge` by 1.4 units so its own boundary becomes the visible edge, then Chaikin-smoothed the band boundary (1,526 vertices). The result reads as a floating plate with a serrated shadow — worse than the original → reverted; the candidate adapter was restored to the committed state.
 - Conclusion: the C03-01 staircase is the band/datum surface edge-intersection; it requires editing the source surfaces (band + datum shoreline profile) rather than adapter-level boundary work. Candidate geometry is unchanged; C01-01 remains cleared; C02-01 and S04 remain open.
+
+
+## 2026-12-10 — D078 / author-requested removals; seam −0.9 diagnosed
+
+- Removed the two circled original source sheets (#380 at −2.26, #382 at −5.42; white, 375 tris each) via guarded removal in the candidate adapter; verified in the runtime with before/after captures, zero errors. Supplied GLB and original files untouched; this is an author-approved deviation from the otherwise protected original composition.
+- Seam at −0.90…−0.93 diagnosed: the camera crosses the black solid front face at ≈−0.875 and back face at ≈−0.925, so the adapter handover at −0.90 is hidden inside the solid; the visible break at ≈−0.93 is the original D032 B-stage reveal (jagged black silhouette + old pale world + a pale disc with faint text). A clean fix needs either removing that pale disc (if it is an unwanted original element) or reshaping the black solid's exit to match the original B-stage silhouette (protected-composition change, needs the author's decision).
