@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D055 / CURRENT DESIGN RESEARCH — continuous storyboard archive
+## D056 / CURRENT — spatial production language and construction references
+
+Read [method v0.2](docs/final/SPATIAL-PRODUCTION-METHOD.md) and [D056 construction reference](docs/final/D056-SPATIAL-PRODUCTION-HANDOFF.md) with two dimensioned SVG sheets and JSON. DSH may make the bounded E01 S01 shape and E02 pigment lookdev study when author forwards this handoff; preserve v2 model/rail and explicit deltas, no copied Finnegan forms. D054 gate on formal Study 002/D2 and world integration stays. Use existing Three/GLB/DCC production, no framework rebuild. Full-axis 34-frame interfaces are candidate design; unresolved links not licensed for scene invention. Existing independent generator branches observed, not reviewed. Keep D032/D042/D045/D053, no main merge/publication.
+
+## D055 / prior design research — continuous storyboard archive
 
 Read [D055 design archive](docs/final/D055-CONTINUOUS-STORYBOARD-DESIGN-ARCHIVE.md). Author requires actual continuous per-frame design, not repeated masterplans. Cracked terrain is an unapproved assistant assumption, not a world rule. Prior local image/geometry studies are historical candidates; original storyboard remains art direction. ChatGPT continues bounded composition and material-language research; D054 hold on D2 remains until explicit author design review. No new renderer/framework, formal scene implementation, main merge or publication. DSH independent approved research remains unaffected.
 
