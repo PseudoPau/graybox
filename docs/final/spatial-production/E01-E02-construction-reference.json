@@ -1,0 +1,558 @@
+{
+  "schema": "graybox-design-reference/0.1",
+  "status": "candidate-reference-not-runtime-layout",
+  "source": "ChatGPT E01/E02 v2 offline VTK source, 2026-12-10; source assets in separate D056 evidence ZIP. Existing geometry recorded, S01 is new proposal, not rendered.",
+  "units": "scene units; not physical meters",
+  "coordinates": "right-handed Y-up, original unmirrored VTK coordinates; previous rendered images consistently mirrored horizontally; do not use reflected transforms without explicit comparison",
+  "cameraPolicy": "Keep source rail and FOV per event, do not assume current lab supports the camera/asset recipe. No free turns. Each local scale parameter is a storyboard label, not literal SI size.",
+  "E01": {
+    "scale": [
+      7.5,
+      9
+    ],
+    "baseline": "v2",
+    "body": {
+      "id": "F01",
+      "R": 150,
+      "center": [
+        0,
+        -150,
+        0
+      ],
+      "grid": [
+        220,
+        130
+      ],
+      "q": "unit vector",
+      "form": [
+        "m=1-smoothstep(0.80,0.95,q.y); a=atan2(q.z,q.x)",
+        "d=150*m*(0.055*sin(3*a+0.6)*(1-q.y*q.y)+0.035*cos(2*a-0.7))",
+        "p=C+[q.x*(150+25*m+d),q.y*(150-36*m+d),q.z*(150-12*m+d)]",
+        "vly=q.z+0.72+0.23*sin(3*q.x+1.7*q.y)",
+        "ridge=exp(-((vly-0.20)/0.18)^2)*exp(-((q.x-0.25)/0.72)^2); basin=exp(-(vly/0.20)^2)*exp(-((q.x+0.08)/0.85)^2)",
+        "p+=q*m*(11*ridge-6*basin+2*sin(5*q.x+2*q.y)*cos(3*q.z-q.y))",
+        "if q.y>0: X=150*q.x; Z=150*q.z; p.y+=smoothstep(.65,.85,q.y)*(2.7*exp(-((X-20)/6)^2-((Z+7)/12)^2)*smoothstep(12,16,X)+8*exp(-((X-40)/12)^2-((Z-20)/27)^2)*smoothstep(23,32,X)+5*exp(-((X+60)/12)^2-((Z-27)/23)^2)*smoothstep(45,53,-X))"
+      ],
+      "capSample": "surf(x,z,h)=form([x/150,sqrt(150^2-x^2-z^2)/150,z/150])+[0,h,0]; x,z are cap parameter coordinates, not exact projected world positions at all latitudes"
+    },
+    "assets": [
+      {
+        "id": "W01",
+        "type": "host-conforming blue band, not free liquid",
+        "paths": [
+          [
+            [
+              -44,
+              -45
+            ],
+            [
+              -24,
+              -20
+            ],
+            [
+              -11,
+              -5
+            ],
+            [
+              -10,
+              8
+            ],
+            [
+              -21,
+              30
+            ],
+            [
+              -30,
+              56
+            ]
+          ],
+          [
+            [
+              -11,
+              -5
+            ],
+            [
+              -26,
+              5
+            ],
+            [
+              -49,
+              8
+            ]
+          ]
+        ],
+        "buffer": [
+          2,
+          1.1
+        ],
+        "height": 0.22,
+        "color": "#9fbac3"
+      },
+      {
+        "id": "P01",
+        "type": "pipe",
+        "x": 5,
+        "z": [
+          -2,
+          13
+        ],
+        "radius": 0.42,
+        "heightAbovePlatform": 2.5,
+        "flanges": [
+          0,
+          6,
+          11
+        ],
+        "flangeRadius": 0.57,
+        "signalFlangeZ": 6,
+        "pierZ": [
+          -1,
+          4,
+          9,
+          12
+        ],
+        "baseY": "surf(5,5,0).y + .2"
+      },
+      {
+        "id": "A01",
+        "type": "service frame",
+        "x": [
+          6.1,
+          8.3
+        ],
+        "z": [
+          4.5,
+          7.5
+        ],
+        "height": 3,
+        "memberRadius": 0.1,
+        "baseY": "P01.baseY"
+      },
+      {
+        "id": "L01",
+        "type": "three terrace rings",
+        "centerXZ": [
+          14.2,
+          -12.7
+        ],
+        "radii": [
+          [
+            6.4,
+            7.6
+          ],
+          [
+            4.9,
+            5.95
+          ],
+          [
+            3.4,
+            4.3
+          ]
+        ],
+        "bottomOffset": -0.1,
+        "topOffsets": [
+          0.46,
+          0.94,
+          1.42
+        ]
+      },
+      {
+        "id": "D01",
+        "type": "platforms",
+        "centerAndExtentXZ": [
+          [
+            5,
+            5,
+            12,
+            18
+          ],
+          [
+            -5,
+            17,
+            5,
+            6
+          ],
+          [
+            20,
+            28,
+            8,
+            6
+          ],
+          [
+            -26,
+            -17,
+            5,
+            5
+          ],
+          [
+            25,
+            -24,
+            8,
+            6
+          ]
+        ],
+        "height": 0.8,
+        "centerYOffset": -0.2
+      },
+      {
+        "id": "B01",
+        "type": "isolated blocks",
+        "centerXZAndSide": [
+          [
+            -5,
+            17,
+            2.2
+          ],
+          [
+            -26,
+            -17,
+            2.5
+          ],
+          [
+            20,
+            28,
+            3
+          ],
+          [
+            25,
+            -24,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "O01",
+        "type": "orbit curves",
+        "radii": [
+          191,
+          245
+        ],
+        "tilts": [
+          0.36,
+          -0.58
+        ],
+        "satelliteRadii": [
+          7,
+          15.2
+        ],
+        "center": [
+          0,
+          -150,
+          0
+        ],
+        "formula": "C+[r*cos(t),r*sin(t)*sin(tilt),r*sin(t)*cos(tilt)]",
+        "note": "Use time-driven phase independent of rail in runtime; source v2 flight tied phase to t and separate hold rendered. Do not call flight phase timing validated."
+      }
+    ],
+    "candidateDelta": [
+      {
+        "id": "S01",
+        "type": "large attached lifted shell",
+        "host": "F01",
+        "uvDomain": {
+          "u": [
+            0.2,
+            0.68
+          ],
+          "v": [
+            -0.52,
+            -0.08
+          ]
+        },
+        "q": "[sin(u)*cos(v),sin(v),-cos(u)*cos(v)]",
+        "inner": "form(q)+q*14*smoothstep(0,1,(v+.52)/.44)*sin(pi*(u-.2)/.48)",
+        "outer": "inner+q*.8",
+        "segments": [
+          96,
+          64
+        ],
+        "thickness": 0.8,
+        "anchor": "root v=-.52 (bonded to F01), u ends close to host; explicit closed side walls and free edge v=-.08",
+        "material": "translucent pale cyan/white with bounded directional printed field; retain silhouette and gap; not loose unsupported debris",
+        "status": "new design candidate; no boolean cut; verify normals, self intersection, contact and orbit clearance"
+      }
+    ],
+    "rail": {
+      "t": "(scale-7.5)/1.5",
+      "eye": "normalize(-.1,.24,-.965)*25*34^t",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "fovY": 41,
+      "near": 0.06,
+      "far": 1800,
+      "keys": [
+        {
+          "scale": 7.5,
+          "eye": [
+            -2.501470045604613,
+            6.00352810945107,
+            -24.139185940084513
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "scale": 8,
+          "eye": [
+            -8.103791880282827,
+            19.449100512678783,
+            -78.20159164472928
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "scale": 8.5,
+          "eye": [
+            -26.253139810460894,
+            63.00753554510614,
+            -253.34279917094761
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "scale": 8.75,
+          "eye": [
+            -47.25282061976713,
+            113.40676948744108,
+            -455.98971898075274
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "scale": 9,
+          "eye": [
+            -85.04998155055684,
+            204.11995572133637,
+            -820.7323219628735
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "E02": {
+    "scale": [
+      -1,
+      1
+    ],
+    "baseline": "v2",
+    "object": {
+      "id": "K01",
+      "width": 10,
+      "height": 10,
+      "depth": 10,
+      "frontZ": -5,
+      "backOfFrontZ": -4.82,
+      "frontPolygonXY": [
+        [
+          -5,
+          0
+        ],
+        [
+          0.4,
+          0
+        ],
+        [
+          1.15,
+          1.25
+        ],
+        [
+          2,
+          2.3
+        ],
+        [
+          3.1,
+          3.22
+        ],
+        [
+          4.05,
+          4
+        ],
+        [
+          5,
+          4.5
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          -5,
+          10
+        ]
+      ],
+      "shellThickness": 0.16,
+      "frontThickness": 0.18,
+      "curl": "for polygon indices 1..6 and t=0..1, [x-.58*sin(1.5*t), y+.57*sin(1.5*t), -5-.64*(1-cos(1.8*t))]; keep actual opening, do not replace by square hole",
+      "interiorProfile": "[(-4.65,.15)] + [(4.65*cos(a),4.6+4.8*sin(a)), a=pi..0, 51 samples] + [(4.65,.15)]; extrude along z -4.77..4.75"
+    },
+    "assets": [
+      {
+        "id": "I01",
+        "type": "pool",
+        "center": [
+          -1.4,
+          0.095,
+          1.05
+        ],
+        "size": [
+          4.8,
+          0.025,
+          4.6
+        ]
+      },
+      {
+        "id": "I02",
+        "type": "lamp",
+        "support": [
+          0.65,
+          9.4,
+          1.6
+        ],
+        "lamp": [
+          0.65,
+          3.75,
+          1.6
+        ],
+        "radius": 0.58
+      },
+      {
+        "id": "I03",
+        "type": "pink mark",
+        "polygonYZ": [
+          [
+            2.15,
+            -1.6
+          ],
+          [
+            2.48,
+            -1.2
+          ],
+          [
+            2.37,
+            -0.7
+          ],
+          [
+            2.8,
+            -0.1
+          ],
+          [
+            2.63,
+            0.45
+          ],
+          [
+            2.24,
+            0.18
+          ],
+          [
+            2.05,
+            0.64
+          ],
+          [
+            1.85,
+            0.1
+          ],
+          [
+            1.99,
+            -0.55
+          ],
+          [
+            1.82,
+            -1.25
+          ]
+        ],
+        "x": 4.63
+      },
+      {
+        "id": "D02",
+        "type": "base",
+        "center": [
+          0,
+          -0.11,
+          0
+        ],
+        "size": [
+          11.6,
+          0.22,
+          12
+        ]
+      }
+    ],
+    "paint": {
+      "id": "M01",
+      "baseColorRGB": [
+        34,
+        32,
+        30
+      ],
+      "underpaintRGB": [
+        145,
+        126,
+        108
+      ],
+      "underpaintAccentRGB": [
+        154,
+        105,
+        95
+      ],
+      "seed": 1915,
+      "textureSize": 1024,
+      "voronoiSeeds": 560,
+      "UV": "[(x+5)/10,y/10]",
+      "status": "procedural stylized reference; not reproduction of Malevich or physical simulation",
+      "candidateDelta": "local crackle roughness + narrow underpaint reveal, optional actual small displaced edge only at named peel. Keep silhouette and opening invariant."
+    },
+    "rail": {
+      "t": "(scale+1)/2",
+      "eye": "[3.25,1.62,PCHIP(t)]",
+      "target": "eye+[0,0,10]",
+      "fovY": 58,
+      "near": 0.025,
+      "far": 250,
+      "controlT": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+      ],
+      "controlZ": [
+        -3.15,
+        -8.3,
+        -23,
+        -31,
+        -44
+      ],
+      "frontPlaneOpeningTopAtEyeX": 3.343157894736842,
+      "frontPlaneVerticalMargin": 1.723157894736842,
+      "note": "margin only; not full sweep clearance"
+    }
+  },
+  "acceptance": {
+    "baseline": "compare actual v2 source reconstruction first, then candidate; geometry and rail must be identical outside explicit delta",
+    "frames": "fixed 16:9 camera; capture specified scales and intermediate actual images, stop and reverse via input, no geometry swaps or cuts",
+    "limitations": "not validated runtime layout, no structural certification, E01-S01 unrendered, no new E02 micro-entry approved, no global registration yet"
+  }
+}
