@@ -42,6 +42,11 @@ DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batc
 - Diagnostic tooling kept (raycast pick, group exposure, `__noForceVisible` gate); default rendering unchanged.
 - Next C03-01 fix is an authored continuous bank/edge between the band and the datum (shoreline construction), not boundary smoothing/subdivision. C02-01/S04 remain open; C01-01 cleared.
 
+## D072 batch 3 (C03-01: two more attempts, reverted)
+
+- Bank-strip attempt (3 loops, 4,944 quads, pale datum material) and lift+smooth attempt (`T_sedge` +1.4, 1,526 boundary verts) both failed to cleanly remove the serrated shoreline edge (the lift read as a floating plate with a jagged shadow) → both reverted; candidate adapter restored to the committed state.
+- Conclusion: C03-01 needs source-surface editing of the band + datum shoreline profile, not adapter-level boundary smoothing/subdivision/bank strips/lifting. C01-01 cleared; C02-01/S04 open.
+
 ## Governance (D072)
 
 [Current task and governance](docs/final/D072-PRODUCTION-GOVERNANCE.md) · [scene registry](docs/final/SCENE-INVENTORY.md) · [asset registry](docs/final/ASSET-INVENTORY.md). ChatGPT simplified active docs and logical ownership. No actual geometry, assets, directory paths, branches or runtime modified by this documentation pass. DSH may inspect local dependencies and sizes in parallel without blocking construction work. Physical migration/deletion requires separate review; main/gh-pages unchanged; D054/D056 formal holds remain.

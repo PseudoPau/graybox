@@ -600,3 +600,10 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 - C03-01 second repair attempt: Blender Catmull-Clark subdivision of `T_sedge` (10,380 → 58,605 verts) exported as a derived GLB (14.1 MB; 399 nodes / 398 meshes / 181 V2_ terminal nodes preserved) and loaded by the runtime (served 14,136,724 bytes verified). Matched runtime diff before/after: mean 0.02 with 1,142 pixels >30 concentrated in the shoreline band (bbox x 0–992, y 433–689). The band edge changed but the staircase silhouette persisted, so the cost (+1.7 MB, +38k triangles) buys no verified fix → reverted; the supplied GLB is restored byte-identical (`a542340c…`).
 - Diagnostic tooling kept: raycast pick helper, group exposure and a `window.__noForceVisible` gate that lets the per-frame visibility forcing be disabled for object isolation (default behaviour unchanged).
 - C01-01 remains cleared by the BVH contact measurement; C02-01 and S04 remain open. The C03-01 fix now needs an authored continuous bank/edge between the band and the datum (a construction decision about the shoreline shape), not further boundary smoothing/subdivision.
+
+
+## 2026-12-10 — D076 / D072 batch 3: shore-bank and lift attempts measured, reverted; C03-01 needs source-surface editing
+
+- Third attempt: built a continuous bank strip along the Chaikin-smoothed `T_sedge` boundary (3 approach loops, 4,944 quads, pale datum material). It added geometry but the serrated edge remained (pale-on-pale, the bank follows the same edge) → reverted.
+- Fourth attempt: lifted `T_sedge` by 1.4 units so its own boundary becomes the visible edge, then Chaikin-smoothed the band boundary (1,526 vertices). The result reads as a floating plate with a serrated shadow — worse than the original → reverted; the candidate adapter was restored to the committed state.
+- Conclusion: the C03-01 staircase is the band/datum surface edge-intersection; it requires editing the source surfaces (band + datum shoreline profile) rather than adapter-level boundary work. Candidate geometry is unchanged; C01-01 remains cleared; C02-01 and S04 remain open.

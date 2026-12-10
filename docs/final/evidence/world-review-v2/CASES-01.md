@@ -33,6 +33,20 @@ not "fixed".
 
 ## Repair attempts and reversals
 
+- **Continuous bank strip (C03-01, third attempt, reverted)**: built a bank
+  ribbon along the Chaikin-smoothed `T_sedge` boundary (3 loops in the approach
+  section, 4,944 quads) from the band edge down/outward 2.2 × 1.6 units in the
+  datum's pale material. It added geometry without removing the serrated edge
+  (the bank follows the same edge and is pale-on-pale) → reverted.
+- **Lift + smooth (C03-01, fourth attempt, reverted)**: raised `T_sedge` by
+  1.4 units so its own boundary becomes the visible edge and Chaikin-smoothed the
+  band boundary (1,526 vertices). The result reads as a floating plate with a
+  serrated shadow under it — worse than the original → reverted.
+- Conclusion after four bounded attempts: the staircase is the surface
+  intersection/edge between the band and the datum; it can only be removed by
+  editing the source surfaces (band + datum) as a proper shoreline profile, not
+  by adapter-level boundary smoothing, subdivision, bank strips or lifting.
+
 - **T_sedge subdivision (C03-01, second attempt, reverted)**: Blender
   Catmull-Clark subdivision (1 level: 10,380 → 58,605 verts) of `T_sedge`,
   exported as a derived GLB (14.1 MB, node names preserved, 181 V2_ nodes
