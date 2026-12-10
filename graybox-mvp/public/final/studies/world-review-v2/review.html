@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graybox D070 · Review V2 — PASS 00 review</title>
+<style>
+ body{margin:0;background:#e9e3d6;color:#253f3b;font:13px/1.65 system-ui,"PingFang SC",sans-serif}
+ main{max-width:1220px;margin:auto;padding:40px 24px 70px}
+ h1{font:500 34px/1.1 Georgia,"Songti SC",serif;margin:0 0 4px} h2{font-size:19px;margin:30px 0 8px}
+ h3{font-size:15px;margin:18px 0 6px}
+ a{color:#253f3b} .sub{color:#5a7169;font-size:12.5px;margin:0 0 18px}
+ .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+ figure{margin:0} figure img{width:100%;display:block;border:1px solid #bdb6a6}
+ figcaption{font:10.5px/1.45 ui-monospace,monospace;color:#4c6159;margin-top:3px}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ table{width:100%;border-collapse:collapse;font:11.5px/1.5 ui-monospace,monospace;margin-top:6px}
+ th,td{border:1px solid #c7c0ac;padding:4px 6px;text-align:left;vertical-align:top} th{background:#ded8c6}
+ video{width:100%;max-width:920px;border:1px solid #bdb6a6;background:#000}
+ .note{border-left:2px solid #8a6a4f;padding:4px 0 4px 10px;color:#6a4f3d;font-size:12px;margin:10px 0}
+ code{font:11.5px ui-monospace,monospace;background:#ded8c6;padding:0 3px}
+ .closed{color:#2f6b4f;font-weight:600}.open{color:#a1482f;font-weight:600}.review{color:#8a6a1f;font-weight:600}
+</style></head><body><main>
+<h1>Graybox D070 Review V2 — PASS 00</h1>
+<p class="sub">候选入口 <a href="world.html">world.html</a> · 对照（D032，未改动）<a href="../production-recollection/world.html">production-recollection/world.html</a> · 实际浏览器截图/录屏（HUD 隐藏），非 AI 帧 · 构建于 revision <code id="rev">…</code></p>
+<p class="sub">外景 GLB <code>graybox-v2-patch.glb</code>（SHA256 <code>a542340c…</code>，与 D071 一致）· 原始 −1…−5 运行时保留 · 末段 −6…−9 为新资产</p>
+
+<h2>19 状态实际运行 contact sheet</h2>
+<div class="grid" id="states"></div>
+
+<h2>两处跨尺度接口（细扫 ≤0.1 scale）</h2>
+<h3>0 → −1（黑面穿越 · adapter 切换被遮挡）</h3>
+<div class="grid" id="seamA"></div>
+<p class="note">实测：adapter 可见性切换发生在 scale −0.90，切换前后帧差 0.17（整帧黑，隐藏）；−0.90→−0.92 的 78.7 跳变属于原版 D032 自身的黑面穿越，受保护原版行为，非 adapter 引入。</p>
+<h3>−5 → −6（原版 −5 → 新末段 · 未解决接缝）</h3>
+<div class="grid" id="seamB"></div>
+<p class="note">实测：切换点 scale −5.56 处帧差 45.7（正常航行帧差约 5），为整场可见性替换，尚未实现共享几何过渡。本轮如实记录为未解决接缝；修复需要末段入口与原版 −5 出口的共享边界/继承几何（设计资产工作）。</p>
+
+<h2>Black Square 完整性（+2 / +1 / 0）</h2>
+<div class="grid" id="square"></div>
+
+<h2>原版感知保留：候选 vs D032 对照（同尺度同机位）</h2>
+<div class="grid" id="compare"></div>
+
+<h2>连续前进/返回录像（真实 W/S）</h2>
+<video src="evidence/full-trip.webm" controls muted playsinline></video>
+<p class="sub" id="trip"></p>
+
+<h2>技术检查（实测）</h2>
+<table id="checks"></table>
+
+<h2>缺陷登记（持续维护）</h2>
+<table><thead><tr><th>ID</th><th>状态</th><th>缺陷</th><th>证据/说明</th></tr></thead><tbody>
+<tr><td>S01</td><td class="closed">本轮验证通过</td><td>Black Square 在 +2/+1/0 的完整剪影</td><td>square-p2/p1/p0 实拍：完整未切；作者艺术验收仍待</td></tr>
+<tr><td>S02</td><td class="closed">本轮验证通过</td><td>0→−1 连续性</td><td>adapter 切换被黑面遮挡（帧差 0.17）；原版黑面穿越跳变 78.7 属受保护原版行为</td></tr>
+<tr><td>S03</td><td class="closed">本轮验证通过</td><td>受保护带 −1…−5 回归</td><td>候选 −3 vs 对照 −3 同机位帧一致（原版几何/运动/投影保留）</td></tr>
+<tr><td>S04</td><td class="open">未解决</td><td>−5→−6 连续性</td><td>整场可见性切换，实测跳变 45.7；需共享边界/继承几何</td></tr>
+<tr><td>S05</td><td class="review">待作者评审</td><td>末段 −6…−9 与 +5…+7 的明显区分与"虚假平静"</td><td>实拍语言已明显不同；主观判断留待作者</td></tr>
+<tr><td>V01/V02</td><td class="review">重开·外景带由新资产替代</td><td>原方柱遮挡/重复柱板</td><td>外景带由 D070 外景替代，不再出现旧构件；新外景是否复现同类问题待 PASS 01 按真实截图确认</td></tr>
+<tr><td>D3</td><td class="open">未解决</td><td>变速率掉帧</td><td>本轮实测 59.9fps；位置随运行变化，尚未定位</td></tr>
+<tr><td>N1/N2</td><td class="open">未解决</td><td>新构造构图整合 / 近距阶梯盒感</td><td>PASS 01 起按截图逐项处理</td></tr>
+<tr><td>O1</td><td class="open">未解决</td><td>原场 R01/R02 剖面、C02/F03 连接</td><td>替代研究不关闭原场缺陷</td></tr>
+</tbody></table>
+
+<h2>命令与限制</h2>
+<p><code>PLAYWRIGHT_MODULE=$PWD/eyes/node_modules/playwright node scripts/run-world-review-v2-p0.cjs</code> → 本页数据</p>
+<p class="note">限制：GLB 由作者本地包提供并已按 D071 校验 SHA256；安装于隔离 worktree（a1059774）后把候选文件集成进主仓；−5→−6 接缝未解决；末段"虚假平静"与 Black Square 艺术验收由作者判断。VTK 模型渲染图与实机截图严格区分。</p>
+
+<script>
+ const fmt = (n) => n === null || n === undefined ? '—' : n;
+ async function main() {
+   const m = await (await fetch('evidence/pass00-manifest.json')).json();
+   document.getElementById('rev').textContent = 'c80f0f8 + PASS 00 (D071)';
+   const states = document.getElementById('states');
+   states.innerHTML = m.states.map((s) => `<figure><img src="evidence/${s.name}.jpg" alt="${s.scale}"><figcaption>${s.scale >= 0 ? '+' : ''}${s.scale} · scale ${s.scale} · ${fmt(s.stats.fps)} fps · ${fmt(s.stats.calls)} calls</figcaption></figure>`).join('');
+   const g = (id, arr) => { document.getElementById(id).innerHTML = arr.map((f) => `<figure><img src="evidence/${f.name}.jpg" alt="${f.scale}"><figcaption>scale ${f.scale}</figcaption></figure>`).join(''); };
+   g('seamA', m.seams.a); g('seamB', m.seams.b);
+   document.getElementById('square').innerHTML = m.square.map((s) => `<figure><img src="evidence/${s.name}.jpg" alt="${s.scale}"><figcaption>+${s.scale} · exponent ${s.exponent}</figcaption></figure>`).join('');
+   const comp = m.comparisons.map((c) => `<figure><img src="evidence/control-${String(c.scale).replace('-','m')}.jpg" alt="control ${c.scale}"><figcaption>对照 D032 · scale ${c.scale}</figcaption></figure>`);
+   const cand = m.comparisons.map((c) => `<figure><img src="evidence/state-${String(c.scale).replace('-','m')}.jpg" alt="candidate ${c.scale}"><figcaption>候选 · scale ${c.scale}</figcaption></figure>`);
+   document.getElementById('compare').innerHTML = comp.join('') + cand.join('');
+   document.getElementById('trip').textContent = `完整 +9→−9→+9 实跑 ${m.checks.trip.seconds}s，终点 exponent ${m.checks.trip.endExponent}；控制台错误 ${m.errors.length}；reload 资源 ${JSON.stringify(m.checks.reload)}`;
+   document.getElementById('checks').innerHTML = `<thead><tr><th>检查</th><th>结果</th></tr></thead><tbody>
+     <tr><td>停航/反向</td><td>stop scale ${m.checks.stopReverse.stopScale} → held ${m.checks.stopReverse.heldScale} → reverse ${m.checks.stopReverse.backScale}</td></tr>
+     <tr><td>reader 打开/关闭</td><td>${JSON.stringify(m.checks.reader)}</td></tr>
+     <tr><td>暂停运动</td><td>${JSON.stringify(m.checks.pause)}</td></tr>
+     <tr><td>reload 资源</td><td>${JSON.stringify(m.checks.reload)}</td></tr>
+     <tr><td>console/page errors</td><td>${m.errors.length ? m.errors.join(' | ') : 'none'}</td></tr>
+   </tbody>`;
+ }
+ main().catch((e) => { document.body.insertAdjacentHTML('beforeend', '<p class="note">manifest 读取失败：' + e.message + '</p>'); });
+</script>
+</main></body></html>

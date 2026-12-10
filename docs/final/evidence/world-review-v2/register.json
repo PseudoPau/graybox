@@ -1,0 +1,14 @@
+{
+  "pass": "D071 PASS 00 / Assembly",
+  "baseline": "c80f0f8",
+  "exactComparisonSource": "a1059774933054591d21e47e8e7be0781c864eb6",
+  "package": { "assemblyZip": { "name": "Graybox-D070-Assembly .zip", "bytes": 6772362, "sha256": "d669665f789d6220a7732f5c16361d8bc943b4615a3887af925d9cfb9a04aae9" }, "retry1Zip": { "bytes": 11954381, "sha256": "0b5d73e6b1b9d0f6e0da5875ea97d4eb0e3a3a766f3a801f9bd98139209ca809" }, "glb": { "name": "graybox-v2-patch.glb", "bytes": 12409388, "sha256": "a542340cce2e684627d46a0ab7651bc2812587e494735c47d4c71e98b199cd26" } },
+  "candidate": "graybox-mvp/public/final/studies/world-review-v2/world.html",
+  "control": "graybox-mvp/public/final/studies/production-recollection/world.html",
+  "runtime": { "outer": 219, "final": 179, "original": 560, "protectedBand": [-5, -1], "fpsMedian": 59.88, "consoleErrors": 0 },
+  "seams": { "0toMinus1": { "switchScale": -0.9, "frameDiffAtSwitch": 0.17, "originalCrossingJump": 78.7, "status": "hidden switch; original crossing preserved" }, "minus5toMinus6": { "switchScale": -5.56, "frameDiff": 45.7, "status": "open; whole-scene visibility replacement" } },
+  "protectedBandMatch": { "-1": { "candidateCalls": 165, "controlCalls": 164, "triangles": 417128 }, "-3": { "calls": 128, "triangles": 305064, "match": true }, "-5": { "calls": 156, "triangles": 202768, "match": true } },
+  "checks": { "stopReverse": { "stop": 2.874, "held": 2.874, "reverse": 2.948 }, "reader": { "available": true, "opened": true, "closed": true }, "pause": true, "tripSeconds": 252.7, "tripEndExponent": -5.981, "reload": { "geometriesBefore": 27, "geometriesAfter": 27, "texturesBefore": 1, "texturesAfter": 1 } },
+  "defects": { "S01": "closed (art acceptance open)", "S02": "closed", "S03": "closed", "S04": "open", "S05": "open for author", "V01/V02": "reopened for PASS 01 screenshot check (outer band replaced by new asset)", "D3": "open", "N1/N2": "open", "O1": "open" },
+  "constraints": { "noMainMerge": true, "noDeploy": true, "formalHolds": ["D054", "D056"] }
+}

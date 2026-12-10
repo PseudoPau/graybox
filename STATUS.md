@@ -22,6 +22,16 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D071 / PASS 00 · D070 Review V2 assembly — 2026-12-10
+
+**Verified implementation**
+- Verified the supplied D070 packages against D071: internal GLB SHA256 `a542340c…` matches; installed via the supplied `install.py` in a clean worktree pinned to `a1059774`, then integrated the candidate + provenance into `studies/world-review-v2/`. Original runtime keeps renderer/objects/motion in the protected band; GLB outer 219 / final 179 / original 560 objects. Fixed the `entry-construction.svg` 404; zero console/page errors.
+- Runtime evidence: 19/19 states at the manifest camera positions (59.9 fps, no errors); Black Square complete at +2/+1/0; protected band −1…−5 matches the untouched D032 control (counter/frame match at −1/−3/−5); terminal −6…−9 language differs from +5…+7; stop/reverse, reader, pause, full real W/S trip 252.7 s (end −5.981), reload resources bounded; continuous recording included. [Review page](graybox-mvp/public/final/studies/world-review-v2/review.html) · [record](docs/final/evidence/world-review-v2/README.md).
+**Unresolved defects**
+- S04: −5→−6 is a whole-scene visibility switch (measured 45.7 frame diff at −5.56); needs shared/inherited geometry. S05 (terminal false calm) open for author. V01/V02 reopened for PASS 01 screenshot checks of the new exterior; D3/N1/N2/O1 open.
+**Art / release**
+- No art acceptance claimed; no main merge, deploy, force push or formal-scene overwrite; D032/D065 preserved; D054/D056 holds remain.
+
 ## DSH-D066 / World refactoring on the runnable Alpha — 2026-12-10
 
 **Verified implementation**

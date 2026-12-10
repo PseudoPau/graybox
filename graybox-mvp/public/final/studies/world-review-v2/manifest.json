@@ -1,0 +1,161 @@
+{
+  "nodes": 398,
+  "triangles": 545748,
+  "regions": "outer +9..0 / replacement final -6..-9; original runtime -1..-5 is deliberately not exported",
+  "cameras": [
+    {
+      "scale": 9,
+      "position": [
+        0,
+        0,
+        79999.99999999994
+      ]
+    },
+    {
+      "scale": 8,
+      "position": [
+        0,
+        0,
+        46104.362920584404
+      ]
+    },
+    {
+      "scale": 7,
+      "position": [
+        0,
+        0,
+        22661.391025175173
+      ]
+    },
+    {
+      "scale": 6,
+      "position": [
+        0,
+        0,
+        9499.999999999995
+      ]
+    },
+    {
+      "scale": 5,
+      "position": [
+        0,
+        0,
+        2957.3121296168056
+      ]
+    },
+    {
+      "scale": 4,
+      "position": [
+        0,
+        0,
+        902.493087528233
+      ]
+    },
+    {
+      "scale": 3,
+      "position": [
+        0,
+        0,
+        270.00000000000006
+      ]
+    },
+    {
+      "scale": 2,
+      "position": [
+        0,
+        0,
+        85.36543930776153
+      ]
+    },
+    {
+      "scale": 1,
+      "position": [
+        0,
+        0,
+        27.473141821279967
+      ]
+    },
+    {
+      "scale": 0,
+      "position": [
+        0,
+        0,
+        9.000000000000002
+      ]
+    },
+    {
+      "scale": -1,
+      "position": [
+        0,
+        0,
+        2.0312056737588655
+      ]
+    },
+    {
+      "scale": -2,
+      "position": [
+        0,
+        0,
+        -0.11259259259259255
+      ]
+    },
+    {
+      "scale": -3,
+      "position": [
+        0,
+        0,
+        -0.5215384615384615
+      ]
+    },
+    {
+      "scale": -4,
+      "position": [
+        0,
+        0,
+        -1.0491666666666666
+      ]
+    },
+    {
+      "scale": -5,
+      "position": [
+        0,
+        0,
+        -1.6295238095238098
+      ]
+    },
+    {
+      "scale": -6,
+      "position": [
+        0,
+        0,
+        -2.5
+      ]
+    },
+    {
+      "scale": -7,
+      "position": [
+        0,
+        0,
+        -6.550153585712999
+      ]
+    },
+    {
+      "scale": -8,
+      "position": [
+        0,
+        0,
+        -18.411613870408765
+      ]
+    },
+    {
+      "scale": -9,
+      "position": [
+        0,
+        0,
+        -53.14961506170117
+      ]
+    }
+  ],
+  "threshold": "solid black face z=2.90; intentional perceptual crossing; no cut in +2,+1,0",
+  "source": "a1059774933054591d21e47e8e7be0781c864eb6 original middle, prior Traverse outer"
+}
