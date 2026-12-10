@@ -2,25 +2,31 @@
 
 Effective 2026-12-05; updated by D048 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
+## D071 / current authored constraints and production baseline
+
+The author provisionally accepts D070 Review V2, not final art or integrated runtime. Preserve original +9…−9 perceptual sequence and single reversible rail. +2/+1/0 Black Square remains a complete black material object; do not reveal internal cut/peel prematurely. −1…−5 retain actual D032/D065 geometry, motion, projection and perceptual surprises; bounded local repairs only with same-view evidence. Exterior traverse needs differentiated terrain, encounters and spatial tension rather than repetitive slab/column motifs. −6…−9 is distinct from +5…+7 landscape, with false calm, contradictions of material/image/object relations and nonfigurative Reference Book logic; no direct exterior-image replay as principal composition and no three-object hanging display. Final shape, materials and art acceptance still pending.
+
+[Current D071 task](docs/final/D071-ART-PASS-HANDOFF.md) and [protocol](docs/final/WORLD-BUILDING-SYSTEM.md): first actual Assembly, then whole-axis Art Passes on one shared candidate. Model screenshots and actual traversal are the review surface. Earlier local studies are retained as methods/evidence, not current standalone work. D054/D056 formal production holds remain; candidate permission is not publication approval.
+
 ## Design Constitution v1.0 — effective 2026-12-06
 
 [Relational Morphogenesis / 关系式形态发生](docs/final/DESIGN-CONSTITUTION.md) is the authoritative spatial/art direction. It supersedes conflicting construction assumptions in earlier studies. D024 is the later explicit author amendment for the Phase B gate, visual direction and Reference Book endpoint; it supersedes the constitution’s earlier message-board requirement while retaining navigation and spatial principles. Black Square is origin/source, not a compulsory center; world organization exists independently of observation. Use attraction/repulsion/motion, composition/transformation/transcription and condition-bound morphogenesis. Prioritize nested scale contrast, actual relationships, authored composition, and spatially continuous transitions without main-geometry crossfades. Existing artifact families, K and the seven-world construction are provisional means, not compulsory motifs. Read the constitution before any further art production. Author acceptance of Iteration 10 has not occurred.
 
-## World Building System / D043 — current production approach
+## World Building System / D043 — foundational production approach
 
 Graybox is the author's ongoing world-building experiment, growing open world, and an important personal toolkit accumulated through long-term 3D creation and tool design. Validated capabilities may be reused beyond this artwork; this does not expand the current scope into a general-purpose DCC. Final Edition names the existing implementation line, not the final limit of the artwork. “Open world” describes its continuing development, not an authorization to replace the single-axis interaction with free roam.
 
-[Production plan and protocol](docs/final/WORLD-BUILDING-SYSTEM.md). Preserve the existing artwork and one reversible scale axis; use the full-axis continuous scroll and 24-frame flight storyboard as visual direction. Simplify implementation, not the intended visual experience. Reusable construction/material capabilities, optional offline DCC/AI assets and authored composition are complementary. Web-native runtime remains the core. Start with a bounded paper-strata/material comparison in a Visual Lab; no generic editor or broad rewrite. Exact algorithms, asset route and visual acceptance remain to be validated.
+[Production plan and protocol](docs/final/WORLD-BUILDING-SYSTEM.md). Preserve the existing artwork and one reversible scale axis; use the full-axis continuous scroll and 24-frame flight storyboard as visual direction. Simplify implementation, not the intended visual experience. Reusable construction/material capabilities, optional offline DCC/AI assets and authored composition are complementary. Web-native runtime remains the core. The original bounded Visual Lab comparison is retained as research; D071 Assembly and actual world Art Passes now govern scheduling. No generic editor or broad rewrite. Exact algorithms, asset route and visual acceptance remain to be validated.
 
-## D057 / Field Block visual production direction
+## D057 / Field Block — retained local art direction
 
 D057 (2026-12-10): author approved the new Field concept direction and explicitly requests DSH start production of +6→+3. Read [D057 Field Block](docs/final/D057-FIELD-BLOCK-06-03.md) with actual reference/target previews, full-res local pack manifest, seven scene cards, composition, making and acceptance. Build one independent persistent field with multiple independently authored major forms, lifted skins, cuts, low basin, precise grounded assembly and source-linked representation; no one global curve/equation, no arbitrary cracks/industrial theme. DSH may complete this bounded study now, without waiting on E01/E02 or full-axis design. D056 E01/E02 hold and D054 formal integration gate remain; no formal scene edits, main merge or deploy. Remote previews verified against reduced source; originals supplied separately; no new runtime/art/test result yet.
 
-## D056 / current visual production method
+## D056 / retained visual production method
 
 [Spatial Production Method v0.2](docs/final/SPATIAL-PRODUCTION-METHOD.md) amends D043's production approach, not world mechanics. Use authored form and composition, registered surface fields, real skins and assemblies, optical material identity, source-linked representation and independent dynamics. Cracked terrain is not a world rule. Black pigment crackle is a localized candidate with author reference to Malevich; no default change to formal black object. Avoid reproducing Finnegan's specific forms. [Construction reference](docs/final/D056-SPATIAL-PRODUCTION-HANDOFF.md) records E01/E02 local geometry and proposed delta, 34-frame candidate sequence and unresolved interfaces. D054 author design gate still governs formal D2/integration; D056 bounded studies are not accepted world content. Preserve all existing formal scenes and navigation.
 
-## D048 / current production priorities
+## D048 / historical production priorities
 
 Author approved completeness and high-quality slices in parallel. Maintain full-axis +9…−9 backbone and actual inter-scale relations, audit existing implementation before changing it; deepen selected spaces using validated Toolkit. Study 001 v0.1 is retained, one bounded material v0.2 candidate before moving focus to composite space. Study 002 is independent experiment, not a final approved composition; new generators follow real spatial need. [Review](docs/final/STUDY-001-S7-REVIEW.md) and [work plan](docs/final/D048-WORLD-BACKBONE-COMPOSITE-SPACE.md). D045 retains straight world path and Dec 11 methodology checkpoint; do not rush +4 changes. Homepage is separate presentation/design track, not world runtime.
 
