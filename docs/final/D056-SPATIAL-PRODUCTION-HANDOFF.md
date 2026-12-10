@@ -2,6 +2,10 @@
 
 2026-12-10 · design candidate, not approved final scene. Author asks to extract the high-fidelity language, provide modeling construction references to DSH and update Graybox's own production method. Parent D055 3121e1c. Original 24-frame storyboard, D032, D042, D045 and D053 lab preserved. No change of formal navigation. D054 design gate stays for D2; this package permits a bounded modeling/visual verification study if author forwards this instruction, not replacement of the world.
 
+## Correction / superseding scope
+
+D056 correction (2026-12-10): author points out the dimensioned sheets diverge substantially from the high-fidelity storyboard. ChatGPT agrees: these sheets/JSON describe prior v2 technical baselines plus a small unrendered delta, not a faithful construction translation of the intended art. Do not use them as high-fidelity construction targets. Hold new E01/E02 visual production on this brief pending a matched visual/construction package reviewed by the author. Preserve all evidence; independent previously approved research and D054 gate unchanged. If already started, retain work as technical study, not final scene. No new runtime changes.
+
 ## Read / source provenance
 
 - Original [flight storyboard](../../graybox-mvp/public/final/studies/continuous-scroll/flight-storyboard.html), [D054 redline](D054-STORYBOARD-CONSTRUCTION-REDLINE.md), [D055 archive](D055-CONTINUOUS-STORYBOARD-DESIGN-ARCHIVE.md), [method v2](SPATIAL-PRODUCTION-METHOD.md).
