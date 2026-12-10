@@ -2,7 +2,7 @@
 
 Updated 2026-12-10. Branch: `codex/world-building-system`. Current: D057 independent Field Block +6→+3 production authorized; D056 E01/E02 and D054 formal integration holds remain.
 
-## D057 / Field Block production handoff
+## D057 / historical Field Block production handoff
 
 D057 (2026-12-10): author approved the new Field concept direction and explicitly requests DSH start production of +6→+3. Read [D057 Field Block](docs/final/D057-FIELD-BLOCK-06-03.md) with actual reference/target previews, full-res local pack manifest, seven scene cards, composition, making and acceptance. Build one independent persistent field with multiple independently authored major forms, lifted skins, cuts, low basin, precise grounded assembly and source-linked representation; no one global curve/equation, no arbitrary cracks/industrial theme. DSH may complete this bounded study now, without waiting on E01/E02 or full-axis design. D056 E01/E02 hold and D054 formal integration gate remain; no formal scene edits, main merge or deploy. Remote previews verified against reduced source; originals supplied separately; no new runtime/art/test result yet.
 
