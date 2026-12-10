@@ -377,7 +377,8 @@ let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',im
  window.grayboxV2Strata={spec:strataGen.spec,stats:()=>strataGen.stats,rebuild:(p)=>strataGen.rebuild(p)};
  window.grayboxV2Shore={spec:shoreGen.spec,stats:()=>shoreGen.stats,rebuild:(p)=>{const st=shoreGen.rebuild(p);window.grayboxV2Shore.spec=shoreGen.spec;return st;}};
  window.grayboxV2ShoreDetail=shoreGen.stats;
- const realBank=buildRealBank();
+ const RUNTIME_BANK=(new URLSearchParams(location.search)).get('bank')==='1';
+ const realBank=RUNTIME_BANK?buildRealBank():null;
  window.grayboxV2RealBank=realBank;
  window.grayboxV2={outer:outer.children.length,final:final.children.length,original:original.length,protectedBand:[-5,-1],getScale:()=>-1.5*getExponent()};
 }

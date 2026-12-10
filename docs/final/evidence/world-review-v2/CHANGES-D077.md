@@ -136,3 +136,47 @@ Remaining: close up, the bank-face top still follows the original dense serratio
 (some stepping). A cleaner result needs a real remesh/boolean of the band-datum
 boundary in Blender (the "optimise the triangulation" route) — no hiding or
 clipping was used, and nothing outside these two bands was changed.
+
+## Blender asset fixes — derived GLB (first pass, 2026-12-10)
+
+Author asked for real Blender-side fixes: make forms/materials reasonable, use curves
+where straight segments were used, and check spatial plausibility (examples: the
+fence section lying across the river; the swim-ring pierced by a pole).
+
+Audit (Blender import of `graybox-v2-patch.glb`, isolated renders in
+`evidence/cases/blender-fix-*-isolated.png`):
+
+- **Swim ring**: `actor_lens` is a 52-diameter annulus (inner hole y −17.5…17.5) and
+  `actor_lens_stand` is an 8-sided box rod spanning y −39…0 — it rises through the
+  ring's hole to the ring centre (confirmed numerically and in the isolated render).
+- **Fence**: 8 thin box posts (4.2 × 45 × 4.2) with two long wire rails running
+  diagonally (`actor_fence_0…7`, `actor_fence_wire_14/35`); the line passes through
+  the water band region (`T_sediment` bbox overlaps it), which is the "fence across
+  the river" reading.
+- **Shoreline**: `T_sediment` (water band) / `T_sedge` (shore band) / `T_ground`
+  (datum) overlap almost coplanar; the sawtooth is an intersection artefact.
+
+Fixes in the derived GLB (`/tmp/graybox-v2-fixed.glb`, 13,370,548 bytes, derived
+from the supplied `a542340c…`):
+
+- `actor_lens_stand` moved down 26 units so its top supports the ring's bottom rim
+  (no more piercing the hole) and bevelled/shade-smoothed (rounded post).
+- All 8 fence posts bevelled and shade-smoothed (curved posts instead of box tanks).
+- New `author_shore_bank` mesh: the water band's closed boundary loop is Chaikin
+  smoothed into a continuous waterline curve, and a 4-point bank profile (waterline
+  → toe → slope → bank top sampled from the datum's BVH) is swept along it
+  (11,888 vertices / 8,916 quads, pale bank material) — a real, continuous shore
+  surface with height difference instead of coplanar patches.
+- The earlier runtime height-offset treatment is now gated behind `?bank=1` so it
+  does not double-apply on top of the authored bank.
+
+Runtime verification (patched GLB live in the candidate): zero console/page errors;
+ring now rests on its post; fence posts rounded; the authored bank reads as a pale
+shore ribbon along the water (first pass — some ribbon segments are still rough and
+need a pass). Before/after: `blender-fix-ring-after.png`,
+`blender-fix-shore-after.png` vs `survey-4.png` / `realbank-after-2.png`.
+
+Still open: the fence line still runs through the water band at some scales — the
+fix is to move/shorten that fence run onto the bank (needs a decision on where the
+bank is at that scale); more curve/segment clean-up elsewhere (e.g. boxy posts
+elsewhere) is available on request.
