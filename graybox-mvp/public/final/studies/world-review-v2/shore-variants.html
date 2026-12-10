@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graybox — 岸线处理方式对比（同一机位 scale +2）</title>
+<style>
+ body{margin:0;background:#e9e3d6;color:#253f3b;font:13px/1.65 system-ui,"PingFang SC",sans-serif}
+ main{max-width:1240px;margin:auto;padding:36px 22px 70px}
+ h1{font:500 30px/1.15 Georgia,"Songti SC",serif;margin:0 0 4px}
+ .sub{color:#5a7169;font-size:12.5px;margin:0 0 20px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+ figure{margin:0;background:#f2eee3;border:1px solid #c9c2ae;padding:8px}
+ figure img{width:100%;display:block}
+ figcaption{font-size:12px;color:#3d554c;margin-top:6px}
+ figcaption b{font-size:12.5px}
+ .tag{display:inline-block;font:10.5px ui-monospace,monospace;background:#ded8c6;padding:0 4px;margin-right:4px}
+ a{color:#253f3b}
+ .note{border-left:2px solid #8a6a4f;padding:4px 0 4px 10px;color:#6a4f3d;font-size:12px;margin:14px 0}
+</style></head><body><main>
+<h1>岸线处理方式对比</h1>
+<p class="sub">同一机位：scale +2（相机 z=85.36，FOV 55），1280×800 实机截图 · 入口 <a href="world.html">world.html</a> · 数据/说明 <a href="CASES-01.txt">CASES-01</a></p>
+<div class="grid">
+<figure><img src="evidence/variants/v0-baseline.png"><figcaption><b>v0 · 未处理</b><br>纯 D070 外景：锯齿交叠直接暴露，问题都集中在这条线上。</figcaption></figure>
+<figure><img src="evidence/variants/v1-detail.png"><figcaption><b>v1 · 四元素细节</b><br>只加 点/线/面/纹理：卵石、测量线、岸坡小面片、沉积带。锯齿保留并被轻微强调，但仍读作"贴上去的细节"。</figcaption></figure>
+<figure><img src="evidence/variants/v2-strata-bold.png"><figcaption><b>v2 · 层理切割（强）</b><br>复用 D062 layer_stack：块大、层厚、高差大。层理语言明确，但近看像摆上去的"层理蛋糕"，体量压过场景。</figcaption></figure>
+<figure><img src="evidence/variants/v3-strata-soft.png"><figcaption><b>v3 · 层理切割（薄/贴地/低饱和）</b><br>块 0.95、3–5 层、lift 0.15–0.55、块底沉入表面 0.18、颜色向纸色靠拢。读作"被切开的层理岸线"。</figcaption></figure>
+<figure><img src="evidence/variants/v4-fault.png"><figcaption><b>v4 · 错断式</b><br>强高差（0.45–1.1）+ 薄片 2–4 层：更像断层错动，上下交错最明显，也最抢眼。</figcaption></figure>
+<figure><img src="evidence/variants/v5-combined.png"><figcaption><b>v5 · 细节 + 层理组合（当前默认）</b><br>薄层理切割 + 点/线/面/纹理细节，锯齿成为构造语言的一部分。</figcaption></figure>
+</div>
+<p class="note">说明：所有图均为同一机位实拍，仅切换生成器参数与两组群的可见性；世界其它部分未动。可调参数见 <code>shoreline-spec.json</code> / <code>strata-spec.json</code>，或在 console 里 <code>window.grayboxV2Strata.rebuild({...})</code>。</p>
+</main></body></html>

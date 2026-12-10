@@ -99,3 +99,13 @@ Verified (scale +2, default seed 11): 4 loops, 1,228 blocks, 4,946 layers,
 59,352 triangles; zero console/page errors, 59.9 fps (calls 79, 409k triangles
 total). Evidence: `evidence/cases/strata-cut-scale{1,2}.png`; pre-enrichment
 baseline `evidence/cases/survey-1.png` / `survey-2.png`.
+
+## Treatment variants (same pose, scale +2)
+
+A one-off comparison page `shore-variants.html` (served in the candidate folder)
+shows six treatments from the same camera: v0 untouched exterior, v1 the
+four-element shoreline detail (points/lines/faces/texture), v2 the bold strata
+cut, v3 the tuned thin/embedded strata cut, v4 the fault-style strong offset
+variant and v5 the combined detail+strata result. Images live in
+`evidence/variants/`; the page only toggles the two generator groups and specs —
+world geometry and camera are untouched.
