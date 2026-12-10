@@ -33,3 +33,6 @@ drafts/archive/
 drafts/proto/shot-*.png
 /eyes/dist/
 /generated_images/
+# third-party study references: kept local, not committed (no republication license)
+docs/final/field-block-06-03/references/finnegan-*.webp
+D057-IMPORT.txt

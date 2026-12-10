@@ -483,3 +483,14 @@ Source: D057 authorizes one independent high-quality field slice +6→+3 with th
 - Checks run on the actual scene: required elements present, seven stops report correct scale/t, real W advance/hold/S reverse, rail clearance 3.511 over 81 point-to-AABB samples (3.391 above the near plane), finite matrices, bounded resources across reloads, zero console/page errors, and a short forward/back webm recording.
 - Delivered as a deterministic script source (no `.blend`/GLB in this pass), config export with 11 anchors / 63 objects / 25 materials, seven web stills, A/B/C and aid captures, and a comparison page. The full-resolution reference pack was not locally available, so blockout and lookdev used the 320×240 remote preview plus the D057 table; this is recorded as a limitation, not hidden.
 - Not claimed: author aesthetic acceptance, pixel matching to the AI image, hardware performance, or any formal-world integration. D032/D042/D045/D053 and the formal world are untouched; no main merge or deployment.
+
+
+## 2026-12-10 — D059 / D058 Blender pass (v2) — intermediate, not visual acceptance
+
+Source: D058 review — engineering foundation accepted, spatial/visual result rejected; keep runtime/rail/validation/IDs, archive v1, read the full D057 pack, redo F02/F03/C01/C02 as real landforms, fix S01/S02 lift/separation and pole intersections, derive R01/R02 from actual geometry, reorganise the seven cameras along one cut, first deliver Blender +6 hero + two details from the actual model.
+
+- Received and verified `graybox-D057-field-reference-pack.zip` (SHA-256 `73402d1b…`, all six entries match manifest), viewed the 1448×1086 target and all five Finnegan studies. Third-party references kept local only (no republication license); project target included for comparison.
+- Archived v1: tag `d057-v1-archive` at `18cc0e9` plus `studies/field-block-06-03/archive-v1/`; runtime, rail, validation tools and object IDs retained.
+- Rebuilt the model in Blender from the reference language: eroded massifs with wavy strata (F02/F03), a real sunken layered cut pit (C01) instead of boxes, continuous C02 cut, thin lifted/draped sheets S01/S02 whose poles are computed to meet the underside (no pole through the skin), a green X-braced lattice tower, translucent plates carrying real bisected section curves, a sinuous level pool, black sample block, rocks/plants and a gradient sky. Produced `.blend`, GLB, and three Cycles renders (hero + two details) from the same model.
+- Status is explicitly **intermediate**: strata read too soft/fabric-like, surfaces still plastic, water barely reads, ground lacks contour/print detail, lighting/shadows weak, and the seven-stop camera reorganisation plus web import are not done. Author visual acceptance is not claimed.
+- No main merge, no deployment, formal world untouched; D056/D054 holds unchanged.

@@ -22,6 +22,12 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D058 / Field Block v2 Blender pass — 2026-12-10
+
+- Read and verified the full D057 reference pack (`73402d1b…`); viewed the 1448×1086 target and five Finnegan studies. Archived v1 (tag `d057-v1-archive`, `archive-v1/`); runtime/rail/tools/IDs kept.
+- Rebuilt the field in Blender from the reference language: eroded strata massifs (F02/F03), real sunken layered cut pit C01, continuous C02 cut, lifted/draped sheets S01/S02 with poles computed to meet the underside, green lattice tower, translucent plates with real bisected section curves, sinuous pool, black block, rocks/plants, gradient sky. Delivered `.blend`, GLB (`studies/field-block-06-03/v2/`), and three Cycles renders (hero + 2 details) from the same model; evidence + comparison page under `docs/final/evidence/field-block-06-03/v2-blender/`.
+- **Intermediate only**: strata still soft/fabric-like, surfaces plastic, water barely reads, ground detail/lighting weak, seven-stop camera reorganisation and web import not done. Author visual acceptance not claimed. No main merge/deploy; formal world untouched.
+
 ## DSH-D057 / Field Block +6→+3 production — 2026-12-10
 
 - Delivered one persistent field study at [studies/field-block-06-03](graybox-mvp/public/final/studies/field-block-06-03/index.html) per D057: F01 plate field + contour lines, F02 asymmetric crest, F03 stepped mass with green/ochre/pink zones, C01/C02 layered cuts, S01/S02 lifted skins with real gaps and supports, W01 sinuous level basin, A01 precise grounded frame, R01/R02 translucent registration plates with section lines, B01 charcoal block; straight rail through the seven stops (+6…+3, `t=(6−scale)/3`), fixed forward sight, real W/S + wheel, pause/reverse, A/B/C modes, orthographic plan, clipping section and material sample panel.

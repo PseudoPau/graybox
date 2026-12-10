@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graybox · D057 Field Block +6 → +3</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #e7eae9; color: #232723;
+    font: 13px/1.55 Inter, system-ui, "PingFang SC", sans-serif; }
+  #stage { position: fixed; inset: 0; }
+  #stage canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: fixed; top: 14px; right: 14px; width: 292px; max-height: calc(100% - 28px);
+    overflow: auto; padding: 13px 15px; background: #f6f3eaee; border: 1px solid #c9c4b6;
+    border-radius: 3px; backdrop-filter: blur(6px); }
+  #hud h1 { margin: 0 0 2px; font: 500 15px/1.3 Georgia, "Songti SC", serif; }
+  #hud .sub { margin: 0 0 9px; font: 10px/1.5 ui-monospace, monospace; letter-spacing: .06em; color: #6f6a5f; }
+  fieldset { margin: 0 0 9px; padding: 7px 9px 8px; border: 1px solid #d8d3c6; border-radius: 2px; }
+  legend { padding: 0 4px; font: 10px/1 ui-monospace, monospace; letter-spacing: .1em; color: #8a8375; }
+  #stops { display: flex; gap: 4px; flex-wrap: wrap; }
+  #stops button { flex: 1 1 auto; padding: 4px 5px; border: 1px solid #bdb6a6; border-radius: 2px;
+    background: #fffdf8; color: #2b2f28; font: 11px/1.2 ui-monospace, monospace; cursor: pointer; }
+  #stops button[aria-pressed=true] { background: #2b2f28; color: #f5f2e9; border-color: #2b2f28; }
+  .row { display: flex; gap: 5px; margin-top: 5px; }
+  .row button { flex: 1; padding: 5px 6px; border: 1px solid #bdb6a6; border-radius: 2px;
+    background: #fffdf8; color: #2b2f28; font: 11px/1.2 ui-monospace, monospace; cursor: pointer; }
+  .row button[aria-pressed=true] { background: #2b2f28; color: #f5f2e9; border-color: #2b2f28; }
+  #readout { margin: 6px 0 0; font: 11px ui-monospace, monospace; color: #3f443c; }
+  #stats { margin: 6px 0 0; font: 10px/1.65 ui-monospace, monospace; color: #6f6a5f; white-space: pre; }
+  #config { display: none; width: 100%; height: 90px; margin-top: 6px; padding: 5px 6px;
+    border: 1px solid #cfc9bb; border-radius: 2px; background: #fffdf8; color: #3f443c;
+    font: 10px/1.5 ui-monospace, monospace; resize: vertical; }
+  #note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.6; color: #8a8375; }
+</style>
+</head>
+<body>
+<main id="stage"></main>
+<aside id="hud" aria-label="D057 field block controls">
+  <h1>Field Block +6 → +3</h1>
+  <p class="sub">D057 · ONE PERSISTENT FIELD · STRAIGHT RAIL</p>
+
+  <fieldset>
+    <legend>SCALE STOPS</legend>
+    <div id="stops"></div>
+    <div class="row">
+      <button id="reset" type="button">reset</button>
+      <button id="pause" type="button">pause</button>
+      <button id="shot" type="button">screenshot</button>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>RENDER MODE</legend>
+    <div class="row">
+      <button id="mode-a" type="button">A white</button>
+      <button id="mode-b" type="button">B lookdev</button>
+      <button id="mode-c" type="button">C geometry</button>
+    </div>
+    <div class="row">
+      <button id="plan" type="button">plan (ortho)</button>
+      <button id="samples" type="button">material samples</button>
+      <button id="section" type="button">section</button>
+    </div>
+    <div class="row">
+      <button id="export" type="button">export config</button>
+    </div>
+    <textarea id="config" readonly aria-label="scene config JSON"></textarea>
+  </fieldset>
+
+  <p id="readout">+6.0 · t 0.000</p>
+  <p id="stats">loading…</p>
+  <p id="note">W/S · 滚轮同轴 · 空格暂停 · 不转弯。所有七个尺度共用同一场景几何。</p>
+</aside>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
