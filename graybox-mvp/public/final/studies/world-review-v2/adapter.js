@@ -249,6 +249,104 @@ function makeStrataCut(THREE,outer,initialSpec){
  }
  return {get spec(){return spec;},get stats(){return lastStats;},rebuild:function(partial){if(partial){const np=JSON.parse(JSON.stringify(spec));Object.assign(np,partial);spec=np;}generate();return lastStats;},generate};
 }
+function buildRealBank(){
+  // Coplanar overlap between T_sediment (water band), T_sedge (shore band) and
+  // T_ground (datum) is the source of the shoreline sawtooth. Fix with a real
+  // height difference and a continuous bank face:
+  //  - lower the water band (real water level below the bank),
+  //  - raise the shore band slightly (real bank top),
+  //  - build ordered, vertex-shared vertical ribbons along both boundaries so the
+  //    edge reads as a continuous bank with thickness.
+  const out={water:null,bank:null,faces:0};
+  const c=(h)=>new THREE.Color(h);
+  function boundaryLoops(obj){
+    const g=obj.geometry,pos=g.attributes.position,idx=g.index;if(!idx)return[];
+    const edges=new Map();
+    for(let i=0;i<idx.count;i+=3){const a=idx.getX(i),b=idx.getX(i+1),cc=idx.getX(i+2);
+      for(const [u,v] of [[a,b],[b,cc],[cc,a]]){const k=u<v?u+'|'+v:v+'|'+u;const e=edges.get(k);if(e)e[2]++;else edges.set(k,[u,v,1]);}}
+    const adj=new Map(),isB=new Set();
+    for(const e of edges.values()){if(e[2]!==1)continue;const u=e[0],v=e[1];isB.add(u);isB.add(v);
+      (adj.get(u)||adj.set(u,[]).get(u)).push(v);(adj.get(v)||adj.set(v,[]).get(v)).push(u);}
+    const seen=new Set(),loops=[];
+    for(const startNode of isB){
+      if(seen.has(startNode))continue;
+      let loop=[startNode],cur=startNode,prev=null;seen.add(cur);
+      while(true){const n=(adj.get(cur)||[]).filter(x=>x!==prev);
+        if(!n.length)break;const nxt=n[0];
+        if(nxt===loop[0])break;
+        if(seen.has(nxt))break;
+        loop.push(nxt);seen.add(nxt);prev=cur;cur=nxt;}
+      if(loop.length>=3)loops.push(loop);
+    }
+    return loops.map(l=>l.map(i=>[pos.getX(i),pos.getY(i),pos.getZ(i)]));
+  }
+  function smoothBoundary(obj,iters){
+    const pos=obj.geometry.attributes.position;
+    const loops=boundaryLoops(obj);
+    for(const loop of loops){
+      // loop carries positions; re-extract indices for writing
+      const pts=loop.map(p=>[p[0],p[2]]);
+      let curve=pts.slice();
+      for(let it=0;it<iters;it++){
+        const nx=[];for(let k=0;k<curve.length;k++){const a=curve[k],b=curve[(k+1)%curve.length];
+          nx.push([0.75*a[0]+0.25*b[0],0.75*a[1]+0.25*b[1]]);
+          nx.push([0.25*a[0]+0.75*b[0],0.25*a[1]+0.75*b[1]]);}
+        curve=nx;
+      }
+      // map original loop vertices onto the smoothed curve
+      for(const [x,y,z] of loop){
+        let best=1e30,bx=x,bz=z;
+        for(let k=0;k<curve.length;k++){const a=curve[k],b=curve[(k+1)%curve.length];
+          const dx=b[0]-a[0],dz=b[1]-a[1];const t=Math.max(0,Math.min(1,((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1e-9)));
+          const qx=a[0]+dx*t,qz=a[1]+dz*t;const dd=(x-qx)**2+(z-qz)**2;
+          if(dd<best){best=dd;bx=qx;bz=qz;}}
+        let found=-1;for(let i=0;i<pos.count;i++){if(Math.abs(pos.getX(i)-x)<1e-4&&Math.abs(pos.getZ(i)-z)<1e-4){found=i;break;}}
+        if(found>=0){pos.setX(found,bx);pos.setZ(found,bz);}
+      }
+    }
+    pos.needsUpdate=true;obj.geometry.computeVertexNormals();
+  }
+  function ribbon(obj,offLo,offHi,slopeLo,slopeHi,colLo,colHi){
+    const loops=boundaryLoops(obj);let faces=0;
+    for(const loop of loops){
+      const n=loop.length;if(n<3)continue;
+      let cx=0,cz=0;for(const p of loop){cx+=p[0];cz+=p[2];}cx/=n;cz/=n;
+      const V=[],C=[],I=[];const lo=c(colLo),hi=c(colHi);
+      for(let i=0;i<n;i++){
+        const [x,y,z]=loop[i];const prev=loop[(i+n-1)%n],next=loop[(i+1)%n];
+        let tx=next[0]-prev[0],tz=next[2]-prev[2];const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L;
+        let ox=-tz,oz=tx;if((x-cx)*ox+(z-cz)*oz<0){ox=-ox;oz=-oz;}
+        V.push(x+ox*slopeLo,y+offLo,z+oz*slopeLo, x+ox*slopeHi,y+offHi,z+oz*slopeHi);}
+      for(let i=0;i<n;i++){const a=2*i,b=2*((i+1)%n);I.push(a,a+1,b+1,a,b+1,b);}
+      for(let i=0;i<n;i++){C.push(lo.r,lo.g,lo.b,hi.r,hi.g,hi.b);}
+      const wg=new THREE.BufferGeometry();wg.setAttribute('position',new THREE.Float32BufferAttribute(V,3));wg.setAttribute('color',new THREE.Float32BufferAttribute(C,3));wg.setIndex(I);wg.computeVertexNormals();
+      const w=new THREE.Mesh(wg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.95,metalness:0,side:THREE.DoubleSide}));
+      w.name=obj.name+'_bank_face';outer.add(w);faces+=2*n;
+    }
+    return faces;
+  }
+  const sed=outer.getObjectByName('T_sediment');
+  const bank=outer.getObjectByName('T_sedge');
+  const WATER_DROP=0.42,BANK_LIFT=0.16;
+  if(sed){
+    smoothBoundary(sed,2);
+    const faces=ribbon(sed,0,WATER_DROP,0.24,0,0x9fb3ab,0xe4ded0);
+    const g=sed.geometry,pos=g.attributes.position;
+    for(let i=0;i<pos.count;i++)pos.setY(i,pos.getY(i)-WATER_DROP);
+    pos.needsUpdate=true;g.computeVertexNormals();
+    out.water={dropped:WATER_DROP,faces};
+  }
+  if(bank){
+    smoothBoundary(bank,2);
+    const faces=ribbon(bank,-BANK_LIFT,0,0,0.16,0xb9a06a,0xd6bb81);
+    const g=bank.geometry,pos=g.attributes.position;
+    for(let i=0;i<pos.count;i++)pos.setY(i,pos.getY(i)+BANK_LIFT);
+    pos.needsUpdate=true;g.computeVertexNormals();
+    out.bank={lifted:BANK_LIFT,faces};
+  }
+  out.faces=(out.water?out.water.faces:0)+(out.bank?out.bank.faces:0);
+  return out;
+}
   const real=renderer.render.bind(renderer);
  renderer.render=(s,c)=>{if(s!==scene)return real(s,c);const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
   outer.visible=useOuter;final.visible=useFinal;if(!window.__noForceVisible)for(const g of [outer,final])for(const o of g.children)o.visible=true;
@@ -272,11 +370,14 @@ for(const {i,o} of removeObjs){
 }
 window.grayboxV2RemovedSheets=removedSheets;
 let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',import.meta.url));if(rs.ok)shoreSpecIn=await rs.json();}catch(e){}
- const shoreGen=makeShoreline(THREE,outer,shoreSpecIn);shoreGen.generate();
+ const TOOLS_ON=(new URLSearchParams(location.search)).get('tools')==='1';
+ const shoreGen=makeShoreline(THREE,outer,shoreSpecIn);if(TOOLS_ON)shoreGen.generate();
  let strataSpecIn=null;try{const rstr=await fetch(new URL('./strata-spec.json',import.meta.url));if(rstr.ok)strataSpecIn=await rstr.json();}catch(e){}
- const strataGen=makeStrataCut(THREE,outer,strataSpecIn);strataGen.generate();
+ const strataGen=makeStrataCut(THREE,outer,strataSpecIn);if(TOOLS_ON)strataGen.generate();
  window.grayboxV2Strata={spec:strataGen.spec,stats:()=>strataGen.stats,rebuild:(p)=>strataGen.rebuild(p)};
  window.grayboxV2Shore={spec:shoreGen.spec,stats:()=>shoreGen.stats,rebuild:(p)=>{const st=shoreGen.rebuild(p);window.grayboxV2Shore.spec=shoreGen.spec;return st;}};
  window.grayboxV2ShoreDetail=shoreGen.stats;
+ const realBank=buildRealBank();
+ window.grayboxV2RealBank=realBank;
  window.grayboxV2={outer:outer.children.length,final:final.children.length,original:original.length,protectedBand:[-5,-1],getScale:()=>-1.5*getExponent()};
 }

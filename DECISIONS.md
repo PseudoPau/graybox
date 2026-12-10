@@ -628,3 +628,10 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 - Applied as a unified treatment of the focal serrated edges: the `T_sedge` boundary is cut into ~0.95-unit blocks, each staggered up/down (lift 0.15–0.55) and built from 3–5 stacked layer prisms whose sides expose the strata palette (blended toward the world paper tone, base sunk 0.18 into the surface).
 - Verified at scale +2: 4 loops / 1,228 blocks / 4,946 layers / 59,352 tris, zero errors, 59.9 fps; tuned once after the first pass (blocks were too large/opaque) to thinner, flatter, muted plates.
 - The generator accepts a different boundary source, so the same treatment can be applied to other focal edges (seams) next; the earlier point/line/face/texture shoreline detail remains and coexists.
+
+
+## 2026-12-10 — D081 / real bank height difference replaces the strata experiment
+
+- Author rejected the strata-cut treatment (not organic enough; made the serration look like a design error) and asked to keep the original look while fixing the artefact at its source: the shoreline is a coplanar overlap of T_sediment/T_sedge/T_ground.
+- Implemented a real height difference: water band lowered 0.42, shore band raised 0.16, and continuous vertex-shared bank-face ribbons generated along both boundaries (ordered Chaikin-smoothed loops with a sloped toe, 4,544 triangles, two-tone soil gradient). The generative strata/detail tools are off by default (available behind ?tools=1).
+- Verified at +2/+1/+4 with zero errors and 59.9 fps; before/after evidence in evidence/cases/realbank-after-*.png vs survey-*.png. The close-up bank top still follows the dense serration; a full remesh/boolean of the band boundary is the next step if the author wants it cleaner.

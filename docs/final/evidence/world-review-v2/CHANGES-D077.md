@@ -109,3 +109,30 @@ cut, v3 the tuned thin/embedded strata cut, v4 the fault-style strong offset
 variant and v5 the combined detail+strata result. Images live in
 `evidence/variants/`; the page only toggles the two generator groups and specs —
 world geometry and camera are untouched.
+
+## Real-bank height difference (author's chosen direction) — replaces the strata experiment
+
+Author feedback: the strata cut did not read as organic and made the serration look
+like a design error. Direction: keep the original look and fix the artefact at its
+source — the shoreline is a coplanar overlap between `T_sediment` (water band),
+`T_sedge` (shore band) and `T_ground` (datum), so give it a real height difference:
+
+- The water band is lowered by 0.42 world units (a real water level below the bank).
+- The shore band is raised by 0.16 units (a real bank top).
+- A continuous, vertex-shared bank-face ribbon is generated along each boundary
+  (ordered Chaikin-smoothed loops, sloped toe covering the jagged water gaps), with
+  a two-tone soil gradient; 1,486 water-edge faces + 3,058 shore-edge faces =
+  4,544 triangles.
+- The generative shoreline detail and strata-cut tools are now **off by default**
+  (the original look is preserved); they remain available for comparison behind
+  `?tools=1` and via their specs.
+
+Verified at scale +2 / +1 / +4: zero console/page errors, 59.9 fps (scale +4:
+108 draw calls / 340k triangles). Evidence: `evidence/cases/realbank-after-2.png`
+and `realbank-after-1.png`; the pre-change same-pose views are
+`evidence/cases/survey-2.png` and `survey-1.png`.
+
+Remaining: close up, the bank-face top still follows the original dense serration
+(some stepping). A cleaner result needs a real remesh/boolean of the band-datum
+boundary in Blender (the "optimise the triangulation" route) — no hiding or
+clipping was used, and nothing outside these two bands was changed.
