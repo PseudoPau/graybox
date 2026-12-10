@@ -36,6 +36,12 @@ DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batc
 - **C03-01 refined**: the +1/+2 staircase is the `T_sedge` band edge over the pale datum (the water pool `MS02_W01` is at +6); boundary relaxation moved the edge but left the silhouette steps → next fix rebuilds the `T_sedge` edge as a continuous bank/bevel.
 - C02-01 (T_lichen intent) and S04 (shared boundary asset) remain open; candidate geometry unchanged this batch.
 
+## D072 batch 2 (C03-01 attempt)
+
+- Attempted a real geometry fix for C03-01: Catmull-Clark subdivision of `T_sedge` into a derived GLB, verified loaded by the runtime. Matched before/after: localized change in the shoreline band (1,142 px >30) but the staircase silhouette persisted → **reverted**; supplied GLB restored byte-identical (`a542340c…`).
+- Diagnostic tooling kept (raycast pick, group exposure, `__noForceVisible` gate); default rendering unchanged.
+- Next C03-01 fix is an authored continuous bank/edge between the band and the datum (shoreline construction), not boundary smoothing/subdivision. C02-01/S04 remain open; C01-01 cleared.
+
 ## Governance (D072)
 
 [Current task and governance](docs/final/D072-PRODUCTION-GOVERNANCE.md) · [scene registry](docs/final/SCENE-INVENTORY.md) · [asset registry](docs/final/ASSET-INVENTORY.md). ChatGPT simplified active docs and logical ownership. No actual geometry, assets, directory paths, branches or runtime modified by this documentation pass. DSH may inspect local dependencies and sizes in parallel without blocking construction work. Physical migration/deletion requires separate review; main/gh-pages unchanged; D054/D056 formal holds remain.

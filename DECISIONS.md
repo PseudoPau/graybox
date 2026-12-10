@@ -593,3 +593,10 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 - C01-01: BVH raycast of the F02 crest under every S01-skin vertex over its footprint shows a 0.0 gap (min/p10/median/p90/max all 0.0, 0 embedded vertices) → the sheet is in intended contact with the crest, not a penetration. Cleared, no geometry change.
 - C03-01 refined: the +1/+2 staircase is the `T_sedge` band edge overlapping the pale datum (`T_ground`/`MS02_F01_pale_continuous_datum`); the separate water pool (`MS02_W01_level_water_intersection`) is at +6. Chaikin boundary relaxation moved the band edge but left the silhouette steps, so the fix must rebuild the `T_sedge` edge as a continuous bank/bevel (surface construction), not vertex smoothing.
 - Attempted and reverted work remains recorded; candidate geometry unchanged this batch. C02-01 and S04 stay open with the plans in CASES-01.md.
+
+
+## 2026-12-10 — D075 / D072 batch 2: C03-01 second attempt measured and reverted; C01-01 cleared
+
+- C03-01 second repair attempt: Blender Catmull-Clark subdivision of `T_sedge` (10,380 → 58,605 verts) exported as a derived GLB (14.1 MB; 399 nodes / 398 meshes / 181 V2_ terminal nodes preserved) and loaded by the runtime (served 14,136,724 bytes verified). Matched runtime diff before/after: mean 0.02 with 1,142 pixels >30 concentrated in the shoreline band (bbox x 0–992, y 433–689). The band edge changed but the staircase silhouette persisted, so the cost (+1.7 MB, +38k triangles) buys no verified fix → reverted; the supplied GLB is restored byte-identical (`a542340c…`).
+- Diagnostic tooling kept: raycast pick helper, group exposure and a `window.__noForceVisible` gate that lets the per-frame visibility forcing be disabled for object isolation (default behaviour unchanged).
+- C01-01 remains cleared by the BVH contact measurement; C02-01 and S04 remain open. The C03-01 fix now needs an authored continuous bank/edge between the band and the datum (a construction decision about the shoreline shape), not further boundary smoothing/subdivision.

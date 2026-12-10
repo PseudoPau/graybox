@@ -33,6 +33,17 @@ not "fixed".
 
 ## Repair attempts and reversals
 
+- **T_sedge subdivision (C03-01, second attempt, reverted)**: Blender
+  Catmull-Clark subdivision (1 level: 10,380 → 58,605 verts) of `T_sedge`,
+  exported as a derived GLB (14.1 MB, node names preserved, 181 V2_ nodes
+  intact) and loaded by the runtime (verified 14,136,724 bytes served). Matched
+  runtime diff before/after: mean 0.02, 1,142 pixels >30 in the shoreline
+  region (bbox x 0–992, y 433–689) — the band edge changed, but the staircase
+  silhouette persisted. Cost +1.7 MB and +38k triangles for no verified visual
+  fix → **reverted**; the original GLB (`a542340c…`) is restored byte-identical.
+  Cause: the visible step is the band/datum surface relation, not the band's
+  boundary resolution.
+
 - **Shoreline boundary relaxation (C03-01)**: Chaikin smoothing of the closed
   boundary loops of `MS02_W01_level_water_intersection` (748 vertices) and
   `T_sedge` (1526 vertices, 5 loops). Applied cleanly, zero runtime errors, but
