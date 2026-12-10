@@ -22,6 +22,18 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D064 / Whole-world Alpha P0 — 2026-12-10
+
+**Verified implementation**
+- Isolated candidate `studies/world-alpha/world.html` on the D032 backbone (loads the existing passage.js; D032 entry untouched as A/control; `alpha-config.json` records the relationship). One page-relative source asset copied into the candidate to remove a 404.
+- Real run: 19/19 states inward 129.2 s, reverse 126.1 s, off-keyframe stop held (2.2076) + reverse from stop (2.1758), one continuous forward/back 960×600 recording, zero console/page errors; 19 state stills + reverse/stop/entry/control stills captured in headless Chrome (HUD hidden).
+- Measured: peak +4 425,336 triangles / 257 calls; this run's dip at −4 (15 fps) vs D051's −2/−3 (30 fps); eight small old-measurement deltas consistent with media/animation state. Evidence: [review page](graybox-mvp/public/final/studies/world-alpha/review.html), [docs README + register](docs/final/evidence/world-alpha/README.md), served stills/video in `world-alpha/evidence/`; all generated from the run manifest.
+
+**Unresolved / known gaps**
+- Dip not diagnosed (location varies); the reviewed local pieces (+4→+3, +3, +2, −1) remain outside the route; the route's visual language is still legacy D030–D032; the endpoint lacks a clear reading object.
+**Aesthetic judgment**
+- P0 is a baseline delivery, not visual acceptance: five P1 proposals are listed (three need author decisions), none executed. No main merge, deploy or formal-scene overwrite; D054/D056 holds unchanged; D063 preserved but not the delivery target.
+
 ## DSH-D063 / Selected alternative B → narrow slit — 2026-12-10
 
 - Author selected B and asked for a stronger slit feeling. Reworked B: two tall layered volumetric walls 3.5 m apart, 34 m long (10.5/9.2 m tops, 9 layers each), open to the sky; narrow water line in the floor; two membranes at different heights crossing the gap (one meets the opposite wall, one hangs). Oblique view from inside the slit mouth along the axis.

@@ -533,3 +533,15 @@ Source: author selected B and asked that it feel more like a slit (狭缝).
 - Rendered oblique, axonometric, orthographic plan and an orthographic section across the slit (two wall bands, 3.5 m gap, ground profile, water line, low membrane). Delivered the editable scene, a section scene, and a script-generated report.
 - Remaining defects recorded: the edge-chain shoreline still reports a 6.47 m maximum horizontal jump at some junctions (not fully clean); the Boolean-cut copy rendered black in Cycles (Workbench fine), so the section image is an explicit analytic section model at z=0. All views are white models; no detailed materials yet, by design.
 - No full-field rebuild, no seven-stop work, no formal-world change, no main merge or deploy; D058–D062 evidence preserved.
+
+
+## 2026-12-10 — D065 / D064 P0: whole-world Alpha review loop restored
+
+Source: D064 handoff — return to the whole world; preserve D032/D042/D063; create an isolated runnable Alpha candidate, run the actual complete journey, capture 19 states + continuous forward/back video, identify at most five high-impact deficits, deliver evidence for ChatGPT review. No visual changes required at P0.
+
+- Created `studies/world-alpha/world.html` as a thin isolated candidate on the D032 backbone (it loads `../production-recollection/passage.js`; the page lives at the same directory depth so the relative source-media paths resolve identically). The original D032 entry is untouched and kept as the A/control; `alpha-config.json` records the candidate/control/backbone. One page-relative source asset (`entry-construction.svg`) was copied into the candidate to avoid a 404.
+- Ran the candidate with real W/S: 19/19 integer states inward in 129.2 s, reverse in 126.1 s, off-keyframe stop held exactly (2.2076) and a reverse from that stop (2.1758); one continuous forward/back 960×600 recording; zero console/page errors. Captured 19 state stills + reverse + stop + entry + control stills (genuine browser captures, HUD hidden).
+- Measured: geometry peak at +4 (425,336 triangles, 257 calls); this run's frame-rate dip was at −4 (15 fps) while D051 measured −2/−3 (30 fps), so the dip location varies — recorded as such. Eight states differ slightly from the D051 counts (triangles/calls/textures/geometries) consistent with animated/source-media state, not code-level change.
+- Delivered the evidence as a served review page `world-alpha/review.html` plus `docs/final/evidence/world-alpha/README.md` and `register.json` (19 states, 18 handoffs, continuity register, five deficit proposals, old-measurement comparison), generated from the run manifest by `scripts/build-world-alpha-evidence.cjs` rather than hand-written.
+- Five P1 proposals (not executed): +4→+3 cut-face language/peak, 0 origin presence, −2/−3/−4 frame-rate dip, −1 surface→space transition, −9 endpoint presence. Three need an author design decision; no visual changes were made in this pass.
+- No main merge, deploy, force push or formal-scene overwrite; D054/D056 holds unchanged; D063 slit preserved but not part of this delivery.

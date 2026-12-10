@@ -1,0 +1,697 @@
+{
+  "candidate": {
+    "entry": "graybox-mvp/public/final/studies/world-alpha/world.html",
+    "control": "graybox-mvp/public/final/studies/production-recollection/world.html"
+  },
+  "run": {
+    "inwardStates": 19,
+    "inwardSeconds": 129.2,
+    "reverseSeconds": 126.1,
+    "stops": [
+      {
+        "kind": "off-keyframe stop",
+        "exponent": 2.2076,
+        "held": 2.2076,
+        "stats": {
+          "fps": 59.9,
+          "ms": 16.7,
+          "p95": 33.4,
+          "calls": 124,
+          "triangles": 293532,
+          "textures": 7,
+          "geometries": 403,
+          "stage": "D / 层间物质",
+          "exponent": 2.2076
+        }
+      },
+      {
+        "kind": "reverse from stop",
+        "exponent": 2.1758,
+        "stats": {
+          "fps": 59.9,
+          "ms": 16.7,
+          "p95": 33.4,
+          "calls": 126,
+          "triangles": 302940,
+          "textures": 7,
+          "geometries": 403,
+          "stage": "D / 层间物质",
+          "exponent": 2.1758
+        }
+      }
+    ],
+    "entry": {
+      "exponent": 0,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 16.7,
+        "calls": 171,
+        "triangles": 421892,
+        "textures": 6,
+        "geometries": 178,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": 0
+      }
+    },
+    "errors": []
+  },
+  "states": [
+    {
+      "state": 9,
+      "name": "已知世界的边界",
+      "e": -5.994,
+      "stage": "A / 世界的整体与作用场",
+      "fps": 59.9,
+      "calls": 164,
+      "triangles": 139182,
+      "textures": 7,
+      "geometries": 319,
+      "legacy": "D032 legacy band only",
+      "inherited": "macro field, plan edge, survey line"
+    },
+    {
+      "state": 8,
+      "name": "人造宇宙",
+      "e": -5.325,
+      "stage": "A / 世界的整体与作用场",
+      "fps": 59.9,
+      "calls": 170,
+      "triangles": 139228,
+      "textures": 7,
+      "geometries": 325,
+      "legacy": "D032 legacy band only",
+      "inherited": "balanced plates, section band"
+    },
+    {
+      "state": 7,
+      "name": "组织的外部",
+      "e": -4.657,
+      "stage": "A / 地形与聚集网络",
+      "fps": 59.9,
+      "calls": 194,
+      "triangles": 140794,
+      "textures": 7,
+      "geometries": 356,
+      "legacy": "D032 legacy band only",
+      "inherited": "pipe + collar, long annotation line"
+    },
+    {
+      "state": 6,
+      "name": "巨构",
+      "e": -3.992,
+      "stage": "A / 地形与聚集网络",
+      "fps": 59.9,
+      "calls": 206,
+      "triangles": 136444,
+      "textures": 7,
+      "geometries": 380,
+      "legacy": "D032 legacy band only",
+      "inherited": "green tower, valley water, braces"
+    },
+    {
+      "state": 5,
+      "name": "空间的编织",
+      "e": -3.325,
+      "stage": "C / 地貌中的构造群",
+      "fps": 59.9,
+      "calls": 221,
+      "triangles": 137064,
+      "textures": 7,
+      "geometries": 397,
+      "legacy": "D032 legacy band only",
+      "inherited": "tension net tied to the tower brace"
+    },
+    {
+      "state": 4,
+      "name": "建筑的切面",
+      "e": -2.657,
+      "stage": "C / 地貌中的构造群",
+      "fps": 59.9,
+      "calls": 257,
+      "triangles": 425336,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy + provisional diorama outside the route",
+      "inherited": "slab, folded plate, exposed colour layers"
+    },
+    {
+      "state": 3,
+      "name": "材料地貌",
+      "e": -1.991,
+      "stage": "C / 地貌中的构造群",
+      "fps": 59.9,
+      "calls": 213,
+      "triangles": 418158,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy + reviewed hill-slice contract (outside the route)",
+      "inherited": "terrace, groove, cave mouth, seep, pale water"
+    },
+    {
+      "state": 2,
+      "name": "峡谷与切层",
+      "e": -1.322,
+      "stage": "C / 地貌中的构造群",
+      "fps": 59.9,
+      "calls": 195,
+      "triangles": 417716,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy + reviewed grey-slice contract (outside the route)",
+      "inherited": "one water level, staggered walls, folded plate"
+    },
+    {
+      "state": 1,
+      "name": "场所的外部",
+      "e": -0.665,
+      "stage": "B / 叠合黑面与视差缝隙",
+      "fps": 59.9,
+      "calls": 187,
+      "triangles": 423706,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy band only",
+      "inherited": "thin water, black square first appears"
+    },
+    {
+      "state": 0,
+      "name": "黑色方块",
+      "e": 0.003,
+      "stage": "B / 叠合黑面与视差缝隙",
+      "fps": 59.9,
+      "calls": 173,
+      "triangles": 421892,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy band only",
+      "inherited": "black face, torn lower corner, pink stamp"
+    },
+    {
+      "state": -1,
+      "name": "表面成为空间",
+      "e": 0.671,
+      "stage": "B / 叠合黑面与视差缝隙",
+      "fps": 59.9,
+      "calls": 164,
+      "triangles": 417128,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy + reviewed letter-entry contract (outside the route)",
+      "inherited": "fold edge to interior, shallow water, pendant light"
+    },
+    {
+      "state": -2,
+      "name": "印迹与纤维",
+      "e": 1.344,
+      "stage": "B → D / 材料缝隙",
+      "fps": 59.9,
+      "calls": 132,
+      "triangles": 312756,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy band only",
+      "inherited": "ink fibres crossing the colour layer"
+    },
+    {
+      "state": -3,
+      "name": "材料内部",
+      "e": 2.015,
+      "stage": "D / 层间物质",
+      "fps": 59.9,
+      "calls": 128,
+      "triangles": 305064,
+      "textures": 7,
+      "geometries": 403,
+      "legacy": "D032 legacy band only",
+      "inherited": "colour bands, core, alcove"
+    },
+    {
+      "state": -4,
+      "name": "纤维的断面",
+      "e": 2.682,
+      "stage": "E / 位移与截取",
+      "fps": 15,
+      "calls": 130,
+      "triangles": 226252,
+      "textures": 7,
+      "geometries": 427,
+      "legacy": "D032 legacy band only",
+      "inherited": "fibre bundles, inclined cradle"
+    },
+    {
+      "state": -5,
+      "name": "晶体与颗粒",
+      "e": 3.342,
+      "stage": "E / 位移与截取",
+      "fps": 59.9,
+      "calls": 148,
+      "triangles": 193928,
+      "textures": 11,
+      "geometries": 466,
+      "legacy": "D032 legacy band only",
+      "inherited": "sample rack, rocks, inflatable"
+    },
+    {
+      "state": -6,
+      "name": "表征与符号",
+      "e": 4.012,
+      "stage": "E → F / 规则与生成",
+      "fps": 59.9,
+      "calls": 169,
+      "triangles": 134256,
+      "textures": 17,
+      "geometries": 523,
+      "legacy": "D032 legacy band only",
+      "inherited": "red notes, wireframe, torn drawing"
+    },
+    {
+      "state": -7,
+      "name": "残余的痕迹",
+      "e": 4.676,
+      "stage": "F / 运动中的表征",
+      "fps": 59.9,
+      "calls": 146,
+      "triangles": 84448,
+      "textures": 22,
+      "geometries": 540,
+      "legacy": "D032 legacy band only",
+      "inherited": "stains, paper-shard tunnel"
+    },
+    {
+      "state": -8,
+      "name": "最后的表面",
+      "e": 5.339,
+      "stage": "F / 运动中的表征",
+      "fps": 59.9,
+      "calls": 39,
+      "triangles": 65536,
+      "textures": 22,
+      "geometries": 542,
+      "legacy": "D032 legacy band only",
+      "inherited": "landscape mural on one curved shell"
+    },
+    {
+      "state": -9,
+      "name": "留言处",
+      "e": 6,
+      "stage": "F / Reference Book",
+      "fps": 59.9,
+      "calls": 26,
+      "triangles": 12672,
+      "textures": 24,
+      "geometries": 560,
+      "legacy": "D032 legacy band only",
+      "inherited": "quiet niche, reading"
+    }
+  ],
+  "handoffs": [
+    {
+      "from": 9,
+      "to": 8,
+      "stageFrom": "A / 世界的整体与作用场",
+      "stageTo": "A / 世界的整体与作用场",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": 8,
+      "to": 7,
+      "stageFrom": "A / 世界的整体与作用场",
+      "stageTo": "A / 地形与聚集网络",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": 7,
+      "to": 6,
+      "stageFrom": "A / 地形与聚集网络",
+      "stageTo": "A / 地形与聚集网络",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": 6,
+      "to": 5,
+      "stageFrom": "A / 地形与聚集网络",
+      "stageTo": "C / 地貌中的构造群",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": 5,
+      "to": 4,
+      "stageFrom": "C / 地貌中的构造群",
+      "stageTo": "C / 地貌中的构造群",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": 4,
+      "to": 3,
+      "stageFrom": "C / 地貌中的构造群",
+      "stageTo": "C / 地貌中的构造群",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": 3,
+      "to": 2,
+      "stageFrom": "C / 地貌中的构造群",
+      "stageTo": "C / 地貌中的构造群",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": 2,
+      "to": 1,
+      "stageFrom": "C / 地貌中的构造群",
+      "stageTo": "B / 叠合黑面与视差缝隙",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": 1,
+      "to": 0,
+      "stageFrom": "B / 叠合黑面与视差缝隙",
+      "stageTo": "B / 叠合黑面与视差缝隙",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": 0,
+      "to": -1,
+      "stageFrom": "B / 叠合黑面与视差缝隙",
+      "stageTo": "B / 叠合黑面与视差缝隙",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": -1,
+      "to": -2,
+      "stageFrom": "B / 叠合黑面与视差缝隙",
+      "stageTo": "B → D / 材料缝隙",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": -2,
+      "to": -3,
+      "stageFrom": "B → D / 材料缝隙",
+      "stageTo": "D / 层间物质",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": -3,
+      "to": -4,
+      "stageFrom": "D / 层间物质",
+      "stageTo": "E / 位移与截取",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": -4,
+      "to": -5,
+      "stageFrom": "E / 位移与截取",
+      "stageTo": "E / 位移与截取",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": -5,
+      "to": -6,
+      "stageFrom": "E / 位移与截取",
+      "stageTo": "E → F / 规则与生成",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": -6,
+      "to": -7,
+      "stageFrom": "E → F / 规则与生成",
+      "stageTo": "F / 运动中的表征",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    },
+    {
+      "from": -7,
+      "to": -8,
+      "stageFrom": "F / 运动中的表征",
+      "stageTo": "F / 运动中的表征",
+      "bandChange": false,
+      "sameScene": true,
+      "note": "same stage band"
+    },
+    {
+      "from": -8,
+      "to": -9,
+      "stageFrom": "F / 运动中的表征",
+      "stageTo": "F / Reference Book",
+      "bandChange": true,
+      "sameScene": true,
+      "note": "identity handoff inside the same continuous scene"
+    }
+  ],
+  "fpsDips": [
+    {
+      "state": -4,
+      "fps": 15
+    }
+  ],
+  "geometryPeak": {
+    "state": 4,
+    "triangles": 425336,
+    "calls": 257
+  },
+  "oldMeasurementMismatches": [
+    {
+      "state": 6,
+      "old": {
+        "triangles": 133884,
+        "calls": 201,
+        "textures": 7,
+        "geometries": 380
+      },
+      "now": {
+        "triangles": 136444,
+        "calls": 206,
+        "textures": 7,
+        "geometries": 380
+      }
+    },
+    {
+      "state": 5,
+      "old": {
+        "triangles": 137064,
+        "calls": 220,
+        "textures": 7,
+        "geometries": 397
+      },
+      "now": {
+        "triangles": 137064,
+        "calls": 221,
+        "textures": 7,
+        "geometries": 397
+      }
+    },
+    {
+      "state": 4,
+      "old": {
+        "triangles": 424926,
+        "calls": 255,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 425336,
+        "calls": 257,
+        "textures": 7,
+        "geometries": 403
+      }
+    },
+    {
+      "state": 3,
+      "old": {
+        "triangles": 418198,
+        "calls": 214,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 418158,
+        "calls": 213,
+        "textures": 7,
+        "geometries": 403
+      }
+    },
+    {
+      "state": 1,
+      "old": {
+        "triangles": 423690,
+        "calls": 186,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 423706,
+        "calls": 187,
+        "textures": 7,
+        "geometries": 403
+      }
+    },
+    {
+      "state": -5,
+      "old": {
+        "triangles": 193928,
+        "calls": 151,
+        "textures": 11,
+        "geometries": 469
+      },
+      "now": {
+        "triangles": 193928,
+        "calls": 148,
+        "textures": 11,
+        "geometries": 466
+      }
+    },
+    {
+      "state": -6,
+      "old": {
+        "triangles": 140656,
+        "calls": 171,
+        "textures": 17,
+        "geometries": 523
+      },
+      "now": {
+        "triangles": 134256,
+        "calls": 169,
+        "textures": 17,
+        "geometries": 523
+      }
+    },
+    {
+      "state": -8,
+      "old": {
+        "triangles": 64896,
+        "calls": 37,
+        "textures": 22,
+        "geometries": 544
+      },
+      "now": {
+        "triangles": 65536,
+        "calls": 39,
+        "textures": 22,
+        "geometries": 542
+      }
+    }
+  ],
+  "deficits": [
+    {
+      "id": "D1",
+      "state": "+4 → +3",
+      "title": "cut-face language not in the actual route; +4 is also the geometry peak",
+      "existing": "C-band slab/folded plate and the +4→+3 diorama exist separately; the route passes a legacy version",
+      "change": "bounded candidate patch: test one authored colour-layer cut face in the +4→+3 handoff; trim the +4 peak only if it does not change the silhouette",
+      "benefit": "the storyboard cut-face language becomes part of the journey; smaller draw-call/triangle peak",
+      "risk": "touches the reviewed C-band composition; diorama framing differs (left vs right)",
+      "owner": "DSH executes; ChatGPT resolves which cut-face language wins; author decides",
+      "verify": "approach/departure stills at +4.5/+4/+3.5, triangles/calls, fps",
+      "authorDecision": true
+    },
+    {
+      "id": "D2",
+      "state": "0",
+      "title": "black-square origin presence",
+      "existing": "black face, torn lower corner, pink stamp on the square band",
+      "change": "strengthen value contrast / silhouette / approach framing at the square; no rail change",
+      "benefit": "the origin reads as a deliberate object, not a dark patch",
+      "risk": "identity-sensitive object",
+      "owner": "DSH tests; author decides the framing",
+      "verify": "entry still at 0, approach stills at +1/+0.5/0/-0.5",
+      "authorDecision": true
+    },
+    {
+      "id": "D3",
+      "state": "−2 / −3 / −4",
+      "title": "measured frame-rate dip in the material-depth band (location varies by run)",
+      "existing": "D-band source media and layered matter loading; D051 measured 30 fps at −2/−3, this run measured 15 fps at −4 — the location shift points at media readiness rather than a fixed scene cost",
+      "change": "profile draw calls, textures and source-media loads around the dip; preload or defer; no visual change",
+      "benefit": "stable frame rate through the material→fibre transition",
+      "risk": "low (performance-only, reversible)",
+      "owner": "DSH",
+      "verify": "fps/ms/p95 across −2…−4 before/after, triangle/call/texture counts",
+      "authorDecision": false
+    },
+    {
+      "id": "D4",
+      "state": "−1",
+      "title": "surface→space transition is legacy in the route",
+      "existing": "B/D seam; the reviewed letter-entry composition is outside the route",
+      "change": "strengthen the fold-edge→interior cue at the B→D handoff (inherited geometry/material at the seam)",
+      "benefit": "the surface-to-interior turn reads as one material relationship instead of a band change",
+      "risk": "needs design clarification for the seam language",
+      "owner": "ChatGPT clarifies; DSH implements a bounded test",
+      "verify": "stills at +0.5/0/−0.5/−1 and adjacent",
+      "authorDecision": true
+    },
+    {
+      "id": "D5",
+      "state": "−9",
+      "title": "Reference Book endpoint presence",
+      "existing": "quiet niche/reading surface in the F band",
+      "change": "composition/lighting/silence adjustment at the endpoint; no new content",
+      "benefit": "the journey ends on a readable, calm endpoint rather than a band end",
+      "risk": "author-facing content decision",
+      "owner": "DSH tests; author decides",
+      "verify": "endpoint stills at −8.5/−9, approach from −8",
+      "authorDecision": true
+    }
+  ],
+  "video": "evidence/forward-back.webm",
+  "stills": [
+    "entry-0.jpg",
+    "stop-offkey.jpg",
+    "control-9.jpg",
+    "control-0.jpg",
+    "control-m9.jpg",
+    "inward-9.jpg",
+    "inward-8.jpg",
+    "inward-7.jpg",
+    "inward-6.jpg",
+    "inward-5.jpg",
+    "inward-4.jpg",
+    "inward-3.jpg",
+    "inward-2.jpg",
+    "inward-1.jpg",
+    "inward-0.jpg",
+    "inward-m1.jpg",
+    "inward-m2.jpg",
+    "inward-m3.jpg",
+    "inward-m4.jpg",
+    "inward-m5.jpg",
+    "inward-m6.jpg",
+    "inward-m7.jpg",
+    "inward-m8.jpg",
+    "inward-m9.jpg",
+    "reverse-4.jpg",
+    "reverse-0.jpg",
+    "reverse-m4.jpg"
+  ]
+}

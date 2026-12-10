@@ -1,0 +1,11 @@
+{
+  "id": "world-alpha",
+  "label": "Graybox Alpha candidate",
+  "baselineBranch": "codex/world-building-system",
+  "baselineCommit": "1acb050",
+  "entry": "graybox-mvp/public/final/studies/world-alpha/world.html",
+  "control": "graybox-mvp/public/final/studies/production-recollection/world.html",
+  "backbone": "D032 complete world (passage.js + world-model.js + material-model.js + sources.js)",
+  "changes": "none visual; thin isolated entry referencing the existing backbone module",
+  "scope": "D064 P0; no main merge, no deploy, no formal scene overwrite"
+}
