@@ -72,3 +72,30 @@ Implementation (in the candidate `adapter.js`, no new framework or standalone st
 Still open: the −0.90…−0.93 seam trial (removing the pale disc / reshaping the
 black-solid exit) awaits the author's chosen route; this round adds content only,
 nothing was hidden or removed.
+
+## Unified strata-cut treatment (reuse of the D062 layer_stack generator)
+
+Author direction: the serrated edges are where all the visual problems concentrate;
+treat them centrally by cutting surface patches along a line, staggering the pieces
+up/down, and reusing the existing sedimentary-strata generator.
+
+Reuse: `scripts/blender/d062-alternatives.py` `layer_stack` + `solid_prism` (closed
+volumetric layer prisms, per-layer jagged footprint, layered palette) is ported to
+the runtime candidate as `makeStrataCut` in `adapter.js`:
+
+- Generator input: `strata-spec.json` — seed, region, block length, depth range,
+  layer count/thickness ranges, jag amplitude, up/down lift range, strata palette.
+- Behaviour: walks the focal boundary (`T_sedge`) in ~0.95-unit blocks, offsets
+  every block up or down (`lift` 0.15–0.55, alternating by hash) so plates
+  interleave, and stacks 3–5 volumetric layers per block whose sides expose the
+  strata palette (colours blended toward the world's pale paper tone). The block
+  base is sunk 0.18 units into the surface so the cut reads as embedded, not placed.
+- One generator serves any focal line (the boundary source is a parameter), so the
+  same treatment can be applied to other troubled edges later.
+- Live tuning: `window.grayboxV2Strata.spec` / `.stats()` /
+  `.rebuild({seed:7, lift:[0.2,0.6], layers:[4,6], ...})`.
+
+Verified (scale +2, default seed 11): 4 loops, 1,228 blocks, 4,946 layers,
+59,352 triangles; zero console/page errors, 59.9 fps (calls 79, 409k triangles
+total). Evidence: `evidence/cases/strata-cut-scale{1,2}.png`; pre-enrichment
+baseline `evidence/cases/survey-1.png` / `survey-2.png`.

@@ -620,3 +620,11 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 - Author direction: keep the serrated band edge and add points/lines/faces/texture ("real waterfronts are rich"). Implemented as a small in-candidate PCG generator: `shoreline-spec.json` (seed, region, per-element parameters and palettes) + boundary-loop extraction + deterministic seeded placement + merged geometry (single draw call for pebbles). Live rebuild via `window.grayboxV2Shore.rebuild({...})`.
 - Verified default (seed 11: 4 loops, 678 pebbles, 152 ticks, 195 shelf quads, 1,354 sediment quads) and two variants (seed 7/step 1 → 1,354 pebbles; seed 3/step 3/radius 0.08–0.22/band 2.6 → 453 pebbles); zero errors, 59.9 fps.
 - Nothing removed or hidden; the seam trial (−0.90…−0.93) remains pending the author's route choice.
+
+
+## 2026-12-10 — D080 / unified strata-cut treatment reused from D062 layer_stack
+
+- Reused the existing D062 `layer_stack`/`solid_prism` sedimentary generator (volumetric layer prisms, jagged per-layer footprints, strata palette) by porting it to the runtime candidate as `makeStrataCut` (`strata-spec.json` driven, deterministic seed).
+- Applied as a unified treatment of the focal serrated edges: the `T_sedge` boundary is cut into ~0.95-unit blocks, each staggered up/down (lift 0.15–0.55) and built from 3–5 stacked layer prisms whose sides expose the strata palette (blended toward the world paper tone, base sunk 0.18 into the surface).
+- Verified at scale +2: 4 loops / 1,228 blocks / 4,946 layers / 59,352 tris, zero errors, 59.9 fps; tuned once after the first pass (blocks were too large/opaque) to thinner, flatter, muted plates.
+- The generator accepts a different boundary source, so the same treatment can be applied to other focal edges (seams) next; the earlier point/line/face/texture shoreline detail remains and coexists.

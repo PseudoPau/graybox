@@ -138,6 +138,99 @@ function makeShoreline(THREE,outer,initialSpec){
  }
  return {get spec(){return spec;},get stats(){return lastStats;},rebuild:function(partial){spec=mergeShoreSpec(partial?JSON.parse(JSON.stringify(Object.assign({},spec,partial))):spec);generate();return lastStats;},generate};
 }
+function makeStrataCut(THREE,outer,initialSpec){
+ // Runtime port of the D062 layer_stack/solid_prism generator (scripts/blender/d062-alternatives.py):
+ // a strip of surface is cut into blocks, blocks are staggered up/down, and each
+ // block exposes a stack of volumetric strata layers. One generator for all focal
+ // edges (pass a different boundary source later); nothing is hidden or removed.
+ const STRATA=['f7f5ee','ede0b0','e68c94','c2434a','8c8a36','d18c38','f7f5ee','e68c94','db735c','ede0b0','f7f5ee','4f85a8'];
+ const DEFAULTS={seed:11,region:{maxAbsX:110,zMin:20,zMax:120,yMin:-70,yMax:25},blockLen:0.95,depth:[0.65,1.5],layers:[3,5],thickness:[0.05,0.13],jag:0.35,lift:[0.15,0.55],palette:STRATA};
+ let spec=JSON.parse(JSON.stringify(DEFAULTS));if(initialSpec){for(const k of Object.keys(initialSpec)){if(k==='region'||k==='palette')spec[k]=initialSpec[k];else if(typeof initialSpec[k]==='object'&&!Array.isArray(initialSpec[k]))spec[k]=Object.assign(spec[k],initialSpec[k]);else spec[k]=initialSpec[k];}}
+ let group=null,lastStats=null;
+ const c=(hex)=>new THREE.Color('#'+hex);
+ const hash=(n,seed)=>{const v=Math.sin((n+seed*971.3)*127.1)*43758.5453;return v-Math.floor(v);};
+ function loopsOf(band){const g=band.geometry,pos=g.attributes.position,idx=g.index;const edges=new Map();
+  for(let i=0;i<idx.count;i+=3){const a=idx.getX(i),b=idx.getX(i+1),cc=idx.getX(i+2);
+   for(const [u,v] of [[a,b],[b,cc],[cc,a]]){const k=u<v?u+'|'+v:v+'|'+u;const e=edges.get(k);if(e)e[2]++;else edges.set(k,[u,v,1]);}}
+  const adj=new Map(),isB=new Set();
+  for(const e of edges.values()){if(e[2]!==1)continue;const u=e[0],v=e[1];isB.add(u);isB.add(v);
+   (adj.get(u)||adj.set(u,[]).get(u)).push(v);(adj.get(v)||adj.set(v,[]).get(v)).push(u);}
+  const seen=new Set(),loops=[];
+  for(const startNode of isB){
+   if(seen.has(startNode))continue;
+   let loop=[startNode],cur=startNode,prev=null;seen.add(cur);
+   while(true){const n=(adj.get(cur)||[]).filter(x=>x!==prev);
+    if(!n.length)break;const nxt=n[0];
+    if(nxt===loop[0])break;
+    if(seen.has(nxt))break;
+    loop.push(nxt);seen.add(nxt);prev=cur;cur=nxt;}
+   if(loop.length>=10)loops.push(loop);
+  }
+  return {pos,loops};}
+ function addPrism(V,I,C,poly,y0,y1,col){
+  const n=poly.length,base=V.length/3;
+  for(const [x,z] of poly){V.push(x,y0(x,z),z);}
+  for(const [x,z] of poly){V.push(x,y1(x,z),z);}
+  for(let k=0;k<n;k++)C.push(col.r,col.g,col.b);
+  for(let k=0;k<n;k++)C.push(col.r,col.g,col.b);
+  for(let k=1;k<n-1;k++){I.push(base,base+k,base+k+1);}
+  for(let k=1;k<n-1;k++){I.push(base+n,base+n+k+1,base+n+k);}
+  for(let k=0;k<n;k++){const a=base+k,b=base+(k+1)%n;I.push(a,b,n+b,a,n+b,n+a);}
+ }
+ function generate(){
+  if(group){outer.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});group=null;}
+  const band=outer.getObjectByName('T_sedge');if(!band||!band.geometry||!band.geometry.index){lastStats={error:'no T_sedge'};return;}
+  const {pos,loops}=loopsOf(band);const seed=spec.seed||0,R=spec.region;
+  const near=(x,y,z)=>Math.abs(x)<R.maxAbsX&&z>R.zMin&&z<R.zMax&&y>R.yMin&&y<R.yMax;
+  const picks=loops.filter(l=>l.some(i=>near(pos.getX(i),pos.getY(i),pos.getZ(i))));
+  const V=[],I=[],C=[];let blocks=0,layerCount=0;
+  for(const loop of picks){
+   const pts=loop.map(i=>[pos.getX(i),pos.getY(i),pos.getZ(i)]);
+   let cx=0,cz=0;for(const q of pts){cx+=q[0];cz+=q[2];}cx/=pts.length;cz/=pts.length;
+   const n=pts.length;
+   const outAt=(k)=>{const a=pts[(k+n-1)%n],b=pts[(k+1)%n];let tx=b[0]-a[0],tz=b[2]-a[2];const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L;let ox=-tz,oz=tx;if((pts[k][0]-cx)*ox+(pts[k][2]-cz)*oz<0){ox=-ox;oz=-oz;}return [ox,oz];};
+   // walk the loop, accumulating blocks of ~blockLen
+   let k=0,acc=0,start=0;
+   while(k<n){
+    const a=pts[k],b=pts[(k+1)%n];
+    acc+=Math.hypot(b[0]-a[0],b[2]-a[2]);
+    if(acc<spec.blockLen&&k<n-1){k++;continue;}
+    // block from pts[start] to pts[k+1]
+    const s=pts[start],e=pts[(k+1)%n],o=outAt(k);
+    const L=Math.hypot(e[0]-s[0],e[2]-s[2])||1;const dx=(e[0]-s[0])/L,dz=(e[2]-s[2])/L;
+    const bi=blocks;const h1=hash(bi*3.7+0.5,seed),h2=hash(bi*7.1+1.3,seed),h3=hash(bi*1.9+2.7,seed);
+    const depth=spec.depth[0]+(spec.depth[1]-spec.depth[0])*h1;
+    const lift=(h1<0.5?-1:1)*(spec.lift[0]+(spec.lift[1]-spec.lift[0])*h2);
+    const layers=Math.round(spec.layers[0]+(spec.layers[1]-spec.layers[0])*h3);
+    const yBase=(s[1]+e[1])/2+lift-0.18;
+    // footprint corners in plan (block along the edge, extending outward)
+    const wx=depth,ox=o[0],oz=o[1];
+    const A=[s[0],s[2]],B=[e[0],e[2]];
+    const A2=[A[0]+ox*wx,A[1]+oz*wx],B2=[B[0]+ox*wx,B[1]+oz*wx];
+    let y=yBase;
+    for(let li=0;li<layers;li++){
+     const th=spec.thickness[0]+(spec.thickness[1]-spec.thickness[0])*hash(bi*11.3+li*5.1,seed);
+     const jag=spec.jag*0.5*(0.4+hash(bi*4.4+li*2.2,seed));
+     const col=c(spec.palette[(li+Math.floor(h1*3))%spec.palette.length]).lerp(c('e9e4d6'),0.32);
+     const poly=[[A[0],A[1]],[B[0],B[1]],[B2[0]-ox*jag,B2[1]-oz*jag],[A2[0]-ox*jag,A2[1]-oz*jag]];
+     const y0=(x,z)=>y+0.02*Math.sin(x*1.7+z*2.3+li);
+     const y1=(x,z)=>y+th-0.02*Math.sin(x*1.3+z*1.9+li);
+     addPrism(V,I,C,poly,y0,y1,col);layerCount++;
+     y+=th;
+    }
+    blocks++;start=(k+1)%n;acc=0;
+    k++;
+   }
+  }
+  if(!V.length){lastStats={error:'no blocks'};return;}
+  group=new THREE.Group();group.name='D079_strata_cut';
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(V,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
+  group.add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.94,metalness:0,side:THREE.DoubleSide})));
+  outer.add(group);
+  lastStats={loops:picks.length,blocks,layerCount,tris:Math.round(I.length/3),seed:spec.seed};
+ }
+ return {get spec(){return spec;},get stats(){return lastStats;},rebuild:function(partial){if(partial){const np=JSON.parse(JSON.stringify(spec));Object.assign(np,partial);spec=np;}generate();return lastStats;},generate};
+}
   const real=renderer.render.bind(renderer);
  renderer.render=(s,c)=>{if(s!==scene)return real(s,c);const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
   outer.visible=useOuter;final.visible=useFinal;if(!window.__noForceVisible)for(const g of [outer,final])for(const o of g.children)o.visible=true;
@@ -162,6 +255,9 @@ for(const {i,o} of removeObjs){
 window.grayboxV2RemovedSheets=removedSheets;
 let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',import.meta.url));if(rs.ok)shoreSpecIn=await rs.json();}catch(e){}
  const shoreGen=makeShoreline(THREE,outer,shoreSpecIn);shoreGen.generate();
+ let strataSpecIn=null;try{const rstr=await fetch(new URL('./strata-spec.json',import.meta.url));if(rstr.ok)strataSpecIn=await rstr.json();}catch(e){}
+ const strataGen=makeStrataCut(THREE,outer,strataSpecIn);strataGen.generate();
+ window.grayboxV2Strata={spec:strataGen.spec,stats:()=>strataGen.stats,rebuild:(p)=>strataGen.rebuild(p)};
  window.grayboxV2Shore={spec:shoreGen.spec,stats:()=>shoreGen.stats,rebuild:(p)=>{const st=shoreGen.rebuild(p);window.grayboxV2Shore.spec=shoreGen.spec;return st;}};
  window.grayboxV2ShoreDetail=shoreGen.stats;
  window.grayboxV2={outer:outer.children.length,final:final.children.length,original:original.length,protectedBand:[-5,-1],getScale:()=>-1.5*getExponent()};
