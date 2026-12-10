@@ -468,3 +468,9 @@ Source: author requests extracting high-fidelity language, giving DSH modeling r
 ## 2026-12-10 — D056 correction / visual construction gap
 
 D056 correction (2026-12-10): author points out the dimensioned sheets diverge substantially from the high-fidelity storyboard. ChatGPT agrees: these sheets/JSON describe prior v2 technical baselines plus a small unrendered delta, not a faithful construction translation of the intended art. Do not use them as high-fidelity construction targets. Hold new E01/E02 visual production on this brief pending a matched visual/construction package reviewed by the author. Preserve all evidence; independent previously approved research and D054 gate unchanged. If already started, retain work as technical study, not final scene. No new runtime changes.
+
+## 2026-12-10 — D057 / Field Block production authorization
+
+D057 (2026-12-10): author approved the new Field concept direction and explicitly requests DSH start production of +6→+3. Read [D057 Field Block](docs/final/D057-FIELD-BLOCK-06-03.md) with actual reference/target previews, full-res local pack manifest, seven scene cards, composition, making and acceptance. Build one independent persistent field with multiple independently authored major forms, lifted skins, cuts, low basin, precise grounded assembly and source-linked representation; no one global curve/equation, no arbitrary cracks/industrial theme. DSH may complete this bounded study now, without waiting on E01/E02 or full-axis design. D056 E01/E02 hold and D054 formal integration gate remain; no formal scene edits, main merge or deploy. Remote previews verified against reduced source; originals supplied separately; no new runtime/art/test result yet.
+
+Scope: new local field composition candidate; +6 target hero assignment and seven node relationships are ChatGPT's proposed production choices under author's direction, not measured geometry or final visual acceptance. Preserve history.
