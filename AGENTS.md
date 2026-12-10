@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D057 / CURRENT — Field Block +6→+3 production authorized
+## D064 / CURRENT — Graybox Alpha, return to the whole world
+
+Read [D064 Alpha handoff](docs/final/D064-WORLD-ALPHA-HANDOFF.md) first. Author requested new guidance after the whole-world progress review. DSH starts P0 now: preserve D032 as the +9…−9 control, create a separate runnable Alpha candidate, capture the actual complete journey, identify at most five highest-impact deficits, then make bounded reversible P1 improvements on that candidate. Whole-world continuity and composition take priority over local detail. Retain D063 slit and D058–D062 evidence; no further independent slit polishing unless tied to a named Alpha transition. D057 remains local art direction, not the active standalone milestone. D054 formal Study 002 integration and D056 E01/E02 design holds remain; no overwriting formal scenes or published entry, no main merge/deploy/force push. Preserve D040/D045 navigation and Dec 11 methodology checkpoint. ChatGPT reviews whole-world evidence; author makes aesthetic decisions.
+
+## D057 / Prior local production — Field Block +6→+3
 
 D057 (2026-12-10): author approved the new Field concept direction and explicitly requests DSH start production of +6→+3. Read [D057 Field Block](docs/final/D057-FIELD-BLOCK-06-03.md) with actual reference/target previews, full-res local pack manifest, seven scene cards, composition, making and acceptance. Build one independent persistent field with multiple independently authored major forms, lifted skins, cuts, low basin, precise grounded assembly and source-linked representation; no one global curve/equation, no arbitrary cracks/industrial theme. DSH may complete this bounded study now, without waiting on E01/E02 or full-axis design. D056 E01/E02 hold and D054 formal integration gate remain; no formal scene edits, main merge or deploy. Remote previews verified against reduced source; originals supplied separately; no new runtime/art/test result yet.
 
@@ -36,7 +40,7 @@ DSH: read [S5–S6 implementation handoff](docs/final/STUDY-001-S5-S6-IMPLEMENTA
 
 Read [Study 001 work plan and DSH handoff](docs/final/STUDY-001-PAPER-GEOLOGY.md). WP01 ChatGPT owns toolkit/paper-geology and paper-geology.test.mjs; WP02 DSH owns studies/visual-lab, its checks and evidence. Work in parallel on disjoint paths; fetch before shared-doc edits, no force push. Kernel v0.1 exists; DSH can import it and run tests. Preserve D042 world slice. No aesthetic acceptance claimed.
 
-## D043 / CURRENT — World Building System (2026-12-09)
+## D043 / Foundational protocol — World Building System (2026-12-09)
 
 Read [the active production plan and protocol](docs/final/WORLD-BUILDING-SYSTEM.md) first, then DESIGN, latest DECISIONS and STATUS, the design constitution and local instructions. The integration branch is `codex/world-building-system`, based on D042 `2322c8c`. Graybox is the author's ongoing world-building experiment, not a finite Final Edition product. D043 changes the production method, not the current interaction definition: preserve routes and history; validate reusable material and paper-strata capabilities in a bounded Visual Lab before expanding new scale scenes. Web-native runtime with optional offline DCC/AI production is a working hypothesis; no generic DCC, framework rewrite or new service. D040 straight path and no clipping remain effective; curved-path composition is unresolved, not authorized. D042 is the comparison baseline. Older D027–D032 delivery instructions below are historical scopes; their no-research clauses do not override this bounded production study. No main merge, force push, branch deletion, publication or paid service. Update the root handoff files and record actual tests, failures and author acceptance separately.
 
