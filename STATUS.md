@@ -22,6 +22,12 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D061 / Spatial craft fragment + Task A defects — 2026-12-10
+
+- Task A fixed with measurements: shoreline rim unordered edges (924 pts, 74.7 m max jump, 403 > 1 m) → ordered loops (63 pts, 0.375 m max jump); M01 modifiers applied before use so layers have real thickness; plate sections from evaluated mesh, clipped, no unclipped fallback; C02 was missing and is replaced by a face belonging to the cut block; baked print wired to Base Color and verified in the GLB (`images: D061-ground-print`, `textures: 1`).
+- Task B: one crafted C01/S01/W01 fragment — 10 layered slabs with seams/jagged face, rooted/draped sheet with fold creases, poles computed to the underside, real gap over the water, terrain-clipped water with ordered shoreline. Delivered editable .blend, GLB, baked print, white/material main views, 2 details, top and section, defect before evidence, self-assessment under `docs/final/evidence/field-block-06-03/d061/`.
+- Honest self-assessment: shoreline ordering, layer thickness, sheet root/poles/gap and baked export improved; main view still sheet-dominated, water shoreline grid-stepped, section cross-section not legible; no visual acceptance claimed. No main merge/deploy; seven-stop and formal world untouched.
+
 ## DSH-D058v2 / M01–M04 local assets — 2026-12-10
 
 - Kept 5229fbf baseline; worked on top of the .blend. Fixed: coordinate inverse transform (web=(X,Z,−Y)) in the strata colours; Solidify bottom/rim material offsets; plate sections re-registered on the plate plane and clipped to the plate rectangle; C02 rebuilt from F03 surface samples.

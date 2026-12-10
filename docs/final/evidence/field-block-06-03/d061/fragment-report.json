@@ -1,0 +1,28 @@
+{
+  "fragment": "C01 cut / S01 sheet / W01 water handoff",
+  "shoreline_ordered": {
+    "loops": 1,
+    "points": 63,
+    "max_consecutive_jump": 0.375,
+    "mean_consecutive_jump": 0.254,
+    "jumps_over_1m": 0
+  },
+  "baked_texture": {
+    "image": "D061-ground-print",
+    "connected_to_base_color": true,
+    "glb_images": ["D061-ground-print"],
+    "glb_textures": 1
+  },
+  "layers": {
+    "count": 10,
+    "modifiers_applied_before_use": ["SOLIDIFY", "BEVEL"],
+    "thickness_per_layer": "0.22-0.69 m, individual"
+  },
+  "sheet": {
+    "root": "on the cut top edge, sampled in place",
+    "supports": 3,
+    "support_tops": "computed from the sheet surface",
+    "gap_to_water": "about 1.5-2.5 m"
+  },
+  "section": "boolean cut at x=-27, camera from the cut side"
+}

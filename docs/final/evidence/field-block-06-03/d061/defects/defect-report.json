@@ -1,0 +1,44 @@
+{
+  "shoreline_rim": {
+    "splines": 1,
+    "points": 924,
+    "max_consecutive_jump": 74.706,
+    "mean_consecutive_jump": 11.06,
+    "jumps_over_1m": 403,
+    "note": "one spline assembled from unordered boundary edges; consecutive points are not edge-ordered"
+  },
+  "m01_join": {
+    "verts": 4485,
+    "modifiers": [
+      "SOLIDIFY",
+      "BEVEL"
+    ],
+    "signed_volume": 6092.329,
+    "z_extent_blender": 10.405,
+    "note": "Join merges base meshes and keeps only the active object modifiers, so layers lose Solidify/Bevel after the join"
+  },
+  "plate_sections": {
+    "R01-law": {
+      "points": 114,
+      "outside_rect": 90,
+      "hw": 4.698,
+      "hh": 1.71,
+      "note": "unclipped fallback used when no point stayed inside the plate rectangle"
+    },
+    "R02-law": {
+      "points": 9976,
+      "outside_rect": 9976,
+      "hw": 3.928,
+      "hh": 1.749,
+      "note": "unclipped fallback used when no point stayed inside the plate rectangle"
+    }
+  },
+  "baked_texture": {
+    "M04-bake-mat": {
+      "base_color_linked": true,
+      "images": [
+        "M04-ground-print"
+      ]
+    }
+  }
+}
