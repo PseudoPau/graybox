@@ -38,3 +38,37 @@ A clean fix requires either (a) treating that pale disc as another removable
 original element, or (b) reshaping/aligning the black solid's exit with the
 original B-stage silhouette — (b) changes the protected original composition and
 needs an explicit author decision. No seam change was made this round.
+
+## Shoreline enrichment — spec-driven PCG generator (four element classes)
+
+Direction from the author: keep the supplied serrated band edge and use it —
+add points, lines, faces and texture so the waterfront reads as a rich place.
+
+Implementation (in the candidate `adapter.js`, no new framework or standalone study):
+
+- `shoreline-spec.json` (candidate folder) is the generator input: `seed`,
+  `region` filter (which part of the `T_sedge` boundary to populate), and an
+  independent parameter block per element class — `points` (step, radius range,
+  offset range, lift range, palette), `lines` (two trace offsets, tick cadence,
+  colours, opacity), `faces` (step, width/drop ranges, palette), `texture`
+  (band width, three-point height profile, palette). Defaults are merged over
+  missing keys.
+- The adapter fetches the spec, extracts the closed boundary loops of `T_sedge`,
+  selects the loops inside the region, and generates deterministic content from
+  the seed (`sin`-hash, no `Math.random`): merged pebble instancing (single mesh,
+  vertex colours), two offset survey traces + cadence ticks, small shore-shelf
+  quads, and a tinted sediment band whose vertex colours follow the serration.
+- Live tuning without code edits: `window.grayboxV2Shore.spec`,
+  `.stats()`, `.rebuild({seed:7, points:{step:1}, ...})` — a rebuild disposes and
+  regenerates the `D077_shoreline_detail` group.
+- Verified in the runtime at scale +2: default seed 11 → 4 loops, 678 pebbles,
+  152 ticks, 195 shelf quads, 1,354 sediment quads; rebuild seed 7 / step 1 →
+  1,354 pebbles; seed 3 / step 3 / radius 0.08–0.22 / band 2.6 → 453 pebbles.
+  Zero console/page errors, 59.9 fps, merged geometry keeps draw calls low.
+- Evidence: `evidence/cases/shore-pcg-default.png` (default) and
+  `shore-pcg-seed7.png` (denser variant); the pre-enrichment view is
+  `evidence/cases/survey-2.png`.
+
+Still open: the −0.90…−0.93 seam trial (removing the pale disc / reshaping the
+black-solid exit) awaits the author's chosen route; this round adds content only,
+nothing was hidden or removed.

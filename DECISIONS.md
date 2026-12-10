@@ -613,3 +613,10 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 
 - Removed the two circled original source sheets (#380 at −2.26, #382 at −5.42; white, 375 tris each) via guarded removal in the candidate adapter; verified in the runtime with before/after captures, zero errors. Supplied GLB and original files untouched; this is an author-approved deviation from the otherwise protected original composition.
 - Seam at −0.90…−0.93 diagnosed: the camera crosses the black solid front face at ≈−0.875 and back face at ≈−0.925, so the adapter handover at −0.90 is hidden inside the solid; the visible break at ≈−0.93 is the original D032 B-stage reveal (jagged black silhouette + old pale world + a pale disc with faint text). A clean fix needs either removing that pale disc (if it is an unwanted original element) or reshaping the black solid's exit to match the original B-stage silhouette (protected-composition change, needs the author's decision).
+
+
+## 2026-12-10 — D079 / shoreline enrichment as a spec-driven PCG generator
+
+- Author direction: keep the serrated band edge and add points/lines/faces/texture ("real waterfronts are rich"). Implemented as a small in-candidate PCG generator: `shoreline-spec.json` (seed, region, per-element parameters and palettes) + boundary-loop extraction + deterministic seeded placement + merged geometry (single draw call for pebbles). Live rebuild via `window.grayboxV2Shore.rebuild({...})`.
+- Verified default (seed 11: 4 loops, 678 pebbles, 152 ticks, 195 shelf quads, 1,354 sediment quads) and two variants (seed 7/step 1 → 1,354 pebbles; seed 3/step 3/radius 0.08–0.22/band 2.6 → 453 pebbles); zero errors, 59.9 fps.
+- Nothing removed or hidden; the seam trial (−0.90…−0.93) remains pending the author's route choice.

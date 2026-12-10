@@ -1,0 +1,32 @@
+{
+  "seed": 11,
+  "region": { "maxAbsX": 140, "zMin": 20, "zMax": 140, "yMin": -70, "yMax": 25 },
+  "points": {
+    "enabled": true,
+    "step": 2,
+    "radius": [0.045, 0.15],
+    "offset": [0.12, 0.87],
+    "lift": [0.02, 0.16],
+    "palette": ["d9d3c3", "c9c2ae", "9ba07c", "b08a6c", "8a8d78", "e4ded0"]
+  },
+  "lines": {
+    "enabled": true,
+    "offsets": [0.22, 0.78],
+    "tickStep": 9,
+    "colors": ["8a5a3a", "5c6b5a"],
+    "opacity": 0.85
+  },
+  "faces": {
+    "enabled": true,
+    "step": 7,
+    "width": [0.6, 2.2],
+    "drop": [0.05, 0.4],
+    "palette": ["e9e3d3", "d4cdb9", "bfb8a2", "9ba07c"]
+  },
+  "texture": {
+    "enabled": true,
+    "width": 1.8,
+    "profile": [0.06, -0.02, -0.16],
+    "palette": ["e9e4d6", "d9d3c3", "c9c2ae", "b9b29c", "9ba07c"]
+  }
+}

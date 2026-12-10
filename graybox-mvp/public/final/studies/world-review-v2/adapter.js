@@ -31,6 +31,113 @@ export async function installV2({THREE,scene,camera,renderer,getExponent,getTime
   const hits=ray.intersectObjects(targets,true);
   return hits.slice(0,8).map(h=>{let idx=-1;if(targets===original){let q=h.object;while(q){const i=original.indexOf(q);if(i>=0){idx=i;break;}q=q.parent;}}const g=h.object.geometry;const m=h.object.material;return {name:h.object.name||('#'+idx),idx,dist:+h.distance.toFixed(2),tris:g&&g.attributes&&g.attributes.position?Math.round(g.attributes.position.count/3):0,color:m&&m.color?m.color.getHexString():'',point:h.point.toArray().map(v=>+v.toFixed(1))};});
  };
+const SHORE_DEFAULTS={seed:11,region:{maxAbsX:140,zMin:20,zMax:140,yMin:-70,yMax:25},
+ points:{enabled:true,step:2,radius:[0.045,0.15],offset:[0.12,0.87],lift:[0.02,0.16],palette:['d9d3c3','c9c2ae','9ba07c','b08a6c','8a8d78','e4ded0']},
+ lines:{enabled:true,offsets:[0.22,0.78],tickStep:9,colors:['8a5a3a','5c6b5a'],opacity:0.85},
+ faces:{enabled:true,step:7,width:[0.6,2.2],drop:[0.05,0.4],palette:['e9e3d3','d4cdb9','bfb8a2','9ba07c']},
+ texture:{enabled:true,width:1.8,profile:[0.06,-0.02,-0.16],palette:['e9e4d6','d9d3c3','c9c2ae','b9b29c','9ba07c']}};
+function mergeShoreSpec(spec){const S=JSON.parse(JSON.stringify(SHORE_DEFAULTS));if(!spec)return S;
+ const dig=(d,n)=>{if(n&&typeof n==='object'&&!Array.isArray(n)){for(const k of Object.keys(n)){if(d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k]))dig(d[k],n[k]);else d[k]=n[k];}}};
+ dig(S,spec);return S;}
+function makeShoreline(THREE,outer,initialSpec){
+ let spec=mergeShoreSpec(initialSpec);let group=null,lastStats=null;
+ const c=(hex)=>new THREE.Color('#'+hex);
+ function hash(n,seed){const v=Math.sin((n+seed*971.3)*127.1)*43758.5453;return v-Math.floor(v);}
+ function loopsOf(band){const g=band.geometry,pos=g.attributes.position,idx=g.index;const edges=new Map();
+  for(let i=0;i<idx.count;i+=3){const a=idx.getX(i),b=idx.getX(i+1),cc=idx.getX(i+2);
+   for(const [u,v] of [[a,b],[b,cc],[cc,a]]){const k=u<v?u+'|'+v:v+'|'+u;const e=edges.get(k);if(e)e[2]++;else edges.set(k,[u,v,1]);}}
+  const adj=new Map(),isB=new Set();
+  for(const e of edges.values()){if(e[2]!==1)continue;const u=e[0],v=e[1];isB.add(u);isB.add(v);
+   (adj.get(u)||adj.set(u,[]).get(u)).push(v);(adj.get(v)||adj.set(v,[]).get(v)).push(u);}
+  const seen=new Set(),loops=[];
+  for(const startNode of isB){
+   if(seen.has(startNode))continue;
+   let loop=[startNode],cur=startNode,prev=null;seen.add(cur);
+   while(true){const n=(adj.get(cur)||[]).filter(x=>x!==prev);
+    if(!n.length)break;const nxt=n[0];
+    if(nxt===loop[0])break;
+    if(seen.has(nxt))break;
+    loop.push(nxt);seen.add(nxt);prev=cur;cur=nxt;}
+   if(loop.length>=10)loops.push(loop);
+  }
+  return {pos,loops};}
+ function generate(){
+  if(group){outer.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});group=null;}
+  const band=outer.getObjectByName('T_sedge');if(!band||!band.geometry||!band.geometry.index){lastStats={error:'no T_sedge'};return;}
+  const {pos,loops}=loopsOf(band);const S=spec,seed=S.seed||0;
+  const R=S.region,near=(x,y,z)=>Math.abs(x)<R.maxAbsX&&z>R.zMin&&z<R.zMax&&y>R.yMin&&y<R.yMax;
+  const picks=loops.filter(l=>l.some(i=>near(pos.getX(i),pos.getY(i),pos.getZ(i))));
+  // merged instanced-point geometry (single draw call)
+  const P=S.points,ico=new THREE.IcosahedronGeometry(1,0).toNonIndexed(),icoPos=ico.attributes.position.array;
+  const pPos=[],pCol=[];let pebbles=0;
+  // lines
+  const lineSegs=[[],[],[]],L=S.lines;let ticks=0;
+  // faces + texture band
+  const fPos=[],fCol=[],fIdx=[];const T=S.texture;let faceQuads=0;
+  const tPos=[],tCol=[],tIdx=[];let bandQuads=0;
+  for(const loop of picks){
+   const pts=loop.map(i=>[pos.getX(i),pos.getY(i),pos.getZ(i)]);
+   let cx=0,cz=0;for(const q of pts){cx+=q[0];cz+=q[2];}cx/=pts.length;cz/=pts.length;
+   const n=pts.length;
+   const outAt=(k)=>{const a=pts[(k+n-1)%n],b=pts[(k+1)%n];let tx=b[0]-a[0],tz=b[2]-a[2];const Ln=Math.hypot(tx,tz)||1;tx/=Ln;tz/=Ln;let ox=-tz,oz=tx;if((pts[k][0]-cx)*ox+(pts[k][2]-cz)*oz<0){ox=-ox;oz=-oz;}return [ox,oz];};
+   if(P.enabled){
+    for(let k=0;k<n;k+=P.step){
+     const p=pts[k],o=outAt(k),h1=hash(k*3.1+p[0],seed),h2=hash(k*7.7+p[2],seed),h3=hash(k*1.3,seed);
+     const r=P.radius[0]+(P.radius[1]-P.radius[0])*h1, ox=o[0]*(P.offset[0]+(P.offset[1]-P.offset[0])*h2), oz=o[1]*(P.offset[0]+(P.offset[1]-P.offset[0])*h2);
+     const px=p[0]+ox,py=p[1]+P.lift[0]+(P.lift[1]-P.lift[0])*h3,pz=p[2]+oz;
+     const col=c(P.palette[Math.floor(h1*P.palette.length)%P.palette.length]);
+     for(let v=0;v<icoPos.length;v+=3){pPos.push(px+icoPos[v]*r,py+icoPos[v+1]*r*0.8,pz+icoPos[v+2]*r);pCol.push(col.r,col.g,col.b);}
+     pebbles++;
+    }
+   }
+   if(L.enabled){
+    for(let k=0;k<n;k++){
+     const a=pts[k],b=pts[(k+1)%n],oa=outAt(k),ob=outAt((k+1)%n);
+     lineSegs[0].push(a[0]+oa[0]*L.offsets[0],a[1]+0.05,a[2]+oa[1]*L.offsets[0], b[0]+ob[0]*L.offsets[0],b[1]+0.05,b[2]+ob[1]*L.offsets[0]);
+     lineSegs[1].push(a[0]+oa[0]*L.offsets[1],a[1]+0.02,a[2]+oa[1]*L.offsets[1], b[0]+ob[0]*L.offsets[1],b[1]+0.02,b[2]+ob[1]*L.offsets[1]);
+     if(k%L.tickStep===0){lineSegs[2].push(a[0],a[1]+0.05,a[2], a[0]+oa[0]*L.offsets[1],a[1]+0.02,a[2]+oa[1]*L.offsets[1]);ticks++;}
+    }
+   }
+   if(S.faces.enabled){
+    for(let k=0;k<n;k+=S.faces.step){
+     const p=pts[k],o=outAt(k),h1=hash(k*5.3+7,seed),h2=hash(k*2.9+3,seed);
+     const w=S.faces.width[0]+(S.faces.width[1]-S.faces.width[0])*h1,drop=S.faces.drop[0]+(S.faces.drop[1]-S.faces.drop[0])*h2;
+     const col=c(S.faces.palette[Math.floor(h2*S.faces.palette.length)%S.faces.palette.length]);
+     const base=fPos.length/3,x2=p[0]+o[0]*w,z2=p[2]+o[1]*w;
+     fPos.push(p[0],p[1]+0.06,p[2], p[0]+o[0]*w*0.55,p[1]+0.02-drop*0.4,p[2]+o[1]*w*0.55, x2,p[1]-drop,z2, p[0]+o[0]*w*0.4,p[1]+0.03-drop*0.15,p[2]+o[1]*w*0.4);
+     for(let r=0;r<4;r++)fCol.push(...(r===0?c('e9e3d3'):col).toArray());
+     fIdx.push(base,base+1,base+2,base,base+2,base+3);faceQuads++;
+    }
+   }
+   if(T.enabled){
+    const BW=T.width;
+    for(let k=0;k<n;k++){
+     const a=pts[k],b=pts[(k+1)%n],oa=outAt(k),ob=outAt((k+1)%n);
+     const base=tPos.length/3,t1=hash(k*4.1,seed),t2=hash(k*8.3+1,seed);
+     const inner=c(T.palette[Math.floor(t1*T.palette.length)%T.palette.length]).lerp(c('e9e4d6'),0.45);
+     const mid=c(T.palette[Math.floor(t2*T.palette.length)%T.palette.length]).lerp(c('b9b29c'),0.35);
+     tPos.push(a[0],a[1]+T.profile[0],a[2], a[0]+oa[0]*BW*0.5,a[1]+T.profile[1],a[2]+oa[1]*BW*0.5, a[0]+oa[0]*BW,a[1]+T.profile[2],a[2]+oa[1]*BW,
+               b[0],b[1]+T.profile[0],b[2], b[0]+ob[0]*BW*0.5,b[1]+T.profile[1],b[2]+ob[1]*BW*0.5, b[0]+ob[0]*BW,b[1]+T.profile[2],b[2]+ob[1]*BW);
+     for(const cc of [inner,mid,mid,inner,mid,mid])tCol.push(cc.r,cc.g,cc.b);
+     tIdx.push(base,base+1,base+4,base+1,base+3,base+4,base+1,base+2,base+5,base+1,base+5,base+4);bandQuads++;
+    }
+   }
+  }
+  group=new THREE.Group();group.name='D077_shoreline_detail';
+  if(pebbles){const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pPos,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(pCol,3));pg.computeVertexNormals();
+   const pm=new THREE.Mesh(pg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.95,metalness:0}));pm.name='D077_shore_points';group.add(pm);}
+  if(L.enabled){const cols=[L.colors[0],L.colors[1],L.colors[0]];
+   for(let i=0;i<3;i++){const seg=lineSegs[i];if(!seg.length)continue;const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(seg,3));
+    group.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:c(cols[i]),transparent:true,opacity:L.opacity})));}}
+  if(faceQuads){const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(fPos,3));fg.setAttribute('color',new THREE.Float32BufferAttribute(fCol,3));fg.setIndex(fIdx);fg.computeVertexNormals();
+   group.add(new THREE.Mesh(fg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.96,metalness:0,side:THREE.DoubleSide})));}
+  if(bandQuads){const bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.Float32BufferAttribute(tPos,3));bg.setAttribute('color',new THREE.Float32BufferAttribute(tCol,3));bg.setIndex(tIdx);bg.computeVertexNormals();
+   group.add(new THREE.Mesh(bg,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.97,metalness:0,side:THREE.DoubleSide})));}
+  outer.add(group);
+  lastStats={loops:picks.length,pebbles,ticks,faceQuads,bandQuads,seed:spec.seed};
+ }
+ return {get spec(){return spec;},get stats(){return lastStats;},rebuild:function(partial){spec=mergeShoreSpec(partial?JSON.parse(JSON.stringify(Object.assign({},spec,partial))):spec);generate();return lastStats;},generate};
+}
   const real=renderer.render.bind(renderer);
  renderer.render=(s,c)=>{if(s!==scene)return real(s,c);const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
   outer.visible=useOuter;final.visible=useFinal;if(!window.__noForceVisible)for(const g of [outer,final])for(const o of g.children)o.visible=true;
@@ -53,5 +160,9 @@ for(const {i,o} of removeObjs){
   removedSheets.push({idx:i,verified:ok});
 }
 window.grayboxV2RemovedSheets=removedSheets;
-window.grayboxV2={outer:outer.children.length,final:final.children.length,original:original.length,protectedBand:[-5,-1],getScale:()=>-1.5*getExponent()};
+let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',import.meta.url));if(rs.ok)shoreSpecIn=await rs.json();}catch(e){}
+ const shoreGen=makeShoreline(THREE,outer,shoreSpecIn);shoreGen.generate();
+ window.grayboxV2Shore={spec:shoreGen.spec,stats:()=>shoreGen.stats,rebuild:(p)=>{const st=shoreGen.rebuild(p);window.grayboxV2Shore.spec=shoreGen.spec;return st;}};
+ window.grayboxV2ShoreDetail=shoreGen.stats;
+ window.grayboxV2={outer:outer.children.length,final:final.children.length,original:original.length,protectedBand:[-5,-1],getScale:()=>-1.5*getExponent()};
 }
