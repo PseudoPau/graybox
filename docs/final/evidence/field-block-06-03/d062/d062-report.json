@@ -1,0 +1,59 @@
+{
+  "A": {
+    "name": "A",
+    "mass_top": 3.6,
+    "sheet_root_points": 25,
+    "water": {
+      "crossing_points": 562,
+      "loop_points": 1045,
+      "boundary_edges": 281,
+      "closed_loop": true,
+      "max_horizontal_jump_m": 3.9568,
+      "mean_horizontal_jump_m": 0.0634,
+      "max_3d_jump_m": 3.9568,
+      "horizontal_jumps_over_1m": 7,
+      "note": "horizontal distances use the correct (x,z) axes; y is the height axis"
+    },
+    "section_cut": true
+  },
+  "B": {
+    "name": "B",
+    "mass_top": 3.29,
+    "sheet_root_points": 25,
+    "water": {
+      "crossing_points": 492,
+      "loop_points": 989,
+      "boundary_edges": 246,
+      "closed_loop": true,
+      "max_horizontal_jump_m": 2.7862,
+      "mean_horizontal_jump_m": 0.081,
+      "max_3d_jump_m": 2.7862,
+      "horizontal_jumps_over_1m": 10,
+      "note": "horizontal distances use the correct (x,z) axes; y is the height axis"
+    },
+    "section_cut": true
+  },
+  "C": {
+    "name": "C",
+    "mass_top": 3.93,
+    "sheet_root_points": 20,
+    "water": {
+      "crossing_points": 428,
+      "loop_points": 781,
+      "boundary_edges": 214,
+      "closed_loop": true,
+      "max_horizontal_jump_m": 0.0872,
+      "mean_horizontal_jump_m": 0.049,
+      "max_3d_jump_m": 0.0872,
+      "horizontal_jumps_over_1m": 0,
+      "note": "horizontal distances use the correct (x,z) axes; y is the height axis"
+    },
+    "section_cut": true
+  },
+  "unresolved_in_original_field": [
+    "R01-law section clipping",
+    "R02-law section clipping",
+    "C02-F03 connection"
+  ],
+  "note": "all views are white models (clay); water is a light clay tint for legibility; reports written by this script"
+}
