@@ -523,3 +523,13 @@ Source: D062 review — D061 retained as intermediate technical study, spatial d
 - Three alternatives built and rendered as white models with identical lighting/scale: A stratum terraces + cantilevered peel over an open water plane; B two masses with a trough, water in the channel and a sheet draped across; C arched strata + toe pool + tangent peel (the arch was not realised and reads as a plain block).
 - Self-review selects B: the only alternative with three independently legible bodies in a reciprocal relationship and the sheet as a local crossing surface rather than a roof. A is second; C failed its spatial idea. Measured defects recorded: A/B concave shoreline ordering still has 2.8–4.0 m jump artifacts (C clean at 0.087 m).
 - Aesthetic judgment is not claimed; the study stops before material development. No full-field rebuild, no seven-stop work, no formal-world change, no main merge or deploy.
+
+
+## 2026-12-10 — D063 / selected alternative B refined into a narrow slit
+
+Source: author selected B and asked that it feel more like a slit (狭缝).
+
+- Reworked B as a true slit fragment: two tall layered volumetric walls 3.5 m apart and 34 m long (tops 10.5/9.2 m, 9 layers each) open to the sky; a narrow water line in the slit floor; two membranes at different heights crossing the gap (one meets the opposite wall, one hangs free); oblique view taken from inside the slit mouth along the axis so the walls compress the frame and the far opening is the only exit.
+- Rendered oblique, axonometric, orthographic plan and an orthographic section across the slit (two wall bands, 3.5 m gap, ground profile, water line, low membrane). Delivered the editable scene, a section scene, and a script-generated report.
+- Remaining defects recorded: the edge-chain shoreline still reports a 6.47 m maximum horizontal jump at some junctions (not fully clean); the Boolean-cut copy rendered black in Cycles (Workbench fine), so the section image is an explicit analytic section model at z=0. All views are white models; no detailed materials yet, by design.
+- No full-field rebuild, no seven-stop work, no formal-world change, no main merge or deploy; D058–D062 evidence preserved.

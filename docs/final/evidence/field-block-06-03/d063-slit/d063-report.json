@@ -1,0 +1,19 @@
+{
+  "slit_width_m": 3.5,
+  "slit_length_m": 34.0,
+  "wall_heights_m": [
+    10.5,
+    9.2
+  ],
+  "layers_per_wall": 9,
+  "water": {
+    "loops": 1,
+    "loop_points": 568,
+    "segments": 371,
+    "closed": true,
+    "max_horizontal_jump_m": 6.4696,
+    "max_3d_jump_m": 6.4696,
+    "horizontal_jumps_over_1m": 7,
+    "note": "edge-chain traversal (concave-safe); horizontal jumps use x,z"
+  }
+}

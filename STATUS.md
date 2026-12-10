@@ -22,6 +22,13 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D063 / Selected alternative B → narrow slit — 2026-12-10
+
+- Author selected B and asked for a stronger slit feeling. Reworked B: two tall layered volumetric walls 3.5 m apart, 34 m long (10.5/9.2 m tops, 9 layers each), open to the sky; narrow water line in the floor; two membranes at different heights crossing the gap (one meets the opposite wall, one hangs). Oblique view from inside the slit mouth along the axis.
+- Views: oblique, axonometric, orthographic plan, orthographic section across the slit; editable scene + section scene + script-generated report under `docs/final/evidence/field-block-06-03/d063-slit/`.
+- Remaining defects: edge-chain shoreline still reports a 6.47 m max horizontal jump at some junctions; Boolean-cut copy renders black in Cycles, so the section is an explicit analytic section model; white models only, no detailed materials yet by design.
+- No full-field rebuild, no seven-stop work, no formal-world change, no main merge/deploy; D058–D062 preserved.
+
 ## DSH-D062 / Three spatial alternatives — 2026-12-10
 
 **Verified implementation**
