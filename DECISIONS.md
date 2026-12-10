@@ -586,3 +586,10 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 - S04 re-measured: the −5→−6 switch has a 45.7 frame diff; the terminal-vs-original difference is 54–63 across −5.40…−5.96 versus ~5 for normal travel, so no occluded handoff moment exists in the adapter alone — recorded open, requiring a shared/inherited boundary asset (design decision).
 - Attempted one bounded repair: Chaikin relaxation of the water/shore boundary loops (748 + 1526 vertices). It applied cleanly but did not remove the visible staircase (the steps are the `T_sedge`/`T_ground` surface overlap), so it was reverted per D071 "revert ineffective changes"; the diagnostic pick helper was kept.
 - Delivered the case register with actual screenshots and node IDs in `docs/final/evidence/world-review-v2/CASES-01.md`; no geometry change was claimed or kept. No main merge/deploy; D032/D065 and the candidate assets preserved.
+
+
+## 2026-12-10 — D074 / D072 batch 1: C01-01 cleared by geometry; C03-01 refined
+
+- C01-01: BVH raycast of the F02 crest under every S01-skin vertex over its footprint shows a 0.0 gap (min/p10/median/p90/max all 0.0, 0 embedded vertices) → the sheet is in intended contact with the crest, not a penetration. Cleared, no geometry change.
+- C03-01 refined: the +1/+2 staircase is the `T_sedge` band edge overlapping the pale datum (`T_ground`/`MS02_F01_pale_continuous_datum`); the separate water pool (`MS02_W01_level_water_intersection`) is at +6. Chaikin boundary relaxation moved the band edge but left the silhouette steps, so the fix must rebuild the `T_sedge` edge as a continuous bank/bevel (surface construction), not vertex smoothing.
+- Attempted and reverted work remains recorded; candidate geometry unchanged this batch. C02-01 and S04 stay open with the plans in CASES-01.md.

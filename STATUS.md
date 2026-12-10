@@ -30,6 +30,12 @@ DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batc
 - One bounded repair attempted (Chaikin boundary relaxation of the water/shore loops, 748 + 1526 vertices); applied cleanly but did not remove the visible steps (T_sedge/T_ground surface overlap) → reverted per D071. Candidate geometry unchanged this iteration; diagnostic pick helper kept.
 - C01-01/C02-01/C03-01/S04 remain open with next-batch plans; no main merge/deploy; D032/D065 and candidate assets preserved.
 
+## D072 batch 1 (C01-01/C03-01)
+
+- **C01-01 cleared**: BVH gap 0.0 under every sampled S01-skin vertex over the F02 crest footprint (0 embedded) → intended contact, not penetration; no change.
+- **C03-01 refined**: the +1/+2 staircase is the `T_sedge` band edge over the pale datum (the water pool `MS02_W01` is at +6); boundary relaxation moved the edge but left the silhouette steps → next fix rebuilds the `T_sedge` edge as a continuous bank/bevel.
+- C02-01 (T_lichen intent) and S04 (shared boundary asset) remain open; candidate geometry unchanged this batch.
+
 ## Governance (D072)
 
 [Current task and governance](docs/final/D072-PRODUCTION-GOVERNANCE.md) · [scene registry](docs/final/SCENE-INVENTORY.md) · [asset registry](docs/final/ASSET-INVENTORY.md). ChatGPT simplified active docs and logical ownership. No actual geometry, assets, directory paths, branches or runtime modified by this documentation pass. DSH may inspect local dependencies and sizes in parallel without blocking construction work. Physical migration/deletion requires separate review; main/gh-pages unchanged; D054/D056 formal holds remain.

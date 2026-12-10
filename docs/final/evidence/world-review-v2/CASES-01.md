@@ -17,14 +17,19 @@ the supplied GLB. VTK/offline renders are not used as runtime evidence.
 
 | id | family | node ids | scale interval | affected surfaces / supports | observed | status |
 | --- | --- | --- | --- | --- | --- | --- |
-| C03-01 | water/shore continuity | `T_sedge`, `T_ground`, `MS02_W01_level_water_intersection` | +1.0…+2.0 (also visible at +4) | shoreline boundary between the shore band and the pale datum | staircase/stepped shoreline (grid-cut edge), not a continuous bank; water level is constant | **open** — boundary-vertex relaxation was attempted and reverted (below) |
-| C01-01 | coincident surfaces / possible penetration | `MS02_S01_left_lifted_skin_top`, `MS02_S01_left_lifted_skin_underside`, `MS02_F02_left_crest` | +5.5…+6.5 | lifted skin root/edge against the crest | several surfaces coincide at the same pixel; needs a close-up/section to distinguish intended contact from penetration | **open** — verify before editing |
+| C03-01 | shore band / datum continuity | `T_sedge` (band edge) over `T_ground` / `MS02_F01_pale_continuous_datum`; the separate water pool `MS02_W01_level_water_intersection` is visible at +6 | +1.0…+2.0 (also +4) | the `T_sedge` band edge pressed onto the pale datum | staircase silhouette where the `T_sedge` band edge overlaps the pale datum; the band edge is not a continuous bank. Boundary-vertex relaxation moved the edge but did not remove the silhouette steps → the visible step is the band edge/surface relation, not the water mesh | **open** — next fix rebuilds the `T_sedge` edge as a continuous bank/bevel (surface construction, not vertex smoothing) |
+| C01-01 | coincident surfaces / possible penetration | `MS02_S01_left_lifted_skin_top`, `MS02_S01_left_lifted_skin_underside`, `MS02_F02_left_crest` | +5.5…+6.5 | lifted skin root/edge against the crest | BVH raycast from above onto the crest at every skin vertex over its footprint: 18 sampled vertices, gap min/p10/median/p90/max = 0.0/0.0/0.0/0.0/0.0, **0 embedded** → the skin sits on the crest surface (intended contact, not penetration) | **cleared** (not a defect; no change) |
 | C02-01 | construction/attachment plausibility | `T_lichen` | +1.0…+1.5 | arch-shaped lichen on the mound | large arch-like form with no visible attachment to the mound; role/attachment intent unclear | **open** — author intent needed; not deleted to avoid removing intended terrain detail |
 | S04 | cross-scale seam | adapter outer/final groups | −5.4…−6.0 | whole-scene visibility switch at −5.56 | measured frame diff 45.7 at the switch; terminal-vs-original diff is 54–63 across the whole −5.40…−5.96 range versus ~5 for normal travel, so no occluded handoff scale exists in the adapter alone | **open** — needs shared/inherited geometry between the original −5 exit and the terminal entry (asset/design work) |
 
 Verified non-defect: the thin line crossing the sky at +6/+4 is
 `MS01_orbit_2`, the intended orbital trajectory ring — identified by raycast,
 not "fixed".
+
+## Verified non-defects this iteration
+
+- **C01-01 cleared**: the S01 skin is in intended contact with the F02 crest (BVH gap 0.0 at every sampled vertex, zero embedded). No geometry change made.
+- **`MS01_orbit_2`** sky line: intended orbital ring, not a defect.
 
 ## Repair attempts and reversals
 
