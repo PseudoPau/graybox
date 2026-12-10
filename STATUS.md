@@ -23,6 +23,13 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batch, deliver matched runtime screenshots + detail/section/oblique + motion checks and updated defects. No new design loop. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## Latest DSH iteration (D072 registration)
+
+- Registered actual C01–C03 cases with runtime screenshots and raycast node IDs: C03-01 shoreline staircase (`T_sedge`/`T_ground`/`MS02_W01_level_water_intersection`, +1…+2), C01-01 coincident `MS02_S01_left_lifted_skin_top/_underside` vs `MS02_F02_left_crest` (+5.5…+6.5), C02-01 arch-shaped `T_lichen` with unclear attachment (+1…+1.5). `MS01_orbit_2` sky line verified as an intended orbit ring. Register: [CASES-01.md](docs/final/evidence/world-review-v2/CASES-01.md).
+- S04 re-measured: 45.7 frame diff at the −5.56 switch; terminal-vs-original 54–63 across −5.40…−5.96 vs ~5 normal travel → no occluded handoff moment in the adapter alone; needs a shared/inherited boundary asset (design decision).
+- One bounded repair attempted (Chaikin boundary relaxation of the water/shore loops, 748 + 1526 vertices); applied cleanly but did not remove the visible steps (T_sedge/T_ground surface overlap) → reverted per D071. Candidate geometry unchanged this iteration; diagnostic pick helper kept.
+- C01-01/C02-01/C03-01/S04 remain open with next-batch plans; no main merge/deploy; D032/D065 and candidate assets preserved.
+
 ## Governance (D072)
 
 [Current task and governance](docs/final/D072-PRODUCTION-GOVERNANCE.md) · [scene registry](docs/final/SCENE-INVENTORY.md) · [asset registry](docs/final/ASSET-INVENTORY.md). ChatGPT simplified active docs and logical ownership. No actual geometry, assets, directory paths, branches or runtime modified by this documentation pass. DSH may inspect local dependencies and sizes in parallel without blocking construction work. Physical migration/deletion requires separate review; main/gh-pages unchanged; D054/D056 formal holds remain.
