@@ -1,6 +1,10 @@
 # Graybox Final Edition — status
 
-Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
+Updated 2026-12-10. Branch: `codex/world-building-system`. Current: D056 visual construction handoff on hold; D054 formal design gate remains.
+
+## D056 correction / visual construction gap
+
+D056 correction (2026-12-10): author points out the dimensioned sheets diverge substantially from the high-fidelity storyboard. ChatGPT agrees: these sheets/JSON describe prior v2 technical baselines plus a small unrendered delta, not a faithful construction translation of the intended art. Do not use them as high-fidelity construction targets. Hold new E01/E02 visual production on this brief pending a matched visual/construction package reviewed by the author. Preserve all evidence; independent previously approved research and D054 gate unchanged. If already started, retain work as technical study, not final scene. No new runtime changes.
 
 ## D056 / Spatial production language — 2026-12-10
 
