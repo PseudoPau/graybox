@@ -2,6 +2,12 @@
 
 Updated 2026-12-09, Asia/Shanghai. Branch: `codex/world-building-system`. **Current delivery: D046/D047 Study 001 S5–S6 — reusable material recipes, capture correction, light/cavity ablation and a lab travel rail.** Direct production; earlier dated scopes below remain historical. No finished-art acceptance, main merge or publication.
 
+## D056 / Spatial production language — 2026-12-10
+
+- [DSH construction handoff](docs/final/D056-SPATIAL-PRODUCTION-HANDOFF.md) contains two dimensioned SVG sheets, E01/E02 coordinate JSON, source provenance, canonical 34-frame sequence and unresolved interfaces. E01 v2 base/rail retained, S01 attached shell proposed (not rendered); E02 opening/rail retained, localized pigment material proposed. Not a runnable layout.
+- [Method v0.2](docs/final/SPATIAL-PRODUCTION-METHOD.md) updates D043: eight reusable operations, geometry/field/detail separation, DCC/native roles, baseline/delta/evidence discipline. Cracked terrain not a global default; Finnegan visual methods not copied shapes.
+- Four generator study branches observed on remote, contents unreviewed. Author may forward bounded E01/E02 isolated study to DSH, formal D2 remains gated. Local 11-file source/evidence ZIP separate, not in GitHub. No new runtime tests or art acceptance in this pass.
+
 ## D055 / Continuous storyboard design archive — 2026-12-09
 
 - [Archive](docs/final/D055-CONTINUOUS-STORYBOARD-DESIGN-ARCHIVE.md): author requirements, 37-frame candidate script, concrete handoffs, generated image experiments and three actual local geometry/render studies. No candidate has passed full visual acceptance; original art remains primary.
