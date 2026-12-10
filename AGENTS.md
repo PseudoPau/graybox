@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## CURRENT — D071 Assembly follow-up / D072 governance
+## D078 / CURRENT — Whole-world production audit and corrective backlog
+
+Read [D078 audit](docs/final/D078-WHOLE-WORLD-AUDIT.md) first. Author requests ChatGPT-led review and DSH execution. V4 water-bank method retained as technical candidate, not accepted geometry/art: fix the definite 7-vertex vs 5-index-stride bug, then move to whole-world survey and prioritized repairs rather than repeat shoreline-only trials. W01–W17 cover construction and both seams, GLB material/attribute/transform fidelity, scale-aware render/material foundation, actual application of existing G01–G05, asset/composition/reference translation and demonstrable cross-scale world relations. Start W01/W02/W03; W04–W06 can proceed on disjoint paths; next integrated representative +6→+3 ensemble in the actual world. Preserve approved rhythm, intact +2/+1/0 square, original −1…−5 except two author-approved removed sheets, and distinct terminal. D071/D072 guardrails and all formal holds remain. No new standalone studies or wholesale engine rewrite. ChatGPT reviews real model evidence; author decides consequential art.
+
+## D071/D072 — persistent production and governance rules
 
 One integration branch: `codex/world-building-system`. One active candidate: `graybox-mvp/public/final/studies/world-review-v2/world.html`. Review: `world-review-v2/review.html`. D070 GLB is already integrated and tracked at runtime revision `fd5ef1897ed127feeab8e47450ed0444eae422d8`; no ZIP transfer blocker.
 
@@ -8,7 +12,7 @@ Read in order: [STATUS](STATUS.md), [DESIGN](DESIGN.md) (D071/current constraint
 
 ## Next production action
 
-Author finds rhythm conforms to expectation; unintended interpenetration, unrealistic construction and incoherent construction layers remain. Preserve original +9…−9 perception, straight reversible scale axis, complete square +2/+1/0, original −1…−5 geometry/motion/projection, and distinctive terminal. DSH registers actual C01–C03 cases and fixes 1–3 high-impact geometry/construction problems per batch, including S04 unresolved −5→−6 seam where appropriate. Use existing review page, matched runtime screenshots, section/detail/oblique and continuous motion evidence. Do not treat intentional Black Square crossing or real constructive contact as defects; do not hide unwanted intersections with clipping or camera tricks. No new standalone study. S05 and final art acceptance are author's decisions. See actual [PASS 00 evidence](docs/final/evidence/world-review-v2/README.md) for known limits and register.
+Author finds rhythm conforms to expectation; unintended interpenetration, unrealistic construction and incoherent construction layers remain. Preserve original +9…−9 perception, straight reversible scale axis, complete square +2/+1/0, original −1…−5 geometry/motion/projection, and distinctive terminal. DSH continues actual C01–C03 repairs in batches under D078, including both visible seam defects S02/S04; D078 determines the priority order. Use existing review page, matched runtime screenshots, section/detail/oblique and continuous motion evidence. Do not treat intentional Black Square crossing or real constructive contact as defects; do not hide unwanted intersections with clipping or camera tricks. No new standalone study. S05 and final art acceptance are author's decisions. See actual [PASS 00 evidence](docs/final/evidence/world-review-v2/README.md) for known limits and register.
 
 ## Standing guardrails
 
