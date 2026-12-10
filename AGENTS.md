@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D056 / CURRENT — spatial production language and construction references
+## D056 correction / CURRENT — visual construction handoff on hold
+
+D056 correction (2026-12-10): author points out the dimensioned sheets diverge substantially from the high-fidelity storyboard. ChatGPT agrees: these sheets/JSON describe prior v2 technical baselines plus a small unrendered delta, not a faithful construction translation of the intended art. Do not use them as high-fidelity construction targets. Hold new E01/E02 visual production on this brief pending a matched visual/construction package reviewed by the author. Preserve all evidence; independent previously approved research and D054 gate unchanged. If already started, retain work as technical study, not final scene. No new runtime changes.
+
+## D056 / historical reference — spatial production language and construction references
 
 Read [method v0.2](docs/final/SPATIAL-PRODUCTION-METHOD.md) and [D056 construction reference](docs/final/D056-SPATIAL-PRODUCTION-HANDOFF.md) with two dimensioned SVG sheets and JSON. DSH may make the bounded E01 S01 shape and E02 pigment lookdev study when author forwards this handoff; preserve v2 model/rail and explicit deltas, no copied Finnegan forms. D054 gate on formal Study 002/D2 and world integration stays. Use existing Three/GLB/DCC production, no framework rebuild. Full-axis 34-frame interfaces are candidate design; unresolved links not licensed for scene invention. Existing independent generator branches observed, not reviewed. Keep D032/D042/D045/D053, no main merge/publication.
 
