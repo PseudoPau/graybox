@@ -22,6 +22,12 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D058v2 / M01–M04 local assets — 2026-12-10
+
+- Kept 5229fbf baseline; worked on top of the .blend. Fixed: coordinate inverse transform (web=(X,Z,−Y)) in the strata colours; Solidify bottom/rim material offsets; plate sections re-registered on the plate plane and clipped to the plate rectangle; C02 rebuilt from F03 surface samples.
+- Built M01 (15 real layer slabs, jagged exposed face, bevels, per-layer materials, seam section curves), M02 (two terrain-rooted skins, seam strips, correct Solidify underside, poles computed to meet the underside), M03 (terrain-clipped shoreline water, rim, transmission/reflection material), M04 (real contour curves, field strokes, printed marks, 768px baked print texture). Delivered editable `.blend`, GLB, material-data.json, baked texture, 4 asset detail renders (1600×1200) and a same-camera hero with before/after page under `docs/final/evidence/field-block-06-03/v3-assets/`.
+- Intermediate only: M01 face still softer than target, M02 lacks creased folds, water shows contours through it as a grid, mountains still heightfield bodies. Author acceptance not claimed. No main merge/deploy; formal world untouched.
+
 ## DSH-D058 / Field Block v2 Blender pass — 2026-12-10
 
 - Read and verified the full D057 reference pack (`73402d1b…`); viewed the 1448×1086 target and five Finnegan studies. Archived v1 (tag `d057-v1-archive`, `archive-v1/`); runtime/rail/tools/IDs kept.

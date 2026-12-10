@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D058 v2 / M01–M04 assets — before/after</title>
+<style>
+  :root{color-scheme:light}
+  body{margin:0;background:#ecebe5;color:#222;font:14px/1.55 system-ui,"PingFang SC",sans-serif}
+  main{max-width:1500px;margin:auto;padding:32px clamp(14px,4vw,56px) 60px}
+  h1{font:500 clamp(26px,3.6vw,40px)/1.1 Georgia,"Songti SC",serif;margin:0 0 6px}
+  h2{font-size:19px;margin:30px 0 8px}
+  p{color:#555;max-width:1000px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .row.one{grid-template-columns:1fr}
+  figure{margin:0}
+  img{width:100%;display:block;border:1px solid #c6c1b4}
+  figcaption{font:11px/1.5 ui-monospace,monospace;color:#6b665b;margin-top:5px}
+  .note{border-left:2px solid #b06a57;padding:5px 0 5px 10px;color:#7a4a3e;font-size:12.5px}
+</style>
+</head>
+<body><main>
+  <h1>Field Block v2 — M01–M04 local assets</h1>
+  <p>D058 v2 review: baseline 5229fbf kept; four local assets built in Blender with mesh/curve/modifier/node/bake work, four defects fixed, integrated in place. Same camera as the baseline hero for before/after.</p>
+
+  <h2>Same camera — before / after</h2>
+  <div class="row">
+    <figure><img src="../v2-blender/blender-hero.png" alt="before"><figcaption>before · baseline 5229fbf hero</figcaption></figure>
+    <figure><img src="v3-hero.jpg" alt="after"><figcaption>after · v3 hero, same camera</figcaption></figure>
+  </div>
+
+  <h2>M01 · layered strata + fine section</h2>
+  <div class="row one"><figure><img src="v3-detail-m01.jpg" alt="M01"><figcaption>15 real layer slabs, jagged exposed face, seam sections</figcaption></figure></div>
+
+  <h2>M02 · rooted lifted skin</h2>
+  <div class="row one"><figure><img src="v3-detail-m02.jpg" alt="M02"><figcaption>root edge sampled from the terrain, seam, poles meeting the underside</figcaption></figure></div>
+
+  <h2>M03 · shoreline water</h2>
+  <div class="row one"><figure><img src="v3-detail-m03.jpg" alt="M03"><figcaption>terrain-clipped water surface, shoreline rim, transmission material</figcaption></figure></div>
+
+  <h2>M04 · contours, field strokes, printed marks + baked texture</h2>
+  <div class="row">
+    <figure><img src="v3-detail-m04.jpg" alt="M04"><figcaption>contour curves from the actual terrain</figcaption></figure>
+    <figure><img src="M04-ground-print.png" alt="baked"><figcaption>baked paper-print texture</figcaption></figure>
+  </div>
+
+  <p class="note">These are real Cycles renders of the actual .blend, not AI images. Status is intermediate: the four defects are fixed and the assets exist, but M01's face, M02's folds/seam, M03's refraction depth and the mountain forms still need work before visual acceptance.</p>
+</main></body></html>
