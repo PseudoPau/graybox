@@ -137,6 +137,32 @@ Remaining: close up, the bank-face top still follows the original dense serratio
 boundary in Blender (the "optimise the triangulation" route) — no hiding or
 clipping was used, and nothing outside these two bands was changed.
 
+## Blender asset fixes — derived GLB (v4, 2026-12-10)
+
+Reproducible builder: `scripts/blender/fix-review-v2-assets.py`
+(`Blender --background --python scripts/blender/fix-review-v2-assets.py -- <input.glb> <output.glb>`).
+Input is the supplied GLB (sha256 `a542340c…`, recoverable from git history
+`7f26322:graybox-mvp/public/final/studies/world-review-v2/graybox-v2-patch.glb`).
+
+Water-shore work in this pass:
+
+- The water band's closed boundary loop is Chaikin-smoothed (3 iterations) and
+  resampled at ~1.6-unit arc length into a continuous waterline curve.
+- Along it a 6-point bank profile is swept (waterline → wet edge → toe → slope →
+  upper slope → bank top); the bank top is sampled from the `T_ground` and
+  `T_sedge` BVHs so the bank meets the shore band, and profile heights are
+  circularly smoothed with a jump limiter (≤2 units per sample) to remove spikes.
+- Two authored objects: `author_shore_bank` (dry pale bank) and `author_shore_wet`
+  (darker wet band at the waterline); smooth-shaded, single materials each.
+- Runtime height-offset treatment is gated behind `?bank=1` so it does not
+  double-apply on top of the authored bank.
+
+Result/evidence: `evidence/cases/shore-v4-scale2.png`, `shore-v4-near.png`,
+`shore-v4-scale4.png`. The water side now reads as a continuous bank with a wet
+waterline; **the land-side seam between `T_sedge` and `T_ground` is still the
+original jagged boundary** — the next water-shore step is to sweep the same
+treatment along that boundary (or rebuild the band edge) before moving on.
+
 ## Blender asset fixes — derived GLB (first pass, 2026-12-10)
 
 Author asked for real Blender-side fixes: make forms/materials reasonable, use curves
