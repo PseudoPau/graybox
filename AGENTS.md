@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D064 / CURRENT — Graybox Alpha, return to the whole world
+## D066 / CURRENT — world refactoring on the runnable Alpha
+
+Read [D066 refactoring brief](docs/final/D066-WORLD-REFACTORING.md), [D064 Alpha handoff](docs/final/D064-WORLD-ALPHA-HANDOFF.md) and the D065 run evidence. This round changes the actual running world, not reports or isolated studies. Fix V01 (square columns blocking the viewport near 10¹; source: `passage.js` bearing boxes and C-band relay ribbons) and V02 (repeated column-slab districts; `world-scene.js` scope-C loops), convert existing research into real spaces/objects/constructions, and refactor +6…0 (landform/organization, construction/space, black-square approach) inside the Alpha candidate only. Keep D032 and all history intact; no main merge, deploy or new framework; D054/D056 holds remain. Deliver before/after evidence, +6…0 captures and recording, full +9…−9 regression, a Reference-to-World record and a maintained defect list.
+
+## D064 / prior — Graybox Alpha, return to the whole world
 
 Read [D064 Alpha handoff](docs/final/D064-WORLD-ALPHA-HANDOFF.md) first. Author requested new guidance after the whole-world progress review. DSH starts P0 now: preserve D032 as the +9…−9 control, create a separate runnable Alpha candidate, capture the actual complete journey, identify at most five highest-impact deficits, then make bounded reversible P1 improvements on that candidate. Whole-world continuity and composition take priority over local detail. Retain D063 slit and D058–D062 evidence; no further independent slit polishing unless tied to a named Alpha transition. D057 remains local art direction, not the active standalone milestone. D054 formal Study 002 integration and D056 E01/E02 design holds remain; no overwriting formal scenes or published entry, no main merge/deploy/force push. Preserve D040/D045 navigation and Dec 11 methodology checkpoint. ChatGPT reviews whole-world evidence; author makes aesthetic decisions.
 

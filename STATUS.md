@@ -22,6 +22,18 @@ D056 correction (2026-12-10): author points out the dimensioned sheets diverge s
 - Author questions cracked terrain; it was an assistant assumption, not a world requirement. Proposed next work: compose quiet abstract field, distinct clean solid/sheet/translucent material roles and crafted construction before choosing localized damage. One shared model and camera, five +9→+8 actual views, not new masterplan or all-axis image collage.
 - Discussion archive committed. 36 selected source/evidence files separately packaged locally with manifest/hash; binary archive is not in GitHub. No new rendering/tests in this documentation pass. D2 remains gated; independent approved research unaffected.
 
+## DSH-D066 / World refactoring on the runnable Alpha — 2026-12-10
+
+**Verified implementation**
+- Alpha-only patch mechanism: opt-in hook in `passage.js` (gated to the world-alpha path; D032 unaffected) + `world-alpha/alpha-world.js` that imports the backbone and modifies the actual route.
+- V01 closed: removed the 7 bearing boxes (`passage.js` line 59) and C-band relay ribbons/lines that blocked the +1 viewport; reinstated a composed +2…0 approach (low stratified banks, high sheet, toe water) around the untouched black square.
+- V02 closed: removed the districts' 133 scope-C slab/vertical-member/line objects (specimen bodies kept); added layered cut mass + lifted sheet + water basin + frame at +2…+4, a second composition at +3…+5, and macro massif/slit landforms at +4…+6, grounded on the real terrain.
+- Evidence: before/after pairs at the same states, +6…0 stills, 84.7 s real-W/S forward/back clip, full +9…−9 regression (19/19 states, 128.2 s / 126.2 s, off-keyframe stop/reverse, zero console errors), D032 control unchanged. [Review page](graybox-mvp/public/final/studies/world-alpha/review-world.html) · [record + defect list](docs/final/evidence/world-alpha/d066/README.md).
+**Open defects**
+- Frame-rate dip (location varies; not reproduced in captured states this session), composition integration review (N1), close-range stepped-box reading (N2), original-field R01/R02 and C02/F03 (O1).
+**Aesthetic judgment**
+- First spatial pass; author review decides. No main merge/deploy; D054/D056 holds unchanged; D032 and all history intact.
+
 ## DSH-D064 / Whole-world Alpha P0 — 2026-12-10
 
 **Verified implementation**

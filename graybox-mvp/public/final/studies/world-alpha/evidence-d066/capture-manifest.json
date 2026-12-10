@@ -1,0 +1,121 @@
+{
+  "pairs": [
+    {
+      "name": "v01-plus1",
+      "e": -0.667,
+      "side": "control",
+      "stats": {
+        "fps": 59.88023952095874,
+        "ms": 16.699999999999818,
+        "p95": 16.799999999999272,
+        "calls": 188,
+        "triangles": 423706,
+        "textures": 6,
+        "geometries": 195,
+        "scale": 1,
+        "resolution": 1,
+        "position": -0.667,
+        "coordinate": 1.0005000000000002,
+        "boost": false,
+        "stage": "B / 叠合黑面与视差缝隙"
+      }
+    },
+    {
+      "name": "v02-plus3",
+      "e": -2,
+      "side": "control",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.80000000000109,
+        "calls": 217,
+        "triangles": 418398,
+        "textures": 7,
+        "geometries": 241,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2,
+        "coordinate": 3,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "name": "v01-plus1",
+      "e": -0.667,
+      "side": "alpha",
+      "stats": {
+        "fps": 59.88023952095874,
+        "ms": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "calls": 209,
+        "triangles": 422864,
+        "textures": 6,
+        "geometries": 233,
+        "scale": 1,
+        "resolution": 1,
+        "position": -0.667,
+        "coordinate": 1.0005000000000002,
+        "boost": false,
+        "stage": "B / 叠合黑面与视差缝隙"
+      }
+    },
+    {
+      "name": "v02-plus3",
+      "e": -2,
+      "side": "alpha",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "calls": 270,
+        "triangles": 411074,
+        "textures": 6,
+        "geometries": 305,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2,
+        "coordinate": 3,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    }
+  ],
+  "clip": {
+    "seconds": 84.7,
+    "atZero": {
+      "fps": 59.880239520968516,
+      "ms": 16.69999999999709,
+      "p95": 33.30000000000291,
+      "calls": 165,
+      "triangles": 422242,
+      "textures": 7,
+      "geometries": 441,
+      "scale": 1,
+      "resolution": 1,
+      "position": -0.017619047619063025,
+      "coordinate": 0.02642857142859454,
+      "boost": false,
+      "stage": "B / 叠合黑面与视差缝隙"
+    },
+    "atEnd": {
+      "fps": 59.880239520968516,
+      "ms": 16.69999999999709,
+      "p95": 16.70000000001164,
+      "calls": 238,
+      "triangles": 121072,
+      "textures": 7,
+      "geometries": 444,
+      "scale": 1,
+      "resolution": 1,
+      "position": -3.9809428571427996,
+      "coordinate": 5.971414285714199,
+      "boost": false,
+      "stage": "A / 地形与聚集网络"
+    }
+  },
+  "errors": [],
+  "videos": [
+    "c71ff156d9ff8e0d00f2b1fae5dbdc3b.webm"
+  ]
+}

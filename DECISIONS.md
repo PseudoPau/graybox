@@ -545,3 +545,14 @@ Source: D064 handoff — return to the whole world; preserve D032/D042/D063; cre
 - Delivered the evidence as a served review page `world-alpha/review.html` plus `docs/final/evidence/world-alpha/README.md` and `register.json` (19 states, 18 handoffs, continuity register, five deficit proposals, old-measurement comparison), generated from the run manifest by `scripts/build-world-alpha-evidence.cjs` rather than hand-written.
 - Five P1 proposals (not executed): +4→+3 cut-face language/peak, 0 origin presence, −2/−3/−4 frame-rate dip, −1 surface→space transition, −9 endpoint presence. Three need an author design decision; no visual changes were made in this pass.
 - No main merge, deploy, force push or formal-scene overwrite; D054/D056 holds unchanged; D063 slit preserved but not part of this delivery.
+
+
+## 2026-12-10 — D067 / D066 world refactoring delivered on the Alpha candidate
+
+Source: D066 — direct development on the runnable Alpha: fix V01/V02 in the actual world, convert existing research into real spaces/objects, refactor +6…0; no reports/demos as the result; push evidence.
+
+- Added an opt-in Alpha hook in `passage.js` (gated to the `world-alpha` path, no effect on D032) exposing the scene/camera/renderer; created `world-alpha/alpha-world.js` which imports the D032 backbone, then removes and builds on the actual route.
+- V01 closed: the seven bearing boxes from `passage.js` line 59 (`for(const b of C.bearings)box(b)`, heights 6–12 at z 1.7…5.5) and the C-band bearing relay ribbons/lines were removed; no transparency/visibility/camera/screenshot masking. The +2…0 approach was reorganised with low stratified banks, a high sheet and toe water around the untouched black square.
+- V02 closed: the districts' scope-C level loops (133 slab/vertical-member/graphite-line objects) were removed, keeping the distinct specimen bodies; authored constructions replaced them at the real terrain anchors — +2…+4 layered cut mass + lifted sheet + water basin + frame, +3…+5 a second composition, +4…+6 macro massif/slit landforms.
+- Evidence: before/after pairs at the same states (+1, +3), +6…0 actual stills, an 84.7 s continuous forward/back clip, a full +9…−9 regression (19/19 states, 128.2 s / 126.2 s, off-keyframe stop/reverse, zero console errors) and confirmation that the D032 control is unchanged. Review page and served evidence under `studies/world-alpha/`; record under `docs/final/evidence/world-alpha/d066/`.
+- Open defects kept: frame-rate dip (location varies), composition integration review, close-range stepped-box reading, original-field R01/R02 and C02/F03. No main merge, deploy, force push or formal-scene overwrite; D054/D056 holds remain.

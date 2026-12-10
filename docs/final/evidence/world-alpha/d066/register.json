@@ -1,0 +1,13 @@
+{
+  "baseline": "a105977",
+  "candidate": "graybox-mvp/public/final/studies/world-alpha/world.html",
+  "control": "graybox-mvp/public/final/studies/production-recollection/world.html",
+  "patch": "graybox-mvp/public/final/studies/world-alpha/alpha-world.js",
+  "patchStats": { "removedBearerCols": 7, "removedC": 133, "added": 6 },
+  "regression": { "inwardStates": 19, "inwardSeconds": 128.2, "reverseSeconds": 126.2, "consoleErrors": 0, "stopHeld": 2.206, "reverseFromStop": 2.1743 },
+  "controlUnchanged": { "+9": { "triangles": 139846, "calls": 173 }, "0": { "triangles": 421892, "calls": 174 }, "-9": { "triangles": 12672, "calls": 26 } },
+  "clip6to0": { "seconds": 84.7 },
+  "closed": ["V01", "V02"],
+  "open": ["D3 frame-rate dip (location varies)", "N1 composition integration review", "N2 close-range stepped-box reading", "O1 original-field R01/R02 and C02/F03"],
+  "noMainMerge": true, "noDeploy": true
+}

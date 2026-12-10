@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graybox Alpha — D066 world refactoring review</title>
+<style>
+ body{margin:0;background:#e9e3d6;color:#253f3b;font:13px/1.65 system-ui,"PingFang SC",sans-serif}
+ main{max-width:1180px;margin:auto;padding:40px 24px 70px}
+ h1{font:500 34px/1.1 Georgia,"Songti SC",serif;margin:0 0 4px} h2{font-size:19px;margin:30px 0 8px}
+ a{color:#253f3b} .sub{color:#5a7169;font-size:12.5px;margin:0 0 18px}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ figure{margin:0} figure img{width:100%;display:block;border:1px solid #bdb6a6}
+ figcaption{font:11px/1.5 ui-monospace,monospace;color:#4c6159;margin-top:4px}
+ .strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+ table{width:100%;border-collapse:collapse;font:11.5px/1.5 ui-monospace,monospace;margin-top:6px}
+ th,td{border:1px solid #c7c0ac;padding:5px 6px;text-align:left;vertical-align:top} th{background:#ded8c6}
+ video{width:100%;max-width:900px;border:1px solid #bdb6a6;background:#000}
+ .note{border-left:2px solid #8a6a4f;padding:4px 0 4px 10px;color:#6a4f3d;font-size:12px;margin:10px 0}
+ code{font:11.5px ui-monospace,monospace;background:#ded8c6;padding:0 3px}
+ .closed{color:#2f6b4f;font-weight:600}.open{color:#a1482f;font-weight:600}
+</style></head><body><main>
+<h1>Graybox Alpha — D066 world refactoring</h1>
+<p class="sub">候选入口 <a href="world.html">world.html</a> · 对照（未改动）<a href="../production-recollection/world.html">D032 world.html</a> · 实际浏览器截图/录屏（HUD 隐藏），非 AI 帧</p>
+
+<h2>V01 · 10¹ 附近方柱阻挡视口（已修）</h2>
+<div class="pair">
+  <figure><img src="evidence-d066/before-v01-plus1.jpg" alt="before +1"><figcaption>BEFORE · D032 对照 · +1（bearing 方柱占据视口）</figcaption></figure>
+  <figure><img src="evidence-d066/after-v01-plus1.jpg" alt="after +1"><figcaption>AFTER · Alpha · +1（方柱删除，黑方块成为独立对象）</figcaption></figure>
+</div>
+<p class="note">来源：<code>passage.js</code> 第 59 行 <code>for(const b of C.bearings)box(b)</code> 在 z 1.7…5.5 生成 7 根高 6–12 的方柱，正好位于 state +1 相机（z=27.5）与黑方块（z≈0）之间；同时删除 C 带的 bearingRelay 带状件与线。未使用透明度/可见性切换/绕行/换角度。</p>
+
+<h2>V02 · 10³ 附近重复柱板构筑物（已修）</h2>
+<div class="pair">
+  <figure><img src="evidence-d066/before-v02-plus3.jpg" alt="before +3"><figcaption>BEFORE · D032 对照 · +3（districts 层板/竖件循环）</figcaption></figure>
+  <figure><img src="evidence-d066/after-v02-plus3.jpg" alt="after +3"><figcaption>AFTER · Alpha · +3（循环删除，替换为分层切面体 + 抬起薄片 + 水盆 + 框架）</figcaption></figure>
+</div>
+<p class="note">删除 <code>world-scene.js</code> scope-C 的 districts 层板/竖件/线（133 个对象），保留晶体标本体；在 +2…+4 的 crossing 锚点、西侧 terrace 锚点、以及 +4…+6 的宏观锚点加入有独立形态逻辑的构造。</p>
+
+<h2>+6 → 0 实际运行截图</h2>
+<div class="strip">
+  <figure><img src="evidence-d066/inward-6.jpg" alt="+6"><figcaption>+6 · 地貌与组织</figcaption></figure>
+  <figure><img src="evidence-d066/inward-5.jpg" alt="+5"><figcaption>+5</figcaption></figure>
+  <figure><img src="evidence-d066/inward-4.jpg" alt="+4"><figcaption>+4 · 构造与空间</figcaption></figure>
+  <figure><img src="evidence-d066/inward-3.jpg" alt="+3"><figcaption>+3</figcaption></figure>
+  <figure><img src="evidence-d066/inward-2.jpg" alt="+2"><figcaption>+2</figcaption></figure>
+  <figure><img src="evidence-d066/inward-1.jpg" alt="+1"><figcaption>+1 · 接近</figcaption></figure>
+  <figure><img src="evidence-d066/inward-0.jpg" alt="0"><figcaption>0 · 黑方块</figcaption></figure>
+</div>
+
+<h2>+6 → 0 连续正向/反向录像</h2>
+<video src="evidence-d066/clip-6-to-0.webm" controls muted playsinline></video>
+<p class="sub">真实 W/S：+6（e=−4）→ 0（e=0）→ 返回 +6，84.7 秒，无切场。</p>
+
+<h2>完整 +9 → −9 回归录像</h2>
+<video src="evidence-d066/full-trip.webm" controls muted playsinline></video>
+<p class="sub">19/19 状态前进 128.2 s、返回 126.2 s；非关键帧停住并反向；零 console/page 错误。</p>
+
+<h2>Reference-to-World 记录</h2>
+<table><thead><tr><th>旧对象</th><th>处理</th><th>已有研究</th><th>实际空间/构造</th><th>世界变化</th></tr></thead><tbody>
+<tr><td>passage.js 7 根 bearing 方柱 + C 带带状件/线</td><td>删除</td><td>Malevich 黑方块原点；D062/D063 低矮地层/水线/薄片；Lebbeus Woods 依附</td><td>+2…0 接近段：低矮层理岸、高位薄片、岸脚水线，中心留空</td><td>10¹ 视口不被方柱占据；黑方块成为独立物体</td></tr>
+<tr><td>districts 层板/竖件/石墨线（133 个 scope-C 对象）</td><td>删除</td><td>D057–D063 真实层厚/抬起薄片/水盆；Finnegan 独立地貌与材料边界；Perry Kulper 剖面/投影线</td><td>+2…+4 crossing：分层切面体 + 抬起薄片 + 水盆 + 精密框架；+3…+5 西侧另一组；+4…+6 宏观 massif / slit</td><td>+2…+4 不再有同构柱板群；出现独立形体与空间关系</td></tr>
+<tr><td>晶体标本体 / 宏观地形 / 黑方块 / 轨道远场</td><td>保留</td><td>—</td><td>原有独立形体与宏观构图</td><td>保留世界身份与宏观关系</td></tr>
+<tr><td>导航与相机</td><td>未改</td><td>D040/D045</td><td>单轴连续前进/停止/后退</td><td>连续性不变</td></tr>
+</tbody></table>
+
+<h2>缺陷清单（持续维护）</h2>
+<table><thead><tr><th>ID</th><th>状态</th><th>缺陷</th><th>证据/说明</th></tr></thead><tbody>
+<tr><td>V01</td><td class="closed">已关闭</td><td>10¹ 附近方柱阻挡视口</td><td>前后对照截图 + 实跑；7 根方柱删除</td></tr>
+<tr><td>V02</td><td class="closed">已关闭</td><td>10³ 附近重复柱板构筑物</td><td>前后对照截图 + 实跑；133 个循环对象删除、替换</td></tr>
+<tr><td>D3</td><td class="open">未解决</td><td>材料深度段掉帧（D065: −4 15fps；本轮回归未复现）</td><td>位置随运行变化，尚未定位</td></tr>
+<tr><td>N1</td><td class="open">待评审</td><td>新构造的构图整合（crossing 组合、宏观地貌可读性）</td><td>first pass，等待审阅</td></tr>
+<tr><td>N2</td><td class="open">未解决</td><td>分层体近距离仍偏“阶梯盒”</td><td>需要倒角/侵蚀/层间错位细化</td></tr>
+<tr><td>O1</td><td class="open">未解决</td><td>原位 R01/R02 剖面、C02/F03 连接</td><td>D061–D063 替代研究不关闭原场缺陷</td></tr>
+</tbody></table>
+
+<h2>运行命令</h2>
+<p><code>node scripts/run-world-alpha-p0.cjs</code> → 19 状态回归 + 全程录像；<code>node scripts/capture-world-alpha-d066.cjs</code> → V01/V02 前后对照 + +6…0 录像。</p>
+</main></body></html>

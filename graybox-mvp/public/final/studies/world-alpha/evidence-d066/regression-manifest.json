@@ -1,0 +1,806 @@
+{
+  "alpha": "http://127.0.0.1:4350/final/studies/world-alpha/world.html?ui=0",
+  "control": "http://127.0.0.1:4350/final/studies/production-recollection/world.html?ui=0",
+  "startedAt": "2026-12-10T08:28:26.707Z",
+  "inward": [
+    {
+      "state": 9,
+      "name": "已知世界的边界",
+      "targetExponent": -6,
+      "actualExponent": -5.9936,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 16.8,
+        "calls": 187,
+        "triangles": 128796,
+        "textures": 7,
+        "geometries": 350,
+        "stage": "A / 世界的整体与作用场",
+        "exponent": -5.9936
+      },
+      "screenshot": "inward-9.jpg"
+    },
+    {
+      "state": 8,
+      "name": "人造宇宙",
+      "targetExponent": -5.333,
+      "actualExponent": -5.3222,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 16.7,
+        "calls": 209,
+        "triangles": 130872,
+        "textures": 7,
+        "geometries": 372,
+        "stage": "A / 世界的整体与作用场",
+        "exponent": -5.3222
+      },
+      "screenshot": "inward-8.jpg"
+    },
+    {
+      "state": 7,
+      "name": "组织的外部",
+      "targetExponent": -4.667,
+      "actualExponent": -4.6604,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 16.8,
+        "calls": 219,
+        "triangles": 124902,
+        "textures": 7,
+        "geometries": 390,
+        "stage": "A / 地形与聚集网络",
+        "exponent": -4.6604
+      },
+      "screenshot": "inward-7.jpg"
+    },
+    {
+      "state": 6,
+      "name": "巨构",
+      "targetExponent": -4,
+      "actualExponent": -3.9906,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 16.8,
+        "calls": 227,
+        "triangles": 118444,
+        "textures": 7,
+        "geometries": 409,
+        "stage": "A / 地形与聚集网络",
+        "exponent": -3.9906
+      },
+      "screenshot": "inward-6.jpg"
+    },
+    {
+      "state": 5,
+      "name": "空间的编织",
+      "targetExponent": -3.333,
+      "actualExponent": -3.3303,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 258,
+        "triangles": 121452,
+        "textures": 7,
+        "geometries": 444,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -3.3303
+      },
+      "screenshot": "inward-5.jpg"
+    },
+    {
+      "state": 4,
+      "name": "建筑的切面",
+      "targetExponent": -2.667,
+      "actualExponent": -2.6668,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 282,
+        "triangles": 413702,
+        "textures": 7,
+        "geometries": 459,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -2.6668
+      },
+      "screenshot": "inward-4.jpg"
+    },
+    {
+      "state": 3,
+      "name": "材料地貌",
+      "targetExponent": -2,
+      "actualExponent": -1.9922,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 266,
+        "triangles": 410834,
+        "textures": 7,
+        "geometries": 466,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -1.9906
+      },
+      "screenshot": "inward-3.jpg"
+    },
+    {
+      "state": 2,
+      "name": "峡谷与切层",
+      "targetExponent": -1.333,
+      "actualExponent": -1.324,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 240,
+        "triangles": 417394,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "C / 地貌中的构造群",
+        "exponent": -1.3224
+      },
+      "screenshot": "inward-2.jpg"
+    },
+    {
+      "state": 1,
+      "name": "场所的外部",
+      "targetExponent": -0.667,
+      "actualExponent": -0.6558,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 206,
+        "triangles": 422840,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": -0.6542
+      },
+      "screenshot": "inward-1.jpg"
+    },
+    {
+      "state": 0,
+      "name": "黑色方块",
+      "targetExponent": 0,
+      "actualExponent": 0.0061,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 163,
+        "triangles": 421090,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": 0.0077
+      },
+      "screenshot": "inward-0.jpg"
+    },
+    {
+      "state": -1,
+      "name": "表面成为空间",
+      "targetExponent": 0.667,
+      "actualExponent": 0.6696,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 158,
+        "triangles": 416830,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": 0.6728
+      },
+      "screenshot": "inward-m1.jpg"
+    },
+    {
+      "state": -2,
+      "name": "印迹与纤维",
+      "targetExponent": 1.333,
+      "actualExponent": 1.3458,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 128,
+        "triangles": 312708,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "B → D / 材料缝隙",
+        "exponent": 1.3489
+      },
+      "screenshot": "inward-m2.jpg"
+    },
+    {
+      "state": -3,
+      "name": "材料内部",
+      "targetExponent": 2,
+      "actualExponent": 2.0124,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 124,
+        "triangles": 305016,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "D / 层间物质",
+        "exponent": 2.0156
+      },
+      "screenshot": "inward-m3.jpg"
+    },
+    {
+      "state": -4,
+      "name": "纤维的断面",
+      "targetExponent": 2.667,
+      "actualExponent": 2.6774,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 126,
+        "triangles": 226204,
+        "textures": 7,
+        "geometries": 491,
+        "stage": "E / 位移与截取",
+        "exponent": 2.6806
+      },
+      "screenshot": "inward-m4.jpg"
+    },
+    {
+      "state": -5,
+      "name": "晶体与颗粒",
+      "targetExponent": 3.333,
+      "actualExponent": 3.3409,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 145,
+        "triangles": 193892,
+        "textures": 11,
+        "geometries": 530,
+        "stage": "E / 位移与截取",
+        "exponent": 3.3425
+      },
+      "screenshot": "inward-m5.jpg"
+    },
+    {
+      "state": -6,
+      "name": "表征与符号",
+      "targetExponent": 4,
+      "actualExponent": 4.0044,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 166,
+        "triangles": 134220,
+        "textures": 17,
+        "geometries": 587,
+        "stage": "E → F / 规则与生成",
+        "exponent": 4.0075
+      },
+      "screenshot": "inward-m6.jpg"
+    },
+    {
+      "state": -7,
+      "name": "残余的痕迹",
+      "targetExponent": 4.667,
+      "actualExponent": 4.6694,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 146,
+        "triangles": 84448,
+        "textures": 22,
+        "geometries": 604,
+        "stage": "F / 运动中的表征",
+        "exponent": 4.671
+      },
+      "screenshot": "inward-m7.jpg"
+    },
+    {
+      "state": -8,
+      "name": "最后的表面",
+      "targetExponent": 5.333,
+      "actualExponent": 5.3408,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.4,
+        "calls": 36,
+        "triangles": 64896,
+        "textures": 22,
+        "geometries": 607,
+        "stage": "F / 运动中的表征",
+        "exponent": 5.344
+      },
+      "screenshot": "inward-m8.jpg"
+    },
+    {
+      "state": -9,
+      "name": "留言处",
+      "targetExponent": 6,
+      "actualExponent": 6,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 26,
+        "triangles": 12672,
+        "textures": 24,
+        "geometries": 624,
+        "stage": "F / Reference Book",
+        "exponent": 6
+      },
+      "screenshot": "inward-m9.jpg"
+    }
+  ],
+  "reverse": [
+    {
+      "targetExponent": 4,
+      "actualExponent": 3.9842,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 180,
+        "triangles": 152580,
+        "textures": 24,
+        "geometries": 624,
+        "stage": "E → F / 规则与生成",
+        "exponent": 3.9826
+      },
+      "screenshot": "reverse-4.jpg"
+    },
+    {
+      "targetExponent": 0,
+      "actualExponent": -0.0125,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 16.8,
+        "calls": 165,
+        "triangles": 422242,
+        "textures": 24,
+        "geometries": 624,
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": -0.014
+      },
+      "screenshot": "reverse-0.jpg"
+    },
+    {
+      "targetExponent": -4,
+      "actualExponent": -4.0139,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 221,
+        "triangles": 118372,
+        "textures": 24,
+        "geometries": 624,
+        "stage": "A / 地形与聚集网络",
+        "exponent": -4.0139
+      },
+      "screenshot": "reverse-m4.jpg"
+    }
+  ],
+  "stops": [
+    {
+      "kind": "off-keyframe stop",
+      "exponent": 2.206,
+      "held": 2.206,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 120,
+        "triangles": 293484,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "D / 层间物质",
+        "exponent": 2.206
+      }
+    },
+    {
+      "kind": "reverse from stop",
+      "exponent": 2.1743,
+      "stats": {
+        "fps": 59.9,
+        "ms": 16.7,
+        "p95": 33.3,
+        "calls": 122,
+        "triangles": 302892,
+        "textures": 7,
+        "geometries": 467,
+        "stage": "D / 层间物质",
+        "exponent": 2.1743
+      }
+    }
+  ],
+  "controlCompare": [
+    {
+      "state": 9,
+      "exponent": -6,
+      "stats": {
+        "stage": "A / 世界的整体与作用场",
+        "exponent": -6,
+        "triangles": 139846,
+        "calls": 173,
+        "textures": 7,
+        "geometries": 319
+      }
+    },
+    {
+      "state": 0,
+      "exponent": 0,
+      "stats": {
+        "stage": "B / 叠合黑面与视差缝隙",
+        "exponent": 0,
+        "triangles": 421892,
+        "calls": 174,
+        "textures": 7,
+        "geometries": 322
+      }
+    },
+    {
+      "state": -9,
+      "exponent": 6,
+      "stats": {
+        "stage": "F / Reference Book",
+        "exponent": 6,
+        "triangles": 12672,
+        "calls": 26,
+        "textures": 9,
+        "geometries": 345
+      }
+    }
+  ],
+  "entry": {
+    "exponent": 0,
+    "stats": {
+      "fps": 59.9,
+      "ms": 16.7,
+      "p95": 16.8,
+      "calls": 161,
+      "triangles": 421090,
+      "textures": 6,
+      "geometries": 187,
+      "stage": "B / 叠合黑面与视差缝隙",
+      "exponent": 0
+    }
+  },
+  "inwardEnd": {
+    "exponent": 6,
+    "stats": {
+      "fps": 59.9,
+      "ms": 16.7,
+      "p95": 33.3,
+      "calls": 26,
+      "triangles": 12672,
+      "textures": 24,
+      "geometries": 624,
+      "stage": "F / Reference Book",
+      "exponent": 6
+    },
+    "seconds": 128.2
+  },
+  "reverseEnd": {
+    "exponent": -5.9789,
+    "stats": {
+      "fps": 59.9,
+      "ms": 16.7,
+      "p95": 16.8,
+      "calls": 196,
+      "triangles": 129460,
+      "textures": 24,
+      "geometries": 624,
+      "stage": "A / 世界的整体与作用场",
+      "exponent": -5.9789
+    },
+    "seconds": 126.2
+  },
+  "errors": [],
+  "oldAuditCompared": true,
+  "oldMeasurementMismatches": [
+    {
+      "state": 9,
+      "old": {
+        "triangles": 139182,
+        "calls": 164,
+        "textures": 7,
+        "geometries": 319
+      },
+      "now": {
+        "triangles": 128796,
+        "calls": 187,
+        "textures": 7,
+        "geometries": 350
+      }
+    },
+    {
+      "state": 8,
+      "old": {
+        "triangles": 139228,
+        "calls": 170,
+        "textures": 7,
+        "geometries": 325
+      },
+      "now": {
+        "triangles": 130872,
+        "calls": 209,
+        "textures": 7,
+        "geometries": 372
+      }
+    },
+    {
+      "state": 7,
+      "old": {
+        "triangles": 140794,
+        "calls": 194,
+        "textures": 7,
+        "geometries": 356
+      },
+      "now": {
+        "triangles": 124902,
+        "calls": 219,
+        "textures": 7,
+        "geometries": 390
+      }
+    },
+    {
+      "state": 6,
+      "old": {
+        "triangles": 133884,
+        "calls": 201,
+        "textures": 7,
+        "geometries": 380
+      },
+      "now": {
+        "triangles": 118444,
+        "calls": 227,
+        "textures": 7,
+        "geometries": 409
+      }
+    },
+    {
+      "state": 5,
+      "old": {
+        "triangles": 137064,
+        "calls": 220,
+        "textures": 7,
+        "geometries": 397
+      },
+      "now": {
+        "triangles": 121452,
+        "calls": 258,
+        "textures": 7,
+        "geometries": 444
+      }
+    },
+    {
+      "state": 4,
+      "old": {
+        "triangles": 424926,
+        "calls": 255,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 413702,
+        "calls": 282,
+        "textures": 7,
+        "geometries": 459
+      }
+    },
+    {
+      "state": 3,
+      "old": {
+        "triangles": 418198,
+        "calls": 214,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 410834,
+        "calls": 266,
+        "textures": 7,
+        "geometries": 466
+      }
+    },
+    {
+      "state": 2,
+      "old": {
+        "triangles": 417716,
+        "calls": 195,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 417394,
+        "calls": 240,
+        "textures": 7,
+        "geometries": 467
+      }
+    },
+    {
+      "state": 1,
+      "old": {
+        "triangles": 423690,
+        "calls": 186,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 422840,
+        "calls": 206,
+        "textures": 7,
+        "geometries": 467
+      }
+    },
+    {
+      "state": 0,
+      "old": {
+        "triangles": 421892,
+        "calls": 173,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 421090,
+        "calls": 163,
+        "textures": 7,
+        "geometries": 467
+      }
+    },
+    {
+      "state": -1,
+      "old": {
+        "triangles": 417128,
+        "calls": 164,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 416830,
+        "calls": 158,
+        "textures": 7,
+        "geometries": 467
+      }
+    },
+    {
+      "state": -2,
+      "old": {
+        "triangles": 312756,
+        "calls": 132,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 312708,
+        "calls": 128,
+        "textures": 7,
+        "geometries": 467
+      }
+    },
+    {
+      "state": -3,
+      "old": {
+        "triangles": 305064,
+        "calls": 128,
+        "textures": 7,
+        "geometries": 403
+      },
+      "now": {
+        "triangles": 305016,
+        "calls": 124,
+        "textures": 7,
+        "geometries": 467
+      }
+    },
+    {
+      "state": -4,
+      "old": {
+        "triangles": 226252,
+        "calls": 130,
+        "textures": 7,
+        "geometries": 427
+      },
+      "now": {
+        "triangles": 226204,
+        "calls": 126,
+        "textures": 7,
+        "geometries": 491
+      }
+    },
+    {
+      "state": -5,
+      "old": {
+        "triangles": 193928,
+        "calls": 151,
+        "textures": 11,
+        "geometries": 469
+      },
+      "now": {
+        "triangles": 193892,
+        "calls": 145,
+        "textures": 11,
+        "geometries": 530
+      }
+    },
+    {
+      "state": -6,
+      "old": {
+        "triangles": 140656,
+        "calls": 171,
+        "textures": 17,
+        "geometries": 523
+      },
+      "now": {
+        "triangles": 134220,
+        "calls": 166,
+        "textures": 17,
+        "geometries": 587
+      }
+    },
+    {
+      "state": -7,
+      "old": {
+        "triangles": 84448,
+        "calls": 146,
+        "textures": 22,
+        "geometries": 540
+      },
+      "now": {
+        "triangles": 84448,
+        "calls": 146,
+        "textures": 22,
+        "geometries": 604
+      }
+    },
+    {
+      "state": -8,
+      "old": {
+        "triangles": 64896,
+        "calls": 37,
+        "textures": 22,
+        "geometries": 544
+      },
+      "now": {
+        "triangles": 64896,
+        "calls": 36,
+        "textures": 22,
+        "geometries": 607
+      }
+    },
+    {
+      "state": -9,
+      "old": {
+        "triangles": 12672,
+        "calls": 26,
+        "textures": 24,
+        "geometries": 560
+      },
+      "now": {
+        "triangles": 12672,
+        "calls": 26,
+        "textures": 24,
+        "geometries": 624
+      }
+    }
+  ],
+  "videos": [
+    "056abf3a72ec0baf59f55945c3df7aa4.webm"
+  ]
+}
