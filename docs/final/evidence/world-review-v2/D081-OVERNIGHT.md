@@ -2,7 +2,8 @@
 
 Candidate: `graybox-mvp/public/final/studies/world-review-v2/world.html`
 Branch `codex/world-building-system` · status **candidate / self-checked**, not
-art-accepted · D080 Batch A baseline 4b05001 (kept as `variant-d080a.glb`).
+art-accepted · D080 Batch A baseline 4b05001 (kept as `variant-d080a.glb`) · this
+checkpoint's GLB sha256 `f06607b243c7a476b6000a13f270d30ad4d5529bccd35d6bb28b9d9565b25d56`.
 
 ## What actually changed this run
 
@@ -20,12 +21,14 @@ art-accepted · D080 Batch A baseline 4b05001 (kept as `variant-d080a.glb`).
   - three **giant ceramic vessels** (lathe profiles, up to ~480 radius × 750 height)
     as the scale anomaly in the corridor,
   - one **giant 2D animal silhouette** (paper-cutout bull polygon, ~1.7k units wide)
-    in the mid-distance,
+    in the mid-distance, re-oriented to face the travel axis,
   - **shared-boundary water**: an approach stream and a macro pool, each built from a
     single profile with the bank and water sharing the exact shoreline vertices;
     low-roughness dark-teal water with a generated PMREM environment,
   - **P02 woven strand bundle** (320 strands × 26 segments + 320 points, runtime)
-    with a real wind field displacing free ends every frame.
+    with a real wind field displacing free ends every frame,
+  - **seven corridor growth frames** (curved tubes spanning the corridor with
+    hanging strands) to enclose the +4/+3 interior,
 - D080 Batch A P01/P02/A02 remain: layered relief, woven field, single-profile water.
 
 ### Loader / render / materials (V01, V02, V03 partial)
@@ -55,16 +58,21 @@ art-accepted · D080 Batch A baseline 4b05001 (kept as `variant-d080a.glb`).
 - Performance (headless Chromium, 1100×700): 59.9 fps at tested states; +3 view
   26 draw calls / 268,911 triangles / 3 textures / 100 geometries. No viewport or
   quality reduction used to hide defects.
-- Current candidate GLB sha256 `2665565bbaa89b43692908af1ce7ca56961b5f2cafd772b0b62b04b33b1f8f7b`.
+- Current candidate GLB sha256 `f06607b243c7a476b6000a13f270d30ad4d5529bccd35d6bb28b9d9565b25d56`.
+- Final regression on this exact candidate: 19/19 states, S02 6 + S04 12 strips,
+  controls −1/−3/−5, stop/reverse 2.871→2.943, reader/pause, full W/S trip,
+  reload bounded, **zero errors**; +3 view 26 draw calls / 268,911 triangles /
+  59.9 fps / 3 textures / 101 geometries. Recording in
+  `evidence/d081/regression/trip.webm`.
 
 ## Self-check (PASS / FAIL / UNVERIFIED)
 
 | item | verdict | note |
 | --- | --- | --- |
-| +6 silhouette / height / layering | PARTIAL | mesas + vessels + settlement read, but still sparse and pale |
+| +6 silhouette / height / layering | PARTIAL | mesas (earthy strata) + vessels + settlement + frames read; still sparse |
 | +5 giant vs small, depth | FAIL | weak: few giant-scale encounters, midground thin |
 | +4 water/rock/plant/artefact contact | PARTIAL | pool + bank + vessels present; bank fins remain, palette flat |
-| +3 interior wrapping | FAIL | still a pale open corridor, few enclosing structures |
+| +3 interior wrapping | PARTIAL | corridor frames/hanging strands added; still too open and pale |
 | +2…0 continuity | PARTIAL | stream/ground continue; Black Square intact; no dynamic transition |
 | −1…−5 protected band | PASS (unchanged) | original D032/D065 runtime untouched; matched controls in regression |
 | −6…−9 terminal | UNVERIFIED/FAIL | not rebuilt this run; still the old blockout |

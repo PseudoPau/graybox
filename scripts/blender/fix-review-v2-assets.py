@@ -468,7 +468,7 @@ drop_prefix(['MS02_B01'],'charcoal sample')
 import math
 def hashf2(n):
     v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
-STRATA_MUTED=[(0.90,0.87,0.78),(0.84,0.76,0.62),(0.76,0.62,0.52),(0.66,0.58,0.44),(0.58,0.54,0.42),(0.80,0.70,0.56),(0.88,0.83,0.72)]
+STRATA_MUTED=[(0.86,0.82,0.72),(0.76,0.62,0.45),(0.62,0.42,0.34),(0.72,0.56,0.36),(0.48,0.44,0.34),(0.82,0.68,0.48),(0.58,0.52,0.44)]
 mat_mesa=new_mat('d081_mesa_strata',(0.8,0.8,0.8),0.0,0.93,vertex_color=True)
 def mesa_mass(name,cx,cy,zbase,plateaus,n_pts,rx,ry,clip_x,clip_dir,seed):
     V=[];F=[];C=[]
@@ -585,8 +585,15 @@ for k in range(N):
 for k in range(N):
     k2=(k+1)%N
     x0,y0=loop[k]; x1,y1=loop[k2]
-    dx,dy=x0-cx,y0-cy; d=math.hypot(dx,dy) or 1; ox,oy=dx/d*90,dy/d*90
-    b=len(banV); banV.extend([(x0,y0,-580.2),(x0+ox,y0+oy,-309.5),(x1,y1,-580.2),(x1+ox,y1+oy,-309.5)])
+    # per-point outward normal from the smoothed loop (avoids radial folding)
+    def outnorm(i):
+        a=loop[(i-1)%N]; b=loop[(i+1)%N]
+        tx=b[0]-a[0]; ty=b[1]-a[1]; L=math.hypot(tx,ty) or 1
+        ox=-ty/L; oy=tx/L
+        if (loop[i][0]-cx)*ox+(loop[i][1]-cy)*oy<0: ox,oy=-ox,-oy
+        return ox*95,oy*95
+    o0=outnorm(k); o1=outnorm(k2)
+    b=len(banV); banV.extend([(x0,y0,-580.2),(x0+o0[0],y0+o0[1],-309.5),(x1,y1,-580.2),(x1+o1[0],y1+o1[1],-309.5)])
     for c in [(0.55,0.62,0.60),(0.86,0.83,0.74),(0.55,0.62,0.60),(0.86,0.83,0.74)]: banC.append((c[0],c[1],c[2],1))
     banF.extend([(b,b+1,b+3),(b,b+3,b+2)])
 me=bpy.data.meshes.new('d080_pool_water'); me.from_pydata([Vector(v) for v in poolV],[],poolF); me.validate(); me.update()
@@ -611,7 +618,7 @@ def make_vc_mat(name,rough=0.9,metal=0.0):
     nt.links.new(ca.outputs['Color'],bs.inputs['Base Color'])
     bs.inputs['Roughness'].default_value=rough; bs.inputs['Metallic'].default_value=metal
     return m
-mat_ceramic=make_vc_mat('d081_ceramic',0.22,0.0)
+mat_ceramic=make_vc_mat('d081_ceramic',0.12,0.0)
 mat_settle=make_vc_mat('d081_settlement',0.65,0.05)
 mat_plant=make_vc_mat('d081_plant',0.85,0.0)
 mat_paper=make_vc_mat('d081_paper_cutout',0.95,0.0)
@@ -643,7 +650,7 @@ for pi,(prof,(cx,cy)) in enumerate(zip(pot_profiles,pot_centers)):
         F.append((ringmap[0][0],ringmap[0][k+1],ringmap[0][k]))
         F.append((ringmap[-1][0],ringmap[-1][k],ringmap[-1][k+1]))
     for _ in V: pass
-    tone=[(0.88,0.78,0.66),(0.80,0.62,0.58),(0.72,0.70,0.64)][pi%3]
+    tone=[(0.92,0.84,0.70),(0.82,0.58,0.52),(0.70,0.66,0.58)][pi%3]
     for ri,(r,z) in enumerate(prof):
         for k in range(seg):
             c=(tone[0]*(0.9+0.1*hashv(pi*7+ri)),tone[1]*(0.9+0.1*hashv(pi*5+ri)),tone[2]*(0.9+0.1*hashv(pi*3+ri)))
@@ -777,7 +784,53 @@ ob=bpy.data.objects.new('d081_ground_slabs',me); bpy.context.scene.collection.ob
 ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
 for i,c in enumerate(C): ca.data[i].color=c
 me.materials.append(rock_mat)
-print('D081 Phase A composite built: vessels, settlements',settle_id,'flora, bull, slabs')
+# corridor growth frames: curved arches with hanging strands (enclosing interior)
+V=[];F=[];C=[]
+frame_mat=new_mat('d081_frame',(0.82,0.74,0.62),0.0,0.85,vertex_color=True)
+def add_tube(path,radius,col,seg=6):
+    for i in range(len(path)-1):
+        p0=Vector(path[i]); p1=Vector(path[i+1]); d=p1-p0; L=d.length
+        if L<1e-3: continue
+        up=Vector((0,0,1)) if abs(d.normalized().z)<0.9 else Vector((1,0,0))
+        u=d.normalized().cross(up).normalized(); v=u.cross(d.normalized()).normalized()
+        r0=len(V)
+        for sgn in (-1,1):
+            for k in range(seg):
+                a=2*math.pi*k/seg
+                V.append(tuple(p0+u*(math.cos(a)*radius)+v*(math.sin(a)*radius)))
+        r1=len(V)
+        for k in range(seg):
+            a=2*math.pi*k/seg
+            V.append(tuple(p1+u*(math.cos(a)*radius)+v*(math.sin(a)*radius)))
+        for k in range(seg):
+            k2=(k+1)%seg
+            F.extend([(r0+k,r0+k2,r1+k2),(r0+k,r1+k2,r1+k)])
+        for _ in range(2*seg): C.append((col[0],col[1],col[2],1))
+for i in range(7):
+    y=-2800-620*i
+    zbase=ground_z(0,y)+2
+    height=380+160*hashf2(i*3.1)
+    pts=[]
+    for k in range(13):
+        t=k/12.0
+        x=-880+1970*t
+        z=zbase+height*math.sin(math.pi*t)*(0.85+0.15*math.sin(t*7+i))
+        pts.append((x,y,z))
+    add_tube(pts,6.0,(0.78,0.70,0.58))
+    # hanging strands from the arch
+    for j in range(3,10):
+        x=-880+1970*(j/12.0); zz=zbase+height*math.sin(math.pi*(j/12.0))*0.9
+        L=90+160*hashf2(i*7+j)
+        for k in range(2):
+            V.extend([(x+2*k,y,zz),(x+2*k+8*(hashf2(i+j+k)-0.5),y+4,L+zz*0.0)])
+        # single thin strand as 2-vertex line -> use tiny tube
+        add_tube([(x,y,zz),(x+6*(hashf2(i+j)-0.5),y,zz-L)],1.5,(0.66,0.58,0.46))
+me=bpy.data.meshes.new('d081_corridor_frames'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_corridor_frames',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(frame_mat)
+print('D081 Phase A composite built: vessels, settlements',settle_id,'flora, bull, slabs, frames')
 
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os

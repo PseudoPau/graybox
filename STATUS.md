@@ -43,7 +43,7 @@ Historical next action superseded by D081. Retain defect evidence and same-view 
 
 - +6…+3 rebuilt as one composite in the candidate: eroded mesa masses with strata walls and shared cut boundaries, rock spires, ground slabs, 154 settlement blocks, ~780 plant/fungus clusters, 3 giant ceramic vessels, giant 2D animal silhouette, shared-boundary stream/pool water, runtime P02 woven wind field.
 - Loader gains normal/metallic-roughness/AO maps (UV-gated, correct colour spaces); fixture verified through the candidate path. Neutral+1.1 tonemap, scale-aware shadows, PMREM water reflection; protected −1…−5 keeps original climate.
-- Evidence: A/B +6…+3 vs D080 Batch A, axonometric/oblique, 19-state + seams regression (trip 253.5 s, zero errors, 40 geometries/3 textures), recording; GLB sha256 2665565b….
+- Evidence: A/B +6…+3 vs D080 Batch A, axonometric/oblique, 19-state + seams regression (zero errors, 26 calls/268,911 tris/59.9 fps at +3, 101 geometries/3 textures), recording; GLB sha256 f06607b2….
 - Self-check: +6 strongest, +4/+3 interior and −6…−9 weakest; materials pale, pool-bank fins, crude bull, S02/S04 open; C01/M01/R01 and Phase E not delivered. See docs/final/evidence/world-review-v2/D081-OVERNIGHT.md.
 
 ## D080 Batch A executed (2026-12-11)
