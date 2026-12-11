@@ -55,6 +55,44 @@ def bvh(o):
     bm=bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world); t=BVHTree.FromBMesh(bm); bm.free(); return t
 gtree=bvh(ground)
 stree=bvh(shore) if shore else None
+
+# --- 2b) fence: relocate the whole run onto the land side (posts were in the water) ---
+fence_objs=[bpy.data.objects.get('actor_fence_%d'%i) for i in range(8)]
+fence_objs=[o for o in fence_objs if o]
+for wname in ['actor_fence_wire_14','actor_fence_wire_35']:
+    o=bpy.data.objects.get(wname)
+    if o: fence_objs.append(o)
+if fence_objs:
+    import math
+    def surf_z(tree,x,y):
+        hit=tree.ray_cast(Vector((x,y,3000.0)),Vector((0,0,-1.0)),20000.0) if tree else None
+        return hit[0].z if hit and hit[0] is not None else None
+    wtree=bvh(T_sediment) if (T_sediment:=bpy.data.objects.get('T_sediment')) else None
+    votes=[]
+    for o in [bpy.data.objects.get('actor_fence_%d'%i) for i in range(8)]:
+        if not o: continue
+        vs=[o.matrix_world @ Vector(c) for c in o.bound_box]
+        cx=sum(v.x for v in vs)/8; cy=sum(v.y for v in vs)/8
+        wz=surf_z(wtree,cx,cy)
+        if wz is None: continue
+        for k in range(16):
+            ang=k*math.pi/8; R=28.0
+            x=cx+math.cos(ang)*R; y=cy+math.sin(ang)*R
+            gz=surf_z(gtree,x,y)
+            sz=surf_z(wtree,x,y)
+            land = (gz is not None and gz> wz+1.0) and (sz is None or sz < gz-0.5)
+            if land: votes.append((math.cos(ang),math.sin(ang),wz,gz))
+    if votes: votes=votes[:16]  # keep sample bounded
+    if votes:
+        n=len(votes); dx=sum(v[0] for v in votes)/n; dy=sum(v[1] for v in votes)/n
+        L=math.hypot(dx,dy) or 1; dx/=L; dy/=L
+        DIST=45.0
+        off=Vector((dx*DIST,dy*DIST,0))
+        for o in fence_objs: o.location += off
+        print('FENCE relocated by',round(off.x,1),round(off.y,1),'votes',n)
+    else:
+        print('FENCE relocation skipped (no land vote)')
+
 mw=water.matrix_world
 edges={}
 for p in water.data.polygons:

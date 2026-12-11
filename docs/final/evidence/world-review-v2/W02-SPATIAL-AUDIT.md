@@ -55,3 +55,14 @@ true joints (W02-G/H/I need visual assessment first).
   matched before/after and section/close-up evidence.
 - Continue W02 classification for +3 canopy/cut, −6 soft shell/rings, −9 props
   (capture dedicated oblique/detail views), then W03 seam interface trials.
+
+## Line A update (fence relocation attempt, 2026-12-11)
+
+Tried relocating the whole fence run (8 posts + 2 wires) onto the land side inside
+the reproducible builder: for each post, 16 directions × 28 units were sampled and
+a direction accepted only where `T_ground` is above the water and `T_sediment` is
+below it. Result: **no land vote within 28 units** for this fence run — the water
+band there is broad and both sides are low, so a blind translation would be wrong.
+The builder logs `FENCE relocation skipped` and the fence is unchanged.
+Next: relocate/rotate the fence run onto the authored `author_shore_bank` contour
+(or shorten the run to the bank section) rather than a direction vote.
