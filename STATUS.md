@@ -2,7 +2,11 @@
 
 Updated 2026-12-11 · branch `codex/world-building-system`.
 
-## D079 / current lead review (2026-12-11)
+## D080 / current production (2026-12-11)
+
+[Procedural world: cleanup and twelve phenomena](docs/final/D080-PROCEDURAL-WORLD.md) is active, author approved. D079 runtime at [917657c](https://github.com/PseudoPau/graybox/commit/917657ce989f5f5a2c0ec38e65c77d1b796bb0e7) remains rollback; its visual gate failed, +6/+3 A/B files byte-identical. Preserve route, rhythm, full Black Square and protected original interior; replace weak exterior/terminal geometry with procedural layered forms, curve/point fields and dynamic phenomena. Batch A first: visible subtraction and re-form, P01/P02, shared water/land boundary; then B external events and C transitions/terminal. Current status: instructions committed, actual model changes pending DSH. No local execution by lead.
+
+## D079 / prior lead review (superseded for execution, 2026-12-11)
 
 [Next delivery and acceptance gates](docs/final/D079-INTEGRATED-FIELD-PRODUCTION.md), reviewed at c1654db. W04 basic loader and W05 shadow/tone baseline accepted provisionally as technical foundations, not finished materials/art. Source review identifies vertexColors flag omission, Group/mesh lookup compatibility, first-primitive-only motion, and global tone/exposure override affecting protected band; required bounded compatibility checks. Next deliver actual integrated +6→+3 ensemble with G01/G02/G03, materials/water, actual construction and one dependency chain. Full-axis regression and matched A/B/detail evidence; stop for visual review before propagation. W02/W03 and other D078 items remain open as documented. No new local run by lead.
 
