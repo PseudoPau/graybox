@@ -39,6 +39,10 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 Historical next action superseded by D081. Retain defect evidence and same-view checks; D081 permits substantial exterior/terminal re-composition. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D081 checkpoint 5 (2026-12-12)
+
+- Near-square band (paper/fibre) fills the 0…−0.9 approach; river re-centred left of the rail with procedural bank rocks/reeds/foam/crossings/islands; +5 giant vessels get plinths and tie-down ropes, corridor frames get feet; path-side colonnade (pillars/paper plates/arches) for +4…+2. All PCG, no imported assets. Open: near-field ground framing still weak at +4…+2, S04, materials/lighting, −6…−9.
+
 ## D081 checkpoint 4 (2026-12-12)
 
 - HUD quick-jump: visible scale slider + 12 POI buttons with live readout (verified exact jumps). +2 approach band added (grounded paper strata/fibres/rivulets/micro communities, lateral only, Black Square sight-line clear); fixed a height/depth axis swap that floated sheets. Both asset bands precompiled at load to remove the S04 first-reveal hitch (the −5.5 whole-scene switch itself remains open S04).

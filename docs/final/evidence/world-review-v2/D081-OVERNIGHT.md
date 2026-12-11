@@ -144,3 +144,23 @@ and the audit loop. Keep the D080 batch-A baseline and this checkpoint as rollba
 - Regression on this candidate: 19/19 states + S02(6)/S04(12) strips + controls,
   stop/reverse, reader/pause, full W/S trip **252.6 s**, reload bounded, zero errors;
   +3 view 33 draw calls / 286,511 triangles / 59.9 fps / 3 textures / 129 geometries.
+
+## Checkpoint 5 (2026-12-12): near-square band, river treatment, +5 relations, colonnade
+
+- **Near-square band** (author: "0到−0.9 有很大一片空白"): grounded paper-strata
+  pieces and fibre arcs extend from depth ≈3 to ≈30 on both sides of the Black Square
+  sight-line (lateral only; the square stays complete). Extends the +2…0 continuity.
+- **River treatment** (+4…+2, author request): the approach stream is re-centred to
+  run left of the rail (centre ≈ −100…−280, half-width ≈90…370 with a pond bulge at
+  depth ≈900), with procedural bank rocks (150), reeds (220), foam lines (46),
+  four river-crossing frames with base blocks, three islands with vegetation, plus
+  corridor-frame feet (solid bases) — all generated procedurally, no imported assets.
+- **+5 relation fixes**: each giant vessel now stands on a stone plinth and is tied
+  down with three ropes to ground stakes, so it clearly relates to ground and path.
+- **Path-side colonnade** (pass 6, +4…+2): 120 tapered pillars, 70 paper plates and
+  five rail-crossing arches with posts/beams along the long stretch; still not enough
+  near-field framing (the flat approach ground still dominates the lower half).
+- Current candidate GLB sha256 (checkpoint 5 build): see evidence/d081/pass5 and
+  docs; runtime smoke: zero errors at +5…−0.9.
+- Open: near-field ground framing at +4…+2 (needs berms/hollows or camera-path-height
+  reasoning), S04 −5.5 switch, materials/lighting richness, −6…−9 rebuild.

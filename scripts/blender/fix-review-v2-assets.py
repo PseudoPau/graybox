@@ -569,7 +569,8 @@ def build_band(name_water,name_bank,y0,y1,zlevel,centerline,halfwidth,bank_out,b
     for pp in me.polygons: pp.use_smooth=True
 # approach water strip (replaces T_sediment/T_sedge) — single profile
 build_band('d080_stream_water','d080_stream_bank',-2254,-5,-3.0,
-           lambda y:-520+250*math.sin(y*0.0037), lambda y:230+80*math.sin(y*0.0055+1.2)+(420*math.exp(-((y-950)/320)**2) if 'math' in globals() else 0),
+           lambda y:-190-90*math.sin(y*0.0016+0.3),
+           lambda y:130+40*math.sin(y*0.004+1.0)+200*math.exp(-((y+900)/300)**2),
            95,4.0,120,1.3)
 # macro pool (replaces MS02_W01) — single organic profile
 poolV=[];poolF=[];banV=[];banF=[];banC=[]
@@ -832,6 +833,22 @@ ob=bpy.data.objects.new('d081_corridor_frames',me); bpy.context.scene.collection
 ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
 for i,c in enumerate(C): ca.data[i].color=c
 me.materials.append(frame_mat)
+# corridor frame feet: solid bases at the two ends of each arch
+mat_feet=new_mat('d081_feet',(0.78,0.72,0.58),0.0,0.85,vertex_color=True)
+feetV=[];feetF=[];feetC=[]
+for i in range(7):
+    fy=-700-330*i
+    for fx in (-880,1090):
+        gy=(tsurf(fx,fy) if 'tsurf' in globals() else -3)
+        b=len(feetV); s2=38
+        feetV.extend([(fx-s2,fy-s2,gy),(fx+s2,fy-s2,gy),(fx+s2,fy+s2,gy),(fx-s2,fy+s2,gy),(fx-s2,fy-s2,gy+60),(fx+s2,fy-s2,gy+60),(fx+s2,fy+s2,gy+60),(fx-s2,fy+s2,gy+60)])
+        feetF.extend([(b,b+1,b+2),(b,b+2,b+3),(b+4,b+6,b+5),(b+4,b+7,b+6),(b,b+4,b+5),(b,b+5,b+1),(b+1,b+5,b+6),(b+1,b+6,b+2),(b+2,b+6,b+7),(b+2,b+7,b+3),(b+3,b+7,b+4),(b+3,b+4,b)])
+        for _ in range(8): feetC.append((0.78,0.72,0.58,1))
+me=bpy.data.meshes.new('d081_frame_feet'); me.from_pydata([Vector(v) for v in feetV],[],feetF); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_frame_feet',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(feetC): ca.data[i].color=c
+me.materials.append(mat_feet)
 # D081 layout: move the composite along the travel axis so it is experienced at +6..+3
 def shift_y(objnames,dy):
     for n in objnames:
@@ -936,6 +953,368 @@ ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
 for i,c in enumerate(C): ca.data[i].color=c
 me.materials.append(mat_plant)
 print('D081 approach band built')
+
+# --- D081 pass 5: near-square band, river treatment, +5 relation fixes, more PCG ---
+import math
+def hv(n):
+    v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
+def river_c(z): return -190-90*math.sin(z*0.0016+0.3)
+def river_w(z): return 130+40*math.sin(z*0.004+1.0)+200*math.exp(-((z-900)/300)**2)
+# helper: merge simple prisms/rocks/cones into one mesh
+def build_mesh(name, V, F, C, mat, smooth=False):
+    me=bpy.data.meshes.new(name); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+    ob=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(ob)
+    ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+    for i,c in enumerate(C): ca.data[i].color=c
+    me.materials.append(mat)
+    for pp in me.polygons: pp.use_smooth=smooth
+    return ob
+def rock_prism(V,F,C,x,y,z,r,h,seg,col):
+    base=len(V); ring=[]
+    for k in range(seg):
+        a=2*math.pi*k/seg; rr=r*(0.65+0.7*hv(x*0.1+y*0.2+k))
+        ring.append(len(V)); V.append((x+rr*math.cos(a),y+rr*math.sin(a),z))
+    tip=len(V); V.append((x+r*0.3*(hv(x)-0.5),y+r*0.3*(hv(y)-0.5),z+h))
+    for k in range(seg): F.append((ring[k],ring[(k+1)%seg],tip))
+    F.append(tuple(reversed(ring)))
+    for _ in range(seg+1): C.append((col[0],col[1],col[2],1))
+# 1) NEAR-SQUARE BAND: paper strata / fibres / micro at z_gltf 3..14, lateral only
+mat_paper2=new_mat('d081_paper2',(0.92,0.89,0.80),0.0,0.93,vertex_color=True)
+V=[];F=[];C=[]
+def zsurf_approach(x, depth):
+    # T_ground raycast (approach ground) in Blender coords: (x, depth, height)
+    o=bpy.data.objects.get('T_ground')
+    if o:
+        h=Vector((x,depth,3000.0)); hit=o.ray_cast(h,Vector((0,0,-1.0)),20000.0) if False else None
+    # reuse tground BVH from the approach band section if present
+    try:
+        if tground:
+            hh=tground.ray_cast(Vector((x,depth,3000.0)),Vector((0,0,-1.0)),20000.0)
+            if hh[0] is not None: return hh[0].z
+    except Exception: pass
+    return -6.0
+for i in range(34):
+    u=hv(i*3.3+0.2); v=hv(i*7.7+1.1); w=hv(i*1.9+2.5)
+    side=-1 if u<0.5 else 1
+    x=side*(4+60*u); depth=-(3+27*v)
+    gy=zsurf_approach(x,depth)
+    rx=3+9*u; rz=2.5+6*v
+    n=5; base=len(V)
+    for k in range(n):
+        a=2*math.pi*k/n; rr=1+0.45*(hv(i*2.2+k)-0.5)
+        px=x+rx*rr*math.cos(a); pd=depth+rz*rr*math.sin(a)
+        V.append((px,pd,zsurf_approach(px,pd)+0.25+0.5*w))
+    for k in range(1,n-1): F.append((base,base+k,base+k+1))
+    for _ in range(n): C.append((0.92,0.88,0.78,1))
+for i in range(16):
+    u=hv(i*5.3+0.7); v=hv(i*3.1+2.2)
+    side=-1 if u<0.5 else 1
+    x0=side*(5+46*u); d0=-(4+26*v)
+    pts=[]
+    for k in range(5):
+        t=k/4.0; px=x0+side*10*t+2*math.sin(t*4+i); pd=d0+3*t
+        pts.append((px,pd,zsurf_approach(px,pd)+0.6+3*v*math.sin(math.pi*t)))
+    for i2 in range(len(pts)-1):
+        p0=Vector(pts[i2]);p1=Vector(pts[i2+1]);d=p1-p0;L=d.length
+        if L<1e-4: continue
+        upa=Vector((0,0,1)); uu=d.normalized().cross(upa).normalized(); vv=uu.cross(d.normalized()).normalized()
+        seg=4;r=0.5+0.8*hv(i+i2)
+        r0=len(V)
+        for sgn in (1,):
+            for k in range(seg):
+                a=2*math.pi*k/seg; V.append(tuple(p0+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+        r1=len(V)
+        for k in range(seg):
+            a=2*math.pi*k/seg; V.append(tuple(p1+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+        for k in range(seg):
+            k2=(k+1)%seg; F.extend([(r0+k,r0+k2,r1+k2),(r0+k,r1+k2,r1+k)])
+        for _ in range(2*seg): C.append((0.74,0.66,0.52,1))
+build_mesh('d081_near_square_band',V,F,C,mat_paper2)
+# 2) RIVER TREATMENT: bank rocks, reeds, foam lines, crossings, islands (z_gltf 10..2100)
+V=[];F=[];C=[]
+mat_river_rock=new_mat('d081_river_rock',(0.52,0.50,0.44),0.0,0.9,vertex_color=True)
+for i in range(150):
+    u=hv(i*3.7+0.1); v=hv(i*5.9+1.4); w=hv(i*2.3+2.7)
+    side=-1 if u<0.5 else 1
+    z=10+2090*v
+    half=river_w(z)
+    x=river_c(z)+side*(half+6+50*u)
+    depth=-z
+    gy=tsurf(x,depth) if 'tsurf' in globals() else -3
+    r=2.5+7*w; h=4+16*v
+    col=[(0.52,0.50,0.44),(0.60,0.55,0.46),(0.46,0.46,0.40)][int(w*3)%3]
+    rock_prism(V,F,C,x,depth,gy-1.5,r,h,6,col)
+me=bpy.data.meshes.new('d081_river_rocks'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_river_rocks',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_river_rock)
+# reeds along banks (thin cones)
+V=[];F=[];C=[]
+for i in range(220):
+    u=hv(i*1.7+0.3); v=hv(i*4.1+1.9); w=hv(i*8.3+2.1)
+    side=-1 if u<0.5 else 1
+    z=8+2090*v
+    half=river_w(z)
+    x=river_c(z)+side*(half-8-60*u)
+    depth=-z
+    gy=tsurf(x,depth) if 'tsurf' in globals() else -3
+    blade=3+9*w; seg=3
+    base=len(V); ring=[]
+    for k in range(seg):
+        a=2*math.pi*k/seg; ring.append(len(V)); V.append((x+(0.8+1.2*u)*math.cos(a), depth+(0.8+1.2*u)*math.sin(a), gy-0.5))
+    tip=len(V); V.append((x+2*(hv(i)-0.5), depth+2*(hv(i+1)-0.5), gy+blade))
+    for k in range(seg): F.append((ring[k],ring[(k+1)%seg],tip))
+    for _ in range(seg+1): C.append((0.55*(0.8+0.4*hv(i)),0.62*(0.8+0.3*hv(i+1)),0.38,1))
+me=bpy.data.meshes.new('d081_reeds'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_reeds',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_plant)
+# foam lines along the stream surface
+mat_foam=new_mat('d081_foam',(0.90,0.94,0.92),0.0,0.6,vertex_color=True)
+V=[];F=[];C=[]
+for i in range(46):
+    u=hv(i*2.9+0.6); v=hv(i*6.7+1.2)
+    z0=20+2060*v
+    half=river_w(z0)
+    side=-1 if u<0.5 else 1
+    x0=river_c(z0)+side*(half*0.25+0.5*half*u)
+    seg=6; pts=[]
+    for k in range(seg):
+        t=k/(seg-1)
+        z=z0+60*t; x=x0+side*8*math.sin(t*4+i)+4*(hv(i+k)-0.5)
+        pts.append((x,-z,-2.6))
+    for k in range(seg-1):
+        p0=Vector(pts[k]);p1=Vector(pts[k+1]);d=p1-p0;L=d.length
+        if L<1e-4: continue
+        upa=Vector((0,0,1)); uu=d.normalized().cross(upa).normalized(); vv=uu.cross(d.normalized()).normalized()
+        r=0.25+0.5*hv(i)
+        r0=len(V)
+        for sgn in (1,):
+            for q in range(3):
+                a=2*math.pi*q/3; V.append(tuple(p0+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+        r1=len(V)
+        for q in range(3):
+            a=2*math.pi*q/3; V.append(tuple(p1+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+        for q in range(3):
+            q2=(q+1)%3; F.extend([(r0+q,r0+q2,r1+q2),(r0+q,r1+q2,r1+q)])
+        for _ in range(6): C.append((0.92,0.95,0.93,1))
+me=bpy.data.meshes.new('d081_foam'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_foam',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_foam)
+# river crossings: 4 thicker frames over the water with base blocks
+mat_frame2=new_mat('d081_frame2',(0.80,0.72,0.58),0.0,0.85,vertex_color=True)
+for ci,z in enumerate([420,820,1220,1620]):
+    depth=-z; gy=tsurf(-520,depth) if 'tsurf' in globals() else -3
+    pts=[]
+    zc=z; hw=river_w(zc)+120; xl=river_c(zc)-hw; xr=river_c(zc)+hw
+    for k in range(11):
+        t=k/10.0
+        x=xl+(xr-xl)*t
+        hh=gy+180+80*math.sin(math.pi*t)*(0.7+0.3*math.sin(ci*2.1+t*5))
+        pts.append((x,depth,hh))
+    V=[];F=[];C=[]
+    for k in range(len(pts)-1):
+        p0=Vector(pts[k]);p1=Vector(pts[k+1]);d=p1-p0;L=d.length
+        if L<1e-4: continue
+        upa=Vector((0,0,1)); uu=d.normalized().cross(upa).normalized(); vv=uu.cross(d.normalized()).normalized()
+        r=5.0; seg=6
+        r0=len(V)
+        for q in range(seg):
+            a=2*math.pi*q/seg; V.append(tuple(p0+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+        r1=len(V)
+        for q in range(seg):
+            a=2*math.pi*q/seg; V.append(tuple(p1+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+        for q in range(seg):
+            q2=(q+1)%seg; F.extend([(r0+q,r0+q2,r1+q2),(r0+q,r1+q2,r1+q)])
+        for _ in range(2*seg): C.append((0.82,0.74,0.60,1))
+    # base blocks at both feet
+    for fx in (xl,xr):
+        fgy=tsurf(fx,depth) if 'tsurf' in globals() else gy
+        b=len(V); s=26
+        V.extend([(fx-s,depth-s,fgy),(fx+s,depth-s,fgy),(fx+s,depth+s,fgy),(fx-s,depth+s,fgy),(fx-s,depth-s,fgy+22),(fx+s,depth-s,fgy+22),(fx+s,depth+s,fgy+22),(fx-s,depth+s,fgy+22)])
+        F.extend([(b,b+1,b+2),(b,b+2,b+3),(b+4,b+6,b+5),(b+4,b+7,b+6),(b,b+4,b+5),(b,b+5,b+1),(b+1,b+5,b+6),(b+1,b+6,b+2),(b+2,b+6,b+7),(b+2,b+7,b+3),(b+3,b+7,b+4),(b+3,b+4,b)])
+        for _ in range(8): C.append((0.76,0.70,0.56,1))
+    me=bpy.data.meshes.new('d081_river_cross_%d'%ci); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+    ob=bpy.data.objects.new('d081_river_cross_%d'%ci,me); bpy.context.scene.collection.objects.link(ob)
+    ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+    for i,c in enumerate(C): ca.data[i].color=c
+    me.materials.append(mat_frame2)
+# islands in the river
+mat_island=new_mat('d081_island',(0.80,0.74,0.62),0.0,0.9,vertex_color=True)
+for ii,z in enumerate([560,1000,1450]):
+    depth=-z; cx=river_c(z)+(60 if ii%2==0 else -80)
+    V=[];F=[];C=[]
+    r=44+30*hv(ii*3.1); n=8
+    for k in range(n):
+        a=2*math.pi*k/n; rr=1+0.3*(hv(ii*2.1+k)-0.5)
+        V.append((cx+r*rr*math.cos(a),depth+r*1.6*rr*math.sin(a),-2.0))
+    for k in range(1,n-1): F.append((0,k,k+1))
+    for _ in range(n): C.append((0.82,0.76,0.64,1))
+    # small vegetation on island
+    for q in range(6):
+        px=cx+30*(hv(ii*5+q)-0.5); pd=depth+20*(hv(ii*7+q+1)-0.5)
+        b=len(V); seg=3
+        for k in range(seg):
+            a=2*math.pi*k/seg; V.append((px+1.5*math.cos(a),pd+1.5*math.sin(a),-1.6))
+        tip=len(V); V.append((px,pd,-1.6+5+6*hv(ii*3+q+2)))
+        for k in range(seg): F.append((b+k,b+(k+1)%seg,tip))
+        for _ in range(seg+1): C.append((0.55,0.62,0.36,1))
+    me=bpy.data.meshes.new('d081_island_%d'%ii); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+    ob=bpy.data.objects.new('d081_island_%d'%ii,me); bpy.context.scene.collection.objects.link(ob)
+    ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+    for i,c in enumerate(C): ca.data[i].color=c
+    me.materials.append(mat_island)
+# 3) +5 relation fixes: vessel plinths + ropes to frames/cliff; frame feet plates
+for pi,(cx,cy) in enumerate([(-420,-3650),(520,-3100),(1180,-4300)]):
+    o=bpy.data.objects.get('d081_vessels')
+# vessel plinths + tie-down ropes/stakes (make the giant pots relate to the ground)
+mat_plinth=new_mat('d081_plinth',(0.62,0.58,0.48),0.0,0.9,vertex_color=True)
+mat_rope2=new_mat('d081_rope',(0.72,0.64,0.50),0.0,0.85,vertex_color=True)
+V=[];F=[];C=[]
+for (cx,czgltf) in [(-420,3650),(520,3100),(1180,4300)]:
+    depth=-czgltf; gy=tsurf(cx,depth) if 'tsurf' in globals() else -300
+    n=20; rad=520
+    ring=[];ringT=[]
+    for k in range(n):
+        a=2*math.pi*k/n
+        x=cx+rad*math.cos(a); d=depth+rad*math.sin(a)
+        ring.append(len(V)); V.append((x,d,gy-6))
+    for k in range(n):
+        a=2*math.pi*k/n
+        x=cx+(rad-40)*math.cos(a); d=depth+(rad-40)*math.sin(a)
+        ringT.append(len(V)); V.append((x,d,gy+8))
+    for k in range(n):
+        k2=(k+1)%n
+        F.extend([(ring[k],ring[k2],ringT[k2]),(ring[k],ringT[k2],ringT[k])])
+    for _ in range(2*n): C.append((0.60,0.56,0.46,1))
+me=bpy.data.meshes.new('d081_vessel_plinths'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_vessel_plinths',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_plinth)
+# ropes + stakes: 3 ropes per vessel from rim to ground stakes
+V=[];F=[];C=[]
+for (cx,czgltf) in [(-420,3650),(520,3100),(1180,4300)]:
+    depth=-czgltf; gy=tsurf(cx,depth) if 'tsurf' in globals() else -300
+    for q in range(3):
+        a=math.pi*2*q/3+0.4
+        rimx=cx+380*math.cos(a); rimd=depth+380*math.sin(a); rimy=gy+520
+        stx=cx+700*math.cos(a); std=depth+700*math.sin(a); sty=tsurf(stx,std) if 'tsurf' in globals() else gy
+        # stake
+        b=len(V); s=10
+        V.extend([(stx-s,std-s,sty),(stx+s,std-s,sty),(stx+s,std+s,sty),(stx-s,std+s,sty),(stx-s,std-s,sty+120),(stx+s,std-s,sty+120),(stx+s,std+s,sty+120),(stx-s,std+s,sty+120)])
+        F.extend([(b,b+1,b+2),(b,b+2,b+3),(b+4,b+6,b+5),(b+4,b+7,b+6),(b,b+4,b+5),(b,b+5,b+1),(b+1,b+5,b+6),(b+1,b+6,b+2),(b+2,b+6,b+7),(b+2,b+7,b+3),(b+3,b+7,b+4),(b+3,b+4,b)])
+        for _ in range(8): C.append((0.70,0.62,0.48,1))
+        # rope tube (4-sided)
+        p0=Vector((rimx,rimd,rimy)); p1=Vector((stx,std,sty+110)); d=p1-p0; L=d.length
+        upa=Vector((0,0,1)); uu=d.normalized().cross(upa).normalized(); vv=uu.cross(d.normalized()).normalized()
+        seg=4; r=3.0; r0=len(V)
+        for sgn in (1,):
+            for k in range(seg):
+                aa=2*math.pi*k/seg; V.append(tuple(p0+uu*(math.cos(aa)*r)+vv*(math.sin(aa)*r)))
+        r1=len(V)
+        for k in range(seg):
+            aa=2*math.pi*k/seg; V.append(tuple(p1+uu*(math.cos(aa)*r)+vv*(math.sin(aa)*r)))
+        for k in range(seg):
+            k2=(k+1)%seg; F.extend([(r0+k,r0+k2,r1+k2),(r0+k,r1+k2,r1+k)])
+        for _ in range(2*seg): C.append((0.72,0.64,0.50,1))
+me=bpy.data.meshes.new('d081_vessel_ties'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_vessel_ties',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_rope2)
+print('D081 pass5: near-square band, river rocks/reeds/foam/crossings/islands, plinths, ties')
+
+# --- D081 pass 6: path-side colonnade, paper stacks, arches, micro communities (+4..+2) ---
+import math
+def hv6(n):
+    v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
+mat_col=new_mat('d081_colonnade',(0.72,0.66,0.54),0.0,0.9,vertex_color=True)
+mat_paper3=new_mat('d081_paper3',(0.90,0.86,0.76),0.0,0.93,vertex_color=True)
+mat_arch=new_mat('d081_arch',(0.78,0.70,0.56),0.0,0.86,vertex_color=True)
+V=[];F=[];C=[]
+# tapered pillars along both path sides
+for i in range(120):
+    u=hv6(i*3.1+0.4); v=hv6(i*7.3+1.8); w=hv6(i*1.7+2.9)
+    side=-1 if u<0.5 else 1
+    x=side*(24+220*u)
+    z=140+2180*v
+    depth=-z
+    gy=tsurf(x,depth) if 'tsurf' in globals() else -2
+    h=28+150*w; r=2.5+9*v
+    seg=6; base=len(V); rb=[]; rt=[]
+    for k in range(seg):
+        a=2*math.pi*k/seg
+        rb.append(len(V)); V.append((x+r*math.cos(a),depth+r*math.sin(a),gy-1.5))
+    for k in range(seg):
+        a=2*math.pi*k/seg
+        rr=r*(0.35+0.3*hv6(i+k))
+        rt.append(len(V)); V.append((x+rr*math.cos(a),depth+rr*math.sin(a),gy+h))
+    for k in range(seg):
+        k2=(k+1)%seg
+        F.extend([(rb[k],rb[k2],rt[k2]),(rb[k],rt[k2],rt[k])])
+    F.append(tuple(reversed(rb)))
+    for _ in range(len(V)-base): C.append((0.74*(0.85+0.3*hv6(i)),0.66*(0.85+0.3*hv6(i+1)),0.52,1))
+me=bpy.data.meshes.new('d081_path_pillars'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_path_pillars',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_col)
+# paper stacks / flat plates near the path
+V=[];F=[];C=[]
+for i in range(70):
+    u=hv6(i*2.7+1.2); v=hv6(i*5.9+0.6); w=hv6(i*8.1+2.4)
+    side=-1 if u<0.5 else 1
+    x=side*(14+120*u); z=70+2100*v; depth=-z
+    gy=tsurf(x,depth) if 'tsurf' in globals() else -2
+    n=6; base=len(V)
+    for k in range(n):
+        a=2*math.pi*k/n; rr=6+16*w
+        V.append((x+rr*math.cos(a),depth+rr*1.4*math.sin(a),gy+0.4+1.2*hv6(i+k)))
+    for k in range(1,n-1): F.append((base,base+k,base+k+1))
+    for _ in range(n): C.append((0.90,0.86,0.76,1))
+me=bpy.data.meshes.new('d081_path_paper'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_path_paper',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_paper3)
+# arches crossing the rail at height (clearance well above the camera)
+V=[];F=[];C=[]
+for ci,z in enumerate([320,680,1040,1400,1760]):
+    depth=-z; gy=tsurf(0,depth) if 'tsurf' in globals() else -2
+    xl=-430+60*(hv6(ci)-0.5); xr=430+60*(hv6(ci+3)-0.5)
+    for k in range(14):
+        t=k/13.0
+        # build as two pillars + a horizontal beam tube
+        pass
+    # left & right posts
+    for px in (xl,xr):
+        b=len(V); s2=9
+        V.extend([(px-s2,depth-s2,gy),(px+s2,depth-s2,gy),(px+s2,depth+s2,gy),(px-s2,depth+s2,gy),(px-s2,depth-s2,gy+165),(px+s2,depth-s2,gy+165),(px+s2,depth+s2,gy+165),(px-s2,depth+s2,gy+165)])
+        F.extend([(b,b+1,b+2),(b,b+2,b+3),(b+4,b+6,b+5),(b+4,b+7,b+6),(b,b+4,b+5),(b,b+5,b+1),(b+1,b+5,b+6),(b+1,b+6,b+2),(b+2,b+6,b+7),(b+2,b+7,b+3),(b+3,b+7,b+4),(b+3,b+4,b)])
+        for _ in range(8): C.append((0.80,0.72,0.58,1))
+    # beam tube from xl to xr at gy+165
+    p0=Vector((xl,depth,gy+165)); p1=Vector((xr,depth,gy+165)); d=p1-p0; L=d.length
+    up=Vector((0,0,1)); uu=d.normalized().cross(up).normalized(); vv=uu.cross(d.normalized()).normalized()
+    seg=5; r=6.0; r0=len(V)
+    for k in range(seg):
+        a=2*math.pi*k/seg; V.append(tuple(p0+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+    r1=len(V)
+    for k in range(seg):
+        a=2*math.pi*k/seg; V.append(tuple(p1+uu*(math.cos(a)*r)+vv*(math.sin(a)*r)))
+    for k in range(seg):
+        k2=(k+1)%seg; F.extend([(r0+k,r0+k2,r1+k2),(r0+k,r1+k2,r1+k)])
+    for _ in range(2*seg): C.append((0.78,0.70,0.56,1))
+me=bpy.data.meshes.new('d081_path_arches'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_path_arches',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_arch)
+print('D081 pass6: path-side colonnade, paper stacks, arches')
 
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os
