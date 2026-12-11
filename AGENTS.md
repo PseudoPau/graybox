@@ -4,6 +4,10 @@
 
 Read [D081](docs/final/D081-VISUAL-PRODUCTION.md) first; it is the sole production assignment. Author accepts Selva as visual benchmark and direct production, no independent ceiling test or new sample world. Shape, lighting, material hard gates; minor details may be simplified. Preserve planetary +9…+7, straight reversible rail, intact square at +2/+1/0, actual original −1…−5, distinct terminal false calm. D080 Batch A at 4b05001 is rollback; retain subtraction, replace weak blockout, twelve POIs are optional capabilities not a checklist. Start V01–V03 and G01/G03 in actual world: PBR transfer, atmosphere/contact/light, material families and integrated +6…+3 heterogeneous spectacle geography. No empty +5/+4/+3, no square base, no isolated actor filling, no premature exterior disappearance. Blender/bpy/Cycles as needed, current Three.js/WebGL2 runtime, seeded PCG/instancing/points/lines/shaders. WebGPU and engine migration not required. Deliver actual matched in-world images, section/axon for review, and traversal; preserve original and verify seams. ChatGPT art direction and review, DSH implementation, author final acceptance. Read full D081 for concrete sequence and gates.
 
+## D081 Goal Mode — unattended execution authorized 2026-12-11
+
+Read [D081 §6](docs/final/D081-VISUAL-PRODUCTION.md#6-goal-mode--无人值守整夜生产授权本节优先于前文等待审核的措辞). Author authorizes DSH to continue through A→B→C→D→E without waiting for lead/author review. Checkpoints are self-checks, not human approval. Aim for the complete integrated +9…−9 candidate, not only first batch or a lab. Preserve protected content and standing guardrails. Review actual images each stage, fix high-value visual defects, try at most two distinct unsuccessful methods per local defect before substituting/simplifying/recording and moving on. Save runnable Git checkpoints, continue other unblocked work, final full-axis regression/evidence and push only integration branch; final author acceptance remains pending. Stop only on actual goal completion, explicit user stop, execution resource limit or inability to proceed safely. No fabricated results or indefinite infrastructure work.
+
 ## D071/D072 — persistent production and governance rules
 
 One integration branch: `codex/world-building-system`. One active candidate: `graybox-mvp/public/final/studies/world-review-v2/world.html`. Review: `world-review-v2/review.html`. D070 GLB is already integrated and tracked at runtime revision `fd5ef1897ed127feeab8e47450ed0444eae422d8`; no ZIP transfer blocker.
@@ -12,7 +16,7 @@ Read in order: [STATUS](STATUS.md), [DESIGN](DESIGN.md) (D071/current constraint
 
 ## Next production action
 
-D081 governs all production. D080/D079/D078 schedules superseded; retain historical technical findings and evidence. Start actual visual and composition work, not a standalone lab or another plan. S02/S04 and S05 remain open until evidence and author review.
+D081 governs all production. D080/D079/D078 schedules superseded; retain historical technical findings and evidence. Start actual visual and composition work, not a standalone lab or another plan. Follow §6 autonomous continuation through all phases, not a first-batch stop. S02/S04 and S05 remain open until evidence and author review.
 
 ## Standing guardrails
 
