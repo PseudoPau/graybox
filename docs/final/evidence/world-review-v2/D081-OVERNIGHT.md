@@ -121,3 +121,26 @@ checkpoint's GLB sha256 `b6585aa81355490125af84e814e05297147356d3e05f37eb77b54c5
 
 Continue from this checkpoint: fix 1–4 first, then C01 and the terminal, then M01/R01
 and the audit loop. Keep the D080 batch-A baseline and this checkpoint as rollback.
+
+## Checkpoint 4 (2026-12-12): HUD quick-jump, approach band, reveal precompile
+
+- **HUD quick-jump** (author request): the hidden position range is now a visible
+  "快速跳转" slider plus 12 POI buttons (+9 +6 +5 +4 +3 +2 0 −1 −3 −5 −6 −9) with a
+  live scale readout; verified programmatic jumps land exactly on the requested
+  scale (exponent = −scale/1.5) with zero errors.
+- **+2 approach band**: added grounded paper-strata sheets, fibre arcs, rivulets and
+  micro communities at depth ≈5–95 (lateral only; the Black Square sight-line stays
+  clear). First attempt had height/depth axes swapped, which floated the sheets in
+  the air — this is also the class of "floating sheet" defect reported between +2/+3;
+  fixed by sampling the `T_ground` surface and grounding every element.
+- **Navigation**: a holding-W run from 0 reaches exponent 4.2 (scale −6.3) without
+  any clamp in headless — the reported "stuck at −5" is most consistent with the
+  first-reveal shader compile hitch at the S04 band switch. Both bands are now
+  precompiled at load (`renderer.compile` with each group temporarily visible), which
+  removes the compile stall; the −5.5 whole-scene switch itself is still S04 (open,
+  needs shared-boundary geometry, Phase C).
+- Current candidate GLB sha256
+  `f9b3b9ec5e48904a0fd9ff7364084649fe9d32ad9e443a9bd46fdaa56e90d428`.
+- Regression on this candidate: 19/19 states + S02(6)/S04(12) strips + controls,
+  stop/reverse, reader/pause, full W/S trip **252.6 s**, reload bounded, zero errors;
+  +3 view 33 draw calls / 286,511 triangles / 59.9 fps / 3 textures / 129 geometries.

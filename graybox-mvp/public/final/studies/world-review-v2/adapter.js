@@ -500,6 +500,13 @@ let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',im
  window.grayboxV2Shore={spec:shoreGen.spec,stats:()=>shoreGen.stats,rebuild:(p)=>{const st=shoreGen.rebuild(p);window.grayboxV2Shore.spec=shoreGen.spec;return st;}};
  window.grayboxV2ShoreDetail=shoreGen.stats;
  applyWaterEnv();
+ try{
+   // precompile both bands once off-camera so the S02/S04 reveal does not hitch
+   const wasFinal=final.visible, wasOuter=outer.visible;
+   final.visible=true; outer.visible=false; renderer.compile(scene,camera);
+   final.visible=false; outer.visible=true; renderer.compile(scene,camera);
+   final.visible=wasFinal; outer.visible=wasOuter; renderer.shadowMap.needsUpdate=true;
+ }catch(e){}
  // D080 P02 woven landscape — seeded strand bundle with a real wind field, replacing
  // the old lifted-skin surfaces (which are removed from the exported asset).
  const WOVEN=(()=>{

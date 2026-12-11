@@ -847,6 +847,96 @@ for nm in ['d080_pool_water','d080_pool_bank']:
     if o: bpy.data.objects.remove(o,do_unlink=True)
 print('D081 layout applied: composite now along +6..+3')
 
+# --- D081 approach band: paper strata, fibres, rivulets, micro communities at +2..0 ---
+import math
+def hash3(n):
+    v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
+mat_paperband=new_mat('d081_paper_band',(0.90,0.87,0.78),0.0,0.92,vertex_color=True)
+mat_fibre=new_mat('d081_fibre',(0.72,0.66,0.54),0.0,0.9,vertex_color=True)
+_tg=bpy.data.objects.get('T_ground'); tground=bvh(_tg) if _tg else None
+def tsurf(x,depth):
+    if tground:
+        h=tground.ray_cast(Vector((x,depth,3000.0)),Vector((0,0,-1.0)),20000.0)
+        if h[0] is not None: return h[0].z
+    return -1.0
+# flat paper strata sheets, lateral only (keep the square sight-line clear)
+V=[];F=[];C=[]
+for i in range(46):
+    u=hash3(i*3.1+0.7); v=hash3(i*7.3+1.9); w=hash3(i*1.7+2.6)
+    side=-1 if u<0.5 else 1
+    x=side*(12+240*u)
+    depth=-(5+88*v)
+    base_y=tsurf(x,depth)
+    rx=10+34*u; rz=6+22*v
+    n=6; base=len(V)
+    for k in range(n):
+        a=2*math.pi*k/n; rr=1+0.4*(hash3(i*2.3+k)-0.5)
+        px=x+rx*rr*math.cos(a); pd=depth+rz*rr*math.sin(a)
+        V.append((px, pd, tsurf(px,pd)+0.5+1.2*w+0.15*math.sin(a*3)))
+    for k in range(1,n-1): F.append((base,base+k,base+k+1))
+    for _ in range(n): C.append((0.92*(0.95+0.05*hash3(i)),0.88*(0.95+0.05*hash3(i+1)),0.78,1))
+me=bpy.data.meshes.new('d081_paper_strata'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_paper_strata',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_paperband)
+# fibre arcs: thin curved tubes at low height, lateral
+V=[];F=[];C=[]
+def add_fibre(points,r,col):
+    for i2 in range(len(points)-1):
+        p0=Vector(points[i2]);p1=Vector(points[i2+1]);d=p1-p0;L=d.length
+        if L<1e-4: continue
+        up=Vector((0,0,1)); u=d.normalized().cross(up).normalized(); v=u.cross(d.normalized()).normalized()
+        seg=5;r0=len(V)
+        for sgn in (1,):
+            for k in range(seg):
+                a=2*math.pi*k/seg
+                V.append(tuple(p0+u*(math.cos(a)*r)+v*(math.sin(a)*r)))
+        r1=len(V)
+        for k in range(seg):
+            a=2*math.pi*k/seg
+            V.append(tuple(p1+u*(math.cos(a)*r)+v*(math.sin(a)*r)))
+        for k in range(seg):
+            k2=(k+1)%seg
+            F.extend([(r0+k,r0+k2,r1+k2),(r0+k,r1+k2,r1+k)])
+        for _ in range(2*seg): C.append((col[0],col[1],col[2],1))
+for i in range(26):
+    u=hash3(i*5.1+0.3); v=hash3(i*3.7+1.1); w=hash3(i*9.1+2.2)
+    side=-1 if u<0.5 else 1
+    x0=side*(10+180*u); d0=-(8+80*v)
+    pts=[]
+    for k in range(7):
+        t=k/6.0
+        px=x0+side*26*t+6*math.sin(t*5+i); pd=d0+10*t
+        pts.append((px, pd, tsurf(px,pd)+0.8+6*w*math.sin(math.pi*t)))
+    add_fibre(pts,0.5+0.9*w,(0.74,0.66,0.52))
+me=bpy.data.meshes.new('d081_approach_fibres'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_approach_fibres',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_fibre)
+# lateral micro communities + rivulets near the approach
+V=[];F=[];C=[]
+for i in range(40):
+    u=hash3(i*2.7+1.3); v=hash3(i*6.1+0.5); w=hash3(i*4.4+2.8)
+    side=-1 if u<0.5 else 1
+    x=side*(14+200*u); depth=-(6+86*v)
+    r=1.2+4*w; h=1.5+7*v
+    gy=tsurf(x,depth)
+    base=len(V); ring=[]
+    for k in range(5):
+        a=2*math.pi*k/5; ring.append(len(V)); V.append((x+r*math.cos(a), depth+r*math.sin(a), gy+0.3+0.4*hash3(i+k)))
+    tip=len(V); V.append((x,depth,gy+0.8+h))
+    for k in range(5): F.append((ring[k],ring[(k+1)%5],tip))
+    F.append(tuple(reversed(ring)))
+    for _ in range(6): C.append((0.62,0.60,0.40,1))
+me=bpy.data.meshes.new('d081_approach_micro'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_approach_micro',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_plant)
+print('D081 approach band built')
+
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os
 print('EXPORTED',dst,os.path.getsize(dst))

@@ -39,6 +39,12 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 Historical next action superseded by D081. Retain defect evidence and same-view checks; D081 permits substantial exterior/terminal re-composition. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D081 checkpoint 4 (2026-12-12)
+
+- HUD quick-jump: visible scale slider + 12 POI buttons with live readout (verified exact jumps). +2 approach band added (grounded paper strata/fibres/rivulets/micro communities, lateral only, Black Square sight-line clear); fixed a height/depth axis swap that floated sheets. Both asset bands precompiled at load to remove the S04 first-reveal hitch (the −5.5 whole-scene switch itself remains open S04).
+- Candidate GLB sha256 f9b3b9ec…; regression 19 states + seams, trip 252.6 s, zero errors, +3 view 33 calls/286,511 tris/59.9 fps/129 geometries/3 textures.
+- Evidence: evidence/d081/hud/, evidence/d081/regression/; details in D081-OVERNIGHT.md.
+
 ## D081 overnight checkpoint (2026-12-12)
 
 - +6…+3 rebuilt as one composite in the candidate: eroded mesa masses with strata walls and shared cut boundaries, rock spires, ground slabs, 154 settlement blocks, ~780 plant/fungus clusters, 3 giant ceramic vessels, giant 2D animal silhouette, shared-boundary stream/pool water, runtime P02 woven wind field.
