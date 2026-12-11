@@ -1,6 +1,6 @@
 # D080 — Procedural World / Scene subtraction and phenomena
 
-Status: ACTIVE · 2026-12-11 · Author approved the 12-phenomenon proposal and requested this GitHub handoff.
+Status: SUPERSEDED for execution by [D081 — Visual Production](D081-VISUAL-PRODUCTION.md) · 2026-12-11. Batch A at 4b05001 retained as technical/rollback baseline; visual gate remains open. Twelve phenomena are optional capability inventory, not current tasks or quantity acceptance criteria. Retain procedural principles and historical evidence; do not execute the old sequence in parallel.
 Runtime baseline: [917657c](https://github.com/PseudoPau/graybox/commit/917657ce989f5f5a2c0ec38e65c77d1b796bb0e7). D079 failed visual acceptance; +6 and +3 A/B files are byte-identical. Its technical loader/lighting fixes are retained subject to regression. Do not continue D079's architectural detailing as the main task.
 
 ## 1. What is fixed, what is free
