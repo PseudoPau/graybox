@@ -1,8 +1,8 @@
 # Graybox engineering collaboration
 
-## D080 / CURRENT — Procedural world, scene subtraction and phenomena
+## D081 / CURRENT — Visual production / 千高原
 
-Read [D080](docs/final/D080-PROCEDURAL-WORLD.md) first; it is the sole current production assignment. Author approved substantial cleanup/replacement and twelve POI directions, with procedural geometry, curves, points, particles, shaders and combined algorithms. D079 visual gate failed; its architectural detailing gate and W01–W17 scheduling are superseded, not parallel assignments. Preserve navigation, rhythm, full +2/+1/0 square, actual original −1…−5 and distinct terminal. D070/D079 exterior/terminal meshes are blockout, not protected assets. Start Batch A: remove poor/duplicate terrain overlays, abandoned bank strips, D079 failed attachments and weak props; replace main relief with layered contours, weak skins with density-varying lines, and water/land with coherent boundaries. Ensure runtime force-visible logic cannot resurrect removed objects. Deliver conspicuous actual same-view A/B, oblique and full-axis evidence. After review, implement P03–P08 shared wind/flight/light/springs/ring/line curtain, then P09–P12 and seams. Small local functions or actual generators allowed; no fake provenance, generic framework, new route or engine migration. Real shared input/behavior effects and author visual acceptance required.
+Read [D081](docs/final/D081-VISUAL-PRODUCTION.md) first; it is the sole production assignment. Author accepts Selva as visual benchmark and direct production, no independent ceiling test or new sample world. Shape, lighting, material hard gates; minor details may be simplified. Preserve planetary +9…+7, straight reversible rail, intact square at +2/+1/0, actual original −1…−5, distinct terminal false calm. D080 Batch A at 4b05001 is rollback; retain subtraction, replace weak blockout, twelve POIs are optional capabilities not a checklist. Start V01–V03 and G01/G03 in actual world: PBR transfer, atmosphere/contact/light, material families and integrated +6…+3 heterogeneous spectacle geography. No empty +5/+4/+3, no square base, no isolated actor filling, no premature exterior disappearance. Blender/bpy/Cycles as needed, current Three.js/WebGL2 runtime, seeded PCG/instancing/points/lines/shaders. WebGPU and engine migration not required. Deliver actual matched in-world images, section/axon for review, and traversal; preserve original and verify seams. ChatGPT art direction and review, DSH implementation, author final acceptance. Read full D081 for concrete sequence and gates.
 
 ## D071/D072 — persistent production and governance rules
 
@@ -12,7 +12,7 @@ Read in order: [STATUS](STATUS.md), [DESIGN](DESIGN.md) (D071/current constraint
 
 ## Next production action
 
-D080 Batch A governs execution. D078 remains a historical defect register; prove retirement of defects by actual removal/replacement or fix. D079 technical compatibility corrections remain useful; do not reopen its failed architectural detail approach. Use existing review page and actual screenshots/recordings. No standalone study. S02/S04 and S05 remain open until actual evidence and author review.
+D081 governs all production. D080/D079/D078 schedules superseded; retain historical technical findings and evidence. Start actual visual and composition work, not a standalone lab or another plan. S02/S04 and S05 remain open until evidence and author review.
 
 ## Standing guardrails
 
