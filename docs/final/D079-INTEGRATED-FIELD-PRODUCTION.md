@@ -40,3 +40,15 @@ D. W16/W17 proof:
 
 ## 3. Subsequent priority (not this delivery)
 W03 two interfaces (S02 black exit, S04 −5→−6 shared/inherited geometry) remains high priority, may prototype bounded separate changes only if no interference; after slice review close both with actual forward/reverse strips. Then +9…+7 organization, +5…+1 actor ensembles and +2 remaining shoreline, W10/W11 and W15 terminal false calm, remaining W17 chains. Preserve current rhythm. No main merge, deploy, force push, paid services or formal scene overwrite; D071/D072 and D054/D056 guards remain.
+
+## 4. Lead recheck / next delivery definition (2026-12-11)
+
+Rechecked remote 6359123 (runtime c1654db): no subsequent integrated Field delivery exists. The technical verdict and gates above stand. Do not interpret this as a request for additional foundation-only iterations.
+
+DSH execution order:
+1. Bounded compatibility corrections in section 0; preserve protected original appearance and motion. Start actual geometry work in parallel if possible.
+2. Produce a single connected spatial ensemble in +6…+3: left exposed layered relief and distinct right shelf, supported tower with meaningful pipe/skin connection, anchored tension surface, water and coherent ground. Use the existing G01/G02/G03 kernels on real hosts; retain author-approved route and rhythm.
+3. Apply look development to that ensemble: identifiable paper/mineral, coated metal, fabric, wet bank and water; clear neutral pale surfaces, controlled directional light and contact shadows. Water must visibly differ from ground in moving views, not merely by color.
+4. Demonstrate the source-anchor-assembly-skin dependency with a single parameter edit and restored default. Capture actual matched +6/+5/+4/+3 before/after, three local construction details, one oblique overview, full-axis regression and traversal evidence as section 2 specifies.
+
+Acceptance is a coherent, visibly improved integrated scene, not a list of imported generators or shader features. At normal passage distance the left/right landforms must be distinguishable by actual form; at close range their construction and material must remain legible. Tower and skin must have credible support and anchorage without accidental penetration or unexplained floating; water must read optically as water. The demonstrated dependency must be real, reproducible, and traceable to source IDs. All five material roles must appear together in the actual ensemble. If technical tests pass but these visual properties do not, report visual gate open and show the actual deficient view. Do not propagate across all scales before lead/author review. No separate study or new framework. This recheck is source and recorded-image review only, not new local execution.
