@@ -1,6 +1,8 @@
 // D032 review candidate. Original scene stays intact; only render-time visibility is overridden outside the protected band.
 export async function installV2({THREE,scene,camera,renderer,getExponent,getTime}){
- const GLB_URL=(new URLSearchParams(location.search)).get('glb')||'./graybox-v2-patch.glb';
+ const TEST_GLB=(new URLSearchParams(location.search)).get('glb');
+ const GLB_BUILD='d081-c3-b6585aa8';
+ const GLB_URL=TEST_GLB||('./graybox-v2-patch.glb?build='+GLB_BUILD);
  const response=await fetch(new URL(GLB_URL,import.meta.url));if(!response.ok)throw Error(`GLB ${response.status}`);
  const bytes=await response.arrayBuffer(),dv=new DataView(bytes);if(dv.getUint32(0,true)!==0x46546c67)throw Error('Not GLB');
  const jsonLen=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,jsonLen))),start=28+jsonLen;
