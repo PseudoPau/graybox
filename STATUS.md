@@ -1,8 +1,12 @@
 # Graybox — current production status
 
-Updated 2026-12-10 · branch `codex/world-building-system`.
+Updated 2026-12-11 · branch `codex/world-building-system`.
 
-## D078 / current lead review (2026-12-10)
+## D079 / current lead review (2026-12-11)
+
+[Next delivery and acceptance gates](docs/final/D079-INTEGRATED-FIELD-PRODUCTION.md), reviewed at c1654db. W04 basic loader and W05 shadow/tone baseline accepted provisionally as technical foundations, not finished materials/art. Source review identifies vertexColors flag omission, Group/mesh lookup compatibility, first-primitive-only motion, and global tone/exposure override affecting protected band; required bounded compatibility checks. Next deliver actual integrated +6→+3 ensemble with G01/G02/G03, materials/water, actual construction and one dependency chain. Full-axis regression and matched A/B/detail evidence; stop for visual review before propagation. W02/W03 and other D078 items remain open as documented. No new local run by lead.
+
+## D078 / previous lead review (2026-12-10)
 
 [Whole-world audit and W01–W17 corrective backlog](docs/final/D078-WHOLE-WORLD-AUDIT.md), reviewed at [4850bc3](https://github.com/PseudoPau/graybox/commit/4850bc3c108e14adbe37d793b8364640c11985d0). Shore V4 retained as technical candidate, **not accepted**. Definite 7-vertex / 5-stride bank mesh bug, land-side seam and fence/water relationship open. D077 author's visible black exit rejection reopens S02; S04 remains open. Author asks for whole-world structural audit, asset enrichment, material/render fidelity, actual use of research generators and reference methods, and evidence of cross-scale system relationships. DSH starts W01–W03 and may work W04–W06 in parallel; no repeated shoreline-only polishing. Next representative integrated +6→+3 ensemble. ChatGPT source/screenshot audit only, no new browser or Blender execution. Prior records below are history, not current task instructions.
 
