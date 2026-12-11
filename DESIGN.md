@@ -2,7 +2,11 @@
 
 Effective 2026-12-05; updated by D048 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
-## D071 / current authored constraints and production baseline
+## D080 / current production direction — procedural phenomena
+
+Author approves [D080 cleanup and twelve POI directions](docs/final/D080-PROCEDURAL-WORLD.md). Existing path, approximate POI locations, reversible travel, rhythm, intact Black Square and actual original −1…−5 remain fixed. Exterior and terminal rough geometry is replaceable blockout; poor solids/surfaces may become points, curves, strands, particles or flows. Use procedural geometry and combinations of generators/algorithms to produce diverse visible phenomena, real shared states and cross-scale inheritance. No uniform realism or architectural detail requirement; simple local functions/shaders/emitters are valid, with honest provenance. Keep medium-specific depth, deliberate composition and distinct terminal false calm. No main release or engine migration. D079 failed visual acceptance and is superseded as production assignment.
+
+## D071 / retained authored constraints and production baseline
 
 The author provisionally accepts D070 Review V2, not final art or integrated runtime. Preserve original +9…−9 perceptual sequence and single reversible rail. +2/+1/0 Black Square remains a complete black material object; do not reveal internal cut/peel prematurely. −1…−5 retain actual D032/D065 geometry, motion, projection and perceptual surprises; bounded local repairs only with same-view evidence. Exterior traverse needs differentiated terrain, encounters and spatial tension rather than repetitive slab/column motifs. −6…−9 is distinct from +5…+7 landscape, with false calm, contradictions of material/image/object relations and nonfigurative Reference Book logic; no direct exterior-image replay as principal composition and no three-object hanging display. Final shape, materials and art acceptance still pending.
 
