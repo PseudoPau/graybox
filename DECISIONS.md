@@ -695,3 +695,11 @@ Author approves direct production without a separate visual ceiling test; shape/
 ## 2026-12-11 — D081 unattended Goal Mode
 
 Author requests overnight autonomous DSH production. D081 §6 supersedes intermediate wait-for-review wording: continue A–E with actual visual self-checks and reversible checkpoints; complete as much of integrated +9…−9 as execution allows. Final author approval still required; protected content, no main/force push/deploy/engine migration/paid services remain. No invented completion; safe final candidate and exact evidence required.
+
+
+## 2026-12-12 — D081 overnight checkpoint: composite +6..+3 rebuild; later phases open
+
+- Rebuilt the +6…+3 blockout as one composite in the actual candidate: two eroded mesa masses (stacked plateaus, muted strata walls, shared cut boundary), rock spires, ground strata slabs, 154 settlement blocks, ~780 plant/fungus clusters, three giant ceramic vessels, a giant 2D paper-cutout animal silhouette, shared-boundary stream/pool water, and the runtime P02 woven strand field with a real wind.
+- Loader now supports normal/metallic-roughness/AO maps (UV-gated, correct colour spaces) in addition to baseColor/vertex colours/TRS/multi-primitive; fixture passes through the real candidate path with zero errors. Renderer keeps Neutral+1.1, scale-aware shadows and PMREM water reflection; protected −1…−5 keeps the original climate.
+- Evidence: A/B +6…+3 vs D080 Batch A, axonometric/oblique renders, 19-state + seam regression (trip 253.5 s, zero errors, 40 geometries/3 textures), recording; current GLB sha256 2665565b….
+- Self-check: +6 strongest; +4/+3 interior and −6…−9 weakest; materials pale; pool-bank fins; bull crude; S02/S04 open; C01/M01/R01 and Phase E not delivered. Documented in D081-OVERNIGHT.md with priority-ordered remaining work.

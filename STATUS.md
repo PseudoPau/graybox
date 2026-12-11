@@ -39,6 +39,13 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 Historical next action superseded by D081. Retain defect evidence and same-view checks; D081 permits substantial exterior/terminal re-composition. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D081 overnight checkpoint (2026-12-12)
+
+- +6…+3 rebuilt as one composite in the candidate: eroded mesa masses with strata walls and shared cut boundaries, rock spires, ground slabs, 154 settlement blocks, ~780 plant/fungus clusters, 3 giant ceramic vessels, giant 2D animal silhouette, shared-boundary stream/pool water, runtime P02 woven wind field.
+- Loader gains normal/metallic-roughness/AO maps (UV-gated, correct colour spaces); fixture verified through the candidate path. Neutral+1.1 tonemap, scale-aware shadows, PMREM water reflection; protected −1…−5 keeps original climate.
+- Evidence: A/B +6…+3 vs D080 Batch A, axonometric/oblique, 19-state + seams regression (trip 253.5 s, zero errors, 40 geometries/3 textures), recording; GLB sha256 2665565b….
+- Self-check: +6 strongest, +4/+3 interior and −6…−9 weakest; materials pale, pool-bank fins, crude bull, S02/S04 open; C01/M01/R01 and Phase E not delivered. See docs/final/evidence/world-review-v2/D081-OVERNIGHT.md.
+
 ## D080 Batch A executed (2026-12-11)
 
 - Old blockout subtracted from the active asset: D079 add-ons, skins/overlays/masses, shoreline stack (T_sediment/T_sedge/author_shore_*), weak actors/props/traces (nodes 447→259, materials 403→255, 13.96→10.39 MB). Removed nodes absent from render/shadow/picking.

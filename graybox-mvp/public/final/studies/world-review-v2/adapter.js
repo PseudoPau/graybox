@@ -18,13 +18,12 @@ export async function installV2({THREE,scene,camera,renderer,getExponent,getTime
   const tex=j.textures[texIndex],img=j.images[tex.info===undefined?tex.source:tex.source];if(!img)return Promise.resolve(null);
   if(img.bufferView===undefined){unsupported.add('external image uri');return Promise.resolve(null);}
   const bv=j.bufferViews[img.bufferView];const blob=new Blob([new Uint8Array(bytes,start+(bv.byteOffset||0),bv.byteLength)],{type:img.mimeType||'image/png'});
-  const url=URL.createObjectURL(blob);const p=new Promise((res)=>{new THREE.TextureLoader().load(url,(t)=>{t.colorSpace=THREE.SRGBColorSpace;t.flipY=false;URL.revokeObjectURL(url);res(t);},undefined,()=>{unsupported.add('texture decode failed');res(null);});});
+  const url=URL.createObjectURL(blob);const p=new Promise((res)=>{new THREE.TextureLoader().load(url,(t)=>{t.flipY=false;URL.revokeObjectURL(url);res(t);},undefined,()=>{unsupported.add('texture decode failed');res(null);});});
   texCache.set(texIndex,p);return p;}
  for(const ext of (j.extensionsUsed||[]))if(/KHR_materials|KHR_texture|EXT_texture/.test(ext))unsupported.add('extension '+ext);
  function makeMaterial(m,p,uv,color){const v=m.pbrMetallicRoughness||{},c=v.baseColorFactor||[1,1,1,1];
   const col=new THREE.Color().setRGB(c[0],c[1],c[2],THREE.LinearSRGBColorSpace);
   const mat=new THREE.MeshStandardMaterial({color:col,roughness:v.roughnessFactor??.8,metalness:v.metallicFactor??0,side:m.doubleSided?THREE.DoubleSide:THREE.FrontSide,vertexColors:!!(color)});
-  if(v.metallicRoughnessTexture||m.normalTexture||m.occlusionTexture)unsupported.add('extra material texture (normal/roughness/AO)');
   if(m.alphaMode==='BLEND'){mat.transparent=true;mat.opacity=c[3];}else if(m.alphaMode==='MASK'){mat.alphaTest=0.5;}
   if(m.emissiveFactor)mat.emissive=new THREE.Color().setRGB(m.emissiveFactor[0],m.emissiveFactor[1],m.emissiveFactor[2],THREE.LinearSRGBColorSpace);
   if(uv&&v.baseColorTexture){mat.map=null;/* async attach below */}
@@ -68,7 +67,7 @@ export async function installV2({THREE,scene,camera,renderer,getExponent,getTime
     const hasUv=!!(g.attributes.uv&&v.baseColorTexture);
     const mat=makeMaterial(mDef,p,g.attributes.uv,g.attributes.color);
     if(nodeName==='V2_black_square_full'){mat.color.setHex(0x121416);mat.roughness=1;}
-    if(hasUv)mat.map=await loadTexture(v.baseColorTexture.index);
+    if(hasUv){mat.map=await loadTexture(v.baseColorTexture.index);if(mat.map)mat.map.colorSpace=THREE.SRGBColorSpace;}
     const o=new THREE.Mesh(g,mat);o.name=meshDef.primitives.length>1?nodeName+'_p'+pi:nodeName;o.userData.reviewV2=true;
     o.castShadow=true;o.receiveShadow=true;
     group.add(o);if(!firstMesh)firstMesh=o;

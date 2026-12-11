@@ -464,54 +464,74 @@ drop_prefix(['T_lifted_local_landmark','T_scrub_patch_','T_tension_edge_','T_ten
 drop_prefix(['MS02_R01_','MS02_R02_'],'old registration traces')
 drop_prefix(['actor_chair_'],'weak chair')
 drop_prefix(['MS02_B01'],'charcoal sample')
-# ---- P01 layered canyon masses (terraced contours, corridor cut shares the wall) ----
+# ---- P01 eroded mesa masses: stacked irregular plateaus, strata on vertical cliff walls ----
 import math
-def hashf(n): 
+def hashf2(n):
     v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
-PAL=[(0.95,0.92,0.86),(0.90,0.84,0.70),(0.86,0.66,0.66),(0.68,0.66,0.42),(0.84,0.64,0.44),(0.50,0.62,0.68),(0.80,0.52,0.50),(0.84,0.60,0.50)]
-mat_canyon=new_mat('d080_canyon_mineral',(0.8,0.8,0.8),0.0,0.92,vertex_color=True)
-def terraced_mass(name,cx,cy,zbase,height,layers,rx0,rx1,ry0,ry1,clip_x,clip_dir,seed,corridor_jitter=40):
+STRATA_MUTED=[(0.90,0.87,0.78),(0.84,0.76,0.62),(0.76,0.62,0.52),(0.66,0.58,0.44),(0.58,0.54,0.42),(0.80,0.70,0.56),(0.88,0.83,0.72)]
+mat_mesa=new_mat('d081_mesa_strata',(0.8,0.8,0.8),0.0,0.93,vertex_color=True)
+def mesa_mass(name,cx,cy,zbase,plateaus,n_pts,rx,ry,clip_x,clip_dir,seed):
     V=[];F=[];C=[]
-    rings=[]
-    for i in range(layers):
-        t=i/(layers-1)
-        z=zbase+height*t+18*math.sin(i*2.3+seed)
-        rx=rx0+(rx1-rx0)*(t**0.7); ry=ry0+(ry1-ry0)*(t**0.6)
-        n=64; pts=[]
-        for k in range(n):
-            a=2*math.pi*k/n
-            rr=1.0+0.10*math.sin(a*3+seed+i*0.7)+0.05*math.sin(a*7+i*1.3+seed*2)
-            x=cx+rx*math.cos(a)*rr; y=cy+ry*math.sin(a)*rr
-            if clip_dir<0: x=min(x,clip_x-corridor_jitter*(0.2+0.8*hashf(i*3.1+k)))
-            else: x=max(x,clip_x+corridor_jitter*(0.2+0.8*hashf(i*3.1+k)))
-            pts.append((x,y,z))
-        rings.append(pts)
-    # side bands between consecutive rings
-    for i in range(layers-1):
-        a=rings[i]; b=rings[i+1]; n=len(a); base=len(V)
-        V.extend(a); V.extend(b)
-        col=PAL[i%len(PAL)]
-        for _ in range(2*n): C.append((col[0],col[1],col[2],1))
-        for k in range(n):
-            k2=(k+1)%n
-            F.append((base+k, base+k2, base+n+k2, base+n+k))
-    # top cap (fan)
-    top=rings[-1]; ctop=(cx,cy,top[0][2]); base=len(V)
-    V.append(ctop); col=PAL[(layers-1)%len(PAL)]
-    C.append((col[0],col[1],col[2],1))
-    n=len(top)
-    for k in range(n):
-        V.append(top[k]); C.append((col[0],col[1],col[2],1))
-    for k in range(1,n-1): F.append((base, base+k, base+k+1))
+    for li,(rs,hf,offx,offy) in enumerate(plateaus):
+        ztop=zbase+hf
+        pts=[]
+        for k in range(n_pts):
+            a=2*math.pi*k/n_pts
+            rr=rs*(1.0+0.13*math.sin(a*3+seed+li*2.1)+0.07*math.sin(a*7+seed*1.7+li*0.9))
+            x=cx+offx+rx*rr*math.cos(a)
+            y=cy+offy+ry*rr*math.sin(a)
+            if clip_dir<0: x=min(x,clip_x-25*hashf2(seed+li+k*1.1))
+            else: x=max(x,clip_x+25*hashf2(seed+li+k*1.1))
+            pts.append((x,y))
+        n=len(pts)
+        # cliff wall with 5 strata bands
+        bands=5
+        for b in range(bands):
+            zb=zbase+(ztop-zbase)*(b/bands); zt=zbase+(ztop-zbase)*((b+1)/bands)
+            col=STRATA_MUTED[(b+li*2+int(seed))%len(STRATA_MUTED)]
+            for k in range(n):
+                k2=(k+1)%n; x0,y0=pts[k]; x1,y1=pts[k2]
+                base=len(V)
+                V.extend([(x0,y0,zb),(x1,y1,zb),(x1,y1,zt),(x0,y0,zt)])
+                for _ in range(4): C.append((col[0]*(0.92+0.08*hashf2(seed*k+b)),col[1]*(0.92+0.08*hashf2(seed*k+b+1)),col[2]*(0.92+0.08*hashf2(seed*k+b+2)),1))
+                F.extend([(base,base+1,base+2),(base,base+2,base+3)])
+        # top plate
+        base=len(V); topcol=(0.92,0.89,0.80)
+        V.append((cx+offx,cy+offy,ztop)); C.append((*topcol,1))
+        for (x,y) in pts: V.append((x,y,ztop)); C.append((topcol[0]*(0.94+0.06*hashf2(x+y)),topcol[1]*(0.94+0.06*hashf2(x*1.3+y)),topcol[2]*0.97,1))
+        for k in range(1,n-1): F.append((base,base+k,base+k+1))
     me=bpy.data.meshes.new(name); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
     ob=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(ob)
     ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
     for i,c in enumerate(C): ca.data[i].color=c
-    me.materials.append(mat_canyon)
+    me.materials.append(mat_mesa)
     return ob
-# left: wide shallow terraces; right: fewer, steeper/wider bands (different rules)
-terraced_mass('d080_canyon_left',-3030,-5841,-330,1620,26,2350,780,3500,1500,-905,-1,3.7)
-terraced_mass('d080_canyon_right',3370,-5841,-330,1400,18,1750,650,3200,1400,1085,1,7.1)
+# left: three staggered plateaus ascending to the west; right: two broad plateaus
+mesa_mass('d080_canyon_left',-2550,-5600,-330,[(1.00,520,0,0),(0.72,950,-380,260),(0.46,1380,-720,500)],44,2500,3400,-905,-1,3.7)
+mesa_mass('d080_canyon_right',3050,-5600,-330,[(1.00,430,0,0),(0.66,860,420,320),(0.40,1240,760,540)],36,1800,3000,1085,1,7.1)
+# rock spires / broken blocks on the basin floor and ledges
+V=[];F=[];C=[]
+rock_mat=new_mat('d081_rock',(0.56,0.52,0.44),0.0,0.88,vertex_color=True)
+for i in range(70):
+    u=hashf2(i*3.3+1.1); v=hashf2(i*7.7+2.2); w=hashf2(i*1.3+3.3)
+    side=-1 if u<0.5 else 1
+    x=side*(-1100-1500*u) if side<0 else (1200+1500*u)
+    y=-2300-6500*v
+    z=surface_z(x,y) if 'surface_z' in globals() else ground_z(x,y)
+    r=18+60*w; h=40+260*v; seg=6
+    base=len(V); ring=[]
+    for k in range(seg):
+        a=2*math.pi*k/seg; ring.append(len(V)); V.append((x+r*math.cos(a)*(0.7+0.5*hashf2(i+k)),y+r*math.sin(a)*(0.7+0.5*hashf2(i+k+7)),z))
+    top=len(V); V.append((x+30*(u-0.5),y+30*(v-0.5),z+h))
+    for k in range(seg): F.append((ring[k],ring[(k+1)%seg],top))
+    F.append(tuple(reversed(ring)))
+    tone=[(0.56,0.52,0.44),(0.62,0.56,0.46),(0.50,0.48,0.42),(0.66,0.58,0.50)][int(w*4)%4]
+    for _ in range(seg+1): C.append((tone[0]*(0.9+0.2*hashf2(i)),tone[1]*(0.9+0.2*hashf2(i+1)),tone[2]*(0.9+0.2*hashf2(i+2)),1))
+me=bpy.data.meshes.new('d081_rock_spires'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_rock_spires',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(rock_mat)
 # ---- A02 shared-boundary water/bank (single profile each) ----
 mat_water=new_mat('d080_water',(0.05,0.12,0.16),0.0,0.045)
 mat_bank=new_mat('d080_bank',(0.78,0.76,0.68),0.0,0.92,vertex_color=True)
@@ -521,8 +541,8 @@ def build_band(name_water,name_bank,y0,y1,zlevel,centerline,halfwidth,bank_out,b
     for i in range(steps+1):
         t=i/steps; y=y0+(y1-y0)*t
         c=centerline(y); w=halfwidth(y)
-        L.append((c-w-6*math.sin(t*9+seed),y,zlevel))
-        R.append((c+w+6*math.sin(t*11+seed*2),y,zlevel))
+        L.append((c-w-6*math.sin(t*9+seed),y,zlevel-0.8))
+        R.append((c+w+6*math.sin(t*11+seed*2),y,zlevel-0.8))
     # water surface quads
     for i in range(steps):
         b=len(wV); wV.extend([L[i],R[i],L[i+1],R[i+1]]); wF.extend([(b,b+1,b+3),(b,b+3,b+2)])
@@ -565,8 +585,8 @@ for k in range(N):
 for k in range(N):
     k2=(k+1)%N
     x0,y0=loop[k]; x1,y1=loop[k2]
-    dx,dy=x0-cx,y0-cy; d=math.hypot(dx,dy) or 1; ox,oy=dx/d*220,dy/d*220
-    b=len(banV); banV.extend([(x0,y0,-579.2),(x0+ox,y0+oy,-309.5),(x1,y1,-579.2),(x1+ox,y1+oy,-309.5)])
+    dx,dy=x0-cx,y0-cy; d=math.hypot(dx,dy) or 1; ox,oy=dx/d*90,dy/d*90
+    b=len(banV); banV.extend([(x0,y0,-580.2),(x0+ox,y0+oy,-309.5),(x1,y1,-580.2),(x1+ox,y1+oy,-309.5)])
     for c in [(0.55,0.62,0.60),(0.86,0.83,0.74),(0.55,0.62,0.60),(0.86,0.83,0.74)]: banC.append((c[0],c[1],c[2],1))
     banF.extend([(b,b+1,b+3),(b,b+3,b+2)])
 me=bpy.data.meshes.new('d080_pool_water'); me.from_pydata([Vector(v) for v in poolV],[],poolF); me.validate(); me.update()
@@ -579,6 +599,185 @@ for i,c in enumerate(banC): ca.data[i].color=c
 me.materials.append(mat_bank)
 for pp in me.polygons: pp.use_smooth=True
 print('D080 Batch A re-form built')
+
+# --- D081 Phase A: composite landscape — vessels, settlement, vegetation, giant silhouette ---
+import math
+def hashv(n):
+    v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
+def make_vc_mat(name,rough=0.9,metal=0.0):
+    m=bpy.data.materials.new(name); m.use_nodes=True
+    nt=m.node_tree; bs=nt.nodes['Principled BSDF']
+    ca=nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name='Col'
+    nt.links.new(ca.outputs['Color'],bs.inputs['Base Color'])
+    bs.inputs['Roughness'].default_value=rough; bs.inputs['Metallic'].default_value=metal
+    return m
+mat_ceramic=make_vc_mat('d081_ceramic',0.22,0.0)
+mat_settle=make_vc_mat('d081_settlement',0.65,0.05)
+mat_plant=make_vc_mat('d081_plant',0.85,0.0)
+mat_paper=make_vc_mat('d081_paper_cutout',0.95,0.0)
+# --- giant ceramic vessels (lathe profiles), one merged mesh ---
+pot_profiles=[
+ [(0.0,0.0),(210,0),(285,24),(390,120),(480,285),(450,450),(345,585),(240,645),(264,705),(210,750)],
+ [(0.0,0.0),(135,0),(180,18),(255,84),(306,186),(285,294),(210,375),(150,420),(168,456),(132,486)],
+ [(0.0,0.0),(90,0),(120,12),(165,60),(186,126),(168,192),(120,240),(84,270),(96,294),(72,312)],
+]
+pot_centers=[(-420,-3650),(520,-3100),(1180,-4300)]
+V=[];F=[];C=[]
+for pi,(prof,(cx,cy)) in enumerate(zip(pot_profiles,pot_centers)):
+    base=ground_z(cx,cy)+2
+    seg=40; ringmap=[]
+    for (r,z) in prof:
+        ring=[]
+        for k in range(seg):
+            a=2*math.pi*k/seg
+            ring.append(len(V))
+            V.append((cx+r*math.cos(a),cy+r*math.sin(a),base+z))
+        ringmap.append(ring)
+    for i in range(len(prof)-1):
+        a=ringmap[i]; b=ringmap[i+1]
+        for k in range(seg):
+            k2=(k+1)%seg
+            F.append((a[k],a[k2],b[k2],b[k]))
+    # cap bottom + top ring close
+    for k in range(1,seg-1):
+        F.append((ringmap[0][0],ringmap[0][k+1],ringmap[0][k]))
+        F.append((ringmap[-1][0],ringmap[-1][k],ringmap[-1][k+1]))
+    for _ in V: pass
+    tone=[(0.88,0.78,0.66),(0.80,0.62,0.58),(0.72,0.70,0.64)][pi%3]
+    for ri,(r,z) in enumerate(prof):
+        for k in range(seg):
+            c=(tone[0]*(0.9+0.1*hashv(pi*7+ri)),tone[1]*(0.9+0.1*hashv(pi*5+ri)),tone[2]*(0.9+0.1*hashv(pi*3+ri)))
+            C.append((c[0],c[1],c[2],1))
+me=bpy.data.meshes.new('d081_vessels'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_vessels',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_ceramic); 
+for pp in me.polygons: pp.use_smooth=True
+# --- settlements: clustered stacked boxes along both canyon ledges, merged ---
+def canyon_bvh():
+    trees=[]
+    for nm in ['d080_canyon_left','d080_canyon_right']:
+        o=bpy.data.objects.get(nm)
+        if o:
+            vs=[o.matrix_world @ vv.co for vv in o.data.vertices]
+            polys=[[i for i in pp.vertices] for pp in o.data.polygons]
+            trees.append(BVHTree.FromPolygons(vs,polys,all_triangles=False))
+    return trees
+ctrees=canyon_bvh()
+def surface_z(x,y):
+    for t in ctrees:
+        h=t.ray_cast(Vector((x,y,3000.0)),Vector((0,0,-1.0)),20000.0)
+        if h[0] is not None: return h[0].z
+    return ground_z(x,y)
+V=[];F=[];C=[]
+settle_id=0
+for side in [-1,1]:
+    for cluster in range(7):
+        cy=-2600-520*cluster-200*hashv(cluster*3.3+side)
+        for n in range(11):
+            u=hashv(n*7.1+cluster*3.7+side*11)
+            v=hashv(n*3.3+cluster*5.1+side*7)
+            w=hashv(n*1.7+cluster*9.1+side*3)
+            x=(side*(-1080-260*u)) if side<0 else (1090+260*u)
+            y=cy+240*(v-0.5)
+            z=surface_z(x,y)
+            if z is None: continue
+            sx=30+54*u; sy=30+54*v; sz=40+130*w
+            base=len(V)
+            x0,x1=x-sx/2,x+sx/2; y0,y1=y-sy/2,y+sy/2; z0,z1=z+1,z+sz
+            V.extend([(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)])
+            F.extend([(base,base+1,base+2),(base,base+2,base+3),(base+4,base+6,base+5),(base+4,base+7,base+6),
+                      (base,base+4,base+5),(base,base+5,base+1),(base+1,base+5,base+6),(base+1,base+6,base+2),
+                      (base+2,base+6,base+7),(base+2,base+7,base+3),(base+3,base+7,base+4),(base+3,base+4,base)])
+            tone=[(0.86,0.82,0.72),(0.78,0.74,0.64),(0.88,0.80,0.70),(0.72,0.68,0.60)][int(u*4)%4]
+            for _ in range(8): C.append((tone[0],tone[1],tone[2],1))
+            settle_id+=1
+me=bpy.data.meshes.new('d081_settlement'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_settlement',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_settle)
+for pp in me.polygons: pp.use_smooth=False
+# --- vegetation / fungus clusters: cones+spheres stalks, merged ---
+V=[];F=[];C=[]
+def add_cone(cx,cy,cz,r,h,seg=7,tone=(0.55,0.60,0.35)):
+    base=len(V); ring=[]
+    for k in range(seg):
+        a=2*math.pi*k/seg; ring.append(len(V)); V.append((cx+r*math.cos(a),cy+r*math.sin(a),cz))
+    tip=len(V); V.append((cx,cy,cz+h))
+    for k in range(seg):
+        F.append((ring[k],ring[(k+1)%seg],tip))
+    F.append(tuple(reversed(ring)))
+    for _ in range(seg+1): C.append((tone[0]*(0.85+0.3*hashv(cx*0.1+cy)),tone[1]*(0.85+0.3*hashv(cy*0.1+cz)),tone[2]*(0.85+0.3*hashv(cx+cz)),1))
+for i in range(260):
+    u=hashv(i*3.3+1.1); v=hashv(i*7.7+2.2); w=hashv(i*1.3+3.3)
+    side=-1 if u<0.5 else 1
+    x=(side<0)*(-950-420*u) + (side>0)*(1080+420*u)
+    y=-2400-6200*v
+    z=surface_z(x,y)
+    if z is None: z=ground_z(x,y)
+    tone=[(0.52,0.58,0.34),(0.62,0.55,0.30),(0.45,0.52,0.38),(0.70,0.62,0.48)][int(w*4)%4]
+    for q in range(3):
+        qx=x+(hashf2(i*3.1+q)-0.5)*40; qy=y+(hashf2(i*5.7+q)-0.5)*40
+        qz=surface_z(qx,qy) if 'surface_z' in globals() else z
+        if qz is None: qz=z
+        add_cone(qx,qy,qz+1,4+9*hashf2(i+q),10+34*w,7,tone)
+    if w>0.55:
+        add_cone(x+10,y+6,z+0.5,3+5*u,6+14*v,6,(0.70,0.60,0.50))
+me=bpy.data.meshes.new('d081_flora'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_flora',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_plant)
+# --- giant 2D animal silhouette (paper cutout bull) standing at distance ---
+bull_pts=[(0,0),(120,0),(150,20),(300,10),(340,60),(320,130),(260,150),(230,210),(150,220),(120,260),(80,260),(70,210),(40,205),(30,160),(-20,150),(-30,90),(-10,60)]
+V=[];F=[];C=[]
+bx,by,bz=240,-2150,0
+zbase=surface_z(bx,by) or ground_z(bx,by)
+scale=6.5
+front=len(V)
+for (px,py) in bull_pts: V.append((bx+px*scale,by,zbase+py*scale+2))
+back=len(V)
+for (px,py) in bull_pts: V.append((bx+px*scale,by+34,zbase+py*scale+2))
+for k in range(1,len(bull_pts)-1): F.append((front,front+k,front+k+1))
+for k in range(1,len(bull_pts)-1): F.append((back,back+k+1,back+k))
+n=len(bull_pts)
+for k in range(n):
+    k2=(k+1)%n
+    F.append((front+k,front+k2,back+k2,back+k))
+for _ in V: C.append((0.10,0.10,0.10,1))
+me=bpy.data.meshes.new('d081_bull_silhouette'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_bull_silhouette',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_paper)
+# ground strata slabs to break the empty floor
+V=[];F=[];C=[]
+for i in range(90):
+    u=hashf2(i*3.7+0.3); v=hashf2(i*5.1+1.7); w=hashf2(i*9.3+2.9)
+    x=(u-0.5)*2600; y=-2600-6800*v
+    z=surface_z(x,y) if 'surface_z' in globals() else ground_z(x,y)
+    if z is None: z=ground_z(x,y)
+    rx=40+120*u; ry=30+90*w; th=4+10*v
+    n=7; base=len(V); ring=[]
+    for k in range(n):
+        a=2*math.pi*k/n; rr=1+0.35*(hashf2(i*2.1+k)-0.5)
+        ring.append(len(V)); V.append((x+rx*rr*math.cos(a),y+ry*rr*math.sin(a),z+th))
+    for k in range(n): V.append((x+rx*(1+0.3*(hashf2(i+k)-0.5))*math.cos(2*math.pi*k/n),y+ry*(1+0.3*(hashf2(i+k+3)-0.5))*math.sin(2*math.pi*k/n),z))
+    top=[len(V)-n+k for k in range(n)]
+    for k in range(n):
+        k2=(k+1)%n
+        F.append((ring[k],ring[k2],top[k2],top[k]))
+    F.append(tuple(reversed(ring)))
+    tone=[(0.86,0.82,0.72),(0.80,0.74,0.62),(0.74,0.68,0.56),(0.90,0.86,0.76)][int(w*4)%4]
+    for _ in range(2*n): C.append((tone[0],tone[1],tone[2],1))
+me=bpy.data.meshes.new('d081_ground_slabs'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_ground_slabs',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(rock_mat)
+print('D081 Phase A composite built: vessels, settlements',settle_id,'flora, bull, slabs')
 
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os

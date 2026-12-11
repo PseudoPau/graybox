@@ -1,0 +1,105 @@
+# D081 / 千高原 — overnight production checkpoint
+
+Candidate: `graybox-mvp/public/final/studies/world-review-v2/world.html`
+Branch `codex/world-building-system` · status **candidate / self-checked**, not
+art-accepted · D080 Batch A baseline 4b05001 (kept as `variant-d080a.glb`).
+
+## What actually changed this run
+
+### Asset / composition (G01, G03, G02 partial)
+- Removed from the active asset (D080 Batch A, still in effect): D079 add-ons, old
+  skins/overlays/masses, the `T_sediment`/`T_sedge`/`author_shore_*` shoreline stack,
+  weak actors/props and registration traces (nodes 447→259, materials 403→255).
+- Rebuilt the +6…+3 blockout as one composite:
+  - two **eroded mesa masses** (stacked irregular plateaus, five muted strata bands
+    on each cliff wall, shared corridor-facing cut walls at x≈−905 / +1085),
+  - 70 broken **rock spires** and 90 **ground strata slabs** occupying the basin
+    floor,
+  - **154 settlement blocks** in clusters along both cliff feet,
+  - ~780 **plant/fungus clusters** (cones/stalks, muted greens/ochre/rose),
+  - three **giant ceramic vessels** (lathe profiles, up to ~480 radius × 750 height)
+    as the scale anomaly in the corridor,
+  - one **giant 2D animal silhouette** (paper-cutout bull polygon, ~1.7k units wide)
+    in the mid-distance,
+  - **shared-boundary water**: an approach stream and a macro pool, each built from a
+    single profile with the bank and water sharing the exact shoreline vertices;
+    low-roughness dark-teal water with a generated PMREM environment,
+  - **P02 woven strand bundle** (320 strands × 26 segments + 320 points, runtime)
+    with a real wind field displacing free ends every frame.
+- D080 Batch A P01/P02/A02 remain: layered relief, woven field, single-profile water.
+
+### Loader / render / materials (V01, V02, V03 partial)
+- Loader: multi-primitive meshes/materials, node TRS/hierarchy baked, linear
+  baseColor/emissive, TEXCOORD_0/COLOR_0, **baseColor + normal + metallic-roughness +
+  AO map support** (UV-gated, correct colour spaces, explicit unsupported list),
+  shadow flags, `?glb=` fixture path. Fixture `fixture-w04b.glb` (framed textured
+  multi-primitive + vertex-colour cube + multipart motion) loads with zero errors.
+- Render: Neutral tone mapping + exposure 1.1, scale-aware shadow fit around the
+  camera focus, generated PMREM environment on water, protected −1…−5 band restored
+  to the original ACES/exposure/sun climate.
+- Materials: five visible families via vertex colours + metallic/roughness (mineral
+  strata, ceramic vessels, settlement plaster, plant/fungus, paper cutout, water).
+  No baked normal/AO/roughness textures authored yet (loader path is ready).
+
+## Evidence (actual runtime / current SHA)
+
+- Same-view A/B **+6/+5/+4/+3**: `evidence/d081/before-*.png` (D080 Batch A via
+  `?glb=variant-d080a.glb`, distinct asset hash) vs `after-*.png` (current).
+- Axonometric `axonometric.png` and oblique `oblique.png` (Cycles renders of the
+  current GLB; runtime-only P02 strands are absent from offline renders — noted).
+- Full regression on the current candidate: `evidence/d081/regression/manifest.json`
+  — 19/19 states, S02 (6) + S04 (12) strips, matched −1/−3/−5 controls, stop/reverse
+  2.874→2.921, reader/pause, full W/S trip **253.5 s** ending at exponent −5.981,
+  reload bounded (40 geometries / 3 textures), **zero console/page errors**;
+  recording `regression/trip.webm`.
+- Performance (headless Chromium, 1100×700): 59.9 fps at tested states; +3 view
+  26 draw calls / 268,911 triangles / 3 textures / 100 geometries. No viewport or
+  quality reduction used to hide defects.
+- Current candidate GLB sha256 `2665565bbaa89b43692908af1ce7ca56961b5f2cafd772b0b62b04b33b1f8f7b`.
+
+## Self-check (PASS / FAIL / UNVERIFIED)
+
+| item | verdict | note |
+| --- | --- | --- |
+| +6 silhouette / height / layering | PARTIAL | mesas + vessels + settlement read, but still sparse and pale |
+| +5 giant vs small, depth | FAIL | weak: few giant-scale encounters, midground thin |
+| +4 water/rock/plant/artefact contact | PARTIAL | pool + bank + vessels present; bank fins remain, palette flat |
+| +3 interior wrapping | FAIL | still a pale open corridor, few enclosing structures |
+| +2…0 continuity | PARTIAL | stream/ground continue; Black Square intact; no dynamic transition |
+| −1…−5 protected band | PASS (unchanged) | original D032/D065 runtime untouched; matched controls in regression |
+| −6…−9 terminal | UNVERIFIED/FAIL | not rebuilt this run; still the old blockout |
+| material distinction | PARTIAL | ceramic/water/rock/plant differ; overall too pale/plastic |
+| lighting / air perspective | PARTIAL | shadows/tonemap improved; fog/haze, contact AO and richer light still needed |
+| S02 / S04 seams | FAIL (open) | unchanged, not yet continuous |
+| navigation/stop/reverse/reader/pause | PASS | regression checks |
+| reproducible generation | PARTIAL | single builder `scripts/blender/fix-review-v2-assets.py`, seeds/params inline; D080/D081 parameters not yet extracted to docs |
+
+## Strongest / weakest
+
+- Strongest: **+6** composite (mesa cliffs + giant vessels + settlement + pool +
+  bull) — the first frame where the world reads as one place.
+- Weakest: **+4/+3** interior (pale, empty corridor) and **−6…−9** (old blockout).
+- Trade-off: silhouette/placement first; single objects and communities are
+  schematic; no baked PBR detail yet.
+
+## Remaining defects, priority order
+
+1. +3/+4 interior: add enclosing growth structures/communities and a denser
+   midground; the corridor must not be a pale empty road.
+2. Material quality: author baked base/normal/roughness/AO for rock strata, ceramic,
+   plaster, plant, paper; current palette still too uniform and pale.
+3. Pool bank fins (per-station offset geometry) — replace with a shared smooth rim.
+4. Giant bull silhouette is a crude polygon; refine the profile or replace with a
+   stronger 2D animal/paper cutout.
+5. +5 scale: meaningful giant-scale encounter and depth layering.
+6. C01: +3→+2→+1→0 material transition; −5→−6→−9 rebuild inheriting original
+   relation lines; S02/S04 continuity without scene switches.
+7. M01: shared wind/time dynamics beyond P02 (flight, hanging lights, springs,
+   ripples) with one input driving multiple responses; R01: instancing/LOD/baking
+   budget and device numbers.
+8. Phase E: full-axis audit and iterative correction after C/D.
+
+## Next run start
+
+Continue from this checkpoint: fix 1–4 first, then C01 and the terminal, then M01/R01
+and the audit loop. Keep the D080 batch-A baseline and this checkpoint as rollback.
