@@ -27,6 +27,12 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batch, deliver matched runtime screenshots + detail/section/oblique + motion checks and updated defects. No new design loop. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D078 W05 baseline (2026-12-11)
+
+- Tone mapping baseline switched to Neutral + exposure 1.1 (ACES washed out the W04 linear-correct palette); overridable via `?tm=`/`?exposure=`.
+- Scale-aware shadow coverage: per-frame shadow frustum fit around camera forward focus (R=clamp(camera.far*0.1,12,5000)) replaces the fixed ±8 frustum; cast shadows now exist across scales, 59.9 fps, zero errors.
+- Evidence: `evidence/w05/{before-aces-shadow,neutral-shadow}-{scale6,scale2}.png`. Water planar reflection and distant baked contact/AO remain open.
+
 ## D078 W02 spatial survey started (2026-12-11)
 
 - Real runtime capture on `95019bd`: 19 states +9…−9 and both seam strips (S02/S04 @0.05 scale), zero errors — `world-review-v2/evidence/d078/`.

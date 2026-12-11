@@ -397,9 +397,30 @@ function buildRealBank(){
   out.faces=(out.water?out.water.faces:0)+(out.bank?out.bank.faces:0);
   return out;
 }
-  const EXPOSURE_OVERRIDE=(new URLSearchParams(location.search)).get('exposure');
+  const PARAMS=new URLSearchParams(location.search);
+ const EXPOSURE_OVERRIDE=PARAMS.get('exposure')||'1.1';
+ const TM_OVERRIDE=PARAMS.get('tm');
+ const SUN_DIR=new THREE.Vector3(-3,6,5).normalize();
+ let sunLight=null;scene.traverse(o=>{if(o.isDirectionalLight&&!sunLight)sunLight=o;});
+ if(sunLight){if(!sunLight.target||!sunLight.target.parent)scene.add(sunLight.target);}
+ const TM_MAP={aces:THREE.ACESFilmicToneMapping,agx:THREE.AgXToneMapping,neutral:THREE.NeutralToneMapping,linear:THREE.LinearToneMapping};
+ // W05 baseline choice: Neutral tonemapping keeps material saturation under the
+ // corrected linear colour pipeline (ACES default washed the palette out).
+ renderer.toneMapping=TM_MAP[TM_OVERRIDE]??THREE.NeutralToneMapping;
+ function fitShadow(){
+   if(!sunLight)return;
+   const reach=(typeof camera.far==='number'&&isFinite(camera.far))?camera.far:100;
+   const R=Math.min(Math.max(reach*0.10,12),5000);
+   const fwd=new THREE.Vector3(0,0,-1).applyQuaternion(camera.quaternion);
+   const focus=camera.position.clone().add(fwd.multiplyScalar(Math.max(R*0.55,8)));
+   sunLight.target.position.copy(focus);
+   sunLight.position.copy(focus).add(SUN_DIR.clone().multiplyScalar(R*2.2));
+   const sc=sunLight.shadow.camera;sc.left=-R;sc.right=R;sc.top=R;sc.bottom=-R;sc.near=0.1;sc.far=R*6;sc.updateProjectionMatrix();
+   sunLight.shadow.bias=-0.0006;
+   renderer.shadowMap.needsUpdate=true;
+ }
  const real=renderer.render.bind(renderer);
- renderer.render=(s,c)=>{if(s!==scene)return real(s,c);if(EXPOSURE_OVERRIDE)renderer.toneMappingExposure=parseFloat(EXPOSURE_OVERRIDE);const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
+ renderer.render=(s,c)=>{if(s!==scene)return real(s,c);if(EXPOSURE_OVERRIDE)renderer.toneMappingExposure=parseFloat(EXPOSURE_OVERRIDE);fitShadow();const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
   outer.visible=useOuter;final.visible=useFinal;if(!window.__noForceVisible)for(const g of [outer,final])for(const o of g.children)o.visible=true;
   for(const {o,m,base} of anim){if(!useOuter)continue;if(m.type==='cloth'){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=base[3*i],q=Math.max(0,Math.min(1,(x-m.pivot[0]-37)/m.length));a.setY(i,base[3*i+1]+m.amplitude*q*Math.sin(t*2.4-q*4));}a.needsUpdate=true;}else if(m.type==='gate'){const a=m.amplitude*Math.sin(t*.67),p=new THREE.Vector3(...m.pivot);o.rotation.y=a;o.position.copy(p).sub(p.clone().applyAxisAngle(new THREE.Vector3(0,1,0),a));}else{o.position.set(m.amplitude*Math.sin(t*.6+m.phase),m.amplitude*.18*Math.sin(t*1.7+m.phase),m.amplitude*.5*Math.cos(t*.6+m.phase));}}
   const hidden=[];if(useOuter||fullyFinal)for(const o of original){if(o.visible){hidden.push(o);o.visible=false;}}

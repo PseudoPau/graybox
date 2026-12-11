@@ -654,3 +654,10 @@ Author requests review of D077 shore and a ChatGPT-led prioritized correction li
 - Captured 19 scales (+9…−9) and both seam strips (S02 step 0.05, S04 step 0.05) on the latest candidate (`95019bd`); zero console/page errors. Evidence in `world-review-v2/evidence/d078/`.
 - Blender audit of the derived GLB: 400 meshes, 5,138 AABB-overlap pairs (broadphase candidates only), BVH triangle overlap on the top 400 → 48 pairs with actual intersections, plus targeted checks. Confirmed: all 8 fence posts pierce `T_sediment` (23–26 tri pairs each); `T_lichen`×`T_ground` 108; `T_bent_edge_0`×`T_sediment` 22; shoreline cluster `T_sedge/T_ground/T_sediment` 178/57/38 (C03-01 open). Ring×stand now 0 (fix verified).
 - Register: `docs/final/evidence/world-review-v2/W02-SPATIAL-AUDIT.md`. First repair batch proposed: W02-B lichen arch, W02-C bent edge; fence held for the author's third priority; large-mass/orbit pairs need visual assessment before separation.
+
+
+## 2026-12-11 — D078 W05 baseline: neutral tone mapping + scale-aware shadows
+
+- W04's linear-correct colour pipeline made the old ACES/exposure look washed out; W05 sets `NeutralToneMapping` with exposure 1.1 as the reversible baseline (overridable via `?tm=`/`?exposure=`) — material saturation returns without a new engine.
+- Replaced the fixed ±8-unit shadow frustum with a per-frame, scale-adaptive fit around the camera's forward focus (R = clamp(camera.far*0.1, 12, 5000), sun target follows focus, bias re-set, shadow map refresh each frame). Cast shadows now exist across scales; 59.9 fps and zero errors in tested views.
+- Remaining W05 items: baked contact/AO for distant static cases and water planar reflection when the +6→+3 slice focuses on water.
