@@ -667,3 +667,11 @@ Author requests review of D077 shore and a ChatGPT-led prioritized correction li
 
 - Vertex colours now reach the material (COLOR_0 → vertexColors, proven by fixture), missing normals computed after index assignment, extra material maps flagged as unsupported, named mesh resolver added for the nodes consumed by the optional generators (`?tools=1`, `?bank=1` now function, zero errors), multipart motion attaches to the node group (all primitives move together with pivot), sheet removal guarded by identity verification, and the W05 lookdev is scoped so the protected −1…−5 band keeps the original ACES/exposure/sun climate.
 - Enhanced fixture `fixture-w04b.glb` (framed checker multi-primitive cube + vertex-colour cube + `?fixtureMove=1` multipart motion) loads through the actual candidate path with zero errors.
+
+
+## 2026-12-11 — D079 first integrated-field delivery: technical gate mostly met, visual gate open
+
+- §0 compatibility corrections landed (fc0f0c8): vertex colours proven, named mesh resolver restores ?tools/?bank, multipart motion attached to node groups, sheet removal guarded, protected band keeps original look, enhanced fixture (textured multi-primitive + vertex-colour + motion) loads with zero errors.
+- Delivered a reproducible integrated +6→+3 ensemble: tower assembly (base/platform/bracing/railing/pipe), anchored tension skin (edge ropes/fibres/clamps), layered mineral cut, water material + small PMREM reflection, dependency demo via D079_ANCHOR_LIFT (+80 rebuild, default restored).
+- Runtime: zero errors across default/tools/bank/protected-band runs; full regression 19 states + S02/S04 strips + controls + stop/reverse + reader/pause + trip 270.1 s; 59.9 fps, 382k triangles at the +3 view, 74 calls, 3 textures.
+- Visual gate OPEN (reported with actual views): cut detached/floating, tower thin and pipe unsupported end, skin pale/unresolved anchor, five material roles not distinguishable, +4 water still flat, heavy +6 shadowing; W16 register and W17 propagation proof incomplete. Fixes listed in D079-DELIVERY.md; stop before scale propagation for review.

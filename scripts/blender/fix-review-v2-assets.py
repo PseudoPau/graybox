@@ -267,6 +267,179 @@ add_mesh('author_shore_bank',bankV,bankF,(0.86,0.82,0.72))
 add_mesh('author_shore_wet',wetV,wetF,(0.62,0.66,0.64))
 print('BANK verts',len(bankV),'faces',len(bankF),'WET verts',len(wetV),'faces',len(wetF),'valid',ok_bank and ok_wet)
 
+# --- D079 integrated +6..+3 ensemble (G01 cut / G02 tension skin / G03 tower) ---
+import math
+from mathutils import Vector
+datum=bpy.data.objects.get('MS02_F01_pale_continuous_datum')
+dtree=bvh(datum) if datum else None
+def ground_z(x,y):
+    if dtree:
+        h=dtree.ray_cast(Vector((x,y,3000.0)),Vector((0,0,-1.0)),20000.0)
+        if h[0] is not None: return h[0].z
+    return -309.5
+def new_mat(name,color,metallic=0.0,rough=0.9,vertex_color=False):
+    m=bpy.data.materials.new(name); m.use_nodes=True
+    nt=m.node_tree; bsdf=nt.nodes['Principled BSDF']
+    if vertex_color:
+        ca=nt.nodes.new('ShaderNodeVertexColor'); ca.layer_name='Col'
+        nt.links.new(ca.outputs['Color'],bsdf.inputs['Base Color'])
+    else:
+        bsdf.inputs['Base Color'].default_value=(*color,1)
+    bsdf.inputs['Metallic'].default_value=metallic
+    bsdf.inputs['Roughness'].default_value=rough
+    return m
+mat_metal=new_mat('d079_painted_metal',(0.12,0.15,0.13),0.55,0.42)
+mat_skin=new_mat('d079_woven_skin',(0.86,0.80,0.66),0.0,0.92)
+mat_cut=new_mat('d079_mineral_cut',(0.8,0.8,0.8),0.0,0.9,vertex_color=True)
+# water read: make the flat water surfaces watery (low roughness, teal)
+for wn in ['MS02_W01_level_water_intersection','T_sediment']:
+    wo=bpy.data.objects.get(wn)
+    if wo:
+        wm=bpy.data.materials.new('d079_water_'+wn); wm.use_nodes=True
+        bs=wm.node_tree.nodes['Principled BSDF']
+        bs.inputs['Base Color'].default_value=(0.10,0.22,0.26,1)
+        bs.inputs['Metallic'].default_value=0.0
+        bs.inputs['Roughness'].default_value=0.06
+        bs.inputs['IOR'].default_value=1.33
+        wo.data.materials.clear(); wo.data.materials.append(wm)
+        for pp in wo.data.polygons: pp.use_smooth=True
+# wet shore darker
+shore_wet=bpy.data.objects.get('author_shore_wet')
+if shore_wet and shore_wet.data.materials:
+    m=shore_wet.data.materials[0]; nt=m.node_tree
+    if nt:
+        nt.nodes['Principled BSDF'].inputs['Base Color'].default_value=(0.45,0.50,0.48,1)
+        nt.nodes['Principled BSDF'].inputs['Roughness'].default_value=0.72
+# ---- G03 tower assembly at existing A01 tower ----
+parts_metal=[]
+def box_obj(name,center,size,rot=(0,0,0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=center)
+    o=bpy.context.active_object; o.name=name; o.scale=size; o.rotation_euler=rot
+    o.data.materials.append(mat_metal); parts_metal.append(o); return o
+def bar(name,p0,p1,thick):
+    p0=Vector(p0);p1=Vector(p1);d=p1-p0;L=d.length
+    mid=(p0+p1)/2;z=Vector((0,0,1))
+    if d.length<1e-6: return
+    axis=z.cross(d.normalized())
+    if axis.length<1e-6: rot=(0,0,0)
+    else:
+        axis.normalize(); ang=z.angle(d.normalized()); q=__import__('mathutils').Quaternion(axis,ang); rot=q.to_euler()
+    bpy.ops.mesh.primitive_cube_add(size=1, location=mid)
+    o=bpy.context.active_object; o.name=name; o.scale=(thick,thick,L); o.rotation_euler=rot
+    o.data.materials.append(mat_metal); parts_metal.append(o); return o
+posts=[(675,-3685),(925,-3685),(925,-3915),(675,-3915)]
+# base plates at the actual ground
+for i,(x,y) in enumerate(posts):
+    gz=ground_z(x,y)
+    box_obj('d079_base_%d'%i,(x,y,gz+6),(170,170,14))
+# platform above the upper ring
+plat_z=470
+box_obj('d079_platform',(800,-3800,plat_z),(330,330,16))
+for i,(x,y) in enumerate(posts):
+    box_obj('d079_plat_leg_%d'%i,(x,y,plat_z-8),(34,34,26))
+# cross bracing in two bays
+for (a,b) in [((675,-3685),(925,-3915)),((925,-3685),(675,-3915))]:
+    bar('d079_brace_lo_a',(a[0],a[1],150),(b[0],b[1],330),16)
+    bar('d079_brace_lo_b',(b[0],b[1],150),(a[0],a[1],330),16)
+    bar('d079_brace_hi_a',(a[0],a[1],560),(b[0],b[1],690),14)
+# railing
+for p0,p1 in [((650,-3950,plat_z+40),(950,-3950,plat_z+40)),((650,-3650,plat_z+40),(950,-3650,plat_z+40)),
+              ((650,-3950,plat_z+40),(650,-3650,plat_z+40)),((950,-3950,plat_z+40),(950,-3650,plat_z+40))]:
+    bar('d079_rail',p0,p1,10)
+# pipe interface from the platform to the left mass wall (x=-861)
+pipe_y=-3800; pipe_z=plat_z+40
+p0=Vector((640,pipe_y,pipe_z)); p1=Vector((-880,pipe_y,pipe_z+12))
+bar('d079_pipe',p0,p1,26)
+for hx in [250,-150,-550]:
+    gz=ground_z(hx,pipe_y)
+    bar('d079_pipe_support',(hx,pipe_y,gz),(hx,pipe_y,pipe_z-20),12)
+bpy.ops.object.select_all(action='DESELECT')
+for o in parts_metal: o.select_set(True)
+bpy.context.view_layer.objects.active=parts_metal[0]
+bpy.ops.object.join(); tower=bpy.context.active_object; tower.name='d079_tower_assembly'
+# ---- G02 anchored tension skin between tower top and left mass wall ----
+ANCHOR_LIFT=float(__import__('os').environ.get('D079_ANCHOR_LIFT','0'))
+import bmesh
+# anchor lines: A on tower top (x 640..720, y -3800, z 700+lift), B on left mass wall (x -861, y -3650..-3900, z 660+lift)
+sag=130.0
+nx,ny=22,9
+verts=[];faces=[];cols=[]
+for j in range(ny):
+    ty=j/(ny-1)
+    ax=640+80*ty; az=700+ANCHOR_LIFT
+    bx=-861; bz=660+ANCHOR_LIFT
+    by=-3650-250*ty  # spread along the wall
+    for i in range(nx):
+        tx=i/(nx-1)
+        # interpolate along x from A to B; y stays near line average, z sags
+        x=ax*(1-tx)+bx*tx
+        y=(-3800)*(1-tx)+by*tx
+        z=(az*(1-tx)+bz*tx)-sag*math.sin(math.pi*tx)*(0.6+0.4*ty)
+        verts.append((x,y,z))
+        k=0.06*math.sin(i*1.3+j*0.7)
+        cols.append((0.86+k,0.80+k,0.66+k,1))
+for j in range(ny-1):
+    for i in range(nx-1):
+        a=j*nx+i;b=a+1;c=a+nx+1;d=a+nx
+        faces.append((a,b,c,d))
+me=bpy.data.meshes.new('d079_tension_skin'); me.from_pydata(verts,[],faces); me.validate(); me.update()
+skin=bpy.data.objects.new('d079_tension_skin',me); scene.collection.objects.link(skin)
+colattr=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(cols): colattr.data[i].color=c
+me.materials.append(mat_skin)
+# edge ropes + fine fibres + clamps (metal)
+parts_rope=[]
+for edge in [0,ny-1]:
+    pts=[Vector(verts[edge*nx+i]) for i in range(nx)]
+    for i in range(nx-1):
+        bar('d079_edge_rope',pts[i],pts[i+1],7)
+for j in range(1,ny-1,2):
+    pts=[Vector(verts[j*nx+i]) for i in range(nx)]
+    for i in range(0,nx-1,2):
+        o=None
+        p0,p1=pts[i],pts[i+1]
+        d=p1-p0; mid=(p0+p1)/2
+        bpy.ops.mesh.primitive_cylinder_add(radius=2.5, depth=d.length if d.length>0 else 1, location=mid)
+        o=bpy.context.active_object; o.name='d079_fibre'
+        if d.length>1e-6:
+            z=Vector((0,0,1)); axis=z.cross(d.normalized())
+            if axis.length>1e-6:
+                axis.normalize(); o.rotation_mode='QUATERNION'; o.rotation_quaternion=__import__('mathutils').Quaternion(axis,z.angle(d.normalized()))
+        o.data.materials.append(mat_metal); parts_rope.append(o)
+# clamps at both anchor lines
+for j in range(ny):
+    for k in [0,nx-1]:
+        p=Vector(verts[j*nx+k])
+        bpy.ops.mesh.primitive_cube_add(size=1, location=p)
+        o=bpy.context.active_object; o.name='d079_clamp'; o.scale=(26,26,26)
+        o.data.materials.append(mat_metal); parts_rope.append(o)
+if parts_rope:
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in parts_rope: o.select_set(True)
+    bpy.context.view_layer.objects.active=parts_rope[0]
+    bpy.ops.object.join(); ropes=bpy.context.active_object; ropes.name='d079_tension_ropes'
+# ---- G01 layered cut on the left mass wall (x=-861), facing the corridor ----
+cutV=[];cutF=[];cutC=[]
+palette=[(0.97,0.96,0.93),(0.93,0.86,0.69),(0.90,0.55,0.58),(0.55,0.54,0.21),(0.82,0.55,0.22),(0.31,0.52,0.66),(0.76,0.26,0.29)]
+base_z=ground_z(-830,-4000)
+z=base_z+4
+for li in range(7):
+    th=26+18*((li*7)%3)
+    x0=-872; x1=-800+18*math.sin(li*1.7)
+    y0=-4560+40*math.sin(li*0.9); y1=-3380-30*math.sin(li*1.3)
+    col=palette[li%len(palette)]
+    b=len(cutV)
+    cutV += [(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z),(x0,y0,z+th),(x1,y0,z+th),(x1,y1,z+th),(x0,y1,z+th)]
+    cutF += [(b,b+1,b+2),(b,b+2,b+3),(b+4,b+6,b+5),(b+4,b+7,b+6),(b,b+4,b+5),(b,b+5,b+1),(b+1,b+5,b+6),(b+1,b+6,b+2),(b+2,b+6,b+7),(b+2,b+7,b+3),(b+3,b+7,b+4),(b+3,b+4,b)]
+    for _ in range(8): cutC.append((col[0],col[1],col[2],1))
+    z+=th
+me2=bpy.data.meshes.new('d079_layered_cut'); me2.from_pydata(cutV,[],cutF); me2.validate(); me2.update()
+cut=bpy.data.objects.new('d079_layered_cut',me2); scene.collection.objects.link(cut)
+ca2=me2.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(cutC): ca2.data[i].color=c
+me2.materials.append(mat_cut)
+print('D079 ensemble built: tower/ridge/skin/cut; anchorLift',ANCHOR_LIFT)
+
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os
 print('EXPORTED',dst,os.path.getsize(dst))

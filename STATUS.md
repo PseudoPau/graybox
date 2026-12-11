@@ -31,6 +31,12 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batch, deliver matched runtime screenshots + detail/section/oblique + motion checks and updated defects. No new design loop. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D079 first integrated delivery (2026-12-11)
+
+- §0 compatibility corrections (fc0f0c8); enhanced fixture passes through the candidate path (textured multi-primitive + vertex colour + motion), zero errors.
+- Integrated +6→+3 ensemble in the actual world: tower assembly, anchored tension skin, layered cut, water material/reflection, dependency demo via anchor lift; full regression (19 states, both seams, controls, stop/reverse, reader, trip 270.1 s), 59.9 fps, 382k tris / 74 calls / 3 textures.
+- **Visual gate OPEN**: cut floating/detached, tower thin with unsupported pipe end, skin pale/unresolved anchors, five material roles not distinguishable, +4 water flat, heavy +6 shadowing; W16/W17 proofs incomplete. Stopped before scale propagation for review — see docs/final/evidence/world-review-v2/D079-DELIVERY.md.
+
 ## D078 W05 baseline (2026-12-11)
 
 - Tone mapping baseline switched to Neutral + exposure 1.1 (ACES washed out the W04 linear-correct palette); overridable via `?tm=`/`?exposure=`.

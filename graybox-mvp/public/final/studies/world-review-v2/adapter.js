@@ -435,8 +435,24 @@ function buildRealBank(){
    sunLight.target.position.copy(focus);
    sunLight.position.copy(focus).add(SUN_DIR.clone().multiplyScalar(R*2.2));
    const sc=sunLight.shadow.camera;sc.left=-R;sc.right=R;sc.top=R;sc.bottom=-R;sc.near=0.1;sc.far=R*6;sc.updateProjectionMatrix();
-   sunLight.shadow.bias=-0.0006;
+   sunLight.shadow.bias=-0.00015;sunLight.shadow.normalBias=Math.max(0.05,R*0.004);
    renderer.shadowMap.needsUpdate=true;
+ }
+ // simple environment for water reflection (bounded; no new renderer)
+ let waterEnv=null;
+ try{
+   const envScene=new THREE.Scene();
+   const skyMat=new THREE.MeshBasicMaterial({color:0xdfe8ea,side:THREE.BackSide});
+   const skyMesh=new THREE.Mesh(new THREE.SphereGeometry(50,16,12),skyMat);envScene.add(skyMesh);
+   const groundMat=new THREE.MeshBasicMaterial({color:0x8a8f7c,side:THREE.BackSide});
+   const groundMesh=new THREE.Mesh(new THREE.SphereGeometry(49,16,12,0,Math.PI*2,Math.PI/2,Math.PI/2),groundMat);envScene.add(groundMesh);
+   const pmrem=new THREE.PMREMGenerator(renderer);pmrem.compileEquirectangularShader();
+   waterEnv=pmrem.fromScene(envScene,0.04).texture;
+ }catch(e){}
+ function applyWaterEnv(){
+   if(!waterEnv)return;
+   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.name&&String(o.material.name).startsWith('d079_water')){
+     o.material.envMap=waterEnv;o.material.envMapIntensity=0.9;o.material.needsUpdate=true;}});
  }
  const real=renderer.render.bind(renderer);
  renderer.render=(s,c)=>{if(s!==scene)return real(s,c);const protectedBand=(()=>{const sc=-1.5*getExponent();return sc>=-5.01&&sc<=-0.99;})();
@@ -473,6 +489,7 @@ let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',im
  window.grayboxV2Strata={spec:strataGen.spec,stats:()=>strataGen.stats,rebuild:(p)=>strataGen.rebuild(p)};
  window.grayboxV2Shore={spec:shoreGen.spec,stats:()=>shoreGen.stats,rebuild:(p)=>{const st=shoreGen.rebuild(p);window.grayboxV2Shore.spec=shoreGen.spec;return st;}};
  window.grayboxV2ShoreDetail=shoreGen.stats;
+ applyWaterEnv();
  const RUNTIME_BANK=(new URLSearchParams(location.search)).get('bank')==='1';
  const realBank=RUNTIME_BANK?buildRealBank():null;
  window.grayboxV2RealBank=realBank;
