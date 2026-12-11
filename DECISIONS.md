@@ -661,3 +661,9 @@ Author requests review of D077 shore and a ChatGPT-led prioritized correction li
 - W04's linear-correct colour pipeline made the old ACES/exposure look washed out; W05 sets `NeutralToneMapping` with exposure 1.1 as the reversible baseline (overridable via `?tm=`/`?exposure=`) — material saturation returns without a new engine.
 - Replaced the fixed ±8-unit shadow frustum with a per-frame, scale-adaptive fit around the camera's forward focus (R = clamp(camera.far*0.1, 12, 5000), sun target follows focus, bias re-set, shadow map refresh each frame). Cast shadows now exist across scales; 59.9 fps and zero errors in tested views.
 - Remaining W05 items: baked contact/AO for distant static cases and water planar reflection when the +6→+3 slice focuses on water.
+
+
+## 2026-12-11 — D079 §0 compatibility corrections
+
+- Vertex colours now reach the material (COLOR_0 → vertexColors, proven by fixture), missing normals computed after index assignment, extra material maps flagged as unsupported, named mesh resolver added for the nodes consumed by the optional generators (`?tools=1`, `?bank=1` now function, zero errors), multipart motion attaches to the node group (all primitives move together with pivot), sheet removal guarded by identity verification, and the W05 lookdev is scoped so the protected −1…−5 band keeps the original ACES/exposure/sun climate.
+- Enhanced fixture `fixture-w04b.glb` (framed checker multi-primitive cube + vertex-colour cube + `?fixtureMove=1` multipart motion) loads through the actual candidate path with zero errors.

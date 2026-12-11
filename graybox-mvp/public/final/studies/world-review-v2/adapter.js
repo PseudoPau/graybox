@@ -23,7 +23,8 @@ export async function installV2({THREE,scene,camera,renderer,getExponent,getTime
  for(const ext of (j.extensionsUsed||[]))if(/KHR_materials|KHR_texture|EXT_texture/.test(ext))unsupported.add('extension '+ext);
  function makeMaterial(m,p,uv,color){const v=m.pbrMetallicRoughness||{},c=v.baseColorFactor||[1,1,1,1];
   const col=new THREE.Color().setRGB(c[0],c[1],c[2],THREE.LinearSRGBColorSpace);
-  const mat=new THREE.MeshStandardMaterial({color:col,roughness:v.roughnessFactor??.8,metalness:v.metallicFactor??0,side:m.doubleSided?THREE.DoubleSide:THREE.FrontSide});
+  const mat=new THREE.MeshStandardMaterial({color:col,roughness:v.roughnessFactor??.8,metalness:v.metallicFactor??0,side:m.doubleSided?THREE.DoubleSide:THREE.FrontSide,vertexColors:!!(color)});
+  if(v.metallicRoughnessTexture||m.normalTexture||m.occlusionTexture)unsupported.add('extra material texture (normal/roughness/AO)');
   if(m.alphaMode==='BLEND'){mat.transparent=true;mat.opacity=c[3];}else if(m.alphaMode==='MASK'){mat.alphaTest=0.5;}
   if(m.emissiveFactor)mat.emissive=new THREE.Color().setRGB(m.emissiveFactor[0],m.emissiveFactor[1],m.emissiveFactor[2],THREE.LinearSRGBColorSpace);
   if(uv&&v.baseColorTexture){mat.map=null;/* async attach below */}
@@ -37,11 +38,22 @@ export async function installV2({THREE,scene,camera,renderer,getExponent,getTime
     if(a.componentType===5126)g.setAttribute('color',new THREE.BufferAttribute(raw,itemSize));
     else{const norm=new Float32Array(raw.length);const max=a.componentType===5121?255:65535;for(let i=0;i<raw.length;i++)norm[i]=raw[i]/max;g.setAttribute('color',new THREE.BufferAttribute(norm,itemSize));}}
   if(p.indices!==undefined)g.setIndex(new THREE.BufferAttribute(arr(p.indices),1));
+  else unsupported.add('non-indexed primitive');
   if(p.mode!==undefined&&p.mode!==4){unsupported.add('primitive mode '+p.mode);}
+  if(!g.attributes.normal)g.computeVertexNormals();
   g.computeBoundingSphere();return g;}
  const original=[];scene.traverse(o=>{if(o.geometry)original.push(o)});
  const outer=new THREE.Group(),final=new THREE.Group();outer.name='D070 exterior';final.name='D070 terminal';scene.add(outer,final);
  const motions=await (await fetch(new URL('./motions.json',import.meta.url))).json(),anim=[];
+ function findMesh(group,name){
+  const direct=group.getObjectByName(name);
+  const isMesh=(o)=>o&&o.isMesh&&o.geometry;
+  if(isMesh(direct))return direct;
+  let found=null;
+  group.traverse(o=>{if(!found&&isMesh(o)&&(o.name===name||o.name.startsWith(name+'_p')))found=o;});
+  return found;
+ }
+ window.grayboxV2FindMesh=(name)=>{for(const g of [outer,final]){const m=findMesh(g,name);if(m)return m;}return null;};
  for(let ni=0;ni<j.nodes.length;ni++){
   const n=j.nodes[ni];if(n.mesh===undefined)continue;
   const meshDef=j.meshes[n.mesh],wm=worldMatrix(ni),nodeName=n.name||('node'+ni);
@@ -54,13 +66,13 @@ export async function installV2({THREE,scene,camera,renderer,getExponent,getTime
     if(!wm.equals(new THREE.Matrix4()))g.applyMatrix4(wm);
     const v=(mDef.pbrMetallicRoughness||{});
     const hasUv=!!(g.attributes.uv&&v.baseColorTexture);
-    const mat=makeMaterial(mDef,p,g.attributes.uv);
+    const mat=makeMaterial(mDef,p,g.attributes.uv,g.attributes.color);
     if(nodeName==='V2_black_square_full'){mat.color.setHex(0x121416);mat.roughness=1;}
     if(hasUv)mat.map=await loadTexture(v.baseColorTexture.index);
     const o=new THREE.Mesh(g,mat);o.name=meshDef.primitives.length>1?nodeName+'_p'+pi:nodeName;o.userData.reviewV2=true;
     o.castShadow=true;o.receiveShadow=true;
     group.add(o);if(!firstMesh)firstMesh=o;
-    if(motions[nodeName]&&pi===0){const mo=motions[nodeName];anim.push({o,m:mo,base:g.attributes.position.array.slice()});}
+    if(motions[nodeName]){if(!group.userData.motion){group.userData.motion={group,meshes:[],m:motions[nodeName]};anim.push(group.userData.motion);}group.userData.motion.meshes.push({o,base:g.attributes.position.array.slice()});}
   }
   (end?final:outer).add(group);
  }
@@ -113,7 +125,7 @@ function makeShoreline(THREE,outer,initialSpec){
   return {pos,loops};}
  function generate(){
   if(group){outer.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});group=null;}
-  const band=outer.getObjectByName('T_sedge');if(!band||!band.geometry||!band.geometry.index){lastStats={error:'no T_sedge'};return;}
+  const band=findMesh(outer,'T_sedge');if(!band||!band.geometry||!band.geometry.index){lastStats={error:'no T_sedge'};return;}
   const {pos,loops}=loopsOf(band);const S=spec,seed=S.seed||0;
   const R=S.region,near=(x,y,z)=>Math.abs(x)<R.maxAbsX&&z>R.zMin&&z<R.zMax&&y>R.yMin&&y<R.yMax;
   const picks=loops.filter(l=>l.some(i=>near(pos.getX(i),pos.getY(i),pos.getZ(i))));
@@ -234,7 +246,7 @@ function makeStrataCut(THREE,outer,initialSpec){
  }
  function generate(){
   if(group){outer.remove(group);group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material)o.material.dispose();});group=null;}
-  const band=outer.getObjectByName('T_sedge');if(!band||!band.geometry||!band.geometry.index){lastStats={error:'no T_sedge'};return;}
+  const band=findMesh(outer,'T_sedge');if(!band||!band.geometry||!band.geometry.index){lastStats={error:'no T_sedge'};return;}
   const {pos,loops}=loopsOf(band);const seed=spec.seed||0,R=spec.region;
   const near=(x,y,z)=>Math.abs(x)<R.maxAbsX&&z>R.zMin&&z<R.zMax&&y>R.yMin&&y<R.yMax;
   const picks=loops.filter(l=>l.some(i=>near(pos.getX(i),pos.getY(i),pos.getZ(i))));
@@ -375,8 +387,8 @@ function buildRealBank(){
     }
     return faces;
   }
-  const sed=outer.getObjectByName('T_sediment');
-  const bank=outer.getObjectByName('T_sedge');
+  const sed=findMesh(outer,'T_sediment');
+  const bank=findMesh(outer,'T_sedge');
   const WATER_DROP=0.42,BANK_LIFT=0.16;
   if(sed){
     smoothBoundary(sed,2);
@@ -400,6 +412,7 @@ function buildRealBank(){
   const PARAMS=new URLSearchParams(location.search);
  const EXPOSURE_OVERRIDE=PARAMS.get('exposure')||'1.1';
  const TM_OVERRIDE=PARAMS.get('tm');
+ const FIXTURE_MOVE=PARAMS.get('fixtureMove')==='1';
  const SUN_DIR=new THREE.Vector3(-3,6,5).normalize();
  let sunLight=null;scene.traverse(o=>{if(o.isDirectionalLight&&!sunLight)sunLight=o;});
  if(sunLight){if(!sunLight.target||!sunLight.target.parent)scene.add(sunLight.target);}
@@ -407,6 +420,12 @@ function buildRealBank(){
  // W05 baseline choice: Neutral tonemapping keeps material saturation under the
  // corrected linear colour pipeline (ACES default washed the palette out).
  renderer.toneMapping=TM_MAP[TM_OVERRIDE]??THREE.NeutralToneMapping;
+ function restoreProtectedLook(){
+   renderer.toneMapping=THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure=1.18;
+   if(sunLight){sunLight.position.set(-3,6,5);sunLight.target.position.set(0,0,0);
+     const sc=sunLight.shadow.camera;sc.left=-8;sc.right=8;sc.top=8;sc.bottom=-5;sc.near=0.1;sc.far=30;sc.updateProjectionMatrix();}
+ }
  function fitShadow(){
    if(!sunLight)return;
    const reach=(typeof camera.far==='number'&&isFinite(camera.far))?camera.far:100;
@@ -420,9 +439,13 @@ function buildRealBank(){
    renderer.shadowMap.needsUpdate=true;
  }
  const real=renderer.render.bind(renderer);
- renderer.render=(s,c)=>{if(s!==scene)return real(s,c);if(EXPOSURE_OVERRIDE)renderer.toneMappingExposure=parseFloat(EXPOSURE_OVERRIDE);fitShadow();const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
+ renderer.render=(s,c)=>{if(s!==scene)return real(s,c);const protectedBand=(()=>{const sc=-1.5*getExponent();return sc>=-5.01&&sc<=-0.99;})();
+ if(protectedBand){restoreProtectedLook();}
+ else{if(EXPOSURE_OVERRIDE)renderer.toneMappingExposure=parseFloat(EXPOSURE_OVERRIDE);fitShadow();}
+ if(FIXTURE_MOVE){const t=getTime();for(const g of outer.children){let n=0;g.traverse(o=>{if(o.isMesh)n++});if(n>1)g.rotation.y=t*0.6;}}
+ const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
   outer.visible=useOuter;final.visible=useFinal;if(!window.__noForceVisible)for(const g of [outer,final])for(const o of g.children)o.visible=true;
-  for(const {o,m,base} of anim){if(!useOuter)continue;if(m.type==='cloth'){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=base[3*i],q=Math.max(0,Math.min(1,(x-m.pivot[0]-37)/m.length));a.setY(i,base[3*i+1]+m.amplitude*q*Math.sin(t*2.4-q*4));}a.needsUpdate=true;}else if(m.type==='gate'){const a=m.amplitude*Math.sin(t*.67),p=new THREE.Vector3(...m.pivot);o.rotation.y=a;o.position.copy(p).sub(p.clone().applyAxisAngle(new THREE.Vector3(0,1,0),a));}else{o.position.set(m.amplitude*Math.sin(t*.6+m.phase),m.amplitude*.18*Math.sin(t*1.7+m.phase),m.amplitude*.5*Math.cos(t*.6+m.phase));}}
+  for(const entry of anim){if(!useOuter)continue;const {m,meshes,group}=entry;if(m.type==='cloth'){for(const {o,base} of meshes){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=base[3*i],q=Math.max(0,Math.min(1,(x-m.pivot[0]-37)/m.length));a.setY(i,base[3*i+1]+m.amplitude*q*Math.sin(t*2.4-q*4));}a.needsUpdate=true;}}else if(m.type==='gate'){const a=m.amplitude*Math.sin(t*.67),p=new THREE.Vector3(...m.pivot);group.rotation.y=a;group.position.copy(p).sub(p.clone().applyAxisAngle(new THREE.Vector3(0,1,0),a));}else{group.position.set(m.amplitude*Math.sin(t*.6+m.phase),m.amplitude*.18*Math.sin(t*1.7+m.phase),m.amplitude*.5*Math.cos(t*.6+m.phase));}}
   const hidden=[];if(useOuter||fullyFinal)for(const o of original){if(o.visible){hidden.push(o);o.visible=false;}}
   try{return real(s,c);}finally{for(const o of hidden)o.visible=true;}
  };
@@ -436,6 +459,7 @@ for(const i of REMOVE_IDX){const o=original[i];if(o)removeObjs.push({i,o});}
 for(const {i,o} of removeObjs){
   const m=o.material;
   const ok=!!(m&&m.color&&m.color.getHexString()==='ffffff'&&o.geometry&&o.geometry.attributes&&o.geometry.attributes.position&&Math.round(o.geometry.attributes.position.count/3)===375);
+  if(!ok){removedSheets.push({idx:i,verified:false,skipped:true});continue;}
   if(o.parent)o.parent.remove(o);
   const k=original.indexOf(o);if(k>=0)original.splice(k,1);
   removedSheets.push({idx:i,verified:ok});
