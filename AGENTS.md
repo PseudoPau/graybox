@@ -1,6 +1,10 @@
 # Graybox engineering collaboration
 
-## D078 / CURRENT — Whole-world production audit and corrective backlog
+## D079 / CURRENT — Integrated +6→+3 Field production
+
+Read [D079 next delivery and acceptance gates](docs/final/D079-INTEGRATED-FIELD-PRODUCTION.md) first. W04/W05 provisionally accepted as technical foundations, not visual acceptance. Resolve bounded loader/lighting regressions (vertex colors, named mesh lookup, multipart motion, protected-band look), then immediately deliver one integrated +6→+3 ensemble in the actual current world: G01 terrain/cut, G03 tower/assembly, G02 anchored tension skin, differentiated materials and water, actual dependency propagation and matched screenshots. No standalone lab, renderer-only delivery or endless shoreline repair. D078 W01–W17 remains defect authority; D079 governs sequencing and stop criteria. Preserve author-approved rhythm, intact square, protected original band and prior holds; stop after integrated candidate for lead/author visual review before propagation.
+
+## D078 / Whole-world production audit and corrective backlog (persistent)
 
 Read [D078 audit](docs/final/D078-WHOLE-WORLD-AUDIT.md) first. Author requests ChatGPT-led review and DSH execution. V4 water-bank method retained as technical candidate, not accepted geometry/art: fix the definite 7-vertex vs 5-index-stride bug, then move to whole-world survey and prioritized repairs rather than repeat shoreline-only trials. W01–W17 cover construction and both seams, GLB material/attribute/transform fidelity, scale-aware render/material foundation, actual application of existing G01–G05, asset/composition/reference translation and demonstrable cross-scale world relations. Start W01/W02/W03; W04–W06 can proceed on disjoint paths; next integrated representative +6→+3 ensemble in the actual world. Preserve approved rhythm, intact +2/+1/0 square, original −1…−5 except two author-approved removed sheets, and distinct terminal. D071/D072 guardrails and all formal holds remain. No new standalone studies or wholesale engine rewrite. ChatGPT reviews real model evidence; author decides consequential art.
 
