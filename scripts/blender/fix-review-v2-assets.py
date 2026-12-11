@@ -569,8 +569,8 @@ def build_band(name_water,name_bank,y0,y1,zlevel,centerline,halfwidth,bank_out,b
     for pp in me.polygons: pp.use_smooth=True
 # approach water strip (replaces T_sediment/T_sedge) — single profile
 build_band('d080_stream_water','d080_stream_bank',-2254,-5,-3.0,
-           lambda y:-190-90*math.sin(y*0.0016+0.3),
-           lambda y:130+40*math.sin(y*0.004+1.0)+200*math.exp(-((y+900)/300)**2),
+           lambda y:-430-70*math.sin(y*0.0016+0.3),
+           lambda y:110+30*math.sin(y*0.004+1.0)+140*math.exp(-((y+900)/300)**2),
            95,4.0,120,1.3)
 # macro pool (replaces MS02_W01) — single organic profile
 poolV=[];poolF=[];banV=[];banF=[];banC=[]
@@ -958,8 +958,8 @@ print('D081 approach band built')
 import math
 def hv(n):
     v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
-def river_c(z): return -190-90*math.sin(z*0.0016+0.3)
-def river_w(z): return 130+40*math.sin(z*0.004+1.0)+200*math.exp(-((z-900)/300)**2)
+def river_c(z): return -430-70*math.sin(z*0.0016+0.3)
+def river_w(z): return 110+30*math.sin(z*0.004+1.0)+140*math.exp(-((z-900)/300)**2)
 # helper: merge simple prisms/rocks/cones into one mesh
 def build_mesh(name, V, F, C, mat, smooth=False):
     me=bpy.data.meshes.new(name); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()

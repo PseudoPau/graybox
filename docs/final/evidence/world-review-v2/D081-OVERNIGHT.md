@@ -164,3 +164,14 @@ and the audit loop. Keep the D080 batch-A baseline and this checkpoint as rollba
   docs; runtime smoke: zero errors at +5…−0.9.
 - Open: near-field ground framing at +4…+2 (needs berms/hollows or camera-path-height
   reasoning), S04 −5.5 switch, materials/lighting richness, −6…−9 rebuild.
+
+## Checkpoint 6 (2026-12-12): river left of rail, colonnade visible at +4…+2
+
+- River moved fully to the left of the rail (centre ≈ −430…−500, half-width
+  ≈80…280) so the camera no longer flies over a giant water plane; the +4 view now
+  reads as an inhabited colonnade over land with the river along the left bank.
+- Colonnade/arches/paper plates from checkpoint 5 are now visible at +4…+2; near
+  field is populated (pillars in warm paper colours, beams, banks, paper plates).
+- Still open: near-square framing (0…−0.9), S04 −5.5 switch, materials/lighting
+  richness, −6…−9 rebuild; asset family variety and material quality remain the
+  largest visual gaps vs the Selva benchmark.

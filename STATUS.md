@@ -41,7 +41,7 @@ Historical next action superseded by D081. Retain defect evidence and same-view 
 
 ## D081 checkpoint 5 (2026-12-12)
 
-- Near-square band (paper/fibre) fills the 0…−0.9 approach; river re-centred left of the rail with procedural bank rocks/reeds/foam/crossings/islands; +5 giant vessels get plinths and tie-down ropes, corridor frames get feet; path-side colonnade (pillars/paper plates/arches) for +4…+2. All PCG, no imported assets. Open: near-field ground framing still weak at +4…+2, S04, materials/lighting, −6…−9.
+- Near-square band (paper/fibre) fills the 0…−0.9 approach; river re-centred left of the rail with procedural bank rocks/reeds/foam/crossings/islands; +5 giant vessels get plinths and tie-down ropes, corridor frames get feet; path-side colonnade (pillars/paper plates/arches) for +4…+2. All PCG, no imported assets. River moved fully left of the rail so +4 reads as colonnade/banks (checkpoint 6); open: near-square framing, S04, materials/lighting, −6…−9.
 
 ## D081 checkpoint 4 (2026-12-12)
 
