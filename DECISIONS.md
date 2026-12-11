@@ -691,3 +691,7 @@ Author approves twelve phenomenon directions and requests GitHub handoff; explic
 ## 2026-12-11 — D081 / Selva benchmark and direct visual production
 
 Author approves direct production without a separate visual ceiling test; shape/light/material are hard gates and minor details may be simplified. Adopt [D081](docs/final/D081-VISUAL-PRODUCTION.md). Heterogeneous multi-scale spectacle geography, not independent POIs or theme levels; preserve original planetary approach +9…+7, reversible rail, full Black Square, actual −1…−5 and distinct terminal. Retain D080 Batch A subtraction at 4b05001 as rollback, not art acceptance. Recompose +6…+3 and connect +2…0 and terminal; prioritize actual PBR and lighting transfer and integrated composition. No engine migration or new lab. ChatGPT directs/reviews, DSH implements, author accepts. AI storyboard is intent; not implemented scene; image still needs transfer into repo. This commit records decisions, not completed visual production.
+
+## 2026-12-11 — D081 unattended Goal Mode
+
+Author requests overnight autonomous DSH production. D081 §6 supersedes intermediate wait-for-review wording: continue A–E with actual visual self-checks and reversible checkpoints; complete as much of integrated +9…−9 as execution allows. Final author approval still required; protected content, no main/force push/deploy/engine migration/paid services remain. No invented completion; safe final candidate and exact evidence required.
