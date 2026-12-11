@@ -451,7 +451,7 @@ function buildRealBank(){
  }catch(e){}
  function applyWaterEnv(){
    if(!waterEnv)return;
-   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.name&&String(o.material.name).startsWith('d079_water')){
+   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.name&&/^(d079_water|d080_water)/.test(String(o.material.name))){
      o.material.envMap=waterEnv;o.material.envMapIntensity=0.9;o.material.needsUpdate=true;}});
  }
  const real=renderer.render.bind(renderer);
@@ -462,6 +462,7 @@ function buildRealBank(){
  const scale=-1.5*getExponent(),t=getTime();const D=window.__seamDebug||{};let useOuter=D.outer!==null?D.outer:scale>-.9,useFinal=D.final!==null?D.final:scale< -5.55;if(D.outer!==null||D.final!==null){useOuter=D.outer===true;useFinal=D.final===true;}const fullyFinal=useFinal&&(D.final===true||scale<=-5.8);
   outer.visible=useOuter;final.visible=useFinal;if(!window.__noForceVisible)for(const g of [outer,final])for(const o of g.children)o.visible=true;
   for(const entry of anim){if(!useOuter)continue;const {m,meshes,group}=entry;if(m.type==='cloth'){for(const {o,base} of meshes){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=base[3*i],q=Math.max(0,Math.min(1,(x-m.pivot[0]-37)/m.length));a.setY(i,base[3*i+1]+m.amplitude*q*Math.sin(t*2.4-q*4));}a.needsUpdate=true;}}else if(m.type==='gate'){const a=m.amplitude*Math.sin(t*.67),p=new THREE.Vector3(...m.pivot);group.rotation.y=a;group.position.copy(p).sub(p.clone().applyAxisAngle(new THREE.Vector3(0,1,0),a));}else{group.position.set(m.amplitude*Math.sin(t*.6+m.phase),m.amplitude*.18*Math.sin(t*1.7+m.phase),m.amplitude*.5*Math.cos(t*.6+m.phase));}}
+  if(typeof WOVEN!=='undefined'&&WOVEN&&WOVEN.update&&useOuter)WOVEN.update(t);
   const hidden=[];if(useOuter||fullyFinal)for(const o of original){if(o.visible){hidden.push(o);o.visible=false;}}
   try{return real(s,c);}finally{for(const o of hidden)o.visible=true;}
  };
@@ -490,6 +491,69 @@ let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',im
  window.grayboxV2Shore={spec:shoreGen.spec,stats:()=>shoreGen.stats,rebuild:(p)=>{const st=shoreGen.rebuild(p);window.grayboxV2Shore.spec=shoreGen.spec;return st;}};
  window.grayboxV2ShoreDetail=shoreGen.stats;
  applyWaterEnv();
+ // D080 P02 woven landscape — seeded strand bundle with a real wind field, replacing
+ // the old lifted-skin surfaces (which are removed from the exported asset).
+ const WOVEN=(()=>{
+   const seed=3.7, STRANDS=320, SEG=26;
+   const region={x0:-2100,x1:-900,z0:4300,z1:6500,y0:20,y1:640};
+   const rnd=(n)=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
+   const base=new Float32Array(STRANDS*SEG*3), pos=new Float32Array(STRANDS*SEG*3);
+   const cols=new Float32Array(STRANDS*SEG*3);
+   const anchors=[];
+   for(let s=0;s<STRANDS;s++){
+     const u=rnd(s*3.1+seed), v=rnd(s*7.7+seed*2.3), w=rnd(s*1.9+seed*3.1);
+     const ax=region.x0+(region.x1-region.x0)*u;
+     const az=region.z0+(region.z1-region.z0)*v;
+     const ay=region.y0+(region.y1-region.y0)*(0.25+0.75*w);
+     anchors.push([ax,ay,az]);
+     const len=140+260*rnd(s*5.3+1.1);
+     // strand hangs down and drifts with a curvature varying per strand
+     for(let k=0;k<SEG;k++){
+       const t=k/(SEG-1);
+       const x=ax+Math.sin(t*2.4+u*6)*40*t + (v-0.5)*120*t;
+       const z=az+Math.cos(t*1.8+v*5)*36*t;
+       const y=ay-len*t;
+       const i=(s*SEG+k)*3;
+       base[i]=x;base[i+1]=y;base[i+2]=z;
+       pos[i]=x;pos[i+1]=y;pos[i+2]=z;
+       const c=0.55+0.35*w;
+       cols[i]=c*0.95;cols[i+1]=c*0.93;cols[i+2]=c*0.85;
+     }
+   }
+   const g=new THREE.BufferGeometry();
+   g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+   g.setAttribute('color',new THREE.BufferAttribute(cols,3));
+   const idx=[];
+   for(let s=0;s<STRANDS;s++){for(let k=0;k<SEG-1;k++){const a=s*SEG+k,b=a+1;idx.push(a,b);}}
+   g.setIndex(idx);
+   const lines=new THREE.LineSegments(g,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.9}));
+   lines.name='d080_woven_strands';
+   // sparse points at strand midpoints for density variation
+   const pV=new Float32Array(STRANDS*3);
+   for(let s=0;s<STRANDS;s++){const i=(s*SEG+Math.floor(SEG*0.6))*3;pV[s*3]=base[i];pV[s*3+1]=base[i+1];pV[s*3+2]=base[i+2];}
+   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pV,3));
+   const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xf2ead6,size:2.2,sizeAttenuation:true,transparent:true,opacity:0.8}));
+   pts.name='d080_woven_points';
+   const grp=new THREE.Group();grp.name='d080_woven_field';grp.add(lines,pts);
+   outer.add(grp);
+   const wind=(t,x,z)=>{
+     const a=0.6*Math.sin(t*0.6+x*0.0012+z*0.0007)+0.4*Math.sin(t*1.1+z*0.0021);
+     return {x:a*14, z:Math.cos(t*0.5+z*0.0015)*10};
+   };
+   return {strands:STRANDS,segments:SEG,group:grp,update(t){
+     const a=lines.geometry.attributes.position.array;
+     for(let s=0;s<STRANDS;s++){
+       const ax=anchors[s][0],az=anchors[s][2];
+       const w=wind(t,ax,az);
+       for(let k=0;k<SEG;k++){
+         const i=(s*SEG+k)*3;const t2=k/(SEG-1);
+         a[i]=base[i]+w.x*t2*t2; a[i+2]=base[i+2]+w.z*t2*t2;
+       }
+     }
+     lines.geometry.attributes.position.needsUpdate=true;
+   }};
+ })();
+ window.grayboxV2Woven=WOVEN;
  const RUNTIME_BANK=(new URLSearchParams(location.search)).get('bank')==='1';
  const realBank=RUNTIME_BANK?buildRealBank():null;
  window.grayboxV2RealBank=realBank;

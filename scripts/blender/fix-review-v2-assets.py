@@ -440,6 +440,146 @@ for i,c in enumerate(cutC): ca2.data[i].color=c
 me2.materials.append(mat_cut)
 print('D079 ensemble built: tower/ridge/skin/cut; anchorLift',ANCHOR_LIFT)
 
+# --- D080 Batch A: subtract old blockout, re-form with procedural layers/water ---
+def drop_prefix(prefixes,label):
+    removed=[]
+    for o in list(bpy.data.objects):
+        if o.type!='MESH': continue
+        n=o.name
+        if any(n==p or n.startswith(p) for p in prefixes):
+            removed.append(n); bpy.data.objects.remove(o,do_unlink=True)
+    print('D080 drop',label,len(removed))
+drop_prefix(['d079_'],'d079 add-ons')
+drop_prefix(['MS02_S01_','MS02_S02_'],'old skins')
+drop_prefix(['MS02_C01_','MS02_C02_'],'old cut bands')
+drop_prefix(['MS02_F02_','MS02_F03_'],'old crest/shelf overlays')
+drop_prefix(['MS02_L_','MS02_R_'],'old smooth masses')
+drop_prefix(['MS02_W01'],'old water plane')
+drop_prefix(['T_sediment','T_sedge'],'old shore bands')
+drop_prefix(['author_shore_'],'old shore bank trials')
+drop_prefix(['actor_fence_','actor_gate_','actor_lamp_'],'weak actors')
+drop_prefix(['T_stone_','T_bent_edge_'],'generic stones / bent edges')
+drop_prefix(['T_east_cleft_','T_exit_shelf_','T_left_spur_','T_west_plateau_','T_witness_bluff_'],'old terrain props')
+drop_prefix(['T_lifted_local_landmark','T_scrub_patch_','T_tension_edge_','T_tensioned_skin','T_threshold_datum','T_tie_'],'old sheets/ties')
+drop_prefix(['MS02_R01_','MS02_R02_'],'old registration traces')
+drop_prefix(['actor_chair_'],'weak chair')
+drop_prefix(['MS02_B01'],'charcoal sample')
+# ---- P01 layered canyon masses (terraced contours, corridor cut shares the wall) ----
+import math
+def hashf(n): 
+    v=math.sin(n*127.1+311.7)*43758.5453; return v-math.floor(v)
+PAL=[(0.95,0.92,0.86),(0.90,0.84,0.70),(0.86,0.66,0.66),(0.68,0.66,0.42),(0.84,0.64,0.44),(0.50,0.62,0.68),(0.80,0.52,0.50),(0.84,0.60,0.50)]
+mat_canyon=new_mat('d080_canyon_mineral',(0.8,0.8,0.8),0.0,0.92,vertex_color=True)
+def terraced_mass(name,cx,cy,zbase,height,layers,rx0,rx1,ry0,ry1,clip_x,clip_dir,seed,corridor_jitter=40):
+    V=[];F=[];C=[]
+    rings=[]
+    for i in range(layers):
+        t=i/(layers-1)
+        z=zbase+height*t+18*math.sin(i*2.3+seed)
+        rx=rx0+(rx1-rx0)*(t**0.7); ry=ry0+(ry1-ry0)*(t**0.6)
+        n=64; pts=[]
+        for k in range(n):
+            a=2*math.pi*k/n
+            rr=1.0+0.10*math.sin(a*3+seed+i*0.7)+0.05*math.sin(a*7+i*1.3+seed*2)
+            x=cx+rx*math.cos(a)*rr; y=cy+ry*math.sin(a)*rr
+            if clip_dir<0: x=min(x,clip_x-corridor_jitter*(0.2+0.8*hashf(i*3.1+k)))
+            else: x=max(x,clip_x+corridor_jitter*(0.2+0.8*hashf(i*3.1+k)))
+            pts.append((x,y,z))
+        rings.append(pts)
+    # side bands between consecutive rings
+    for i in range(layers-1):
+        a=rings[i]; b=rings[i+1]; n=len(a); base=len(V)
+        V.extend(a); V.extend(b)
+        col=PAL[i%len(PAL)]
+        for _ in range(2*n): C.append((col[0],col[1],col[2],1))
+        for k in range(n):
+            k2=(k+1)%n
+            F.append((base+k, base+k2, base+n+k2, base+n+k))
+    # top cap (fan)
+    top=rings[-1]; ctop=(cx,cy,top[0][2]); base=len(V)
+    V.append(ctop); col=PAL[(layers-1)%len(PAL)]
+    C.append((col[0],col[1],col[2],1))
+    n=len(top)
+    for k in range(n):
+        V.append(top[k]); C.append((col[0],col[1],col[2],1))
+    for k in range(1,n-1): F.append((base, base+k, base+k+1))
+    me=bpy.data.meshes.new(name); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+    ob=bpy.data.objects.new(name,me); bpy.context.scene.collection.objects.link(ob)
+    ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+    for i,c in enumerate(C): ca.data[i].color=c
+    me.materials.append(mat_canyon)
+    return ob
+# left: wide shallow terraces; right: fewer, steeper/wider bands (different rules)
+terraced_mass('d080_canyon_left',-3030,-5841,-330,1620,26,2350,780,3500,1500,-905,-1,3.7)
+terraced_mass('d080_canyon_right',3370,-5841,-330,1400,18,1750,650,3200,1400,1085,1,7.1)
+# ---- A02 shared-boundary water/bank (single profile each) ----
+mat_water=new_mat('d080_water',(0.05,0.12,0.16),0.0,0.045)
+mat_bank=new_mat('d080_bank',(0.78,0.76,0.68),0.0,0.92,vertex_color=True)
+def build_band(name_water,name_bank,y0,y1,zlevel,centerline,halfwidth,bank_out,bank_rise,steps=90,seed=1.0):
+    wV=[];wF=[];bV=[];bF=[];bC=[]
+    L=[];R=[]
+    for i in range(steps+1):
+        t=i/steps; y=y0+(y1-y0)*t
+        c=centerline(y); w=halfwidth(y)
+        L.append((c-w-6*math.sin(t*9+seed),y,zlevel))
+        R.append((c+w+6*math.sin(t*11+seed*2),y,zlevel))
+    # water surface quads
+    for i in range(steps):
+        b=len(wV); wV.extend([L[i],R[i],L[i+1],R[i+1]]); wF.extend([(b,b+1,b+3),(b,b+3,b+2)])
+    # banks: from each edge outward+up (share the exact wet edge)
+    for side,pts,own in [(-1,L,None),(1,R,None)]:
+        for i in range(steps):
+            x0,yy,z0=pts[i]; x1,y1b,z1=pts[i+1]
+            ox=side*bank_out; oy=0
+            bx0=x0+ox; bx1=x1+ox
+            b=len(bV)
+            bV.extend([(x0,yy,z0),(bx0,yy,z0+bank_rise),(x1,y1b,z1),(bx1,y1b,z1+bank_rise)])
+            for k,c in enumerate([(0.55,0.62,0.60),(0.86,0.83,0.74),(0.55,0.62,0.60),(0.86,0.83,0.74)]): bC.append((c[0],c[1],c[2],1))
+            bF.extend([(b,b+2,b+3),(b,b+3,b+1)])
+    for nm,V,F,mat in [(name_water,wV,wF,mat_water)]:
+        me=bpy.data.meshes.new(nm); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+        ob=bpy.data.objects.new(nm,me); bpy.context.scene.collection.objects.link(ob); me.materials.append(mat)
+        for pp in me.polygons: pp.use_smooth=True
+    me=bpy.data.meshes.new(name_bank); me.from_pydata([Vector(v) for v in bV],[],bF); me.validate(); me.update()
+    ob=bpy.data.objects.new(name_bank,me); bpy.context.scene.collection.objects.link(ob)
+    ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+    for i,c in enumerate(bC): ca.data[i].color=c
+    me.materials.append(mat_bank)
+    for pp in me.polygons: pp.use_smooth=True
+# approach water strip (replaces T_sediment/T_sedge) — single profile
+build_band('d080_stream_water','d080_stream_bank',-2254,-5,-3.0,
+           lambda y:-520+250*math.sin(y*0.0037), lambda y:230+80*math.sin(y*0.0055+1.2),
+           95,4.0,120,1.3)
+# macro pool (replaces MS02_W01) — single organic profile
+poolV=[];poolF=[];banV=[];banF=[];banC=[]
+cx,cy=-810,-4738
+N=110
+loop=[]
+for k in range(N):
+    a=2*math.pi*k/N
+    rr=1.0+0.10*math.sin(a*3.1+2.0)+0.06*math.sin(a*7.3+0.7)
+    loop.append((cx+620*math.cos(a)*rr, cy+2150*math.sin(a)*rr))
+for k in range(N):
+    k2=(k+1)%N
+    b=len(poolV); poolV.extend([(cx,cy,-579.2),(*loop[k],-579.2),(*loop[k2],-579.2)]); poolF.append((b,b+1,b+2))
+for k in range(N):
+    k2=(k+1)%N
+    x0,y0=loop[k]; x1,y1=loop[k2]
+    dx,dy=x0-cx,y0-cy; d=math.hypot(dx,dy) or 1; ox,oy=dx/d*220,dy/d*220
+    b=len(banV); banV.extend([(x0,y0,-579.2),(x0+ox,y0+oy,-309.5),(x1,y1,-579.2),(x1+ox,y1+oy,-309.5)])
+    for c in [(0.55,0.62,0.60),(0.86,0.83,0.74),(0.55,0.62,0.60),(0.86,0.83,0.74)]: banC.append((c[0],c[1],c[2],1))
+    banF.extend([(b,b+1,b+3),(b,b+3,b+2)])
+me=bpy.data.meshes.new('d080_pool_water'); me.from_pydata([Vector(v) for v in poolV],[],poolF); me.validate(); me.update()
+ob=bpy.data.objects.new('d080_pool_water',me); bpy.context.scene.collection.objects.link(ob); me.materials.append(mat_water)
+for pp in me.polygons: pp.use_smooth=True
+me=bpy.data.meshes.new('d080_pool_bank'); me.from_pydata([Vector(v) for v in banV],[],banF); me.validate(); me.update()
+ob=bpy.data.objects.new('d080_pool_bank',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(banC): ca.data[i].color=c
+me.materials.append(mat_bank)
+for pp in me.polygons: pp.use_smooth=True
+print('D080 Batch A re-form built')
+
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os
 print('EXPORTED',dst,os.path.getsize(dst))

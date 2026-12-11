@@ -35,6 +35,13 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batch, deliver matched runtime screenshots + detail/section/oblique + motion checks and updated defects. No new design loop. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D080 Batch A executed (2026-12-11)
+
+- Old blockout subtracted from the active asset: D079 add-ons, skins/overlays/masses, shoreline stack (T_sediment/T_sedge/author_shore_*), weak actors/props/traces (nodes 447→259, materials 403→255, 13.96→10.39 MB). Removed nodes absent from render/shadow/picking.
+- Re-formed: P01 terraced canyon masses with shared clipped corridor cut wall and per-layer colours; A02 single-profile shared-boundary water/bank (approach stream + macro pool) with low-roughness water + PMREM env; P02 runtime strand bundle (320×26 + points) with real wind field.
+- Evidence: same-view A/B +6…+3 vs variant-d079 (distinct hashes), oblique/canyon/water details, 19-state + seams + controls regression (trip 278.5 s, zero errors, 39 geometries/3 textures), video; +3 view 26 calls / 268,911 tris / 59.9 fps.
+- Defects open: bright band reading, pool-bank comb, pale/localized P02, flat +4 stream, legacy props and terminal untouched. Batch B next after visual review — see docs/final/evidence/world-review-v2/D080-BATCH-A.md.
+
 ## D079 first integrated delivery (2026-12-11)
 
 - §0 compatibility corrections (fc0f0c8); enhanced fixture passes through the candidate path (textured multi-primitive + vertex colour + motion), zero errors.
