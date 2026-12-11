@@ -639,3 +639,11 @@ Source: D072 governance — register actual C01–C03 cases from the current run
 ## 2026-12-10 — D078 / lead-led whole-world correction
 
 Author requests review of D077 shore and a ChatGPT-led prioritized correction list covering construction, assets, material/render, use of existing generators/references and world system coherence. ChatGPT review of 4850bc3 rejects V4 as finished geometry/art while retaining its method; identifies exact indexing error and loader limits, author feedback on visible seams and remaining scene gaps. Adopt [D078 W01–W17 backlog](docs/final/D078-WHOLE-WORLD-AUDIT.md). DSH executes on current candidate with actual model evidence, whole-world audit proceeds, no new independent study. Preserve rhythm and author-approved constraints; author retains final art authority. This is source/recorded screenshot review, not new runtime testing or asset implementation.
+
+
+## 2026-12-11 — D078 W01: builder cross-section stride bug fixed; topology validated; move to whole-world audit
+
+- Fixed the definite D078 builder defect: cross-section now declared as a function, stride derived from its length (7), faces per strip = stride-1, assertion on stations×stride; faces no longer connect wrong stations. Outward normal decided by sampling the host side (ground/shore surface above water) instead of trusting loop winding (CCW left normal is inward).
+- Added topology validation before export: unused vertices, degenerate faces, non-manifold edges. Bank 25,606 verts / 21,948 faces, wet 7,316 / 3,658; 0 unused, 0 degenerate, 0 non-manifold (boundary edges are the ribbon's open long edges). Runtime loads with zero console/page errors; bank now sits on the land side with a wet band.
+- Water level follows the authored sloped water band rather than forcing a flat basin; noted per D078.
+- C03-01 stays open (land-side T_sedge/T_ground seam unresolved). Per D078, shoreline-only trials stop here; next: W02 full-axis survey and prioritized repairs, with W04–W06 foundation work on disjoint paths.

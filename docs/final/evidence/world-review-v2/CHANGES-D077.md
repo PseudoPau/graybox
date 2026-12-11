@@ -206,3 +206,36 @@ Still open: the fence line still runs through the water band at some scales — 
 fix is to move/shorten that fence run onto the bank (needs a decision on where the
 bank is at that scale); more curve/segment clean-up elsewhere (e.g. boxy posts
 elsewhere) is available on request.
+
+## D078 W01 — cross-section vertex-index bug fixed (bounded correction)
+
+D078 identified a definite builder bug: 7 vertices were appended per cross-section but
+face indexing used a hard-coded `5*k` stride while looping 6 intervals, so faces
+connected wrong stations, left vertices unused and invalidated the intended sweep.
+Also flagged: the outward normal for a CCW loop, water-level semantics, and missing
+topology checks.
+
+Corrections in `scripts/blender/fix-review-v2-assets.py`:
+
+- The cross-section is now one declared function; `STRIDE = len(cross_section(...))`
+  (7) is derived, faces per strip = `STRIDE-1`, and an assertion enforces
+  `bankV == stations * STRIDE`.
+- Outward direction is decided by **sampling the host side**: both candidate normals
+  are raycast onto `T_ground`/`T_sedge` and the side whose surface is at/above the
+  water is used (loop winding is only a fallback) — a CCW left normal is inward.
+- Topology validation before export reports unused vertices, degenerate faces,
+  boundary edges and non-manifold edges. Result: bank 25,606 verts / 21,948 faces,
+  wet 7,316 / 3,658; **unusedVerts 0, degenerateFaces 0, nonManifoldEdges 0**
+  (boundary edges 7,316 = the two open long edges of the closed-loop ribbon).
+- Water level: the bank samples the authored water line; the band is a sloped
+  flowing surface (heights vary along the loop), so the sweep follows the authored
+  slope rather than forcing one flat basin level.
+
+Evidence: `evidence/cases/shore-fix2-scale2.png`, `shore-fix2-near.png`,
+`shore-fix2-scale4.png`; the broken v4 sweep stays at `shore-v4-scale2.png` for
+comparison. C03-01 stays open: the land-side `T_sedge`/`T_ground` jagged
+intersection is unresolved and needs a shared boundary, not another strip.
+
+Per D078 direction: this is the one bounded correction; next work moves to the
+whole-world survey (W02) and the rest of the W01–W17 backlog rather than further
+shoreline-only trials.

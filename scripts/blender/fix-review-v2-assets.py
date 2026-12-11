@@ -124,14 +124,31 @@ for loop in loops:
         x,y=sm[k]
         a=sm[(k-1)%n]; b=sm[(k+1)%n]
         tx=b[0]-a[0]; ty=b[1]-a[1]; L=math.hypot(tx,ty) or 1; tx/=L; ty/=L
-        ox=-ty*sgn; oy=tx*sgn
         wp=min(pts,key=lambda p:(p.x-x)**2+(p.y-y)**2)
         wz=wp.z
+        # host-side detection: try both candidate normals, keep the one whose
+        # sampled ground/shore surface sits at/above the water (the land side).
+        # Do not trust loop winding alone (CCW left normal is inward).
+        cand=[(ty,-tx),(-ty,tx)]
+        ox,oy,off=cand[0][0],cand[0][1],0.9
+        gz=None;best=-1e9
+        for (nx,ny) in cand:
+            hb=gtree.ray_cast(Vector((x+nx*off,y+ny*off,3000.0)),Vector((0,0,-1.0)),20000.0)
+            hs=stree.ray_cast(Vector((x+nx*off,y+ny*off,3000.0)),Vector((0,0,-1.0)),20000.0) if stree else None
+            hz=hb[0].z if hb[0] is not None else None
+            sz=hs[0].z if (hs and hs[0] is not None) else None
+            top=max([v for v in (hz,sz) if v is not None], default=None)
+            if top is not None and top>best:
+                best=top;ox,oy=nx,ny;gz=top
+        if gz is None:
+            gz=wz+1.0
+            ox,oy=(-ty*sgn,tx*sgn)
         hit=gtree.ray_cast(Vector((x+ox*2.2,y+oy*2.2,3000.0)),Vector((0,0,-1.0)),20000.0)
-        gz=hit[0].z if hit[0] is not None else wz+1.0
+        gz2=hit[0].z if hit[0] is not None else gz
         if stree:
             hs=stree.ray_cast(Vector((x+ox*2.2,y+oy*2.2,3000.0)),Vector((0,0,-1.0)),20000.0)
-            if hs[0] is not None: gz=max(gz,hs[0].z)
+            if hs[0] is not None: gz2=max(gz2,hs[0].z)
+        gz=max(gz,gz2)
         prof.append([x,y,ox,oy,wz,gz])
     # smooth the water/bank heights along the loop (circular moving average)
     def smooth_series(idx,rad=4):
@@ -152,26 +169,33 @@ for loop in loops:
     n=len(prof)
     if n<6: continue
     b0=len(bankV); w0=len(wetV)
-    for (x,y,ox,oy,wz,gz) in prof:
+    # one declared cross-section; STRIDE is derived from its length (never hard-coded)
+    def cross_section(x,y,ox,oy,wz,gz):
         H=max(gz-wz,0.9)            # real bank height above the water
-        # 5 profile points: waterline, wet edge, toe, slope, bank top
-        bankV.append((x,y,wz))
-        bankV.append((x+ox*0.22,y+oy*0.22,wz+0.05))
-        bankV.append((x+ox*0.50,y+oy*0.50,wz+0.18*H))
-        bankV.append((x+ox*0.95,y+oy*0.95,wz+0.62*H))
-        bankV.append((x+ox*1.45,y+oy*1.45,wz+0.92*H))
-        bankV.append((x+ox*1.95,y+oy*1.95,wz+1.04*H))
-        bankV.append((x+ox*2.30,y+oy*2.30,wz+H+0.06))
+        return [
+            (x,y,wz),
+            (x+ox*0.22,y+oy*0.22,wz+0.05),
+            (x+ox*0.50,y+oy*0.50,wz+0.18*H),
+            (x+ox*0.95,y+oy*0.95,wz+0.62*H),
+            (x+ox*1.45,y+oy*1.45,wz+0.92*H),
+            (x+ox*1.95,y+oy*1.95,wz+1.04*H),
+            (x+ox*2.30,y+oy*2.30,wz+H+0.06),
+        ]
+    STRIDE=len(cross_section(0,0,1,0,0,1))   # 7
+    for (x,y,ox,oy,wz,gz) in prof:
+        cs=cross_section(x,y,ox,oy,wz,gz)
+        bankV.extend(cs)
         wetV.append((x,y,wz+0.005))
         wetV.append((x+ox*0.22,y+oy*0.22,wz+0.05))
     for k in range(n):
         k2=(k+1)%n
-        # skip degenerate / over-long segments
         if (prof[k][4]-prof[k][5])**2>1e6: continue
-        for r in range(6):
-            a=b0+5*k+r; b=b0+5*k2+r; c=b0+5*k2+r+1; d=b0+5*k+r+1
+        for r in range(STRIDE-1):            # faces per strip = stride-1
+            a=b0+STRIDE*k+r; b=b0+STRIDE*k2+r
+            c=b0+STRIDE*k2+r+1; d=b0+STRIDE*k+r+1
             bankF.append((a,b,c,d))
         wetF.append((w0+2*k,w0+2*k2,w0+2*k2+1,w0+2*k+1))
+    assert len(bankV)==(len(prof))*STRIDE, 'cross-section stride mismatch'
 
 def add_mesh(name,verts,faces,color):
     me=bpy.data.meshes.new(name)
@@ -184,9 +208,26 @@ def add_mesh(name,verts,faces,color):
     for p in me.polygons: p.use_smooth=True
     return ob
 
+def validate_mesh(name,verts,faces):
+    used=set()
+    for f in faces: used.update(f)
+    unused=len(verts)-len(used)
+    degenerate=sum(1 for f in faces if len(set(f))<len(f))
+    ecount={}
+    for f in faces:
+        for a,b in zip(f,f[1:]+f[:1]):
+            k=(min(a,b),max(a,b)); ecount[k]=ecount.get(k,0)+1
+    boundary=sum(1 for v in ecount.values() if v==1)
+    nonmanifold=sum(1 for v in ecount.values() if v>2)
+    print('VALIDATE',name,'verts',len(verts),'faces',len(faces),'unusedVerts',unused,
+          'degenerateFaces',degenerate,'boundaryEdges',boundary,'nonManifoldEdges',nonmanifold)
+    return unused==0 and degenerate==0 and nonmanifold==0
+
+ok_bank=validate_mesh('author_shore_bank',bankV,bankF)
+ok_wet=validate_mesh('author_shore_wet',wetV,wetF)
 add_mesh('author_shore_bank',bankV,bankF,(0.86,0.82,0.72))
 add_mesh('author_shore_wet',wetV,wetF,(0.62,0.66,0.64))
-print('BANK verts',len(bankV),'faces',len(bankF),'WET verts',len(wetV),'faces',len(wetF))
+print('BANK verts',len(bankV),'faces',len(bankF),'WET verts',len(wetV),'faces',len(wetF),'valid',ok_bank and ok_wet)
 
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os

@@ -27,6 +27,12 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batch, deliver matched runtime screenshots + detail/section/oblique + motion checks and updated defects. No new design loop. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D078 W01 bounded fix (2026-12-11)
+
+- Fixed the definite cross-section stride bug in `scripts/blender/fix-review-v2-assets.py` (7 verts/station but 5-stride face indexing): stride now derived from the declared cross-section, faces per strip = stride-1, assertion on stations×stride. Outward normal now judged by sampling the host side (ground/shore above water) instead of loop winding (CCW left normal was inward).
+- Topology validation added and passing: bank 25,606 v / 21,948 f, wet 7,316 v / 3,658 f — 0 unused, 0 degenerate, 0 non-manifold; runtime zero console/page errors. Evidence: `evidence/cases/shore-fix2-{scale2,near,scale4}.png` (broken v4 kept at `shore-v4-scale2.png`).
+- Water level follows the authored sloped band (not forced flat). C03-01 remains open (land-side T_sedge/T_ground seam). Per D078: no further shoreline-only trials; next W02 whole-world survey + prioritized repairs.
+
 ## Latest DSH iteration (D072 registration)
 
 - Registered actual C01–C03 cases with runtime screenshots and raycast node IDs: C03-01 shoreline staircase (`T_sedge`/`T_ground`/`MS02_W01_level_water_intersection`, +1…+2), C01-01 coincident `MS02_S01_left_lifted_skin_top/_underside` vs `MS02_F02_left_crest` (+5.5…+6.5), C02-01 arch-shaped `T_lichen` with unclear attachment (+1…+1.5). `MS01_orbit_2` sky line verified as an intended orbit ring. Register: [CASES-01.md](docs/final/evidence/world-review-v2/CASES-01.md).
