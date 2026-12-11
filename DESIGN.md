@@ -2,7 +2,11 @@
 
 Effective 2026-12-05; updated by D048 on 2026-12-09. Source: author's Development Brief, PCG supplement and formal development instruction in this chat. Experience structure is frozen; content and visual generation may evolve through runnable experiments.
 
-## D080 / current production direction — procedural phenomena
+## D081 / current production direction — 千高原 / visual production
+
+[D081](docs/final/D081-VISUAL-PRODUCTION.md) governs. Author approved Selva benchmark and direct production. Shape, light and material must be right; simplify minor detail instead. Heterogeneous overlapping world with multiple scales of geology, water, vegetation, fungi, settlement, artificial objects and representations; rail is observation only, not road or scene division. Protect original +9…+7 planetary experience (no square base), existing reversible path, full square +2/+1/0 and actual −1…−5, preserve distinct bright uncanny terminal. +6…+3 and approach geography may be substantially recomposed; +2/+1 must not become empty prematurely. Giant silhouette/ceramic basin/settlement are proposed compositional devices, not mandatory asset inventory. Art direction/actual camera verification by ChatGPT, implementation by DSH. Current WebGL2/Three.js, Blender/Cycles as needed, seeded PCG, PBR and hybrid media. No standalone ceiling test, no engine migration. D080 prior individual POIs optional; retain removal and technical results.
+
+## D080 / retained procedural principles (prior schedule superseded)
 
 Author approves [D080 cleanup and twelve POI directions](docs/final/D080-PROCEDURAL-WORLD.md). Existing path, approximate POI locations, reversible travel, rhythm, intact Black Square and actual original −1…−5 remain fixed. Exterior and terminal rough geometry is replaceable blockout; poor solids/surfaces may become points, curves, strands, particles or flows. Use procedural geometry and combinations of generators/algorithms to produce diverse visible phenomena, real shared states and cross-scale inheritance. No uniform realism or architectural detail requirement; simple local functions/shaders/emitters are valid, with honest provenance. Keep medium-specific depth, deliberate composition and distinct terminal false calm. No main release or engine migration. D079 failed visual acceptance and is superseded as production assignment.
 
