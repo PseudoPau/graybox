@@ -2,9 +2,13 @@
 
 Updated 2026-12-11 · branch `codex/world-building-system`.
 
-## D080 / current production (2026-12-11)
+## D081 / current production (2026-12-11)
 
-[Procedural world: cleanup and twelve phenomena](docs/final/D080-PROCEDURAL-WORLD.md) is active, author approved. D079 runtime at [917657c](https://github.com/PseudoPau/graybox/commit/917657ce989f5f5a2c0ec38e65c77d1b796bb0e7) remains rollback; its visual gate failed, +6/+3 A/B files byte-identical. Preserve route, rhythm, full Black Square and protected original interior; replace weak exterior/terminal geometry with procedural layered forms, curve/point fields and dynamic phenomena. Batch A first: visible subtraction and re-form, P01/P02, shared water/land boundary; then B external events and C transitions/terminal. Current status: instructions committed, actual model changes pending DSH. No local execution by lead.
+[D081 — 千高原 / Visual Production](docs/final/D081-VISUAL-PRODUCTION.md) active. Author adopts Selva benchmark and direct production. Shape/light/material hard gates, details can be simplified; preserve original planetary approach, navigation, complete square and −1…−5. Rebuild integrated +6…+3 heterogeneous spectacle geography, connect +2…0 and terminal. Start V01–V03/G01/G03 in actual candidate, no standalone ceiling test. D080 Batch A at 4b05001 technically delivered, art gate open: empty +5/+4/+3, weak contour bands/line field, comb bank. D080 twelve POIs are optional methods, no longer schedule. Documentation updated; D081 implementation pending DSH. Approved AI storyboard is visual intent, not current render; binary not yet in repo.
+
+## D080 / historical production (superseded, 2026-12-11)
+
+[Procedural world: cleanup and twelve phenomena](docs/final/D080-PROCEDURAL-WORLD.md) was active, author approved. D079 runtime at [917657c](https://github.com/PseudoPau/graybox/commit/917657ce989f5f5a2c0ec38e65c77d1b796bb0e7) remains rollback; its visual gate failed, +6/+3 A/B files byte-identical. Preserve route, rhythm, full Black Square and protected original interior; replace weak exterior/terminal geometry with procedural layered forms, curve/point fields and dynamic phenomena. Batch A first: visible subtraction and re-form, P01/P02, shared water/land boundary; then B external events and C transitions/terminal. Current status: instructions committed, actual model changes pending DSH. No local execution by lead.
 
 ## D079 / prior lead review (superseded for execution, 2026-12-11)
 
@@ -33,14 +37,14 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 | S05 | Open for author: terminal false calm |
 | V01/V02, N1/N2, O1, D3 | Existing review/technical defects remain as recorded |
 
-DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batch, deliver matched runtime screenshots + detail/section/oblique + motion checks and updated defects. No new design loop. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
+Historical next action superseded by D081. Retain defect evidence and same-view checks; D081 permits substantial exterior/terminal re-composition. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
 ## D080 Batch A executed (2026-12-11)
 
 - Old blockout subtracted from the active asset: D079 add-ons, skins/overlays/masses, shoreline stack (T_sediment/T_sedge/author_shore_*), weak actors/props/traces (nodes 447→259, materials 403→255, 13.96→10.39 MB). Removed nodes absent from render/shadow/picking.
 - Re-formed: P01 terraced canyon masses with shared clipped corridor cut wall and per-layer colours; A02 single-profile shared-boundary water/bank (approach stream + macro pool) with low-roughness water + PMREM env; P02 runtime strand bundle (320×26 + points) with real wind field.
 - Evidence: same-view A/B +6…+3 vs variant-d079 (distinct hashes), oblique/canyon/water details, 19-state + seams + controls regression (trip 278.5 s, zero errors, 39 geometries/3 textures), video; +3 view 26 calls / 268,911 tris / 59.9 fps.
-- Defects open: bright band reading, pool-bank comb, pale/localized P02, flat +4 stream, legacy props and terminal untouched. Batch B next after visual review — see docs/final/evidence/world-review-v2/D080-BATCH-A.md.
+- Defects open: bright band reading, pool-bank comb, pale/localized P02, flat +4 stream, legacy props and terminal untouched. Batch B sequence superseded by D081 — see docs/final/evidence/world-review-v2/D080-BATCH-A.md.
 
 ## D079 first integrated delivery (2026-12-11)
 
