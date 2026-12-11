@@ -1316,6 +1316,50 @@ for i,c in enumerate(C): ca.data[i].color=c
 me.materials.append(mat_arch)
 print('D081 pass6: path-side colonnade, paper stacks, arches')
 
+# --- D081 pass 7: threshold composition around the Black Square (0..-0.9) ---
+import math
+mat_thresh=new_mat('d081_threshold',(0.88,0.84,0.74),0.0,0.92,vertex_color=True)
+V=[];F=[];C=[]
+# low paper plates on the ground right around the square, lateral only
+for i in range(44):
+    u=math.sin(i*127.1+311.7)*43758.5453; u=u-math.floor(u)
+    v=math.sin(i*63.7+911.3)*24634.6345; v=v-math.floor(v)
+    w=math.sin(i*211.1+510.7)*13421.2345; w=w-math.floor(w)
+    side=-1 if u<0.5 else 1
+    x=side*(2.8+13*u)
+    z=3.2+13*v
+    depth=-z
+    gy=(tsurf(x,depth) if 'tsurf' in globals() else -2)
+    n=5; base=len(V)
+    for k in range(n):
+        a=2*math.pi*k/n; rr=0.8+2.6*w
+        V.append((x+rr*math.cos(a),depth+rr*1.3*math.sin(a),gy+0.15+0.5*hv6(i+k)))
+    for k in range(1,n-1): F.append((base,base+k,base+k+1))
+    for _ in range(n): C.append((0.90,0.86,0.76,1))
+# small vertical paper stacks/fibre posts at the square's sides (below its top edge)
+for i in range(18):
+    u=hv6(i*3.9+0.8); v=hv6(i*7.1+2.3)
+    side=-1 if u<0.5 else 1
+    x=side*(3.2+7*u); z=3.4+10*v; depth=-z
+    gy=tsurf(x,depth) if 'tsurf' in globals() else -2
+    h=2+7*v; r=0.6+1.2*u; seg=4; base=len(V); rb=[]; rt=[]
+    for k in range(seg):
+        a=2*math.pi*k/seg
+        rb.append(len(V)); V.append((x+r*math.cos(a),depth+r*math.sin(a),gy))
+    for k in range(seg):
+        a=2*math.pi*k/seg
+        rt.append(len(V)); V.append((x+r*0.4*math.cos(a),depth+r*0.4*math.sin(a),gy+h))
+    for k in range(seg):
+        k2=(k+1)%seg
+        F.extend([(rb[k],rb[k2],rt[k2]),(rb[k],rt[k2],rt[k])])
+    for _ in range(len(V)-base): C.append((0.84,0.78,0.66,1))
+me=bpy.data.meshes.new('d081_threshold_band'); me.from_pydata([Vector(v) for v in V],[],F); me.validate(); me.update()
+ob=bpy.data.objects.new('d081_threshold_band',me); bpy.context.scene.collection.objects.link(ob)
+ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
+for i,c in enumerate(C): ca.data[i].color=c
+me.materials.append(mat_thresh)
+print('D081 pass7: threshold band around the square')
+
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os
 print('EXPORTED',dst,os.path.getsize(dst))

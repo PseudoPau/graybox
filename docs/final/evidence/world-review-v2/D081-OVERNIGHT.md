@@ -175,3 +175,13 @@ and the audit loop. Keep the D080 batch-A baseline and this checkpoint as rollba
 - Still open: near-square framing (0…−0.9), S04 −5.5 switch, materials/lighting
   richness, −6…−9 rebuild; asset family variety and material quality remain the
   largest visual gaps vs the Selva benchmark.
+
+## Checkpoint 7 (2026-12-12): threshold composition around the Black Square
+
+- 44 low paper plates and 18 paper/fibre posts placed laterally around the square
+  (x ±2.8…16, depth 3.2…16, grounded on `T_ground`) so the 0…−0.9 approach no longer
+  opens onto bare ground; the square face itself stays complete and unobstructed.
+- Screenshot at scale +0.3 shows the threshold shards/plates framing the square with
+  contact shadows.
+- Remaining: material/lighting richness (palette still pale), S04 −5.5 switch,
+  −6…−9 rebuild, and substantially more asset-family diversity.
