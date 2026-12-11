@@ -647,3 +647,10 @@ Author requests review of D077 shore and a ChatGPT-led prioritized correction li
 - Added topology validation before export: unused vertices, degenerate faces, non-manifold edges. Bank 25,606 verts / 21,948 faces, wet 7,316 / 3,658; 0 unused, 0 degenerate, 0 non-manifold (boundary edges are the ribbon's open long edges). Runtime loads with zero console/page errors; bank now sits on the land side with a wet band.
 - Water level follows the authored sloped water band rather than forcing a flat basin; noted per D078.
 - C03-01 stays open (land-side T_sedge/T_ground seam unresolved). Per D078, shoreline-only trials stop here; next: W02 full-axis survey and prioritized repairs, with W04–W06 foundation work on disjoint paths.
+
+
+## 2026-12-11 — D078 W02 started: full-axis survey + BVH intersection audit
+
+- Captured 19 scales (+9…−9) and both seam strips (S02 step 0.05, S04 step 0.05) on the latest candidate (`95019bd`); zero console/page errors. Evidence in `world-review-v2/evidence/d078/`.
+- Blender audit of the derived GLB: 400 meshes, 5,138 AABB-overlap pairs (broadphase candidates only), BVH triangle overlap on the top 400 → 48 pairs with actual intersections, plus targeted checks. Confirmed: all 8 fence posts pierce `T_sediment` (23–26 tri pairs each); `T_lichen`×`T_ground` 108; `T_bent_edge_0`×`T_sediment` 22; shoreline cluster `T_sedge/T_ground/T_sediment` 178/57/38 (C03-01 open). Ring×stand now 0 (fix verified).
+- Register: `docs/final/evidence/world-review-v2/W02-SPATIAL-AUDIT.md`. First repair batch proposed: W02-B lichen arch, W02-C bent edge; fence held for the author's third priority; large-mass/orbit pairs need visual assessment before separation.

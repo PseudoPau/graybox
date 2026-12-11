@@ -1,0 +1,444 @@
+{
+  "states": [
+    {
+      "scale": 9,
+      "name": "state-9",
+      "stats": {
+        "fps": 59.88023952095874,
+        "ms": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "calls": 224,
+        "triangles": 460923,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -6,
+        "coordinate": 9,
+        "boost": false,
+        "stage": "A / 世界的整体与作用场"
+      }
+    },
+    {
+      "scale": 8,
+      "name": "state-8",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.800000000000182,
+        "calls": 223,
+        "triangles": 460603,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -5.333333333333333,
+        "coordinate": 8,
+        "boost": false,
+        "stage": "A / 世界的整体与作用场"
+      }
+    },
+    {
+      "scale": 7,
+      "name": "state-7",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "calls": 222,
+        "triangles": 460283,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -4.666666666666667,
+        "coordinate": 7,
+        "boost": false,
+        "stage": "A / 地形与聚集网络"
+      }
+    },
+    {
+      "scale": 6,
+      "name": "state-6",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "calls": 218,
+        "triangles": 459741,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -4,
+        "coordinate": 6,
+        "boost": false,
+        "stage": "A / 地形与聚集网络"
+      }
+    },
+    {
+      "scale": 5,
+      "name": "state-5",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "calls": 152,
+        "triangles": 407238,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -3.3333333333333335,
+        "coordinate": 5,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "scale": 4,
+      "name": "state-4",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.799999999999272,
+        "calls": 103,
+        "triangles": 387237,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2.6666666666666665,
+        "coordinate": 4,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "scale": 3,
+      "name": "state-3",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "calls": 74,
+        "triangles": 382015,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2,
+        "coordinate": 3,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "scale": 2,
+      "name": "state-2",
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "calls": 52,
+        "triangles": 366449,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -1.3333333333333333,
+        "coordinate": 2,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "scale": 1,
+      "name": "state-1",
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.799999999999272,
+        "calls": 42,
+        "triangles": 364446,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": -0.6666666666666666,
+        "coordinate": 1,
+        "boost": false,
+        "stage": "B / 叠合黑面与视差缝隙"
+      }
+    },
+    {
+      "scale": 0,
+      "name": "state-0",
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.700000000000728,
+        "calls": 29,
+        "triangles": 355887,
+        "textures": 1,
+        "geometries": 221,
+        "scale": 1,
+        "resolution": 1,
+        "position": 0,
+        "coordinate": 0,
+        "boost": false,
+        "stage": "B / 叠合黑面与视差缝隙"
+      }
+    },
+    {
+      "scale": -1,
+      "name": "state-m1",
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "calls": 162,
+        "triangles": 412904,
+        "textures": 3,
+        "geometries": 379,
+        "scale": 1,
+        "resolution": 1,
+        "position": 0.6666666666666666,
+        "coordinate": -1,
+        "boost": false,
+        "stage": "B / 叠合黑面与视差缝隙"
+      }
+    },
+    {
+      "scale": -2,
+      "name": "state-m2",
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.799999999999272,
+        "calls": 131,
+        "triangles": 310644,
+        "textures": 3,
+        "geometries": 379,
+        "scale": 1,
+        "resolution": 1,
+        "position": 1.3333333333333333,
+        "coordinate": -2,
+        "boost": false,
+        "stage": "B → D / 材料缝隙"
+      }
+    },
+    {
+      "scale": -3,
+      "name": "state-m3",
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.700000000000728,
+        "calls": 126,
+        "triangles": 300840,
+        "textures": 3,
+        "geometries": 379,
+        "scale": 1,
+        "resolution": 1,
+        "position": 2,
+        "coordinate": -3,
+        "boost": false,
+        "stage": "D / 层间物质"
+      }
+    },
+    {
+      "scale": -4,
+      "name": "state-m4",
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "calls": 132,
+        "triangles": 227980,
+        "textures": 3,
+        "geometries": 402,
+        "scale": 1,
+        "resolution": 1,
+        "position": 2.6666666666666665,
+        "coordinate": -4,
+        "boost": false,
+        "stage": "E / 位移与截取"
+      }
+    },
+    {
+      "scale": -5,
+      "name": "state-m5",
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.799999999999272,
+        "calls": 155,
+        "triangles": 200656,
+        "textures": 7,
+        "geometries": 442,
+        "scale": 1,
+        "resolution": 1,
+        "position": 3.3333333333333335,
+        "coordinate": -5,
+        "boost": false,
+        "stage": "E / 位移与截取"
+      }
+    },
+    {
+      "scale": -6,
+      "name": "state-m6",
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.700000000000728,
+        "calls": 120,
+        "triangles": 133966,
+        "textures": 7,
+        "geometries": 560,
+        "scale": 1,
+        "resolution": 1,
+        "position": 4,
+        "coordinate": -6,
+        "boost": false,
+        "stage": "E → F / 规则与生成"
+      }
+    },
+    {
+      "scale": -7,
+      "name": "state-m7",
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "calls": 100,
+        "triangles": 115570,
+        "textures": 7,
+        "geometries": 570,
+        "scale": 1,
+        "resolution": 1,
+        "position": 4.666666666666667,
+        "coordinate": -7,
+        "boost": false,
+        "stage": "F / 运动中的表征"
+      }
+    },
+    {
+      "scale": -8,
+      "name": "state-m8",
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.799999999999272,
+        "calls": 92,
+        "triangles": 72817,
+        "textures": 7,
+        "geometries": 621,
+        "scale": 1,
+        "resolution": 1,
+        "position": 5.333333333333333,
+        "coordinate": -8,
+        "boost": false,
+        "stage": "F / 运动中的表征"
+      }
+    },
+    {
+      "scale": -9,
+      "name": "state-m9",
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.799999999999272,
+        "calls": 47,
+        "triangles": 9845,
+        "textures": 7,
+        "geometries": 621,
+        "scale": 1,
+        "resolution": 1,
+        "position": 6,
+        "coordinate": -9,
+        "boost": false,
+        "stage": "F / Reference Book"
+      }
+    }
+  ],
+  "seams": {
+    "s02": [
+      {
+        "scale": -0.8,
+        "name": "seam-s02-m0p8"
+      },
+      {
+        "scale": -0.85,
+        "name": "seam-s02-m0p85"
+      },
+      {
+        "scale": -0.9,
+        "name": "seam-s02-m0p9"
+      },
+      {
+        "scale": -0.95,
+        "name": "seam-s02-m0p95"
+      },
+      {
+        "scale": -1,
+        "name": "seam-s02-m1"
+      }
+    ],
+    "s04": [
+      {
+        "scale": -5.4,
+        "name": "seam-s04-m5p4"
+      },
+      {
+        "scale": -5.45,
+        "name": "seam-s04-m5p45"
+      },
+      {
+        "scale": -5.5,
+        "name": "seam-s04-m5p5"
+      },
+      {
+        "scale": -5.55,
+        "name": "seam-s04-m5p55"
+      },
+      {
+        "scale": -5.6,
+        "name": "seam-s04-m5p6"
+      },
+      {
+        "scale": -5.65,
+        "name": "seam-s04-m5p65"
+      },
+      {
+        "scale": -5.7,
+        "name": "seam-s04-m5p7"
+      },
+      {
+        "scale": -5.75,
+        "name": "seam-s04-m5p75"
+      },
+      {
+        "scale": -5.8,
+        "name": "seam-s04-m5p8"
+      },
+      {
+        "scale": -5.85,
+        "name": "seam-s04-m5p85"
+      },
+      {
+        "scale": -5.9,
+        "name": "seam-s04-m5p9"
+      },
+      {
+        "scale": -5.95,
+        "name": "seam-s04-m5p95"
+      },
+      {
+        "scale": -6,
+        "name": "seam-s04-m6"
+      }
+    ]
+  },
+  "errors": []
+}

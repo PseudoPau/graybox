@@ -27,6 +27,12 @@ Author: rhythm meets expectations, but numerous overlaps/interpenetrations, impl
 
 DSH to inspect actual runtime and geometry, fix 1–3 high-impact cases per batch, deliver matched runtime screenshots + detail/section/oblique + motion checks and updated defects. No new design loop. Preserve D032/D065 exact baseline, complete square and protected −1…−5, straight reversible rail; no blanket removal of deliberate joins or perceptual crossings.
 
+## D078 W02 spatial survey started (2026-12-11)
+
+- Real runtime capture on `95019bd`: 19 states +9…−9 and both seam strips (S02/S04 @0.05 scale), zero errors — `world-review-v2/evidence/d078/`.
+- Blender intersection audit: 5,138 AABB candidates → BVH on top 400 → 48 actual-intersection pairs + targeted checks. Confirmed high-impact: 8 fence posts pierce the water band; `T_lichen`×`T_ground` 108; `T_bent_edge_0`×`T_sediment` 22; shoreline cluster 178/57/38 (C03-01 open). Ring×stand 0 (fix verified).
+- Register + first repair batch (lichen arch, bent edge) in `docs/final/evidence/world-review-v2/W02-SPATIAL-AUDIT.md`; fence held for third priority; large-mass/orbit pairs need assessment.
+
 ## D078 W01 bounded fix (2026-12-11)
 
 - Fixed the definite cross-section stride bug in `scripts/blender/fix-review-v2-assets.py` (7 verts/station but 5-stride face indexing): stride now derived from the declared cross-section, faces per strip = stride-1, assertion on stations×stride. Outward normal now judged by sampling the host side (ground/shore above water) instead of loop winding (CCW left normal was inward).

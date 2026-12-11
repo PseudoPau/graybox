@@ -1,0 +1,770 @@
+[
+ {
+  "a": "MS02_F01_pale_continuous_datum",
+  "b": "MS02_L_bottom",
+  "aabbVol": 17849531834.63,
+  "trianglePairs": 48209,
+  "aCenter": [
+   0.0,
+   -5849.2,
+   -616.5
+  ],
+  "bCenter": [
+   -3030.7,
+   -5841.7,
+   -616.5
+  ]
+ },
+ {
+  "a": "MS02_F01_pale_continuous_datum",
+  "b": "MS02_R_bottom",
+  "aabbVol": 18121019206.7,
+  "trianglePairs": 47733,
+  "aCenter": [
+   0.0,
+   -5849.2,
+   -616.5
+  ],
+  "bCenter": [
+   3369.7,
+   -5841.7,
+   -615.9
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_1",
+  "b": "MS02_F01_pale_continuous_datum",
+  "aabbVol": 7625533761.47,
+  "trianglePairs": 457,
+  "aCenter": [
+   2040.2,
+   -5841.7,
+   -566.4
+  ],
+  "bCenter": [
+   0.0,
+   -5849.2,
+   -616.5
+  ]
+ },
+ {
+  "a": "MS02_F01_pale_continuous_datum",
+  "b": "MS02_R_outer_flank",
+  "aabbVol": 7433920614.92,
+  "trianglePairs": 398,
+  "aCenter": [
+   0.0,
+   -5849.2,
+   -616.5
+  ],
+  "bCenter": [
+   4661.9,
+   -5841.7,
+   -608.5
+  ]
+ },
+ {
+  "a": "MS02_C01_shared_cut_band_1",
+  "b": "MS02_F01_pale_continuous_datum",
+  "aabbVol": 6798850693.83,
+  "trianglePairs": 387,
+  "aCenter": [
+   -1676.3,
+   -5841.7,
+   -597.5
+  ],
+  "bCenter": [
+   0.0,
+   -5849.2,
+   -616.5
+  ]
+ },
+ {
+  "a": "MS02_F01_pale_continuous_datum",
+  "b": "MS02_L_outer_flank",
+  "aabbVol": 5114555480.31,
+  "trianglePairs": 363,
+  "aCenter": [
+   0.0,
+   -5849.2,
+   -616.5
+  ],
+  "bCenter": [
+   -4556.2,
+   -5841.7,
+   -603.7
+  ]
+ },
+ {
+  "a": "MS02_F02_left_crest",
+  "b": "MS02_F02_survey_trace_1",
+  "aabbVol": 1424845657.15,
+  "trianglePairs": 360,
+  "aCenter": [
+   -3030.7,
+   -5841.7,
+   202.1
+  ],
+  "bCenter": [
+   -2310.9,
+   -4900.0,
+   194.3
+  ]
+ },
+ {
+  "a": "T_ground",
+  "b": "T_sedge",
+  "aabbVol": 4137228310.17,
+  "trianglePairs": 178,
+  "aCenter": [
+   443.3,
+   -1352.5,
+   -250.8
+  ],
+  "bCenter": [
+   -700.0,
+   -1352.5,
+   -233.2
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_5",
+  "b": "MS02_S02_right_rose_fold_underside",
+  "aabbVol": 2546887267.6,
+  "trianglePairs": 111,
+  "aCenter": [
+   2048.0,
+   -5841.7,
+   -329.1
+  ],
+  "bCenter": [
+   1337.2,
+   -4776.3,
+   -125.7
+  ]
+ },
+ {
+  "a": "T_ground",
+  "b": "T_lichen",
+  "aabbVol": 4616942296.99,
+  "trianglePairs": 108,
+  "aCenter": [
+   443.3,
+   -1352.5,
+   -250.8
+  ],
+  "bCenter": [
+   350.0,
+   -1352.5,
+   -233.7
+  ]
+ },
+ {
+  "a": "MS02_L_bottom",
+  "b": "MS02_L_outer_flank",
+  "aabbVol": 5125522337.32,
+  "trianglePairs": 72,
+  "aCenter": [
+   -3030.7,
+   -5841.7,
+   -616.5
+  ],
+  "bCenter": [
+   -4556.2,
+   -5841.7,
+   -603.7
+  ]
+ },
+ {
+  "a": "T_sedge",
+  "b": "T_sediment",
+  "aabbVol": 909828760.13,
+  "trianglePairs": 57,
+  "aCenter": [
+   -700.0,
+   -1352.5,
+   -233.2
+  ],
+  "bCenter": [
+   -565.5,
+   -1129.7,
+   -180.9
+  ]
+ },
+ {
+  "a": "MS02_R_bottom",
+  "b": "MS02_R_outer_flank",
+  "aabbVol": 8053812510.83,
+  "trianglePairs": 55,
+  "aCenter": [
+   3369.7,
+   -5841.7,
+   -615.9
+  ],
+  "bCenter": [
+   4661.9,
+   -5841.7,
+   -608.5
+  ]
+ },
+ {
+  "a": "MS01_world_cap",
+  "b": "MS02_R_outer_flank",
+  "aabbVol": 8191314980.09,
+  "trianglePairs": 49,
+  "aCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ],
+  "bCenter": [
+   4661.9,
+   -5841.7,
+   -608.5
+  ]
+ },
+ {
+  "a": "MS01_orbit_0",
+  "b": "MS01_world_cap",
+  "aabbVol": 7022016388011.15,
+  "trianglePairs": 48,
+  "aCenter": [
+   0.3,
+   -2599.8,
+   3500.0
+  ],
+  "bCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_5",
+  "b": "MS02_S02_right_rose_fold_top",
+  "aabbVol": 2516686652.53,
+  "trianglePairs": 48,
+  "aCenter": [
+   2048.0,
+   -5841.7,
+   -329.1
+  ],
+  "bCenter": [
+   1337.2,
+   -4776.3,
+   -118.7
+  ]
+ },
+ {
+  "a": "MS02_F02_left_crest",
+  "b": "MS02_F02_survey_trace_2",
+  "aabbVol": 1343467101.01,
+  "trianglePairs": 42,
+  "aCenter": [
+   -3030.7,
+   -5841.7,
+   202.1
+  ],
+  "bCenter": [
+   -3727.7,
+   -4899.9,
+   55.5
+  ]
+ },
+ {
+  "a": "MS01_orbit_0",
+  "b": "MS01_orbit_body_0",
+  "aabbVol": 2012400000.0,
+  "trianglePairs": 40,
+  "aCenter": [
+   0.3,
+   -2599.8,
+   3500.0
+  ],
+  "bCenter": [
+   23898.8,
+   -13056.4,
+   6769.5
+  ]
+ },
+ {
+  "a": "MS01_orbit_2",
+  "b": "MS01_orbit_body_2",
+  "aabbVol": 5281322585.16,
+  "trianglePairs": 38,
+  "aCenter": [
+   -0.3,
+   -2600.0,
+   3500.0
+  ],
+  "bCenter": [
+   -33071.8,
+   -13094.5,
+   5544.8
+  ]
+ },
+ {
+  "a": "MS01_orbit_1",
+  "b": "MS01_orbit_body_1",
+  "aabbVol": 4677120000.0,
+  "trianglePairs": 38,
+  "aCenter": [
+   -0.2,
+   -2600.4,
+   3500.0
+  ],
+  "bCenter": [
+   -15482.0,
+   -2033.7,
+   10475.6
+  ]
+ },
+ {
+  "a": "T_ground",
+  "b": "T_sediment",
+  "aabbVol": 909828760.13,
+  "trianglePairs": 38,
+  "aCenter": [
+   443.3,
+   -1352.5,
+   -250.8
+  ],
+  "bCenter": [
+   -565.5,
+   -1129.7,
+   -180.9
+  ]
+ },
+ {
+  "a": "MS02_F03_right_shelf",
+  "b": "MS02_R_outer_flank",
+  "aabbVol": 8033096808.01,
+  "trianglePairs": 31,
+  "aCenter": [
+   3369.7,
+   -5841.7,
+   -119.0
+  ],
+  "bCenter": [
+   4661.9,
+   -5841.7,
+   -608.5
+  ]
+ },
+ {
+  "a": "MS02_C01_shared_cut_band_5",
+  "b": "MS02_F02_left_crest",
+  "aabbVol": 7665857423.98,
+  "trianglePairs": 29,
+  "aCenter": [
+   -1680.7,
+   -5841.7,
+   -458.0
+  ],
+  "bCenter": [
+   -3030.7,
+   -5841.7,
+   202.1
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_5",
+  "b": "MS02_F03_right_shelf",
+  "aabbVol": 11629665991.07,
+  "trianglePairs": 26,
+  "aCenter": [
+   2048.0,
+   -5841.7,
+   -329.1
+  ],
+  "bCenter": [
+   3369.7,
+   -5841.7,
+   -119.0
+  ]
+ },
+ {
+  "a": "MS02_F03_right_shelf",
+  "b": "MS02_F03_right_shelf_material_field_A",
+  "aabbVol": 7106620222.73,
+  "trianglePairs": 26,
+  "aCenter": [
+   3369.7,
+   -5841.7,
+   -119.0
+  ],
+  "bCenter": [
+   2834.3,
+   -4397.2,
+   162.3
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_2",
+  "b": "MS02_C02_shared_cut_band_3",
+  "aabbVol": 9304776886.97,
+  "trianglePairs": 24,
+  "aCenter": [
+   2040.5,
+   -5841.7,
+   -505.9
+  ],
+  "bCenter": [
+   2040.5,
+   -5841.7,
+   -464.7
+  ]
+ },
+ {
+  "a": "MS02_F03_right_shelf",
+  "b": "MS02_S02_right_rose_fold_top",
+  "aabbVol": 2925193496.09,
+  "trianglePairs": 24,
+  "aCenter": [
+   3369.7,
+   -5841.7,
+   -119.0
+  ],
+  "bCenter": [
+   1337.2,
+   -4776.3,
+   -118.7
+  ]
+ },
+ {
+  "a": "MS01_orbit_2",
+  "b": "MS01_world_cap",
+  "aabbVol": 9040038561273.6,
+  "trianglePairs": 22,
+  "aCenter": [
+   -0.3,
+   -2600.0,
+   3500.0
+  ],
+  "bCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ]
+ },
+ {
+  "a": "MS01_west_material_field",
+  "b": "MS01_world_cap",
+  "aabbVol": 442854443052.25,
+  "trianglePairs": 22,
+  "aCenter": [
+   -17740.5,
+   -1627.2,
+   144.2
+  ],
+  "bCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ]
+ },
+ {
+  "a": "MS02_C01_shared_cut_band_1",
+  "b": "MS02_C01_shared_cut_band_2",
+  "aabbVol": 6895192562.53,
+  "trianglePairs": 22,
+  "aCenter": [
+   -1676.3,
+   -5841.7,
+   -597.5
+  ],
+  "bCenter": [
+   -1679.0,
+   -5841.7,
+   -558.7
+  ]
+ },
+ {
+  "a": "MS02_C01_shared_cut_band_2",
+  "b": "MS02_C01_shared_cut_band_3",
+  "aabbVol": 7304445455.1,
+  "trianglePairs": 21,
+  "aCenter": [
+   -1679.0,
+   -5841.7,
+   -558.7
+  ],
+  "bCenter": [
+   -1679.0,
+   -5841.7,
+   -532.1
+  ]
+ },
+ {
+  "a": "MS01_east_material_field",
+  "b": "MS01_world_cap",
+  "aabbVol": 1016103467529.06,
+  "trianglePairs": 20,
+  "aCenter": [
+   19962.4,
+   1220.8,
+   -156.2
+  ],
+  "bCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_3",
+  "b": "MS02_C02_shared_cut_band_4",
+  "aabbVol": 9610673825.53,
+  "trianglePairs": 19,
+  "aCenter": [
+   2040.5,
+   -5841.7,
+   -464.7
+  ],
+  "bCenter": [
+   2053.9,
+   -5841.7,
+   -414.3
+  ]
+ },
+ {
+  "a": "MS01_orbit_1",
+  "b": "MS01_world_cap",
+  "aabbVol": 5827713129951.73,
+  "trianglePairs": 18,
+  "aCenter": [
+   -0.2,
+   -2600.4,
+   3500.0
+  ],
+  "bCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ]
+ },
+ {
+  "a": "MS01_orbit_1",
+  "b": "MS01_outer_section_1",
+  "aabbVol": 650088985612.15,
+  "trianglePairs": 18,
+  "aCenter": [
+   -0.2,
+   -2600.4,
+   3500.0
+  ],
+  "bCenter": [
+   3097.8,
+   -1596.5,
+   -3050.0
+  ]
+ },
+ {
+  "a": "MS01_orbit_2",
+  "b": "MS01_outer_section_0",
+  "aabbVol": 125376401045.26,
+  "trianglePairs": 18,
+  "aCenter": [
+   -0.3,
+   -2600.0,
+   3500.0
+  ],
+  "bCenter": [
+   3063.6,
+   -1578.1,
+   -2425.0
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_1",
+  "b": "MS02_C02_shared_cut_band_2",
+  "aabbVol": 8251790687.59,
+  "trianglePairs": 18,
+  "aCenter": [
+   2040.2,
+   -5841.7,
+   -566.4
+  ],
+  "bCenter": [
+   2040.5,
+   -5841.7,
+   -505.9
+  ]
+ },
+ {
+  "a": "MS02_F02_left_crest",
+  "b": "MS02_L_outer_flank",
+  "aabbVol": 5094359319.27,
+  "trianglePairs": 18,
+  "aCenter": [
+   -3030.7,
+   -5841.7,
+   202.1
+  ],
+  "bCenter": [
+   -4556.2,
+   -5841.7,
+   -603.7
+  ]
+ },
+ {
+  "a": "MS02_F02_left_crest",
+  "b": "MS02_F02_left_crest_material_field_B",
+  "aabbVol": 2256621189.41,
+  "trianglePairs": 18,
+  "aCenter": [
+   -3030.7,
+   -5841.7,
+   202.1
+  ],
+  "bCenter": [
+   -3746.6,
+   -5950.0,
+   11.1
+  ]
+ },
+ {
+  "a": "MS01_world_cap",
+  "b": "MS02_R_bottom",
+  "aabbVol": 18790219298.4,
+  "trianglePairs": 16,
+  "aCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ],
+  "bCenter": [
+   3369.7,
+   -5841.7,
+   -615.9
+  ]
+ },
+ {
+  "a": "MS02_C01_shared_cut_band_4",
+  "b": "MS02_C01_shared_cut_band_5",
+  "aabbVol": 7147035702.36,
+  "trianglePairs": 16,
+  "aCenter": [
+   -1687.0,
+   -5841.7,
+   -502.4
+  ],
+  "bCenter": [
+   -1680.7,
+   -5841.7,
+   -458.0
+  ]
+ },
+ {
+  "a": "MS02_F02_left_crest",
+  "b": "MS02_F02_left_crest_material_field_A",
+  "aabbVol": 5018396578.72,
+  "trianglePairs": 16,
+  "aCenter": [
+   -3030.7,
+   -5841.7,
+   202.1
+  ],
+  "bCenter": [
+   -2719.8,
+   -3711.1,
+   685.6
+  ]
+ },
+ {
+  "a": "MS02_C01_shared_cut_band_3",
+  "b": "MS02_C01_shared_cut_band_4",
+  "aabbVol": 7280809626.16,
+  "trianglePairs": 15,
+  "aCenter": [
+   -1679.0,
+   -5841.7,
+   -532.1
+  ],
+  "bCenter": [
+   -1687.0,
+   -5841.7,
+   -502.4
+  ]
+ },
+ {
+  "a": "MS02_C02_shared_cut_band_4",
+  "b": "MS02_C02_shared_cut_band_5",
+  "aabbVol": 9984217240.05,
+  "trianglePairs": 13,
+  "aCenter": [
+   2053.9,
+   -5841.7,
+   -414.3
+  ],
+  "bCenter": [
+   2048.0,
+   -5841.7,
+   -329.1
+  ]
+ },
+ {
+  "a": "MS02_S02_right_rose_fold_free_edge",
+  "b": "MS02_S02_right_rose_fold_underside",
+  "aabbVol": 3823691775.61,
+  "trianglePairs": 10,
+  "aCenter": [
+   1312.2,
+   -4776.3,
+   -156.6
+  ],
+  "bCenter": [
+   1337.2,
+   -4776.3,
+   -125.7
+  ]
+ },
+ {
+  "a": "MS01_world_cap",
+  "b": "MS02_F01_pale_continuous_datum",
+  "aabbVol": 45261612382.2,
+  "trianglePairs": 4,
+  "aCenter": [
+   112.3,
+   -1578.1,
+   130.7
+  ],
+  "bCenter": [
+   0.0,
+   -5849.2,
+   -616.5
+  ]
+ },
+ {
+  "a": "MS02_S02_right_rose_fold_free_edge",
+  "b": "MS02_S02_right_rose_fold_top",
+  "aabbVol": 3804831641.38,
+  "trianglePairs": 3,
+  "aCenter": [
+   1312.2,
+   -4776.3,
+   -156.6
+  ],
+  "bCenter": [
+   1337.2,
+   -4776.3,
+   -118.7
+  ]
+ },
+ {
+  "a": "T_lichen",
+  "b": "T_sediment",
+  "aabbVol": 909828760.13,
+  "trianglePairs": 3,
+  "aCenter": [
+   350.0,
+   -1352.5,
+   -233.7
+  ],
+  "bCenter": [
+   -565.5,
+   -1129.7,
+   -180.9
+  ]
+ }
+]
