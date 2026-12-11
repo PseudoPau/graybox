@@ -453,8 +453,15 @@ function buildRealBank(){
    scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.name&&/^(d079_water|d080_water)/.test(String(o.material.name))){
      o.material.envMap=waterEnv;o.material.envMapIntensity=0.9;o.material.needsUpdate=true;}});
  }
+ let fillLight=null;
+ try{
+   fillLight=new THREE.DirectionalLight(0xdfe8ef,0.85);
+   fillLight.position.set(6,4,-3);
+   scene.add(fillLight);
+ }catch(e){}
  const real=renderer.render.bind(renderer);
  renderer.render=(s,c)=>{if(s!==scene)return real(s,c);const protectedBand=(()=>{const sc=-1.5*getExponent();return sc>=-5.01&&sc<=-0.99;})();
+ if(fillLight)fillLight.visible=!protectedBand;
  if(protectedBand){restoreProtectedLook();}
  else{if(EXPOSURE_OVERRIDE)renderer.toneMappingExposure=parseFloat(EXPOSURE_OVERRIDE);fitShadow();}
  if(FIXTURE_MOVE){const t=getTime();for(const g of outer.children){let n=0;g.traverse(o=>{if(o.isMesh)n++});if(n>1)g.rotation.y=t*0.6;}}
@@ -462,6 +469,7 @@ function buildRealBank(){
   outer.visible=useOuter;final.visible=useFinal;if(!window.__noForceVisible)for(const g of [outer,final])for(const o of g.children)o.visible=true;
   for(const entry of anim){if(!useOuter)continue;const {m,meshes,group}=entry;if(m.type==='cloth'){for(const {o,base} of meshes){const a=o.geometry.attributes.position;for(let i=0;i<a.count;i++){const x=base[3*i],q=Math.max(0,Math.min(1,(x-m.pivot[0]-37)/m.length));a.setY(i,base[3*i+1]+m.amplitude*q*Math.sin(t*2.4-q*4));}a.needsUpdate=true;}}else if(m.type==='gate'){const a=m.amplitude*Math.sin(t*.67),p=new THREE.Vector3(...m.pivot);group.rotation.y=a;group.position.copy(p).sub(p.clone().applyAxisAngle(new THREE.Vector3(0,1,0),a));}else{group.position.set(m.amplitude*Math.sin(t*.6+m.phase),m.amplitude*.18*Math.sin(t*1.7+m.phase),m.amplitude*.5*Math.cos(t*.6+m.phase));}}
   if(typeof WOVEN!=='undefined'&&WOVEN&&WOVEN.update&&useOuter)WOVEN.update(t);
+  if(typeof DYN!=='undefined'&&DYN&&DYN.update)DYN.update(t,useOuter);
   const hidden=[];if(useOuter||fullyFinal)for(const o of original){if(o.visible){hidden.push(o);o.visible=false;}}
   try{return real(s,c);}finally{for(const o of hidden)o.visible=true;}
  };
@@ -553,6 +561,68 @@ let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',im
    }};
  })();
  window.grayboxV2Woven=WOVEN;
+ // D081 M01 — shared-wind dynamics: paper flyer, hanging light group, water droplets/ripples.
+ const DYN=(()=>{
+   const windAt=(t,x,z)=>{
+     const a=0.6*Math.sin(t*0.6+x*0.0012+z*0.0007)+0.4*Math.sin(t*1.1+z*0.0021);
+     return {x:a*14, y:2.5*Math.sin(t*0.9+x*0.002), z:Math.cos(t*0.5+z*0.0015)*10, w:a};
+   };
+   // --- paper flyer (P03): flat folded-paper triangles, path + banking + wind drift
+   const flyerGeo=new THREE.BufferGeometry();
+   const fv=new Float32Array([0,0,0, 26,0,-8, 0,0,-3, 0,0,0, 0,0,-3, -12,0,-9, 0,1.5,0, 0,0,-3, 26,0,-8]);
+   flyerGeo.setAttribute('position',new THREE.BufferAttribute(fv,3)); flyerGeo.computeVertexNormals();
+   const flyer=new THREE.Mesh(flyerGeo,new THREE.MeshStandardMaterial({color:0xf2ecdc,roughness:0.9,metalness:0,side:THREE.DoubleSide}));
+   flyer.name='d081_paper_flyer'; outer.add(flyer);
+   // --- hanging light group (P04): curved support line + strands + luminous endpoints
+   const lightGrp=new THREE.Group(); lightGrp.name='d081_hanging_lights';
+   const supPts=[]; for(let i=0;i<=20;i++){const t2=i/20;supPts.push(new THREE.Vector3(-420+840*t2, 95+40*Math.sin(Math.PI*t2), 700+1500*t2));}
+   const supGeo=new THREE.BufferGeometry().setFromPoints(supPts);
+   lightGrp.add(new THREE.Line(supGeo,new THREE.LineBasicMaterial({color:0x8a7a5e,transparent:true,opacity:0.9})));
+   const lit=[]; const litPos=[];
+   for(let i=1;i<20;i+=2){
+     const p=supPts[i];const L=60+110*((i*37)%100)/100;
+     const sg=new THREE.BufferGeometry().setFromPoints([p,new THREE.Vector3(p.x,p.y,p.z-L)]);
+     lightGrp.add(new THREE.Line(sg,new THREE.LineBasicMaterial({color:0x9a8a6a,transparent:true,opacity:0.75})));
+     const lm=new THREE.Mesh(new THREE.SphereGeometry(4.5,8,6),new THREE.MeshBasicMaterial({color:0xfff0c8}));
+     lm.position.set(p.x,p.y,p.z-L); lightGrp.add(lm); lit.push(lm);
+   }
+   outer.add(lightGrp);
+   // --- droplets + ripples at the macro pool edge (P06 subset)
+   const drops=[]; const dropGeo=new THREE.BufferGeometry();
+   const dpos=new Float32Array(160*3), dvel=[];
+   for(let i=0;i<160;i++){const a=(i*0.618033)*Math.PI*2,r=300+900*((i*13)%7)/7;
+     dpos[i*3]=-810+Math.cos(a)*r; dpos[i*3+1]=200+500*((i*7)%5)/5; dpos[i*3+2]=-4738+Math.sin(a)*r*2.6; dvel.push([-3-4*((i*3)%5)/5,-8-6*((i*5)%7)/7]);}
+   dropGeo.setAttribute('position',new THREE.BufferAttribute(dpos,3));
+   const dropsObj=new THREE.Points(dropGeo,new THREE.PointsMaterial({color:0xbfd6d8,size:4.2,sizeAttenuation:true,transparent:true,opacity:0.85}));
+   dropsObj.name='d081_droplets'; outer.add(dropsObj);
+   const ripples=[]; const ripGrp=new THREE.Group(); ripGrp.name='d081_ripples';
+   for(let i=0;i<8;i++){
+     const g=new THREE.RingGeometry(6,8,28); const m=new THREE.MeshBasicMaterial({color:0xcfe4e4,transparent:true,opacity:0.35,side:THREE.DoubleSide});
+     const r=new THREE.Mesh(g,m); r.rotation.x=-Math.PI/2; ripGrp.add(r); ripples.push({m:r,phase:i*0.9,scale:0});
+   }
+   outer.add(ripGrp);
+   return {windAt, update(t,useOuter){
+     if(!useOuter)return;
+     // flyer: closed path around the basin at height 260..420, banking + wind drift
+     const ft=t*0.11; const cx=Math.sin(ft*2*Math.PI)*520, cz=1250+Math.cos(ft*2*Math.PI)*560;
+     const nx=Math.sin((ft+0.01)*2*Math.PI)*520, nz=1250+Math.cos((ft+0.01)*2*Math.PI)*560;
+     const w=windAt(t,cx,cz);
+     flyer.position.set(cx+w.x*2.0,170+70*Math.sin(t*0.4)+w.y,cz+w.z*2.0);
+     flyer.lookAt(nx+w.x*2,170+70*Math.sin(t*0.4),nz+w.z*2);
+     flyer.rotateZ(0.5*Math.sin(t*0.7)); flyer.rotateX(0.25*Math.sin(t*0.5));
+     // hanging lights sway in the same wind
+     for(let i=0;i<lit.length;i++){const lm=lit[i];const base=-40-70*((i*37)%100)/100;lm.position.y=95+40*Math.sin(Math.PI*((i*2+1)/20))+base+4*Math.sin(t*0.8+i);lm.position.x=lm.position.x+Math.sin(t*0.6+i)*0.6;}
+     // droplets fall and respawn; ripples expand from landing
+     const arr=dropsObj.geometry.attributes.position.array;
+     for(let i=0;i<160;i++){
+       const j=i*3; arr[j]+=dvel[i][0]*0.06; arr[j+1]+=dvel[i][1]*0.06*60/60; arr[j+2]+=Math.sin(t*0.5+i)*0.15;
+       if(arr[j+1]<-4){arr[j+1]=80+90*((i*7)%5)/5; arr[j]=-520+Math.cos(i*1.7)*420; arr[j+2]=950+Math.sin(i*1.7)*320;}
+     }
+     dropsObj.geometry.attributes.position.needsUpdate=true;
+     for(const rp of ripples){rp.phase+=0.006; const ph=rp.phase%1; rp.m.position.set(-520+Math.cos(rp.phase*6.28)*360,-2.2,950+Math.sin(rp.phase*6.28)*260); rp.m.scale.setScalar(1+ph*22); rp.m.material.opacity=0.3*(1-ph);}
+   }};
+ })();
+ window.grayboxV2Dyn=DYN;
  const RUNTIME_BANK=(new URLSearchParams(location.search)).get('bank')==='1';
  const realBank=RUNTIME_BANK?buildRealBank():null;
  window.grayboxV2RealBank=realBank;

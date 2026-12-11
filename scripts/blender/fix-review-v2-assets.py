@@ -460,6 +460,7 @@ drop_prefix(['author_shore_'],'old shore bank trials')
 drop_prefix(['actor_fence_','actor_gate_','actor_lamp_'],'weak actors')
 drop_prefix(['T_stone_','T_bent_edge_'],'generic stones / bent edges')
 drop_prefix(['T_east_cleft_','T_exit_shelf_','T_left_spur_','T_west_plateau_','T_witness_bluff_'],'old terrain props')
+drop_prefix(['actor_windsock_','actor_cloth_'],'weak wind props')
 drop_prefix(['T_lifted_local_landmark','T_scrub_patch_','T_tension_edge_','T_tensioned_skin','T_threshold_datum','T_tie_'],'old sheets/ties')
 drop_prefix(['MS02_R01_','MS02_R02_'],'old registration traces')
 drop_prefix(['actor_chair_'],'weak chair')
@@ -507,8 +508,8 @@ def mesa_mass(name,cx,cy,zbase,plateaus,n_pts,rx,ry,clip_x,clip_dir,seed):
     me.materials.append(mat_mesa)
     return ob
 # left: three staggered plateaus ascending to the west; right: two broad plateaus
-mesa_mass('d080_canyon_left',-2550,-5600,-330,[(1.00,520,0,0),(0.72,950,-380,260),(0.46,1380,-720,500)],44,2500,3400,-905,-1,3.7)
-mesa_mass('d080_canyon_right',3050,-5600,-330,[(1.00,430,0,0),(0.66,860,420,320),(0.40,1240,760,540)],36,1800,3000,1085,1,7.1)
+mesa_mass('d080_canyon_left',-2550,-5600,-330,[(1.00,520,0,0),(0.72,950,-380,260),(0.46,1380,-720,500)],44,2500,3400,-1150,-1,3.7)
+mesa_mass('d080_canyon_right',3050,-5600,-330,[(1.00,430,0,0),(0.66,860,420,320),(0.40,1240,760,540)],36,1800,3000,1350,1,7.1)
 # rock spires / broken blocks on the basin floor and ledges
 V=[];F=[];C=[]
 rock_mat=new_mat('d081_rock',(0.56,0.52,0.44),0.0,0.88,vertex_color=True)
@@ -568,7 +569,7 @@ def build_band(name_water,name_bank,y0,y1,zlevel,centerline,halfwidth,bank_out,b
     for pp in me.polygons: pp.use_smooth=True
 # approach water strip (replaces T_sediment/T_sedge) — single profile
 build_band('d080_stream_water','d080_stream_bank',-2254,-5,-3.0,
-           lambda y:-520+250*math.sin(y*0.0037), lambda y:230+80*math.sin(y*0.0055+1.2),
+           lambda y:-520+250*math.sin(y*0.0037), lambda y:230+80*math.sin(y*0.0055+1.2)+(420*math.exp(-((y-950)/320)**2) if 'math' in globals() else 0),
            95,4.0,120,1.3)
 # macro pool (replaces MS02_W01) — single organic profile
 poolV=[];poolF=[];banV=[];banF=[];banC=[]
@@ -596,6 +597,7 @@ for k in range(N):
     b=len(banV); banV.extend([(x0,y0,-580.2),(x0+o0[0],y0+o0[1],-309.5),(x1,y1,-580.2),(x1+o1[0],y1+o1[1],-309.5)])
     for c in [(0.55,0.62,0.60),(0.86,0.83,0.74),(0.55,0.62,0.60),(0.86,0.83,0.74)]: banC.append((c[0],c[1],c[2],1))
     banF.extend([(b,b+1,b+3),(b,b+3,b+2)])
+# (old macro pool omitted: replaced by the stream pond in D081 layout)
 me=bpy.data.meshes.new('d080_pool_water'); me.from_pydata([Vector(v) for v in poolV],[],poolF); me.validate(); me.update()
 ob=bpy.data.objects.new('d080_pool_water',me); bpy.context.scene.collection.objects.link(ob); me.materials.append(mat_water)
 for pp in me.polygons: pp.use_smooth=True
@@ -830,7 +832,20 @@ ob=bpy.data.objects.new('d081_corridor_frames',me); bpy.context.scene.collection
 ca=me.color_attributes.new(name='Col',type='FLOAT_COLOR',domain='POINT')
 for i,c in enumerate(C): ca.data[i].color=c
 me.materials.append(frame_mat)
-print('D081 Phase A composite built: vessels, settlements',settle_id,'flora, bull, slabs, frames')
+# D081 layout: move the composite along the travel axis so it is experienced at +6..+3
+def shift_y(objnames,dy):
+    for n in objnames:
+        o=bpy.data.objects.get(n)
+        if o: o.location.y += dy
+shift_y(['d080_canyon_left','d080_canyon_right'],4541)
+shift_y(['d081_rock_spires','d081_settlement','d081_flora','d081_ground_slabs','d081_corridor_frames'],2100)
+shift_y(['d081_vessels'],2300)
+shift_y(['d081_bull_silhouette'],350)
+# drop old macro pool (now behind the +5 camera)
+for nm in ['d080_pool_water','d080_pool_bank']:
+    o=bpy.data.objects.get(nm)
+    if o: bpy.data.objects.remove(o,do_unlink=True)
+print('D081 layout applied: composite now along +6..+3')
 
 bpy.ops.export_scene.gltf(filepath=dst, export_format='GLB', export_apply=True)
 import os

@@ -3,7 +3,7 @@
 Candidate: `graybox-mvp/public/final/studies/world-review-v2/world.html`
 Branch `codex/world-building-system` · status **candidate / self-checked**, not
 art-accepted · D080 Batch A baseline 4b05001 (kept as `variant-d080a.glb`) · this
-checkpoint's GLB sha256 `f06607b243c7a476b6000a13f270d30ad4d5529bccd35d6bb28b9d9565b25d56`.
+checkpoint's GLB sha256 `b6585aa81355490125af84e814e05297147356d3e05f37eb77b54c520bbbe6bb`.
 
 ## What actually changed this run
 
@@ -29,6 +29,16 @@ checkpoint's GLB sha256 `f06607b243c7a476b6000a13f270d30ad4d5529bccd35d6bb28b9d9
     with a real wind field displacing free ends every frame,
   - **seven corridor growth frames** (curved tubes spanning the corridor with
     hanging strands) to enclose the +4/+3 interior,
+  - **D081 layout pass**: the whole composite is shifted along the travel axis so
+    it is actually experienced at +6…+3 (mesa masses now span depth ≈ −2058…4659,
+    props spread ≈ 200…4400, vessels ≈ 1000…2200, bull ≈ 2000; the obsolete macro
+    pool was removed and the approach stream widened into a pond at depth ≈ 950),
+  - **M01 shared-wind dynamics (runtime)**: a folded-paper flyer on an autonomous
+    path with banking and wind drift, a hanging light group (curved support line,
+    strands, luminous endpoints with sway/pulse), droplets and expanding ripples on
+    the pond — the same wind function that deforms the P02 strand field; a soft fill
+    light was added for the exterior (V02) and the weak windsock/cloth actors were
+    removed.
 - D080 Batch A P01/P02/A02 remain: layered relief, woven field, single-profile water.
 
 ### Loader / render / materials (V01, V02, V03 partial)
@@ -58,19 +68,19 @@ checkpoint's GLB sha256 `f06607b243c7a476b6000a13f270d30ad4d5529bccd35d6bb28b9d9
 - Performance (headless Chromium, 1100×700): 59.9 fps at tested states; +3 view
   26 draw calls / 268,911 triangles / 3 textures / 100 geometries. No viewport or
   quality reduction used to hide defects.
-- Current candidate GLB sha256 `f06607b243c7a476b6000a13f270d30ad4d5529bccd35d6bb28b9d9565b25d56`.
+- Current candidate GLB sha256 `b6585aa81355490125af84e814e05297147356d3e05f37eb77b54c520bbbe6bb`.
 - Final regression on this exact candidate: 19/19 states, S02 6 + S04 12 strips,
   controls −1/−3/−5, stop/reverse 2.871→2.943, reader/pause, full W/S trip,
-  reload bounded, **zero errors**; +3 view 26 draw calls / 268,911 triangles /
-  59.9 fps / 3 textures / 101 geometries. Recording in
-  `evidence/d081/regression/trip.webm`.
+  reload bounded, **zero errors**; +3 view **30 draw calls / 284,447 triangles /
+  59.9 fps / 3 textures / 126 geometries**. Recording in
+  `evidence/d081/regression/trip.webm`; dynamics stills + clip in `evidence/d081/m01/`.
 
 ## Self-check (PASS / FAIL / UNVERIFIED)
 
 | item | verdict | note |
 | --- | --- | --- |
 | +6 silhouette / height / layering | PARTIAL | mesas (earthy strata) + vessels + settlement + frames read; still sparse |
-| +5 giant vs small, depth | FAIL | weak: few giant-scale encounters, midground thin |
+| +5 giant vs small, depth | PARTIAL | giant vessel/frames/cliffs now enclose the path; right cliff reads as a dark featureless face |
 | +4 water/rock/plant/artefact contact | PARTIAL | pool + bank + vessels present; bank fins remain, palette flat |
 | +3 interior wrapping | PARTIAL | corridor frames/hanging strands added; still too open and pale |
 | +2…0 continuity | PARTIAL | stream/ground continue; Black Square intact; no dynamic transition |
