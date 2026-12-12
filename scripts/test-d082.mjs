@@ -25,6 +25,7 @@ test('wheel normalizes modes, cancels reversal and rejects invalid input',()=>{
 test('archive saves only visited IDs, deduplicates and sanitizes corrupt/old/blocked storage',()=>{
  const data=new Map(),storage={getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)},a=createArchive(storage);a.visit('S01-A',9);a.visit('S01-A',9);a.visit('S19-C',-9);assert.equal(a.snapshot().unlocked.length,1);assert.equal(createArchive(storage).snapshot().voyage.length,1);
  data.set(STORAGE_KEY,'broken');assert.equal(createArchive(storage).snapshot().issue,'archive-reset');data.set(STORAGE_KEY,JSON.stringify({schemaVersion:0,unlocked:[],voyage:[]}));assert.equal(createArchive(storage).snapshot().unlocked.length,0);
+ assert.equal(createArchive().snapshot().issue,'storage-unavailable');
  const blocked=createArchive({getItem(){throw Error('denied')},setItem(){throw Error('denied')}});blocked.visit('S00-A',9);assert.equal(blocked.snapshot().issue,'storage-unavailable');
 });
 test('radar has no synthetic returns and enforces contract',()=>{
