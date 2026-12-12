@@ -9,6 +9,8 @@
 | `d7bdb1c` | DELIVERY / RESULTS / CODEX-HANDOFF |
 | `7f34822` | 切片边界硬切说明与证据 hash |
 | `7f2aa1b` | 运行时图层隐藏说明与 hash |
+| `4536c6e` | 云幕/纸幕边界过渡、去掉内部构件剔除、SEAM 基线诊断 |
+| 后续文档提交 | DELIVERY/RESULTS/handoff 的过渡修复说明 |
 
 ## 尝试与结果
 

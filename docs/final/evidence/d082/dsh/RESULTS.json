@@ -2,7 +2,7 @@
   "baseSha": "7ee2d05b212500a9502bb3cb482245c3e7360bd7",
   "agent": "DSH",
   "branch": "dsh/d082-space",
-  "commitSha": "47b47b8d66cd3d6561d5d641864c4b6767b2646d",
+  "commitSha": "4536c6eaca59dfdaaa8621266aa66a8a9f080f2b",
   "runUrl": "http://127.0.0.1:4372/final/studies/world-review-v2/world.html?variant=d082-space",
   "environment": {
     "os": "macOS 15 (Intel x86_64)",
@@ -82,6 +82,15 @@
         "DELIVERY.md",
         "RESULTS.json",
         "CODEX-HANDOFF.md"
+      ]
+    },
+    {
+      "id": "TR",
+      "name": "boundary transitions (+6↔+7 cloud, +3↔+2 paper) and removal of internal culls",
+      "status": "技术通过",
+      "evidence": [
+        "transitions/transition-scan.json",
+        "SEAM-BASELINE-DIAGNOSIS.md"
       ]
     }
   ],
