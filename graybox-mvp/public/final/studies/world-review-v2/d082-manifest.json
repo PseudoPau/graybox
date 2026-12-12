@@ -1,0 +1,256 @@
+{
+  "version": "d082-space/1",
+  "generatedAt": "2026-12-12T14:15:49.478Z",
+  "generator": "graybox-mvp/public/final/studies/world-review-v2/space/build-variant.mjs",
+  "kernel": "graybox-mvp/public/final/studies/morphogenesis/morph.js (LAB-M01 curve/arc-length/PTF/tube)",
+  "seed": 20261212,
+  "baseline": {
+    "file": "graybox-v2-patch.glb",
+    "sha256": "774ed3622bd8864cdbafd9c7f31248c20eb5a74cba154aa51f9ad795d5743317",
+    "bytes": 14123856
+  },
+  "variant": {
+    "file": "variant-d082-space.glb",
+    "sha256": "176627a457a380df19b062175eb3e6de52adc512a66459bc120ed63dec46f32b",
+    "bytes": 23154104
+  },
+  "hiddenNodes": [
+    "d081_bull_silhouette",
+    "d081_corridor_frames",
+    "d081_path_arches",
+    "d081_path_pillars",
+    "d081_flora",
+    "d081_vessel_ties",
+    "d080_canyon_left",
+    "d080_canyon_right",
+    "d080_stream_water",
+    "d080_stream_bank",
+    "d081_foam",
+    "d081_reeds",
+    "d081_river_rocks",
+    "d081_river_cross_0",
+    "d081_river_cross_1",
+    "d081_river_cross_2",
+    "d081_river_cross_3",
+    "d081_ground_slabs",
+    "d081_rock_spires"
+  ],
+  "addedNodes": [
+    {
+      "name": "D082_ridge_left",
+      "tris": 11456,
+      "verts": 27168,
+      "material": 273
+    },
+    {
+      "name": "D082_ridge_right",
+      "tris": 11456,
+      "verts": 27168,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_0",
+      "tris": 1638,
+      "verts": 3655,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_1",
+      "tris": 1302,
+      "verts": 2983,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_2",
+      "tris": 1470,
+      "verts": 3319,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_3",
+      "tris": 1134,
+      "verts": 2647,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_4",
+      "tris": 1806,
+      "verts": 3991,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_5",
+      "tris": 966,
+      "verts": 2311,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_6",
+      "tris": 1302,
+      "verts": 2983,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_7",
+      "tris": 1470,
+      "verts": 3319,
+      "material": 273
+    },
+    {
+      "name": "D082_mesa_8",
+      "tris": 1134,
+      "verts": 2647,
+      "material": 273
+    },
+    {
+      "name": "D082_floor",
+      "tris": 22400,
+      "verts": 11457,
+      "material": 273
+    },
+    {
+      "name": "D082_approach_ground",
+      "tris": 4608,
+      "verts": 2405,
+      "material": 273
+    },
+    {
+      "name": "D082_paper_path",
+      "tris": 108,
+      "verts": 110,
+      "material": 273
+    },
+    {
+      "name": "D082_far_range",
+      "tris": 180,
+      "verts": 360,
+      "material": 277
+    },
+    {
+      "name": "D082_far_ridge",
+      "tris": 180,
+      "verts": 360,
+      "material": 277
+    },
+    {
+      "name": "D082_mid_ridge",
+      "tris": 180,
+      "verts": 360,
+      "material": 277
+    },
+    {
+      "name": "D082_water",
+      "tris": 290,
+      "verts": 292,
+      "material": 276
+    },
+    {
+      "name": "D082_water_bank",
+      "tris": 3112,
+      "verts": 7596,
+      "material": 273
+    },
+    {
+      "name": "D082_arches_m01",
+      "tris": 14580,
+      "verts": 7475,
+      "material": 275
+    },
+    {
+      "name": "D082_arch_feet",
+      "tris": 50,
+      "verts": 130,
+      "material": 273
+    },
+    {
+      "name": "D082_rigging_m01",
+      "tris": 6720,
+      "verts": 3468,
+      "material": 275
+    },
+    {
+      "name": "D082_supports",
+      "tris": 2864,
+      "verts": 1732,
+      "material": 273
+    },
+    {
+      "name": "D082_approach_banks",
+      "tris": 144,
+      "verts": 288,
+      "material": 273
+    },
+    {
+      "name": "D082_approach_cairns",
+      "tris": 126,
+      "verts": 378,
+      "material": 273
+    },
+    {
+      "name": "D082_span_cable_m01",
+      "tris": 4534,
+      "verts": 2334,
+      "material": 275
+    },
+    {
+      "name": "D082_life",
+      "tris": 33212,
+      "verts": 86450,
+      "material": 274
+    }
+  ],
+  "stats": {
+    "tris": 128422,
+    "verts": 207386,
+    "nodes": 27
+  },
+  "arches": [
+    {
+      "z": 650,
+      "width": 569.51,
+      "height": 292.5,
+      "samples": 120,
+      "radialSegments": 9,
+      "seed": 20261213
+    },
+    {
+      "z": 1250,
+      "width": 712.04,
+      "height": 312.46,
+      "samples": 120,
+      "radialSegments": 9,
+      "seed": 20261214
+    },
+    {
+      "z": 1900,
+      "width": 844.19,
+      "height": 361.61,
+      "samples": 120,
+      "radialSegments": 9,
+      "seed": 20261215
+    },
+    {
+      "z": 2600,
+      "width": 920,
+      "height": 402.26,
+      "samples": 120,
+      "radialSegments": 9,
+      "seed": 20261216
+    },
+    {
+      "z": 3400,
+      "width": 920,
+      "height": 397.95,
+      "samples": 120,
+      "radialSegments": 9,
+      "seed": 20261217
+    }
+  ],
+  "query": "?variant=d082-space",
+  "notes": [
+    "baseline bytes untouched; variant only removes scene-graph references and appends meshes",
+    "M01 arches and rigging are swept from arc-length samples with parallel-transport frames and variable radius",
+    "water and bank are generated from one exact waterline (no per-station offset fins)",
+    "floor height fades to the datum before the approach axis and at the edges"
+  ]
+}

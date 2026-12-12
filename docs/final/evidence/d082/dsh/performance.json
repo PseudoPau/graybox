@@ -1,0 +1,167 @@
+{
+  "viewport": [
+    1100,
+    700
+  ],
+  "dpr": 1,
+  "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+  "method": "each candidate in a fresh headless Chromium; 3 s settle, 2.5 s warm-up per state, then 5 s steady state; world.stats() median of last 30 frame deltas",
+  "representative": {
+    "name": "clean-session",
+    "when": "2026-12-12T22:41+08:00",
+    "method": "each candidate in a fresh headless Chromium; 3 s settle, 2.5 s warm-up per state, then 5 s steady state; world.stats() median of last 30 frame deltas",
+    "rows": [
+      {
+        "tag": "baseline",
+        "scale": 6,
+        "stats": {
+          "fps": 59.9,
+          "calls": 126,
+          "triangles": 308233
+        }
+      },
+      {
+        "tag": "baseline",
+        "scale": 5,
+        "stats": {
+          "fps": 59.9,
+          "calls": 102,
+          "triangles": 303482
+        }
+      },
+      {
+        "tag": "baseline",
+        "scale": 4,
+        "stats": {
+          "fps": 59.9,
+          "calls": 56,
+          "triangles": 301179
+        }
+      },
+      {
+        "tag": "baseline",
+        "scale": 3,
+        "stats": {
+          "fps": 59.9,
+          "calls": 42,
+          "triangles": 293479
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 6,
+        "stats": {
+          "fps": 59.9,
+          "calls": 130,
+          "triangles": 382375
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 5,
+        "stats": {
+          "fps": 59.9,
+          "calls": 102,
+          "triangles": 388770
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 4,
+        "stats": {
+          "fps": 59.9,
+          "calls": 62,
+          "triangles": 389213
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 3,
+        "stats": {
+          "fps": 59.9,
+          "calls": 50,
+          "triangles": 364457
+        }
+      }
+    ]
+  },
+  "contended": {
+    "name": "contended-session",
+    "when": "2026-12-12T22:46+08:00",
+    "note": "A concurrent Codex headless Chrome (run-d082-narrative.cjs) held the GPU during this session; +6/+5 fall to 30 fps for both candidates while +4/+3 remain 60. Excluded from the representative comparison.",
+    "rows": [
+      {
+        "tag": "baseline",
+        "scale": 6,
+        "stats": {
+          "fps": 59.5,
+          "calls": 126,
+          "triangles": 308233
+        }
+      },
+      {
+        "tag": "baseline",
+        "scale": 5,
+        "stats": {
+          "fps": 30,
+          "calls": 102,
+          "triangles": 303482
+        }
+      },
+      {
+        "tag": "baseline",
+        "scale": 4,
+        "stats": {
+          "fps": 59.9,
+          "calls": 58,
+          "triangles": 301291
+        }
+      },
+      {
+        "tag": "baseline",
+        "scale": 3,
+        "stats": {
+          "fps": 59.9,
+          "calls": 42,
+          "triangles": 293479
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 6,
+        "stats": {
+          "fps": 30,
+          "calls": 130,
+          "triangles": 382375
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 5,
+        "stats": {
+          "fps": 30.1,
+          "calls": 102,
+          "triangles": 388770
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 4,
+        "stats": {
+          "fps": 59.9,
+          "calls": 62,
+          "triangles": 389213
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 3,
+        "stats": {
+          "fps": 59.9,
+          "calls": 50,
+          "triangles": 364457
+        }
+      }
+    ]
+  }
+}

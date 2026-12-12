@@ -1,0 +1,41 @@
+{
+  "seconds": "31.5",
+  "forward": {
+    "stats": {
+      "fps": 30.030030030030687,
+      "ms": 33.29999999999927,
+      "p95": 33.400000000001455,
+      "calls": 49,
+      "triangles": 364289,
+      "textures": 11,
+      "geometries": 167,
+      "scale": 0.9,
+      "resolution": 0.9,
+      "position": -1.9080952380952083,
+      "coordinate": 2.8621428571428122,
+      "boost": false,
+      "stage": "C / 地貌中的构造群"
+    },
+    "pos": -1.9080952380952083
+  },
+  "back": {
+    "stats": {
+      "fps": 30.030030030027405,
+      "ms": 33.30000000000291,
+      "p95": 50,
+      "calls": 62,
+      "triangles": 389213,
+      "textures": 11,
+      "geometries": 167,
+      "scale": 0.9,
+      "resolution": 0.9,
+      "position": -2.6683523809523715,
+      "coordinate": 4.002528571428558,
+      "boost": false,
+      "stage": "C / 地貌中的构造群"
+    },
+    "pos": -2.6683523809523715
+  },
+  "errors": [],
+  "video": "trip-plus6-to-plus3.webm"
+}

@@ -1,8 +1,13 @@
 // D032 review candidate. Original scene stays intact; only render-time visibility is overridden outside the protected band.
 export async function installV2({THREE,scene,camera,renderer,getExponent,getTime}){
- const TEST_GLB=(new URLSearchParams(location.search)).get('glb');
+ const PARAMS=new URLSearchParams(location.search);
+ const TEST_GLB=PARAMS.get('glb');
+ const VARIANT=PARAMS.get('variant');
+ const VARIANT_GLB=VARIANT==='d082-space'?'./variant-d082-space.glb?variant=d082-space':null;
+ // explicit ?glb= wins over the named variant; the default stays the frozen
+ // baseline so A/B comparisons remain byte-identical.
  const GLB_BUILD='d081-c3-b6585aa8';
- const GLB_URL=TEST_GLB||('./graybox-v2-patch.glb?build='+GLB_BUILD);
+ const GLB_URL=TEST_GLB||VARIANT_GLB||('./graybox-v2-patch.glb?build='+GLB_BUILD);
  const response=await fetch(new URL(GLB_URL,import.meta.url));if(!response.ok)throw Error(`GLB ${response.status}`);
  const bytes=await response.arrayBuffer(),dv=new DataView(bytes);if(dv.getUint32(0,true)!==0x46546c67)throw Error('Not GLB');
  const jsonLen=dv.getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(bytes,20,jsonLen))),start=28+jsonLen;
@@ -410,8 +415,7 @@ function buildRealBank(){
   out.faces=(out.water?out.water.faces:0)+(out.bank?out.bank.faces:0);
   return out;
 }
-  const PARAMS=new URLSearchParams(location.search);
- const EXPOSURE_OVERRIDE=PARAMS.get('exposure')||'1.1';
+  const EXPOSURE_OVERRIDE=PARAMS.get('exposure')||'1.1';
  const TM_OVERRIDE=PARAMS.get('tm');
  const FIXTURE_MOVE=PARAMS.get('fixtureMove')==='1';
  const SUN_DIR=new THREE.Vector3(-3,6,5).normalize();
@@ -635,5 +639,14 @@ let shoreSpecIn=null;try{const rs=await fetch(new URL('./shoreline-spec.json',im
  const RUNTIME_BANK=(new URLSearchParams(location.search)).get('bank')==='1';
  const realBank=RUNTIME_BANK?buildRealBank():null;
  window.grayboxV2RealBank=realBank;
- window.grayboxV2={outer:outer.children.length,final:final.children.length,original:original.length,protectedBand:[-5,-1],getScale:()=>-1.5*getExponent()};
+ window.grayboxV2={outer:outer.children.length,final:final.children.length,original:original.length,protectedBand:[-5,-1],getScale:()=>-1.5*getExponent(),variant:VARIANT||null,glbUrl:GLB_URL};
+ if(VARIANT==='d082-space'&&!TEST_GLB){
+  // an explicit ?glb= fixture wins over the named variant; the variant runtime
+  // is not installed in that diagnostic mode.
+  const runtime=await import('./space/runtime.js');
+  await runtime.install({THREE,scene,camera,renderer,outer,final,getExponent,getTime,findMesh});
+ }
+ // Read-only debug handle for spatial diagnostics and D082 evidence tooling.
+ // It exposes existing objects only; it never changes the camera or world.
+ window.grayboxV2Debug={scene,camera,THREE,outer,final,original,renderer};
 }

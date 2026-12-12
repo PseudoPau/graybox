@@ -1,0 +1,86 @@
+{
+  "scales": [
+    9,
+    8,
+    7,
+    2,
+    1,
+    0,
+    -1,
+    -3,
+    -5,
+    -6
+  ],
+  "rows": [
+    {
+      "scale": 9,
+      "mad": 0.0005,
+      "max": 126,
+      "diffPct": 0.01,
+      "classification": "outside slice / protected"
+    },
+    {
+      "scale": 8,
+      "mad": 0.0018,
+      "max": 68,
+      "diffPct": 0.06,
+      "classification": "outside slice / protected"
+    },
+    {
+      "scale": 7,
+      "mad": 0.0052,
+      "max": 86,
+      "diffPct": 0.26,
+      "classification": "outside slice / protected"
+    },
+    {
+      "scale": 2,
+      "mad": 0.0517,
+      "max": 2,
+      "diffPct": 5.03,
+      "classification": "outside slice"
+    },
+    {
+      "scale": 1,
+      "mad": 0.0353,
+      "max": 2,
+      "diffPct": 3.46,
+      "classification": "outside slice"
+    },
+    {
+      "scale": 0,
+      "mad": 0,
+      "max": 0,
+      "diffPct": 0,
+      "classification": "outside slice"
+    },
+    {
+      "scale": -1,
+      "mad": 0,
+      "max": 0,
+      "diffPct": 0,
+      "classification": "outside slice / protected"
+    },
+    {
+      "scale": -3,
+      "mad": 0,
+      "max": 0,
+      "diffPct": 0,
+      "classification": "outside slice / protected"
+    },
+    {
+      "scale": -5,
+      "mad": 0,
+      "max": 0,
+      "diffPct": 0,
+      "classification": "outside slice / protected"
+    },
+    {
+      "scale": -6,
+      "mad": 0,
+      "max": 0,
+      "diffPct": 0,
+      "classification": "outside slice"
+    }
+  ]
+}

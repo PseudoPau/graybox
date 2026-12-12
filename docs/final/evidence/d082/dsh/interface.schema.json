@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "D082 read-only scene signals (proposed contract)",
+  "type": "object", "required": ["version", "variantId", "signals", "quality"],
+  "properties": {
+    "version": {"const": 1}, "variantId": {"type": "string"},
+    "quality": {"enum": ["live", "unavailable"]},
+    "signals": {"type": "array", "items": {"type": "object", "required": ["id", "kind", "bearingDeg", "distance", "strength"], "properties": {
+      "id": {"type": "string"}, "kind": {"type": "string"}, "bearingDeg": {"type": "number", "minimum": 0, "exclusiveMaximum": 360}, "distance": {"type": "number", "minimum": 0}, "strength": {"type": "number", "minimum": 0, "maximum": 1}
+    }}}
+  }
+}

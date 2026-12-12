@@ -1,0 +1,22 @@
+{
+  "00_SHARED.md": {
+    "bytes": 10648,
+    "sha256": "4c48563d010519c8e75530022c1278a0b071a2146c98ff5d622cb114e4d24681"
+  },
+  "DSH_START.md": {
+    "bytes": 6867,
+    "sha256": "ff92d22c5c9ac6986868d0c5db13d7a8c1ee13f65b30abb331b9b257c0c80148"
+  },
+  "Graybox_Project_Handbook.html": {
+    "bytes": 179479,
+    "sha256": "1c195317d2b66e29665fbfc262e4242917221f294c37bcf9f990a03e7e3b5f40"
+  },
+  "interface.schema.json": {
+    "bytes": 731,
+    "sha256": "26c24cb7ae0a4628556a169b071837b157b13cc85be54412b971fa00d031d15a"
+  },
+  "RESULTS.template.json": {
+    "bytes": 266,
+    "sha256": "f77a9291b4e6394c92b48275dbf913ed5b7bfeefe6c2eb29b0c660ddf6f4a66e"
+  }
+}

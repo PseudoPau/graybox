@@ -1,0 +1,166 @@
+{
+  "contract": "interface.schema.json (version 1)",
+  "samples": [
+    {
+      "scale": 6,
+      "reading": {
+        "version": 1,
+        "variantId": "d082-space",
+        "signals": [
+          {
+            "id": "span-threshold",
+            "kind": "structure",
+            "bearingDeg": 0,
+            "distance": 1704.9,
+            "strength": 0.672
+          },
+          {
+            "id": "basin-rim",
+            "kind": "landform",
+            "bearingDeg": 319.64,
+            "distance": 4336.5,
+            "strength": 0.518
+          }
+        ],
+        "quality": "live"
+      }
+    },
+    {
+      "scale": 5,
+      "reading": {
+        "version": 1,
+        "variantId": "d082-space",
+        "signals": [
+          {
+            "id": "vessel-aureole",
+            "kind": "landmark",
+            "bearingDeg": 342.84,
+            "distance": 1345.2,
+            "strength": 0.68
+          },
+          {
+            "id": "arch-threshold",
+            "kind": "structure",
+            "bearingDeg": 0,
+            "distance": 1095.5,
+            "strength": 0.635
+          },
+          {
+            "id": "span-threshold",
+            "kind": "structure",
+            "bearingDeg": 180,
+            "distance": 4844.4,
+            "strength": 0.068
+          },
+          {
+            "id": "basin-rim",
+            "kind": "landform",
+            "bearingDeg": 220.86,
+            "distance": 4293.1,
+            "strength": 0.523
+          }
+        ],
+        "quality": "live"
+      }
+    },
+    {
+      "scale": 4,
+      "reading": {
+        "version": 1,
+        "variantId": "d082-space",
+        "signals": [
+          {
+            "id": "vessel-aureole",
+            "kind": "landmark",
+            "bearingDeg": 207.14,
+            "distance": 873,
+            "strength": 0.119
+          },
+          {
+            "id": "arch-threshold",
+            "kind": "structure",
+            "bearingDeg": 180,
+            "distance": 959.7,
+            "strength": 0.68
+          },
+          {
+            "id": "pond-mirror",
+            "kind": "water",
+            "bearingDeg": 341.68,
+            "distance": 203.6,
+            "strength": 0.907
+          },
+          {
+            "id": "ring-observatory",
+            "kind": "landmark",
+            "bearingDeg": 8.74,
+            "distance": 519.9,
+            "strength": 0.567
+          },
+          {
+            "id": "basin-rim",
+            "kind": "landform",
+            "bearingDeg": 207.9,
+            "distance": 5998.3,
+            "strength": 0.334
+          }
+        ],
+        "quality": "live"
+      }
+    },
+    {
+      "scale": 3,
+      "reading": {
+        "version": 1,
+        "variantId": "d082-space",
+        "signals": [
+          {
+            "id": "vessel-aureole",
+            "kind": "landmark",
+            "bearingDeg": 195.74,
+            "distance": 1462.6,
+            "strength": 0.098
+          },
+          {
+            "id": "arch-threshold",
+            "kind": "structure",
+            "bearingDeg": 180,
+            "distance": 1592.1,
+            "strength": 0.469
+          },
+          {
+            "id": "pond-mirror",
+            "kind": "water",
+            "bearingDeg": 187.65,
+            "distance": 459,
+            "strength": 0.791
+          },
+          {
+            "id": "ring-observatory",
+            "kind": "landmark",
+            "bearingDeg": 146.33,
+            "distance": 142.5,
+            "strength": 0.881
+          },
+          {
+            "id": "basin-rim",
+            "kind": "landform",
+            "bearingDeg": 205.31,
+            "distance": 6563.6,
+            "strength": 0.271
+          }
+        ],
+        "quality": "live"
+      }
+    }
+  ],
+  "stableIds": [
+    "vessel-aureole",
+    "arch-threshold",
+    "pond-mirror",
+    "ring-observatory"
+  ],
+  "bearingRule": "0° = camera forward, clockwise; right = +90°",
+  "distanceUnit": "Three.js scene units (not metres)",
+  "occlusion": "optical signals are ray-tested; blocked strength is multiplied by 0.15 and the signal is still reported"
+}
