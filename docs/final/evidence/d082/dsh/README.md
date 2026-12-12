@@ -15,8 +15,10 @@
 8. `performance.json`：清场会话与并发会话两组数据；代表值是清场会话。
 9. `protected/`：+9/+8/+7/+2/+1/0/−1/−3/−5/−6 与基线的逐像素 diff（`diff-*.png` 为放大差异）。
 10. `regression/trip-plus6-to-plus3.webm`：真实 W/S 连续航行（键鼠输入，非逐帧 setPosition）。
-11. `manifest.json`：全部 hash、状态、A/B 数值、性能、保护区 diff、控制台错误。
-12. `CODEX-HANDOFF.md`：给整合者的接口、对象 ID、query 优先级。
+11. `transitions/`：+6↔+7 云幕、+3↔+2 纸幕的逐帧证据与 `transition-scan.json`；同一目录记录基线与变体在保护段的逐帧差值。
+12. `SEAM-BASELINE-DIAGNOSIS.md`：−1.3 / −5.5 等突闪为何是基线、而非 DSH 变体。
+13. `manifest.json`：全部 hash、状态、A/B 数值、性能、保护区 diff、控制台错误。
+14. `CODEX-HANDOFF.md`：给整合者的接口、对象 ID、query 优先级。
 
 ## 产物
 
@@ -38,4 +40,4 @@ PLAYWRIGHT_MODULE=/Users/zhwei/Documents/dev/graybox/eyes/node_modules/playwrigh
 
 ## 状态一句话
 
-+6…+4 的空间关系、M01 连续绳索、水岸共享边界与只读信号已技术通过；+3 仍偏空，整体材质/艺术质量未达 Selva 基准，SEAM-S02/S04 与末段未重构。按任务书标为「艺术待审」，不是作者验收。
++6…+4 的空间关系、M01 连续绳索、水岸共享边界与只读信号已技术通过；+6↔+7 / +3↔+2 已改为云幕/纸幕过渡，+6 内部构件剔除已去掉。+3 仍偏空，整体材质/艺术质量未达 Selva 基准；−5…−3 与黑方块的突闪是基线 SEAM，不是本变体，见 `SEAM-BASELINE-DIAGNOSIS.md`。按任务书标为「艺术待审」，不是作者验收。

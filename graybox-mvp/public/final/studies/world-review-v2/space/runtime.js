@@ -62,6 +62,84 @@ export async function install({ THREE, scene, camera, renderer, outer, final, ge
   });
   for (const g of d082Groups) if (g.name !== 'D082_water') toLambert(g);
 
+  // --- boundary transition veil ------------------------------------------
+  // The D082 layers and the baseline nodes swap at fixed scales. A hard swap
+  // reads as a full-frame pop at +6↔+7 and +3↔+2. Both boundaries are crossed
+  // behind a short cloud / paper veil that belongs to the world language
+  // (S04 "云隙", S07 paper threshold). It is a DOM layer, not a change to
+  // either scene, and exists only while the variant is loaded.
+  const smooth01 = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+  const makeTexture = (kind) => {
+    const c = document.createElement('canvas');
+    c.width = 1024; c.height = 512;
+    const x = c.getContext('2d');
+    if (kind === 'cloud') {
+      const g = x.createLinearGradient(0, 0, 0, 512);
+      g.addColorStop(0, '#b9c6c4'); g.addColorStop(0.45, '#d4d8cf'); g.addColorStop(1, '#e2dbc9');
+      x.fillStyle = g; x.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 90; i++) {
+        const px = Math.random() * 1024, py = 40 + Math.random() * 432;
+        const rx = 60 + Math.random() * 260, ry = 24 + Math.random() * 120;
+        const gg = x.createRadialGradient(px, py, 1, px, py, rx);
+        gg.addColorStop(0, 'rgba(255,252,244,' + (0.10 + Math.random() * 0.24).toFixed(3) + ')');
+        gg.addColorStop(1, 'rgba(255,251,241,0)');
+        x.fillStyle = gg; x.save(); x.translate(px, py); x.scale(1, ry / rx); x.beginPath(); x.arc(0, 0, rx, 0, Math.PI * 2); x.fill(); x.restore();
+      }
+      for (let i = 0; i < 28; i++) {
+        const px = Math.random() * 1024, py = 260 + Math.random() * 240;
+        const rx = 120 + Math.random() * 300, ry = 30 + Math.random() * 80;
+        const gg = x.createRadialGradient(px, py, 1, px, py, rx);
+        gg.addColorStop(0, 'rgba(96,112,110,' + (0.04 + Math.random() * 0.10).toFixed(3) + ')');
+        gg.addColorStop(1, 'rgba(126,143,139,0)');
+        x.fillStyle = gg; x.save(); x.translate(px, py); x.scale(1, ry / rx); x.beginPath(); x.arc(0, 0, rx, 0, Math.PI * 2); x.fill(); x.restore();
+      }
+    } else {
+      x.fillStyle = '#e9e3d6'; x.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 320; i++) {
+        const y = Math.random() * 512, len = 30 + Math.random() * 220;
+        x.strokeStyle = 'rgba(120,108,88,' + (0.015 + Math.random() * 0.045).toFixed(3) + ')';
+        x.lineWidth = 0.5 + Math.random() * 1.2;
+        x.beginPath(); x.moveTo(Math.random() * 1024, y); x.lineTo(Math.random() * 1024 + len, y + Math.random() * 3); x.stroke();
+      }
+      for (let i = 0; i < 60; i++) {
+        x.fillStyle = 'rgba(90,78,60,' + (0.02 + Math.random() * 0.05).toFixed(3) + ')';
+        x.fillRect(Math.random() * 1024, Math.random() * 512, 1 + Math.random() * 3, 1 + Math.random() * 2);
+      }
+      const v = x.createRadialGradient(512, 256, 80, 512, 256, 620);
+      v.addColorStop(0, 'rgba(255,252,240,0)'); v.addColorStop(1, 'rgba(210,198,174,0.16)');
+      x.fillStyle = v; x.fillRect(0, 0, 1024, 512);
+    }
+    return c.toDataURL('image/png');
+  };
+  const veilCloud = makeTexture('cloud');
+  const veilPaper = makeTexture('paper');
+  const veil = document.createElement('div');
+  veil.id = 'd082-transition-veil';
+  Object.assign(veil.style, { position: 'fixed', inset: '0', pointerEvents: 'none', zIndex: '0', opacity: '0', backgroundSize: 'cover', backgroundPosition: 'center' });
+  const canvasEl = document.querySelector('canvas');
+  if (canvasEl) canvasEl.insertAdjacentElement('afterend', veil);
+  let veilMode = '';
+  const veilOpacity = (scale) => {
+    // linear ramp: a constant opacity slope over 0.44 scale reads as a slow
+    // cloud/paper crossing instead of a fast flash at the switch
+    const a = Math.max(0, 1 - Math.abs(scale - 6.70) / 0.22);
+    const b = Math.max(0, 1 - Math.abs(scale - 2.55) / 0.22);
+    return Math.max(a, b) * 0.985;
+  };
+  let lastVeil = -1;
+  const updateVeil = (scale) => {
+    const mode = Math.abs(scale - 6.70) < Math.abs(scale - 2.55) ? 'cloud' : 'paper';
+    if (mode !== veilMode) {
+      veilMode = mode;
+      veil.style.backgroundImage = 'url(' + (mode === 'cloud' ? veilCloud : veilPaper) + ')';
+    }
+    const v = veilOpacity(scale);
+    if (Math.abs(v - lastVeil) < 0.003) return;
+    lastVeil = v;
+    veil.style.display = v > 0.001 ? 'block' : 'none';
+    veil.style.opacity = v.toFixed(3);
+  };
+
   // --- material separation for inherited D081 masses ----------------------
   // Tints only apply in the D082 slice; outside it (planet approach and the
   // protected −1…−5 band) every inherited material is restored exactly.
@@ -120,7 +198,7 @@ export async function install({ THREE, scene, camera, renderer, outer, final, ge
     if (s === scene) {
       const scale = -1.5 * getExponent();
       const inBand = scale >= -5.01 && scale <= -0.99;
-      const exterior = !inBand && scale > 2.55 && scale < 6.95;
+      const exterior = !inBand && scale > 2.55 && scale < 6.70;
       const cl = (inBand || !exterior) ? null : climate(scale);
       if (cl) {
         scene.fog.near = cl.near;
@@ -130,14 +208,14 @@ export async function install({ THREE, scene, camera, renderer, outer, final, ge
         renderer.setClearColor(fogColor);
       }
       applyTints(exterior);
+      updateVeil(scale);
+      updateVeil(scale);
       state.cloudsGroup && (state.cloudsGroup.visible = exterior);
       state.windGroup && (state.windGroup.visible = exterior && scale > 2.2);
       rim.visible = exterior;
       hazeFill.visible = exterior;
       for (const g of d082Groups) gate(g, exterior);
       for (const g of hiddenGroups) gate(g, !exterior);
-      for (const g of farGroups) gate(g, exterior && scale < 5.65);
-      for (const g of nearGroups) gate(g, exterior && scale < 4.55);
       motes.visible = exterior;
     }
     return innerRender(s, c);
@@ -317,7 +395,7 @@ export async function install({ THREE, scene, camera, renderer, outer, final, ge
   const computeSignals = () => {
     if (!state.ready) return { version: 1, variantId: 'd082-space', signals: [], quality: 'unavailable' };
     const sc = -1.5 * getExponent();
-    if (sc < 2.55 || sc > 6.95) return { version: 1, variantId: 'd082-space', signals: [], quality: 'live' };
+    if (sc < 2.55 || sc > 6.70) return { version: 1, variantId: 'd082-space', signals: [], quality: 'live' };
     camera.getWorldPosition(camPos);
     camera.getWorldDirection(camDir);
     camRight.crossVectors(camDir, new THREE.Vector3(0, 1, 0)).normalize();

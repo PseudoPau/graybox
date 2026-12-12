@@ -4,164 +4,159 @@
     700
   ],
   "dpr": 1,
-  "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
-  "method": "each candidate in a fresh headless Chromium; 3 s settle, 2.5 s warm-up per state, then 5 s steady state; world.stats() median of last 30 frame deltas",
-  "representative": {
-    "name": "clean-session",
-    "when": "2026-12-12T22:41+08:00",
-    "method": "each candidate in a fresh headless Chromium; 3 s settle, 2.5 s warm-up per state, then 5 s steady state; world.stats() median of last 30 frame deltas",
-    "rows": [
-      {
-        "tag": "baseline",
-        "scale": 6,
-        "stats": {
-          "fps": 59.9,
-          "calls": 126,
-          "triangles": 308233
-        }
-      },
-      {
-        "tag": "baseline",
-        "scale": 5,
-        "stats": {
-          "fps": 59.9,
-          "calls": 102,
-          "triangles": 303482
-        }
-      },
-      {
-        "tag": "baseline",
-        "scale": 4,
-        "stats": {
-          "fps": 59.9,
-          "calls": 56,
-          "triangles": 301179
-        }
-      },
-      {
-        "tag": "baseline",
-        "scale": 3,
-        "stats": {
-          "fps": 59.9,
-          "calls": 42,
-          "triangles": 293479
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 6,
-        "stats": {
-          "fps": 59.9,
-          "calls": 130,
-          "triangles": 382375
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 5,
-        "stats": {
-          "fps": 59.9,
-          "calls": 102,
-          "triangles": 388770
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 4,
-        "stats": {
-          "fps": 59.9,
-          "calls": 62,
-          "triangles": 389213
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 3,
-        "stats": {
-          "fps": 59.9,
-          "calls": 50,
-          "triangles": 364457
-        }
+  "method": "5 s steady state after setPosition; world.stats() median of last 30 frames",
+  "rows": [
+    {
+      "tag": "baseline",
+      "scale": 6,
+      "stats": {
+        "fps": 59.880239520962,
+        "ms": 16.69999999999891,
+        "p95": 16.80000000000109,
+        "calls": 126,
+        "triangles": 308233,
+        "textures": 12,
+        "geometries": 134,
+        "scale": 1,
+        "resolution": 1,
+        "position": -4,
+        "coordinate": 6,
+        "boost": false,
+        "stage": "A / 地形与聚集网络"
       }
-    ]
-  },
-  "contended": {
-    "name": "contended-session",
-    "when": "2026-12-12T22:46+08:00",
-    "note": "A concurrent Codex headless Chrome (run-d082-narrative.cjs) held the GPU during this session; +6/+5 fall to 30 fps for both candidates while +4/+3 remain 60. Excluded from the representative comparison.",
-    "rows": [
-      {
-        "tag": "baseline",
-        "scale": 6,
-        "stats": {
-          "fps": 59.5,
-          "calls": 126,
-          "triangles": 308233
-        }
-      },
-      {
-        "tag": "baseline",
-        "scale": 5,
-        "stats": {
-          "fps": 30,
-          "calls": 102,
-          "triangles": 303482
-        }
-      },
-      {
-        "tag": "baseline",
-        "scale": 4,
-        "stats": {
-          "fps": 59.9,
-          "calls": 58,
-          "triangles": 301291
-        }
-      },
-      {
-        "tag": "baseline",
-        "scale": 3,
-        "stats": {
-          "fps": 59.9,
-          "calls": 42,
-          "triangles": 293479
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 6,
-        "stats": {
-          "fps": 30,
-          "calls": 130,
-          "triangles": 382375
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 5,
-        "stats": {
-          "fps": 30.1,
-          "calls": 102,
-          "triangles": 388770
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 4,
-        "stats": {
-          "fps": 59.9,
-          "calls": 62,
-          "triangles": 389213
-        }
-      },
-      {
-        "tag": "variant",
-        "scale": 3,
-        "stats": {
-          "fps": 59.9,
-          "calls": 50,
-          "triangles": 364457
-        }
+    },
+    {
+      "tag": "baseline",
+      "scale": 5,
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "calls": 102,
+        "triangles": 303482,
+        "textures": 12,
+        "geometries": 144,
+        "scale": 1,
+        "resolution": 1,
+        "position": -3.3333333333333335,
+        "coordinate": 5,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
       }
-    ]
-  }
+    },
+    {
+      "tag": "baseline",
+      "scale": 4,
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.799999999999272,
+        "calls": 56,
+        "triangles": 301179,
+        "textures": 12,
+        "geometries": 144,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2.6666666666666665,
+        "coordinate": 4,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "tag": "baseline",
+      "scale": 3,
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.700000000004366,
+        "calls": 42,
+        "triangles": 293479,
+        "textures": 12,
+        "geometries": 144,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2,
+        "coordinate": 3,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "tag": "variant",
+      "scale": 6,
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 33.399999999999636,
+        "calls": 137,
+        "triangles": 411525,
+        "textures": 11,
+        "geometries": 157,
+        "scale": 1,
+        "resolution": 1,
+        "position": -4,
+        "coordinate": 6,
+        "boost": false,
+        "stage": "A / 地形与聚集网络"
+      }
+    },
+    {
+      "tag": "variant",
+      "scale": 5,
+      "stats": {
+        "fps": 59.88023952095548,
+        "ms": 16.700000000000728,
+        "p95": 16.799999999999272,
+        "calls": 106,
+        "triangles": 393756,
+        "textures": 11,
+        "geometries": 167,
+        "scale": 1,
+        "resolution": 1,
+        "position": -3.3333333333333335,
+        "coordinate": 5,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "tag": "variant",
+      "scale": 4,
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "calls": 62,
+        "triangles": 389213,
+        "textures": 11,
+        "geometries": 167,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2.6666666666666665,
+        "coordinate": 4,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    },
+    {
+      "tag": "variant",
+      "scale": 3,
+      "stats": {
+        "fps": 59.880239520968516,
+        "ms": 16.69999999999709,
+        "p95": 16.799999999999272,
+        "calls": 50,
+        "triangles": 364457,
+        "textures": 11,
+        "geometries": 167,
+        "scale": 1,
+        "resolution": 1,
+        "position": -2,
+        "coordinate": 3,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
+      }
+    }
+  ]
 }

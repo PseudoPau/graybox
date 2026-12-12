@@ -30,7 +30,7 @@ const s = window.grayboxSceneSignals?.();
 约束：
 
 - 只读；不改变相机、不触发世界修改、不写存档。
-- 只在 `2.55 ≤ scale ≤ 6.95`（+3…+6 附近）返回信号；切片外返回 `{signals: [], quality:'live'}`；场景未就绪返回 `quality:'unavailable'`。
+- 只在 `2.55 < scale < 6.70`（+3…+6 附近）返回信号；切片外返回 `{signals: [], quality:'live'}`；场景未就绪返回 `quality:'unavailable'`。
 - `bearingDeg` 相对相机：0° 正前方，顺时针，右侧 +90°，范围 [0,360)。
 - `distance` 是 Three.js 场景单位，不是物理米。
 - `strength` 0…1，按各自真实探测半径归一化：`clamp(1 - distance/range, 0, 1)`；光学信号若被实体遮挡再乘 0.15（仍上报，语义是「真实存在但当前不可见」）。

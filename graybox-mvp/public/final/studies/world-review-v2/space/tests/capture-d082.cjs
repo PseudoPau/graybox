@@ -38,7 +38,7 @@ async function openPage(browser, variant, viewport = { width: 1280, height: 800 
   const errors = [];
   page.on('console', (m) => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
-  const url = BASE_URL + '?ui=0&debug=1' + (variant ? '&' + VARIANT_QUERY : '');
+  const url = BASE_URL + '?ui=0&debug=1&dpr=1' + (variant ? '&' + VARIANT_QUERY : '');
   await page.goto(url, { waitUntil: 'networkidle', timeout: 120000 });
   await page.waitForFunction((v) => !!window.world && (v ? !!window.grayboxD082 : !!window.grayboxV2Debug), variant, { timeout: 120000 });
   await sleep(1500);
@@ -205,7 +205,7 @@ async function main() {
     const perfPage = await perfCtx.newPage();
     const perf = { viewport: [1100, 700], dpr: 1, method: '5 s steady state after setPosition; world.stats() median of last 30 frames', rows: [] };
     for (const [tag, variantFlag] of [['baseline', false], ['variant', true]]) {
-      await perfPage.goto(BASE_URL + '?ui=0&debug=1' + (variantFlag ? '&' + VARIANT_QUERY : ''), { waitUntil: 'networkidle', timeout: 120000 });
+      await perfPage.goto(BASE_URL + '?ui=0&debug=1&dpr=1' + (variantFlag ? '&' + VARIANT_QUERY : ''), { waitUntil: 'networkidle', timeout: 120000 });
       await perfPage.waitForFunction((v) => !!window.world && (v ? !!window.grayboxD082 : !!window.grayboxV2Debug), variantFlag, { timeout: 120000 });
       await sleep(1500);
       for (const s of [6, 5, 4, 3]) {

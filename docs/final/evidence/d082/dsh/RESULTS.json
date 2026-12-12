@@ -177,7 +177,9 @@
     "docs/final/evidence/d082/dsh/protected.json",
     "docs/final/evidence/d082/dsh/regression/trip-plus6-to-plus3.webm",
     "graybox-mvp/public/final/studies/world-review-v2/variant-d082-space.glb",
-    "graybox-mvp/public/final/studies/world-review-v2/d082-manifest.json"
+    "graybox-mvp/public/final/studies/world-review-v2/d082-manifest.json",
+    "docs/final/evidence/d082/dsh/SEAM-BASELINE-DIAGNOSIS.md",
+    "docs/final/evidence/d082/dsh/transitions/transition-scan.json"
   ],
   "openIssues": [
     "+3 density/communities still below S07 intent",
@@ -190,12 +192,13 @@
     "M02 wind veils are visually faint",
     "performance drops to 30 fps at +6/+5 when another headless Chrome holds the GPU; clean session is 59.9",
     "no mobile/real-device test, no LOD/instancing beyond merged draws",
-    "D082 layers hard-switch at scale≈2.55 (+3→+2) and≈6.95 (+7→+6); visible boundary pop, no fade implemented",
-    "no translucent boundary transition or geometric LOD"
+    "no translucent boundary transition or geometric LOD",
+    "D082 boundary uses screen-space cloud/paper veils at 6.70 and 2.55; it masks the layer swap but is not a geometric seam fix",
+    "protected-band flashes at -1.3/-5.5 are baseline SEAM-S02/S04; variant matches baseline exactly and does not mask them"
   ],
   "handoff": [
     "query priority: explicit ?glb= > ?variant=d082-space > default baseline; when ?glb= is present the variant runtime is not installed",
-    "signals: call window.grayboxSceneSignals?.() at 5–10 Hz; version 1; live only for 2.55 ≤ scale ≤ 6.95",
+    "signals: call window.grayboxSceneSignals?.() at 5–10 Hz; version 1; live only for 2.55 < scale < 6.70",
     "six stable IDs: vessel-aureole, arch-threshold, pond-mirror, ring-observatory, span-threshold, basin-rim",
     "bearing 0° = camera forward, clockwise, right = +90°; distance in Three.js scene units",
     "optical signals are ray-tested; blocked strength ×0.15 and still reported; landform/water are not occluded",

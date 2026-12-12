@@ -1,6 +1,6 @@
 {
   "task": "D082-W / dsh/d082-space evidence",
-  "generatedAt": "2026-12-12T14:40:44.344Z",
+  "generatedAt": "2026-12-12T16:16:14.568Z",
   "baseSha": "7ee2d05b212500a9502bb3cb482245c3e7360bd7",
   "branch": "dsh/d082-space",
   "worktree": "/Users/zhwei/Documents/dev/graybox-d082-dsh",
@@ -30,7 +30,7 @@
     "adapter": "ffac6b3b5808b39aefb6d228a93fbfc2e46cbdd673fc0123f567c7039e1319bb",
     "passage": "2fd49219ce9b6bb12075f774d22636b8947d9228c0f9022820a6d77b5d6286ac",
     "worldHtml": "a8779405100edca65e9f4afd04d08131eaf3b527dd0d9439c82ec04fcb343fb4",
-    "runtime": "73e80904ef24b29eaa58f4db10037e538dfc55da93bbe96a8f33c6d337d64884",
+    "runtime": "f6a855fce7ff0446a15c77f082939506c708f5a817181f64d50f0df53e2824af",
     "build": "649cf628d548d12751c06996d9fe3994a4fdb9e8f4b0b8fab2a30b968746460b"
   },
   "stateEvidence": {
@@ -39,9 +39,9 @@
         "scale": 9,
         "name": "state-9.jpg",
         "stats": {
-          "fps": 59.880239520962,
-          "ms": 16.69999999999891,
-          "p95": 66.60000000000036,
+          "fps": 59.88023952095874,
+          "ms": 16.699999999999818,
+          "p95": 16.800000000000182,
           "calls": 112,
           "triangles": 307277,
           "textures": 12,
@@ -51,18 +51,18 @@
           "position": -6,
           "coordinate": 9,
           "boost": false,
-          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
+          "stage": "A / 世界的整体与作用场"
         }
       },
       {
         "scale": 8,
         "name": "state-8.jpg",
         "stats": {
-          "fps": 59.88023952095548,
-          "ms": 16.700000000000728,
-          "p95": 50,
-          "calls": 119,
-          "triangles": 307069,
+          "fps": 59.88023952095874,
+          "ms": 16.699999999999818,
+          "p95": 16.700000000000728,
+          "calls": 121,
+          "triangles": 307181,
           "textures": 12,
           "geometries": 130,
           "scale": 1,
@@ -70,18 +70,18 @@
           "position": -5.333333333333333,
           "coordinate": 8,
           "boost": false,
-          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
+          "stage": "A / 世界的整体与作用场"
         }
       },
       {
         "scale": 7,
         "name": "state-7.jpg",
         "stats": {
-          "fps": 30.120481927710184,
-          "ms": 33.20000000000073,
-          "p95": 50.100000000000364,
-          "calls": 128,
-          "triangles": 308575,
+          "fps": 59.88023952095874,
+          "ms": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "calls": 126,
+          "triangles": 308463,
           "textures": 12,
           "geometries": 137,
           "scale": 1,
@@ -89,16 +89,16 @@
           "position": -4.666666666666667,
           "coordinate": 7,
           "boost": false,
-          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
+          "stage": "A / 地形与聚集网络"
         }
       },
       {
         "scale": 6,
         "name": "state-6.jpg",
         "stats": {
-          "fps": 29.94011976047937,
-          "ms": 33.399999999999636,
-          "p95": 66.60000000000036,
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 33.400000000000546,
           "calls": 126,
           "triangles": 308233,
           "textures": 12,
@@ -108,16 +108,16 @@
           "position": -4,
           "coordinate": 6,
           "boost": false,
-          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
+          "stage": "A / 地形与聚集网络"
         }
       },
       {
         "scale": 5,
         "name": "state-5.jpg",
         "stats": {
-          "fps": 29.94011976047937,
-          "ms": 33.399999999999636,
-          "p95": 66.70000000000073,
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 49.900000000000546,
           "calls": 102,
           "triangles": 303482,
           "textures": 12,
@@ -127,18 +127,18 @@
           "position": -3.3333333333333335,
           "coordinate": 5,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 4,
         "name": "state-4.jpg",
         "stats": {
-          "fps": 29.94011976047937,
-          "ms": 33.399999999999636,
-          "p95": 83.29999999999927,
-          "calls": 57,
-          "triangles": 301259,
+          "fps": 59.523809523812105,
+          "ms": 16.799999999999272,
+          "p95": 50,
+          "calls": 55,
+          "triangles": 301147,
           "textures": 12,
           "geometries": 147,
           "scale": 1,
@@ -146,16 +146,16 @@
           "position": -2.6666666666666665,
           "coordinate": 4,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 3,
         "name": "state-3.jpg",
         "stats": {
-          "fps": 30.030030030029046,
-          "ms": 33.30000000000109,
-          "p95": 83.29999999999927,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 50,
           "calls": 42,
           "triangles": 293479,
           "textures": 12,
@@ -165,16 +165,16 @@
           "position": -2,
           "coordinate": 3,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 2,
         "name": "state-2.jpg",
         "stats": {
-          "fps": 30.030030030030687,
-          "ms": 33.29999999999927,
-          "p95": 83.29999999999927,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 50,
           "calls": 39,
           "triangles": 291221,
           "textures": 12,
@@ -184,16 +184,16 @@
           "position": -1.3333333333333333,
           "coordinate": 2,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 1,
         "name": "state-1.jpg",
         "stats": {
-          "fps": 30.030030030030687,
-          "ms": 33.29999999999927,
-          "p95": 83.29999999999927,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 33.399999999999636,
           "calls": 37,
           "triangles": 289561,
           "textures": 12,
@@ -203,16 +203,16 @@
           "position": -0.6666666666666666,
           "coordinate": 1,
           "boost": false,
-          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
+          "stage": "B / 叠合黑面与视差缝隙"
         }
       },
       {
         "scale": 0,
         "name": "state-0.jpg",
         "stats": {
-          "fps": 59.88023952095548,
-          "ms": 16.700000000000728,
-          "p95": 83.29999999999927,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 33.30000000000109,
           "calls": 36,
           "triangles": 288901,
           "textures": 12,
@@ -222,16 +222,16 @@
           "position": 0,
           "coordinate": 0,
           "boost": false,
-          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
+          "stage": "B / 叠合黑面与视差缝隙"
         }
       },
       {
         "scale": -1,
         "name": "state-m1.jpg",
         "stats": {
-          "fps": 30.120481927711833,
-          "ms": 33.19999999999891,
-          "p95": 66.80000000000109,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 33.30000000000109,
           "calls": 163,
           "triangles": 412904,
           "textures": 14,
@@ -241,16 +241,16 @@
           "position": 0.6666666666666666,
           "coordinate": -1,
           "boost": false,
-          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
+          "stage": "B / 叠合黑面与视差缝隙"
         }
       },
       {
         "scale": -2,
         "name": "state-m2.jpg",
         "stats": {
-          "fps": 30.030030030030687,
-          "ms": 33.29999999999927,
-          "p95": 66.69999999999891,
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 33.399999999999636,
           "calls": 131,
           "triangles": 310644,
           "textures": 14,
@@ -260,16 +260,16 @@
           "position": 1.3333333333333333,
           "coordinate": -2,
           "boost": false,
-          "stage": "B \u2192 D / \u6750\u6599\u7f1d\u9699"
+          "stage": "B → D / 材料缝隙"
         }
       },
       {
         "scale": -3,
         "name": "state-m3.jpg",
         "stats": {
-          "fps": 30.030030030030687,
-          "ms": 33.29999999999927,
-          "p95": 66.69999999999891,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 33.400000000001455,
           "calls": 126,
           "triangles": 300840,
           "textures": 14,
@@ -279,16 +279,16 @@
           "position": 2,
           "coordinate": -3,
           "boost": false,
-          "stage": "D / \u5c42\u95f4\u7269\u8d28"
+          "stage": "D / 层间物质"
         }
       },
       {
         "scale": -4,
         "name": "state-m4.jpg",
         "stats": {
-          "fps": 59.88023952095548,
-          "ms": 16.700000000000728,
-          "p95": 66.60000000000036,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 50,
           "calls": 134,
           "triangles": 228268,
           "textures": 14,
@@ -298,16 +298,16 @@
           "position": 2.6666666666666665,
           "coordinate": -4,
           "boost": false,
-          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
+          "stage": "E / 位移与截取"
         }
       },
       {
         "scale": -5,
         "name": "state-m5.jpg",
         "stats": {
-          "fps": 59.880239520968516,
-          "ms": 16.69999999999709,
-          "p95": 66.69999999999891,
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 49.900000000001455,
           "calls": 156,
           "triangles": 200656,
           "textures": 18,
@@ -317,7 +317,7 @@
           "position": 3.3333333333333335,
           "coordinate": -5,
           "boost": false,
-          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
+          "stage": "E / 位移与截取"
         }
       },
       {
@@ -326,7 +326,7 @@
         "stats": {
           "fps": 59.88023952095548,
           "ms": 16.700000000000728,
-          "p95": 66.70000000000073,
+          "p95": 49.900000000001455,
           "calls": 120,
           "triangles": 133966,
           "textures": 18,
@@ -336,16 +336,16 @@
           "position": 4,
           "coordinate": -6,
           "boost": false,
-          "stage": "E \u2192 F / \u89c4\u5219\u4e0e\u751f\u6210"
+          "stage": "E → F / 规则与生成"
         }
       },
       {
         "scale": -7,
         "name": "state-m7.jpg",
         "stats": {
-          "fps": 30.030030030027405,
-          "ms": 33.30000000000291,
-          "p95": 100,
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 49.900000000001455,
           "calls": 100,
           "triangles": 115570,
           "textures": 18,
@@ -355,16 +355,16 @@
           "position": 4.666666666666667,
           "coordinate": -7,
           "boost": false,
-          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
+          "stage": "F / 运动中的表征"
         }
       },
       {
         "scale": -8,
         "name": "state-m8.jpg",
         "stats": {
-          "fps": 29.94011976047774,
-          "ms": 33.400000000001455,
-          "p95": 83.29999999999927,
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 50,
           "calls": 92,
           "triangles": 72817,
           "textures": 18,
@@ -374,16 +374,16 @@
           "position": 5.333333333333333,
           "coordinate": -8,
           "boost": false,
-          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
+          "stage": "F / 运动中的表征"
         }
       },
       {
         "scale": -9,
         "name": "state-m9.jpg",
         "stats": {
-          "fps": 29.94011976047774,
-          "ms": 33.400000000001455,
-          "p95": 99.89999999999782,
+          "fps": 30.030030030030687,
+          "ms": 33.29999999999927,
+          "p95": 50,
           "calls": 47,
           "triangles": 9845,
           "textures": 18,
@@ -402,190 +402,190 @@
         "scale": 9,
         "name": "state-9.jpg",
         "stats": {
-          "fps": 29.940119760481,
-          "ms": 33.39999999999782,
-          "p95": 100,
-          "calls": 110,
-          "triangles": 307165,
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 50,
+          "calls": 114,
+          "triangles": 307389,
           "textures": 12,
-          "geometries": 121,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "geometries": 123,
+          "scale": 1,
+          "resolution": 1,
           "position": -6,
           "coordinate": 9,
           "boost": false,
-          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
+          "stage": "A / 世界的整体与作用场"
         }
       },
       {
         "scale": 8,
         "name": "state-8.jpg",
         "stats": {
-          "fps": 20.040080160320056,
-          "ms": 49.900000000001455,
-          "p95": 100,
+          "fps": 30.120481927713485,
+          "ms": 33.19999999999709,
+          "p95": 50,
           "calls": 119,
           "triangles": 307069,
           "textures": 12,
           "geometries": 130,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": -5.333333333333333,
           "coordinate": 8,
           "boost": false,
-          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
+          "stage": "A / 世界的整体与作用场"
         }
       },
       {
         "scale": 7,
         "name": "state-7.jpg",
         "stats": {
-          "fps": 20.04008016032152,
-          "ms": 49.89999999999782,
-          "p95": 100,
-          "calls": 128,
-          "triangles": 308575,
+          "fps": 30.030030030030687,
+          "ms": 33.29999999999927,
+          "p95": 50,
+          "calls": 126,
+          "triangles": 308463,
           "textures": 12,
           "geometries": 137,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": -4.666666666666667,
           "coordinate": 7,
           "boost": false,
-          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
+          "stage": "A / 地形与聚集网络"
         }
       },
       {
         "scale": 6,
         "name": "state-6.jpg",
         "stats": {
-          "fps": 20,
-          "ms": 50,
-          "p95": 100,
-          "calls": 130,
-          "triangles": 382375,
+          "fps": 30.030030030030687,
+          "ms": 33.29999999999927,
+          "p95": 66.69999999999891,
+          "calls": 137,
+          "triangles": 411525,
           "textures": 13,
-          "geometries": 160,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "geometries": 167,
+          "scale": 1,
+          "resolution": 1,
           "position": -4,
           "coordinate": 6,
           "boost": false,
-          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
+          "stage": "A / 地形与聚集网络"
         }
       },
       {
         "scale": 5,
         "name": "state-5.jpg",
         "stats": {
-          "fps": 20,
-          "ms": 50,
-          "p95": 116.79999999999927,
-          "calls": 102,
-          "triangles": 388770,
+          "fps": 30.030030030030687,
+          "ms": 33.29999999999927,
+          "p95": 83.29999999999927,
+          "calls": 106,
+          "triangles": 393756,
           "textures": 13,
-          "geometries": 173,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "geometries": 177,
+          "scale": 1,
+          "resolution": 1,
           "position": -3.3333333333333335,
           "coordinate": 5,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 4,
         "name": "state-4.jpg",
         "stats": {
-          "fps": 15.015015015015344,
-          "ms": 66.59999999999854,
-          "p95": 116.79999999999927,
-          "calls": 63,
-          "triangles": 389293,
+          "fps": 30.030030030030687,
+          "ms": 33.29999999999927,
+          "p95": 83.39999999999782,
+          "calls": 65,
+          "triangles": 389405,
           "textures": 13,
           "geometries": 177,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": -2.6666666666666665,
           "coordinate": 4,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 3,
         "name": "state-3.jpg",
         "stats": {
-          "fps": 20,
-          "ms": 50,
-          "p95": 116.79999999999927,
+          "fps": 30.030030030027405,
+          "ms": 33.30000000000291,
+          "p95": 116.59999999999854,
           "calls": 50,
           "triangles": 364457,
           "textures": 13,
           "geometries": 177,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": -2,
           "coordinate": 3,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 2,
         "name": "state-2.jpg",
         "stats": {
-          "fps": 20,
-          "ms": 50,
-          "p95": 116.60000000000218,
+          "fps": 30.120481927713485,
+          "ms": 33.19999999999709,
+          "p95": 116.70000000000073,
           "calls": 39,
           "triangles": 291221,
           "textures": 13,
           "geometries": 177,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": -1.3333333333333333,
           "coordinate": 2,
           "boost": false,
-          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+          "stage": "C / 地貌中的构造群"
         }
       },
       {
         "scale": 1,
         "name": "state-1.jpg",
         "stats": {
-          "fps": 30.030030030030687,
-          "ms": 33.29999999999927,
-          "p95": 116.60000000000218,
+          "fps": 59.523809523799216,
+          "ms": 16.80000000000291,
+          "p95": 99.90000000000146,
           "calls": 37,
           "triangles": 289561,
           "textures": 13,
           "geometries": 177,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": -0.6666666666666666,
           "coordinate": 1,
           "boost": false,
-          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
+          "stage": "B / 叠合黑面与视差缝隙"
         }
       },
       {
         "scale": 0,
         "name": "state-0.jpg",
         "stats": {
-          "fps": 30.030030030030687,
-          "ms": 33.29999999999927,
-          "p95": 100,
+          "fps": 30.120481927710184,
+          "ms": 33.20000000000073,
+          "p95": 99.90000000000146,
           "calls": 36,
           "triangles": 288901,
           "textures": 13,
           "geometries": 177,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 0,
           "coordinate": 0,
           "boost": false,
-          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
+          "stage": "B / 叠合黑面与视差缝隙"
         }
       },
       {
@@ -594,36 +594,36 @@
         "stats": {
           "fps": 30.030030030030687,
           "ms": 33.29999999999927,
-          "p95": 100,
+          "p95": 99.90000000000146,
           "calls": 163,
           "triangles": 412904,
           "textures": 15,
           "geometries": 336,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 0.6666666666666666,
           "coordinate": -1,
           "boost": false,
-          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
+          "stage": "B / 叠合黑面与视差缝隙"
         }
       },
       {
         "scale": -2,
         "name": "state-m2.jpg",
         "stats": {
-          "fps": 29.940119760481,
-          "ms": 33.39999999999782,
-          "p95": 83.29999999999927,
+          "fps": 30.120481927713485,
+          "ms": 33.19999999999709,
+          "p95": 66.70000000000073,
           "calls": 131,
           "triangles": 310644,
           "textures": 15,
           "geometries": 336,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 1.3333333333333333,
           "coordinate": -2,
           "boost": false,
-          "stage": "B \u2192 D / \u6750\u6599\u7f1d\u9699"
+          "stage": "B → D / 材料缝隙"
         }
       },
       {
@@ -632,17 +632,17 @@
         "stats": {
           "fps": 30.030030030030687,
           "ms": 33.29999999999927,
-          "p95": 83.29999999999927,
+          "p95": 99.89999999999782,
           "calls": 126,
           "triangles": 300840,
           "textures": 15,
           "geometries": 336,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 2,
           "coordinate": -3,
           "boost": false,
-          "stage": "D / \u5c42\u95f4\u7269\u8d28"
+          "stage": "D / 层间物质"
         }
       },
       {
@@ -651,108 +651,108 @@
         "stats": {
           "fps": 59.88023952095548,
           "ms": 16.700000000000728,
-          "p95": 83.29999999999927,
+          "p95": 66.70000000000073,
           "calls": 134,
           "triangles": 228268,
           "textures": 15,
           "geometries": 361,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 2.6666666666666665,
           "coordinate": -4,
           "boost": false,
-          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
+          "stage": "E / 位移与截取"
         }
       },
       {
         "scale": -5,
         "name": "state-m5.jpg",
         "stats": {
-          "fps": 59.88023952094243,
-          "ms": 16.700000000004366,
-          "p95": 83.29999999999927,
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 66.70000000000073,
           "calls": 156,
           "triangles": 200656,
           "textures": 19,
           "geometries": 400,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 3.3333333333333335,
           "coordinate": -5,
           "boost": false,
-          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
+          "stage": "E / 位移与截取"
         }
       },
       {
         "scale": -6,
         "name": "state-m6.jpg",
         "stats": {
-          "fps": 30.030030030033966,
-          "ms": 33.299999999995634,
-          "p95": 83.29999999999927,
+          "fps": 30.030030030030687,
+          "ms": 33.29999999999927,
+          "p95": 66.70000000000437,
           "calls": 120,
           "triangles": 133966,
           "textures": 19,
           "geometries": 521,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 4,
           "coordinate": -6,
           "boost": false,
-          "stage": "E \u2192 F / \u89c4\u5219\u4e0e\u751f\u6210"
+          "stage": "E → F / 规则与生成"
         }
       },
       {
         "scale": -7,
         "name": "state-m7.jpg",
         "stats": {
-          "fps": 29.940119760484258,
-          "ms": 33.39999999999418,
-          "p95": 83.29999999999927,
+          "fps": 30.030030030027405,
+          "ms": 33.30000000000291,
+          "p95": 66.70000000000437,
           "calls": 100,
           "triangles": 115570,
           "textures": 19,
           "geometries": 528,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 4.666666666666667,
           "coordinate": -7,
           "boost": false,
-          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
+          "stage": "F / 运动中的表征"
         }
       },
       {
         "scale": -8,
         "name": "state-m8.jpg",
         "stats": {
-          "fps": 30.030030030027405,
-          "ms": 33.30000000000291,
-          "p95": 83.30000000000291,
+          "fps": 29.94011976047774,
+          "ms": 33.400000000001455,
+          "p95": 66.70000000000437,
           "calls": 92,
           "triangles": 72817,
           "textures": 19,
           "geometries": 579,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 5.333333333333333,
           "coordinate": -8,
           "boost": false,
-          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
+          "stage": "F / 运动中的表征"
         }
       },
       {
         "scale": -9,
         "name": "state-m9.jpg",
         "stats": {
-          "fps": 30.030030030027405,
-          "ms": 33.30000000000291,
-          "p95": 83.40000000000146,
+          "fps": 29.94011976047774,
+          "ms": 33.400000000001455,
+          "p95": 66.70000000000437,
           "calls": 47,
           "triangles": 9845,
           "textures": 19,
           "geometries": 579,
-          "scale": 0.9,
-          "resolution": 0.9,
+          "scale": 1,
+          "resolution": 1,
           "position": 6,
           "coordinate": -9,
           "boost": false,
@@ -765,133 +765,133 @@
     {
       "scale": 6,
       "baseline": {
-        "fps": 20.040080160317135,
-        "ms": 49.90000000000873,
-        "p95": 83.30000000000291,
+        "fps": 29.940119760471216,
+        "ms": 33.40000000000873,
+        "p95": 66.69999999999709,
         "calls": 126,
         "triangles": 308233,
         "textures": 19,
         "geometries": 591,
-        "scale": 0.7,
-        "resolution": 0.7,
+        "scale": 1,
+        "resolution": 1,
         "position": -4,
         "coordinate": 6,
         "boost": false,
-        "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
+        "stage": "A / 地形与聚集网络"
       },
       "variant": {
-        "fps": 20,
-        "ms": 50,
-        "p95": 83.39999999999418,
-        "calls": 130,
-        "triangles": 382375,
+        "fps": 30.03003003004053,
+        "ms": 33.29999999998836,
+        "p95": 66.69999999999709,
+        "calls": 137,
+        "triangles": 411525,
         "textures": 20,
         "geometries": 621,
-        "scale": 0.7,
-        "resolution": 0.7,
+        "scale": 1,
+        "resolution": 1,
         "position": -4,
         "coordinate": 6,
         "boost": false,
-        "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
+        "stage": "A / 地形与聚集网络"
       }
     },
     {
       "scale": 5,
       "baseline": {
-        "fps": 29.940119760484258,
-        "ms": 33.39999999999418,
-        "p95": 100.09999999999127,
-        "calls": 101,
-        "triangles": 303402,
-        "textures": 19,
-        "geometries": 591,
-        "scale": 0.7,
-        "resolution": 0.7,
-        "position": -3.3333333333333335,
-        "coordinate": 5,
-        "boost": false,
-        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
-      },
-      "variant": {
         "fps": 20,
         "ms": 50,
-        "p95": 83.40000000000873,
-        "calls": 102,
-        "triangles": 388770,
-        "textures": 20,
-        "geometries": 621,
-        "scale": 0.7,
-        "resolution": 0.7,
+        "p95": 66.69999999999709,
+        "calls": 100,
+        "triangles": 303322,
+        "textures": 19,
+        "geometries": 591,
+        "scale": 1,
+        "resolution": 1,
         "position": -3.3333333333333335,
         "coordinate": 5,
         "boost": false,
-        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+        "stage": "C / 地貌中的构造群"
+      },
+      "variant": {
+        "fps": 29.940119760471216,
+        "ms": 33.40000000000873,
+        "p95": 83.30000000000291,
+        "calls": 106,
+        "triangles": 393756,
+        "textures": 20,
+        "geometries": 621,
+        "scale": 1,
+        "resolution": 1,
+        "position": -3.3333333333333335,
+        "coordinate": 5,
+        "boost": false,
+        "stage": "C / 地貌中的构造群"
       }
     },
     {
       "scale": 4,
       "baseline": {
-        "fps": 20.04008016032298,
-        "ms": 49.89999999999418,
-        "p95": 100.09999999999127,
-        "calls": 58,
-        "triangles": 301291,
+        "fps": 30.030030030027405,
+        "ms": 33.30000000000291,
+        "p95": 66.70000000001164,
+        "calls": 54,
+        "triangles": 301067,
         "textures": 19,
         "geometries": 591,
-        "scale": 0.7,
-        "resolution": 0.7,
+        "scale": 1,
+        "resolution": 1,
         "position": -2.6666666666666665,
         "coordinate": 4,
         "boost": false,
-        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+        "stage": "C / 地貌中的构造群"
       },
       "variant": {
-        "fps": 29.940119760471216,
-        "ms": 33.40000000000873,
-        "p95": 83.40000000000873,
-        "calls": 62,
-        "triangles": 389213,
+        "fps": 30.030030030027405,
+        "ms": 33.30000000000291,
+        "p95": 83.39999999999418,
+        "calls": 64,
+        "triangles": 389325,
         "textures": 20,
         "geometries": 621,
-        "scale": 0.7,
-        "resolution": 0.7,
+        "scale": 1,
+        "resolution": 1,
         "position": -2.6666666666666665,
         "coordinate": 4,
         "boost": false,
-        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+        "stage": "C / 地貌中的构造群"
       }
     },
     {
       "scale": 3,
       "baseline": {
-        "fps": 30.030030030027405,
-        "ms": 33.30000000000291,
-        "p95": 100.09999999999127,
+        "fps": 59.88023952091634,
+        "ms": 16.70000000001164,
+        "p95": 66.69999999999709,
         "calls": 42,
         "triangles": 293479,
         "textures": 19,
         "geometries": 591,
-        "scale": 0.7,
-        "resolution": 0.7,
+        "scale": 1,
+        "resolution": 1,
         "position": -2,
         "coordinate": 3,
         "boost": false,
-        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+        "stage": "C / 地貌中的构造群"
       },
       "variant": {
-        "fps": 29.940119760484258,
-        "ms": 33.39999999999418,
-        "p95": 83.40000000000873,
+        "fps": 59.523809523799216,
+        "ms": 16.80000000000291,
+        "p95": 83.39999999999418,
         "calls": 50,
         "triangles": 364457,
         "textures": 20,
         "geometries": 621,
-        "scale": 0.7,
-        "resolution": 0.7,
+        "scale": 1,
+        "resolution": 1,
         "position": -2,
         "coordinate": 3,
         "boost": false,
-        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
+        "stage": "C / 地貌中的构造群"
       }
     }
   ],
@@ -1080,7 +1080,7 @@
       "pond-mirror",
       "ring-observatory"
     ],
-    "bearingRule": "0\u00b0 = camera forward, clockwise; right = +90\u00b0",
+    "bearingRule": "0° = camera forward, clockwise; right = +90°",
     "distanceUnit": "Three.js scene units (not metres)",
     "occlusion": "optical signals are ray-tested; blocked strength is multiplied by 0.15 and the signal is still reported"
   },
@@ -1090,166 +1090,161 @@
       700
     ],
     "dpr": 1,
-    "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
-    "method": "each candidate in a fresh headless Chromium; 3 s settle, 2.5 s warm-up per state, then 5 s steady state; world.stats() median of last 30 frame deltas",
-    "representative": {
-      "name": "clean-session",
-      "when": "2026-12-12T22:41+08:00",
-      "method": "each candidate in a fresh headless Chromium; 3 s settle, 2.5 s warm-up per state, then 5 s steady state; world.stats() median of last 30 frame deltas",
-      "rows": [
-        {
-          "tag": "baseline",
-          "scale": 6,
-          "stats": {
-            "fps": 59.9,
-            "calls": 126,
-            "triangles": 308233
-          }
-        },
-        {
-          "tag": "baseline",
-          "scale": 5,
-          "stats": {
-            "fps": 59.9,
-            "calls": 102,
-            "triangles": 303482
-          }
-        },
-        {
-          "tag": "baseline",
-          "scale": 4,
-          "stats": {
-            "fps": 59.9,
-            "calls": 56,
-            "triangles": 301179
-          }
-        },
-        {
-          "tag": "baseline",
-          "scale": 3,
-          "stats": {
-            "fps": 59.9,
-            "calls": 42,
-            "triangles": 293479
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 6,
-          "stats": {
-            "fps": 59.9,
-            "calls": 130,
-            "triangles": 382375
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 5,
-          "stats": {
-            "fps": 59.9,
-            "calls": 102,
-            "triangles": 388770
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 4,
-          "stats": {
-            "fps": 59.9,
-            "calls": 62,
-            "triangles": 389213
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 3,
-          "stats": {
-            "fps": 59.9,
-            "calls": 50,
-            "triangles": 364457
-          }
+    "method": "5 s steady state after setPosition; world.stats() median of last 30 frames",
+    "rows": [
+      {
+        "tag": "baseline",
+        "scale": 6,
+        "stats": {
+          "fps": 59.880239520962,
+          "ms": 16.69999999999891,
+          "p95": 16.80000000000109,
+          "calls": 126,
+          "triangles": 308233,
+          "textures": 12,
+          "geometries": 134,
+          "scale": 1,
+          "resolution": 1,
+          "position": -4,
+          "coordinate": 6,
+          "boost": false,
+          "stage": "A / 地形与聚集网络"
         }
-      ]
-    },
-    "contended": {
-      "name": "contended-session",
-      "when": "2026-12-12T22:46+08:00",
-      "note": "A concurrent Codex headless Chrome (run-d082-narrative.cjs) held the GPU during this session; +6/+5 fall to 30 fps for both candidates while +4/+3 remain 60. Excluded from the representative comparison.",
-      "rows": [
-        {
-          "tag": "baseline",
-          "scale": 6,
-          "stats": {
-            "fps": 59.5,
-            "calls": 126,
-            "triangles": 308233
-          }
-        },
-        {
-          "tag": "baseline",
-          "scale": 5,
-          "stats": {
-            "fps": 30,
-            "calls": 102,
-            "triangles": 303482
-          }
-        },
-        {
-          "tag": "baseline",
-          "scale": 4,
-          "stats": {
-            "fps": 59.9,
-            "calls": 58,
-            "triangles": 301291
-          }
-        },
-        {
-          "tag": "baseline",
-          "scale": 3,
-          "stats": {
-            "fps": 59.9,
-            "calls": 42,
-            "triangles": 293479
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 6,
-          "stats": {
-            "fps": 30,
-            "calls": 130,
-            "triangles": 382375
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 5,
-          "stats": {
-            "fps": 30.1,
-            "calls": 102,
-            "triangles": 388770
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 4,
-          "stats": {
-            "fps": 59.9,
-            "calls": 62,
-            "triangles": 389213
-          }
-        },
-        {
-          "tag": "variant",
-          "scale": 3,
-          "stats": {
-            "fps": 59.9,
-            "calls": 50,
-            "triangles": 364457
-          }
+      },
+      {
+        "tag": "baseline",
+        "scale": 5,
+        "stats": {
+          "fps": 59.880239520968516,
+          "ms": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "calls": 102,
+          "triangles": 303482,
+          "textures": 12,
+          "geometries": 144,
+          "scale": 1,
+          "resolution": 1,
+          "position": -3.3333333333333335,
+          "coordinate": 5,
+          "boost": false,
+          "stage": "C / 地貌中的构造群"
         }
-      ]
-    }
+      },
+      {
+        "tag": "baseline",
+        "scale": 4,
+        "stats": {
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 16.799999999999272,
+          "calls": 56,
+          "triangles": 301179,
+          "textures": 12,
+          "geometries": 144,
+          "scale": 1,
+          "resolution": 1,
+          "position": -2.6666666666666665,
+          "coordinate": 4,
+          "boost": false,
+          "stage": "C / 地貌中的构造群"
+        }
+      },
+      {
+        "tag": "baseline",
+        "scale": 3,
+        "stats": {
+          "fps": 59.880239520968516,
+          "ms": 16.69999999999709,
+          "p95": 16.700000000004366,
+          "calls": 42,
+          "triangles": 293479,
+          "textures": 12,
+          "geometries": 144,
+          "scale": 1,
+          "resolution": 1,
+          "position": -2,
+          "coordinate": 3,
+          "boost": false,
+          "stage": "C / 地貌中的构造群"
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 6,
+        "stats": {
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 33.399999999999636,
+          "calls": 137,
+          "triangles": 411525,
+          "textures": 11,
+          "geometries": 157,
+          "scale": 1,
+          "resolution": 1,
+          "position": -4,
+          "coordinate": 6,
+          "boost": false,
+          "stage": "A / 地形与聚集网络"
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 5,
+        "stats": {
+          "fps": 59.88023952095548,
+          "ms": 16.700000000000728,
+          "p95": 16.799999999999272,
+          "calls": 106,
+          "triangles": 393756,
+          "textures": 11,
+          "geometries": 167,
+          "scale": 1,
+          "resolution": 1,
+          "position": -3.3333333333333335,
+          "coordinate": 5,
+          "boost": false,
+          "stage": "C / 地貌中的构造群"
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 4,
+        "stats": {
+          "fps": 59.880239520968516,
+          "ms": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "calls": 62,
+          "triangles": 389213,
+          "textures": 11,
+          "geometries": 167,
+          "scale": 1,
+          "resolution": 1,
+          "position": -2.6666666666666665,
+          "coordinate": 4,
+          "boost": false,
+          "stage": "C / 地貌中的构造群"
+        }
+      },
+      {
+        "tag": "variant",
+        "scale": 3,
+        "stats": {
+          "fps": 59.880239520968516,
+          "ms": 16.69999999999709,
+          "p95": 16.799999999999272,
+          "calls": 50,
+          "triangles": 364457,
+          "textures": 11,
+          "geometries": 167,
+          "scale": 1,
+          "resolution": 1,
+          "position": -2,
+          "coordinate": 3,
+          "boost": false,
+          "stage": "C / 地貌中的构造群"
+        }
+      }
+    ]
   },
   "protected": {
     "scales": [
@@ -1267,79 +1262,78 @@
     "rows": [
       {
         "scale": 9,
-        "mad": 0.0005,
-        "max": 126,
+        "mad": 0.001,
+        "max": 220,
         "diffPct": 0.01,
-        "classification": "outside slice (expected identical)"
+        "classification": "outside slice / protected"
       },
       {
         "scale": 8,
-        "mad": 0.0018,
-        "max": 68,
+        "mad": 0.0026,
+        "max": 233,
         "diffPct": 0.06,
-        "classification": "outside slice (expected identical)"
+        "classification": "outside slice / protected"
       },
       {
         "scale": 7,
-        "mad": 0.0052,
-        "max": 86,
-        "diffPct": 0.26,
-        "classification": "outside slice (expected identical)"
+        "mad": 0.0048,
+        "max": 114,
+        "diffPct": 0.24,
+        "classification": "outside slice / protected"
       },
       {
         "scale": 2,
         "mad": 0.0517,
         "max": 2,
         "diffPct": 5.03,
-        "classification": "outside slice (expected identical)"
+        "classification": "outside slice"
       },
       {
         "scale": 1,
-        "mad": 0.0353,
-        "max": 2,
+        "mad": 0.0354,
+        "max": 3,
         "diffPct": 3.46,
-        "classification": "outside slice (expected identical)"
+        "classification": "outside slice"
       },
       {
         "scale": 0,
         "mad": 0,
         "max": 0,
         "diffPct": 0,
-        "classification": "outside slice (expected identical)"
+        "classification": "outside slice"
       },
       {
         "scale": -1,
         "mad": 0,
         "max": 0,
         "diffPct": 0,
-        "classification": "protected band (expected identical)"
+        "classification": "outside slice / protected"
       },
       {
         "scale": -3,
         "mad": 0,
         "max": 0,
         "diffPct": 0,
-        "classification": "protected band (expected identical)"
+        "classification": "outside slice / protected"
       },
       {
         "scale": -5,
         "mad": 0,
         "max": 0,
         "diffPct": 0,
-        "classification": "protected band (expected identical)"
+        "classification": "outside slice / protected"
       },
       {
         "scale": -6,
         "mad": 0,
         "max": 0,
         "diffPct": 0,
-        "classification": "outside slice (expected identical)"
+        "classification": "outside slice"
       }
     ]
   },
   "consoleErrors": {
     "baseline": [],
     "variant": []
-  },
-  "performanceNote": "Representative session measured without the concurrent Codex GPU job; contended session retained for transparency."
+  }
 }

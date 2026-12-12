@@ -14,23 +14,23 @@
   "rows": [
     {
       "scale": 9,
-      "mad": 0.0005,
-      "max": 126,
+      "mad": 0.001,
+      "max": 220,
       "diffPct": 0.01,
       "classification": "outside slice / protected"
     },
     {
       "scale": 8,
-      "mad": 0.0018,
-      "max": 68,
+      "mad": 0.0026,
+      "max": 233,
       "diffPct": 0.06,
       "classification": "outside slice / protected"
     },
     {
       "scale": 7,
-      "mad": 0.0052,
-      "max": 86,
-      "diffPct": 0.26,
+      "mad": 0.0048,
+      "max": 114,
+      "diffPct": 0.24,
       "classification": "outside slice / protected"
     },
     {
@@ -42,8 +42,8 @@
     },
     {
       "scale": 1,
-      "mad": 0.0353,
-      "max": 2,
+      "mad": 0.0354,
+      "max": 3,
       "diffPct": 3.46,
       "classification": "outside slice"
     },
