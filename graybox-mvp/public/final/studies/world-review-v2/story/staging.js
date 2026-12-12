@@ -5,7 +5,7 @@ function panelArt(stage,index,name){
  if(stage==='S03'&&index===1)return `<g opacity=".28">${path('map')}</g>${path('hand')}`;
  if(stage==='S02'&&index<2)return `${path('map')}<g class="alignment-trace" opacity=".65">${path('map')}</g>`;
  if(stage==='S03'&&index===0)return `<g class="rolling-pencil">${path('pencil')}</g>`;
- if(stage==='S05')return `${path('crossout')}<path class="revision-circle" pathLength="1" d="M66 52a29 45 0 1 1 59 0 29 45 0 1 1-59 0"/><text class="revision-date" x="123" y="119"></text>`;
+ if(stage==='S05')return `${path('crossout')}<path class="revision-circle" pathLength="1" d="M66 52a29 45 0 1 1 59 0 29 45 0 1 1-59 0"/><text class="revision-date" x="123" y="119"></text><g class="annotation-pen"><path d="M0 0l3-9 24-32 4 3L7-6Z M3-9l4 3"/></g>`;
  return path(name);
 }
 function panels(stage,n){
@@ -33,6 +33,7 @@ export function createNarrativeStage(root){
    for(const [i,circle] of [...board.querySelectorAll('.revision-circle')].entries()){
     circle.style.opacity=i?1:0;circle.style.strokeDasharray='1';circle.style.strokeDashoffset=1-(i===2?(n.date?1:0):n.circle||0);
    }
+   for(const [i,pen] of [...board.querySelectorAll('.annotation-pen')].entries()){const q=n.circle||0,x=95.5-29.5*Math.cos(q*Math.PI*2),y=52-45*Math.sin(q*Math.PI*2);pen.style.display=i===1&&q>0&&q<1?'':'none';pen.setAttribute('transform',`translate(${x} ${y})`);}
    for(const [i,label] of [...board.querySelectorAll('.revision-date')].entries())label.textContent=i===2?n.date||'':'';
    const slots=board.querySelector('.observation-slots');
    if(key==='S06')slots.innerHTML=n.recordSlots.map((slot,i)=>`<g transform="translate(${i*242} 0)"><path d="M164 4h41v18h-41z"/><text x="169" y="17">${slot.id==='03'?'03 —':slot.id+(slot.status==='observed'?' •':' —')}</text></g>`).join('');

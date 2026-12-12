@@ -36,7 +36,7 @@ export function createExperience({min,max,speed}){
    root.querySelector('.voyage-paper').hidden=!scene;
    if(scene){
     root.querySelector('.voyage-prologue').innerHTML=scene.id==='S00'&&state.beat==='A'?drawing('rainroom'):scene.id==='S00'&&state.beat==='B'?`<div class="comic-trio">${drawing('instrument')}${drawing('building')}${drawing('photo')}</div>`:'';
-    root.querySelector('.paper-label').textContent=storyState.panelCaptions[state.index];
+    root.querySelector('.paper-label').textContent=storyState.label;
 
     root.querySelector('.paper-text').textContent=storyState.caption;
     root.querySelector('.paper-foot').textContent=scene.id==='S00'?`虚构档案 · 原创代用绘图 / ${date}`:scene.id==='S01'?'旧图：路径 / 边界 / 区域 / 节点 / 地标':scene.id==='S06'?'原创虚构档案 / 03 留白':'';
