@@ -8,31 +8,164 @@
     "os": "macOS 15 (Intel x86_64)",
     "browser": "Google Chrome headless via Playwright",
     "gpu": "ANGLE Metal Renderer: Intel(R) UHD Graphics 630",
-    "viewports": [[1280, 800], [1100, 700]],
+    "viewports": [
+      [
+        1280,
+        800
+      ],
+      [
+        1100,
+        700
+      ]
+    ],
     "dpr": 1,
     "productionServer": "node scripts/preview-final.mjs, GRAYBOX_FINAL_PORT=4372",
     "concurrentAgent": "Codex run-d082-narrative.cjs was using the GPU during one performance session; both sessions are stored"
   },
   "tasks": [
-    {"id": "T01", "name": "W0 freeze existing space facts", "status": "技术通过", "evidence": ["W0-BASELINE.md", "baseline/", "seams/", "manifest.json"]},
-    {"id": "T09/T10", "name": "W1 LAB-M01 continuous rope arch + rigging + span, second kernel LAB-M02 wind field", "status": "技术通过（艺术待审）", "evidence": ["ab/", "d082-manifest.json", "space/build-variant.mjs", "space/structures.mjs"]},
-    {"id": "T11/T15", "name": "W2 +6…+3 composite landscape, water/bank, mesas, ridges, flora, paper path", "status": "已实现未验证（+3 艺术待审）", "evidence": ["ab/", "mid/", "variant/"]},
-    {"id": "T07", "name": "W3 read-only window.grayboxSceneSignals()", "status": "技术通过", "evidence": ["signals.json", "interface.schema.json"]},
-    {"id": "T16/T17/T18", "name": "W4 full-axis regression, protected-band comparison, performance", "status": "技术通过（SEAM-S02/S04 未做）", "evidence": ["protected/", "performance.json", "regression/"]},
-    {"id": "W5", "name": "delivery, evidence, handoff", "status": "技术通过", "evidence": ["DELIVERY.md", "RESULTS.json", "CODEX-HANDOFF.md"]}
+    {
+      "id": "T01",
+      "name": "W0 freeze existing space facts",
+      "status": "技术通过",
+      "evidence": [
+        "W0-BASELINE.md",
+        "baseline/",
+        "seams/",
+        "manifest.json"
+      ]
+    },
+    {
+      "id": "T09/T10",
+      "name": "W1 LAB-M01 continuous rope arch + rigging + span, second kernel LAB-M02 wind field",
+      "status": "技术通过（艺术待审）",
+      "evidence": [
+        "ab/",
+        "d082-manifest.json",
+        "space/build-variant.mjs",
+        "space/structures.mjs"
+      ]
+    },
+    {
+      "id": "T11/T15",
+      "name": "W2 +6…+3 composite landscape, water/bank, mesas, ridges, flora, paper path",
+      "status": "已实现未验证（+3 艺术待审）",
+      "evidence": [
+        "ab/",
+        "mid/",
+        "variant/"
+      ]
+    },
+    {
+      "id": "T07",
+      "name": "W3 read-only window.grayboxSceneSignals()",
+      "status": "技术通过",
+      "evidence": [
+        "signals.json",
+        "interface.schema.json"
+      ]
+    },
+    {
+      "id": "T16/T17/T18",
+      "name": "W4 full-axis regression, protected-band comparison, performance",
+      "status": "技术通过（SEAM-S02/S04 未做）",
+      "evidence": [
+        "protected/",
+        "performance.json",
+        "regression/"
+      ]
+    },
+    {
+      "id": "W5",
+      "name": "delivery, evidence, handoff",
+      "status": "技术通过",
+      "evidence": [
+        "DELIVERY.md",
+        "RESULTS.json",
+        "CODEX-HANDOFF.md"
+      ]
+    }
   ],
   "scenes": [
-    {"id": "S04", "scale": "+6", "status": "技术通过 / 艺术待审", "note": "basin, layered ridges, mesas, span cable, clouds; M01 span visible, arches culled at this distance for fill-rate"},
-    {"id": "S05", "scale": "+5", "status": "技术通过 / 艺术待审", "note": "continuous arches, vessel rigging, water/reeds, layered cliffs; giant vessels still lack ceramic detail"},
-    {"id": "S06", "scale": "+4", "status": "技术通过 / 艺术待审", "note": "pond with shared waterline, paper path, observation ring, mesas, arch overhead"},
-    {"id": "S07", "scale": "+3", "status": "部分 / 最弱", "note": "paper path, left water, low banks, cairns; the internal growth frames/communities density is missing"},
-    {"id": "S01–S03", "scale": "+9…+7", "status": "保持（视觉一致）", "note": "pixel comparison vs baseline: max channel diff ≤126 on ≤0.26% pixels"},
-    {"id": "S02/S04-SEAM", "scale": "0→−1, −5→−6", "status": "未做", "note": "original seams preserved and evidenced; not modified per ownership"}
+    {
+      "id": "S04",
+      "scale": "+6",
+      "status": "技术通过 / 艺术待审",
+      "note": "basin, layered ridges, mesas, span cable, clouds; M01 span visible, arches culled at this distance for fill-rate"
+    },
+    {
+      "id": "S05",
+      "scale": "+5",
+      "status": "技术通过 / 艺术待审",
+      "note": "continuous arches, vessel rigging, water/reeds, layered cliffs; giant vessels still lack ceramic detail"
+    },
+    {
+      "id": "S06",
+      "scale": "+4",
+      "status": "技术通过 / 艺术待审",
+      "note": "pond with shared waterline, paper path, observation ring, mesas, arch overhead"
+    },
+    {
+      "id": "S07",
+      "scale": "+3",
+      "status": "部分 / 最弱",
+      "note": "paper path, left water, low banks, cairns; the internal growth frames/communities density is missing"
+    },
+    {
+      "id": "S01–S03",
+      "scale": "+9…+7",
+      "status": "保持（视觉一致）",
+      "note": "pixel comparison vs baseline: max channel diff ≤126 on ≤0.26% pixels"
+    },
+    {
+      "id": "S02/S04-SEAM",
+      "scale": "0→−1, −5→−6",
+      "status": "未做",
+      "note": "original seams preserved and evidenced; not modified per ownership"
+    }
   ],
   "experiments": [
-    {"id": "LAB-M01", "kernel": "morphogenesis/morph.js curveFromPoints/tubeFromPoints/braidGeometry", "status": "integrated", "outputs": ["D082_arches_m01", "D082_rigging_m01", "D082_span_cable_m01", "D082_arch_feet"], "triangles": [14580, 6720, 4534, 50]},
-    {"id": "LAB-M02", "kernel": "curl-like wind field + obstacle repulsion in space/runtime.js", "status": "integrated", "outputs": ["D082_clouds", "D082_motes", "D082_wind_veils"], "counts": [40, 140, 26], "drawCalls": [1, 1, 1]},
-    {"id": "LAB-M07", "status": "未做", "note": "riverbed depression and shared waterline implemented, but not the SDF/erosion kernel"}
+    {
+      "id": "LAB-M01",
+      "kernel": "morphogenesis/morph.js curveFromPoints/tubeFromPoints/braidGeometry",
+      "status": "integrated",
+      "outputs": [
+        "D082_arches_m01",
+        "D082_rigging_m01",
+        "D082_span_cable_m01",
+        "D082_arch_feet"
+      ],
+      "triangles": [
+        14580,
+        6720,
+        4534,
+        50
+      ]
+    },
+    {
+      "id": "LAB-M02",
+      "kernel": "curl-like wind field + obstacle repulsion in space/runtime.js",
+      "status": "integrated",
+      "outputs": [
+        "D082_clouds",
+        "D082_motes",
+        "D082_wind_veils"
+      ],
+      "counts": [
+        40,
+        140,
+        26
+      ],
+      "drawCalls": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "LAB-M07",
+      "status": "未做",
+      "note": "riverbed depression and shared waterline implemented, but not the SDF/erosion kernel"
+    }
   ],
   "evidence": [
     "docs/final/evidence/d082/dsh/README.md",
@@ -56,7 +189,9 @@
     "−6…−9 not rebuilt",
     "M02 wind veils are visually faint",
     "performance drops to 30 fps at +6/+5 when another headless Chrome holds the GPU; clean session is 59.9",
-    "no mobile/real-device test, no LOD/instancing beyond merged draws"
+    "no mobile/real-device test, no LOD/instancing beyond merged draws",
+    "D082 layers hard-switch at scale≈2.55 (+3→+2) and≈6.95 (+7→+6); visible boundary pop, no fade implemented",
+    "no translucent boundary transition or geometric LOD"
   ],
   "handoff": [
     "query priority: explicit ?glb= > ?variant=d082-space > default baseline; when ?glb= is present the variant runtime is not installed",
