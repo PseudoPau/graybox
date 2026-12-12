@@ -18,9 +18,11 @@ export function createExperience({min,max,speed}){
  // Hidden diagnostic controls cannot receive focus or interrupt the voyage.
  for(const old of document.querySelectorAll('body > aside,body > .controls,body > dialog')){old.inert=true;old.setAttribute('aria-hidden','true');}
  const instruments=createInstruments(root),staging=createNarrativeStage(root);let storyState=null,state=null,lastBeat=null,lastPosition=min,currentVelocity=0,lastIntro=0;
- const date=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const formatDate=new Intl.DateTimeFormat('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});
+ const date=formatDate.format(new Date()),savedRevision=archive.snapshot().voyage.find(x=>x.beatId==='S05-C')?.at,savedDate=new Date(savedRevision||NaN);
+ const revisionDate=Number.isFinite(savedDate.getTime())?formatDate.format(savedDate):date;
  function render(position,intro,velocity,now){
-  const scale=-1.5*position;state=composition(scale,intro);lastPosition=position;lastIntro=intro;currentVelocity=velocity;storyState=narrativeAt(state,date);
+  const scale=-1.5*position;state=composition(scale,intro);lastPosition=position;lastIntro=intro;currentVelocity=velocity;storyState=narrativeAt(state,revisionDate);
   if(state.id)archive.visit(state.id,scale);
   archive.track(scale);
   root.dataset.tone=scale>8.1||scale< -5.5?'dark':'light';

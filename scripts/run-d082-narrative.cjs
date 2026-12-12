@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {requirePlaywright,resolveBrowser}=require('../graybox-mvp/tests/browser.cjs');
-const OUT=path.resolve('docs/final/evidence/d082/codex/narrative'),BASE=(process.env.D082_BASE_URL||'http://127.0.0.1:4363')+'/final/studies/world-review-v2/world.html';
-let browser;const result={viewport:{width:1280,height:800},dpr:1,errors:[],frames:[],checks:{}};
+const OUT=path.resolve(process.env.SHOT_DIR||'docs/final/evidence/d082/codex/narrative'),BASE=(process.env.D082_BASE_URL||'http://127.0.0.1:4363')+'/final/studies/world-review-v2/world.html';
+let browser;const result={runtimeCommit:require('node:child_process').execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),viewport:{width:1280,height:800},dpr:1,errors:[],frames:[],checks:{}};
 const save=()=>fs.writeFileSync(path.join(OUT,'manifest.json'),JSON.stringify(result,null,2));
 (async()=>{fs.mkdirSync(path.join(OUT,'video'),{recursive:true});browser=await requirePlaywright().chromium.launch({executablePath:resolveBrowser(),headless:true});
 const watch=p=>{p.on('pageerror',e=>result.errors.push(e.message));p.on('console',m=>{if(m.type()==='error')result.errors.push(m.text())});};
