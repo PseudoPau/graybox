@@ -1,0 +1,119 @@
+{
+ "generated": "2026-12-12T06:42:40.267Z",
+ "viewport": "1200x760",
+ "errors": [],
+ "stats": {
+  "curves": {
+   "triangles": 4474,
+   "calls": 9,
+   "geometries": 9,
+   "textures": 1,
+   "state": {
+    "exp": 0,
+    "preset": 0,
+    "view": 0,
+    "t": 1.4000000000000015,
+    "playing": true,
+    "exps": 8
+   }
+  },
+  "flow": {
+   "triangles": 96782,
+   "calls": 4,
+   "geometries": 4,
+   "textures": 1,
+   "state": {
+    "exp": 1,
+    "preset": 0,
+    "view": 0,
+    "t": 1.4831999999999985,
+    "playing": true,
+    "exps": 8
+   }
+  },
+  "wave": {
+   "triangles": 45060,
+   "calls": 6,
+   "geometries": 6,
+   "textures": 1,
+   "state": {
+    "exp": 2,
+    "preset": 0,
+    "view": 0,
+    "t": 1.4165999999999985,
+    "playing": true,
+    "exps": 8
+   }
+  },
+  "growth": {
+   "triangles": 71522,
+   "calls": 4,
+   "geometries": 4,
+   "textures": 1,
+   "state": {
+    "exp": 3,
+    "preset": 0,
+    "view": 0,
+    "t": 1.4834000000000087,
+    "playing": true,
+    "exps": 8
+   }
+  },
+  "fibre-surface": {
+   "triangles": 35330,
+   "calls": 4,
+   "geometries": 4,
+   "textures": 1,
+   "state": {
+    "exp": 4,
+    "preset": 0,
+    "view": 0,
+    "t": 1.46659999999999,
+    "playing": true,
+    "exps": 8
+   }
+  },
+  "rd": {
+   "triangles": 28802,
+   "calls": 3,
+   "geometries": 3,
+   "textures": 21,
+   "state": {
+    "exp": 5,
+    "preset": 0,
+    "view": 0,
+    "t": 1.3998000000000035,
+    "playing": true,
+    "exps": 8
+   }
+  },
+  "erosion-sdf": {
+   "triangles": 23330,
+   "calls": 3,
+   "geometries": 3,
+   "textures": 21,
+   "state": {
+    "exp": 6,
+    "preset": 0,
+    "view": 0,
+    "t": 1.4667000000000117,
+    "playing": true,
+    "exps": 8
+   }
+  },
+  "coupled": {
+   "triangles": 267252,
+   "calls": 4,
+   "geometries": 4,
+   "textures": 21,
+   "state": {
+    "exp": 7,
+    "preset": 0,
+    "view": 0,
+    "t": 1.4667000000000114,
+    "playing": true,
+    "exps": 8
+   }
+  }
+ }
+}

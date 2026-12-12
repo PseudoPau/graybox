@@ -111,6 +111,14 @@ Historical next action superseded by D081. Retain defect evidence and same-view 
 - Bank-strip attempt (3 loops, 4,944 quads, pale datum material) and lift+smooth attempt (`T_sedge` +1.4, 1,526 boundary verts) both failed to cleanly remove the serrated shoreline edge (the lift read as a floating plate with a jagged shadow) → both reverted; candidate adapter restored to the committed state.
 - Conclusion: C03-01 needs source-surface editing of the band + datum shoreline profile, not adapter-level boundary smoothing/subdivision/bank strips/lifting. C01-01 cleared; C02-01/S04 open.
 
+## Morphogenesis Phase A–C checkpoint (2026-12-12)
+
+- Phase A audit: `docs/final/evidence/morphogenesis/PHASE-A-AUDIT.md` lists the segmented/linear geometry in the scene generator (tubes, ropes, arches, foam, banks, cones, boxes, lathe vessels, paper plates) with replacements mapped to the new generators.
+- Phase B: independent Morphogenesis Lab (`graybox-mvp/public/final/studies/morphogenesis/`) with 8 experiments and a shared kernel: continuous curves (arc-length + PTF + variable sweep), curl-noise flow fields + obstacles/attractors, multi-source wave field with surface displacement, space-colonisation growth with anastomosis, surface-attached fibres, Gray–Scott reaction diffusion, droplet erosion + SDF smooth-min/subtract + marching tetrahedra, and a coupled experiment. 3 presets × 3 views each, seeded and reproducible.
+- Phase C: 72 presets/view screenshots + stats + 4 dynamic clips in `morphogenesis/evidence/`; rejected variants documented (beaded growth chains, dark wave basin, faceted SDF, divergent RD). Open defects: branch tips, SDF silhouette steps at res 52, coarse wave texture, fibre stretch at folds.
+- Phase D (scene integration) intentionally not started: per brief it must be an independent variant and must not overwrite the main candidate baseline without confirmation.
+- Materials checkpoint `0c8ece6` (real PBR textures in the main candidate) precedes this work.
+
 ## Governance (D072)
 
 [Current task and governance](docs/final/D072-PRODUCTION-GOVERNANCE.md) · [scene registry](docs/final/SCENE-INVENTORY.md) · [asset registry](docs/final/ASSET-INVENTORY.md). ChatGPT simplified active docs and logical ownership. No actual geometry, assets, directory paths, branches or runtime modified by this documentation pass. DSH may inspect local dependencies and sizes in parallel without blocking construction work. Physical migration/deletion requires separate review; main/gh-pages unchanged; D054/D056 formal holds remain.
