@@ -32,3 +32,20 @@ test('radar has no synthetic returns and enforces contract',()=>{
  assert.equal(readSignals().signals.length,0);assert.equal(readSignals(()=>{throw Error('not ready')}).quality,'unavailable');
  const value={version:1,variantId:'test',quality:'live',signals:[{id:'real',kind:'landmark',bearingDeg:20,distance:4,strength:.8},{id:'bad',kind:'landmark',bearingDeg:361,distance:4,strength:1}]};assert.equal(readSignals(()=>value).signals.length,1);
 });
+
+import {sequence,narrativeAt} from '../graybox-mvp/public/final/studies/world-review-v2/story/sequence.js';
+function at(id,p){const s=scenes.find(s=>s.id===id);return s.id==='S00'?composition(9,p):composition(s.from-p*(s.from-s.to));}
+test('first slice carries the same photo and map across scenes, and alignment remains unresolved',()=>{
+ assert.ok(narrativeAt(at('S00',.9)).carried.includes('studio-photo'));
+ for(const id of ['S01','S02','S03'])assert.ok(narrativeAt(at(id,.5)).carried.includes('old-map'));
+ const first=narrativeAt(at('S02',.2)),second=narrativeAt(at('S02',.6));assert.notEqual(first.glass.mapShift,second.glass.mapShift);assert.equal(first.registration,'unverified');assert.equal(second.registration,'unverified');
+});
+test('old deletion exists before current revision; circle and date are separate reversible actions',()=>{
+ const early=narrativeAt(at('S05',.1),'2026/12/12'),circle=narrativeAt(at('S05',.6),'2026/12/12'),late=narrativeAt(at('S05',.85),'2026/12/12');
+ assert.equal(early.oldCrossout,true);assert.equal(early.circle,0);assert.equal(early.date,'');assert.ok(circle.circle>0);assert.equal(circle.date,'');assert.equal(late.circle,1);assert.equal(late.date,'2026/12/12');assert.deepEqual(narrativeAt(at('S05',.1),'2026/12/12'),early);
+});
+test('panels do not disclose the next action early; first record keeps the third number empty',()=>{
+ assert.deepEqual(narrativeAt(at('S01',.1)).panels,[1,0,0]);assert.equal(narrativeAt(at('S01',.5)).panels[2],0);
+ for(const p of [.1,.5,.9]){const n=narrativeAt(at('S06',p));assert.equal(n.recordSlots[2].status,'blank');assert.equal(n.recordSlots[2].source,null);}
+ for(const scene of Object.values(sequence))for(const key of ['cause','action','change','next'])assert.ok(scene[key].length>0);
+});

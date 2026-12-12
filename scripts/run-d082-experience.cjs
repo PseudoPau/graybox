@@ -59,7 +59,7 @@ const save=()=>fs.writeFileSync(path.join(OUT,'manifest.json'),JSON.stringify(ma
  // Same position forward/reverse reinstates same arrangement, independent of history.
  await fp.evaluate(()=>world.setPosition(-4));const a=(await snap(fp)).composition;await fp.evaluate(()=>world.setPosition(-3));await fp.evaluate(()=>world.setPosition(-4));assert.deepEqual((await snap(fp)).composition,a);manifest.checks.reversibleComposition=a;
  // Foreground alternatives and clear-window frame use exactly the same world pixels.
- for(const layout of ['atlas','strip']){await fp.goto(BASE+`?experience=d082&dpr=1&layout=${layout}`,{waitUntil:'networkidle'});await fp.waitForFunction(()=>window.grayboxV2);await frozen(fp,6);await shot(fp,`layout-${layout}`);}
+ for(const layout of ['comic','workbench']){await fp.goto(BASE+`?experience=d082&dpr=1&layout=${layout}`,{waitUntil:'networkidle'});await fp.waitForFunction(()=>window.grayboxV2);await frozen(fp,6);await shot(fp,`layout-${layout}`);}
  await fp.goto(BASE+'?experience=d082&dpr=1&foreground=0',{waitUntil:'networkidle'});await fp.waitForFunction(()=>window.grayboxV2);await frozen(fp,6);await shot(fp,'layout-clear');
  // Invalid and old saves; denied storage remain navigable.
  for(const raw of ['{broken',JSON.stringify({schemaVersion:0,unlocked:['S06-C'],voyage:[]})]){const bad=await browser.newContext({viewport:manifest.environment.viewport});await bad.addInitScript(raw=>localStorage.setItem('graybox.d082.archive.v1',raw),raw);const bp=await bad.newPage();await open(bp);const s=await snap(bp);assert.deepEqual(s.archive.unlocked,['S00-A']);assert.equal(s.archive.issue,'archive-reset');await bad.close();}
