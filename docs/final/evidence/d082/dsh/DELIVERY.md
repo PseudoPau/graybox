@@ -108,6 +108,7 @@
 - 基线资产字节未改；变体独立文件。回滚：不加载 `?variant=d082-space` 即回到 `graybox-v2-patch.glb` 基线。
 - 隐藏原 D081 构件通过 runtime 图层完成，不改 GLB 基线节点；`?glb=` 可随时对照。
 - 未 force push、未 merge main、未发布 Pages、未改作者手册。
+- **推送未完成**：2026-12-12 夜 GitHub HTTPS 连接超时/SSL_ERROR_SYSCALL，SSH 无可用公钥；分支与全部提交在本地工作树 `/Users/zhwei/Documents/dev/graybox-d082-dsh`，Codex 可直接读取或待网络恢复后 `git push -u origin dsh/d082-space`。详见 `PUSH-STATUS.md`。
 
 ## 6. 交给 Codex
 
