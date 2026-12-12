@@ -1,5 +1,5 @@
 // Input changes the existing exponent only. S00 is a paper prelude, not a camera path.
-export function createNavigation({min=-6,max=6,speed=4/42}={}) {
+export function createNavigation({min=-6,max=6,speed=4/42,preludeDistance=.25}={}) {
   let wheel=0, velocity=0, intro=0;
   return {
     impulse(delta, mode=0, height=800) {
@@ -23,8 +23,8 @@ export function createNavigation({min=-6,max=6,speed=4/42}={}) {
       if(!intent&&Math.abs(velocity)<.0001)velocity=0;
       let travel=velocity*dt;
       if(position<=min+1e-7 && ((intro<1&&travel>0)||(intro>0&&travel<0))) {
-        const old=intro;intro=Math.max(0,Math.min(1,intro+travel*4));
-        travel-=(intro-old)/4;
+        const old=intro;intro=Math.max(0,Math.min(1,intro+travel/preludeDistance));
+        travel-=(intro-old)*preludeDistance;
       }
       const next=Math.max(min,Math.min(max,position+travel));
       if(next===max&&velocity>0 || next===min&&intro===0&&velocity<0)velocity=0;

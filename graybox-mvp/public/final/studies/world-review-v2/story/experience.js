@@ -1,3 +1,4 @@
+import {createScriptExperience} from './script-preview.js';
 import {createNavigation} from './navigation.js';
 import {composition} from './scenes.js';
 import {createArchive} from './archive.js';
@@ -7,7 +8,9 @@ import {createNarrativeStage} from './staging.js';
 import {createInstruments} from '../hud/instruments.js';
 
 export function createExperience({min,max,speed}){
- const query=new URLSearchParams(location.search),navigation=createNavigation({min,max,speed});
+ const query=new URLSearchParams(location.search);
+ if(query.get('script')==='1')return createScriptExperience({min,max,speed});
+ const navigation=createNavigation({min,max,speed});
  let storage;try{storage=window.localStorage;}catch{}
  const archive=createArchive(storage),root=document.createElement('section');root.id='d082-experience';root.setAttribute('aria-label','航行档案');
  root.dataset.layout=query.get('layout')==='workbench'?'workbench':'comic';

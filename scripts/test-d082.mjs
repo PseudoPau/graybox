@@ -49,3 +49,14 @@ test('panels do not disclose the next action early; first record keeps the third
  for(const p of [.1,.5,.9]){const n=narrativeAt(at('S06',p));assert.equal(n.recordSlots[2].status,'blank');assert.equal(n.recordSlots[2].source,null);}
  for(const scene of Object.values(sequence))for(const key of ['cause','action','change','next'])assert.ok(scene[key].length>0);
 });
+
+import {transitionScore,scoreAt,opening} from '../graybox-mvp/public/final/studies/world-review-v2/story/transition-score.js';
+test('transition score follows all existing anchors but cannot manufacture return/revisit scenes',()=>{
+ assert.equal(transitionScore.length,22);for(let scale=9;scale>=-9;scale--)assert.equal(scoreAt(scale).stageId,'S'+String(10-scale).padStart(2,'0'));
+ assert.equal(scoreAt(-9).stageId,'S19');assert.equal(scoreAt(9,.4).stageId,'S00');assert.equal(opening.length,4);
+});
+test('dialogue waits for the relevant action and leaves the main spectacle silent',()=>{
+ const atP=(id,p)=>{const s=transitionScore.find(s=>s.id===id),a=s.anchor;return scoreAt((a+.5)-p);};
+ assert.equal(atP('S02',.3).dialogueState,'silent');assert.equal(atP('S02',.65).dialogue[0].text,'不是边界。');assert.equal(atP('S02',.9).dialogueState,'silent');
+ assert.equal(atP('S15',.5).dialogueState,'silent');assert.equal(atP('S15',.9).dialogue[0].text,'它在别处接上了。');
+});

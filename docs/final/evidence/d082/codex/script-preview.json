@@ -1,0 +1,298 @@
+{
+  "mode": "authoring-script",
+  "errors": [],
+  "anchors": [
+    {
+      "scale": 9,
+      "stage": "S01",
+      "beat": "A",
+      "action": "先看见世界整体",
+      "dialogue": []
+    },
+    {
+      "scale": 8,
+      "stage": "S02",
+      "beat": "B",
+      "action": "第二次叠合，仍然错位",
+      "dialogue": []
+    },
+    {
+      "scale": 7,
+      "stage": "S03",
+      "beat": "B",
+      "action": "手按纸，翻看末页，发现空白",
+      "dialogue": []
+    },
+    {
+      "scale": 6,
+      "stage": "S04",
+      "beat": "B",
+      "action": "翻出旧建筑试验图，与眼前构造并置",
+      "dialogue": [
+        {
+          "from": 0.45,
+          "to": 0.71,
+          "text": "这些东西并没有停在我离开的那一天。",
+          "kind": "thought"
+        }
+      ]
+    },
+    {
+      "scale": 5,
+      "stage": "S05",
+      "beat": "B",
+      "action": "圈起原删除线，保留旧痕迹",
+      "dialogue": []
+    },
+    {
+      "scale": 4,
+      "stage": "S06",
+      "beat": "B",
+      "action": "完成第一份比较记录，01/02有记录",
+      "dialogue": []
+    },
+    {
+      "scale": 3,
+      "stage": "S07",
+      "beat": "B",
+      "action": "旋转描图纸，沿河谷重描",
+      "dialogue": []
+    },
+    {
+      "scale": 2,
+      "stage": "S08",
+      "beat": "B",
+      "action": "第三点偏移，重新辨认旧路线",
+      "dialogue": []
+    },
+    {
+      "scale": 1,
+      "stage": "S09",
+      "beat": "B",
+      "action": "翻到照片背面，读到缺失的联系",
+      "dialogue": [
+        {
+          "from": 0.46,
+          "to": 0.73,
+          "text": "相邻两张图像之间，仍然缺少一些东西。",
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "scale": 0,
+      "stage": "S10",
+      "beat": "B",
+      "action": "旧研究问题出现，旅行者降低注意点",
+      "dialogue": [
+        {
+          "from": 0.32,
+          "to": 0.61,
+          "text": "删去细节之后，还剩下什么？",
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "scale": -1,
+      "stage": "S11",
+      "beat": "B",
+      "action": "旧手稿与残墨并置，手停在擦掉的线旁",
+      "dialogue": []
+    },
+    {
+      "scale": -2,
+      "stage": "S12",
+      "beat": "B",
+      "action": "逐段读试验十四，比较干湿结果",
+      "dialogue": [
+        {
+          "from": 0.43,
+          "to": 0.56,
+          "text": "受潮后，线条无法保持原来的边界。",
+          "kind": "archive"
+        }
+      ]
+    },
+    {
+      "scale": -3,
+      "stage": "S13",
+      "beat": "B",
+      "action": "漫画展示旅行者放下细线及液体迟缓通过",
+      "dialogue": []
+    },
+    {
+      "scale": -4,
+      "stage": "S14",
+      "beat": "B",
+      "action": "对照新旧锚点，记录邻近变化",
+      "dialogue": []
+    },
+    {
+      "scale": -5,
+      "stage": "S15",
+      "beat": "B",
+      "action": "完整奇观不加文字",
+      "dialogue": []
+    },
+    {
+      "scale": -6,
+      "stage": "S16",
+      "beat": "B",
+      "action": "逐渐减少前景与声音",
+      "dialogue": []
+    },
+    {
+      "scale": -7,
+      "stage": "S17",
+      "beat": "B",
+      "action": "尝试寻找稳定固定点",
+      "dialogue": []
+    },
+    {
+      "scale": -8,
+      "stage": "S18",
+      "beat": "B",
+      "action": "比较旧记录和当前变化",
+      "dialogue": []
+    },
+    {
+      "scale": -9,
+      "stage": "S19",
+      "beat": "C",
+      "action": "留下空心标记，不宣布成功",
+      "dialogue": []
+    }
+  ],
+  "opening": {
+    "opening": {
+      "p": -6,
+      "time": 5.549800000000012,
+      "state": {
+        "version": 1,
+        "mode": "script-preview",
+        "position": -6,
+        "scale": 9,
+        "introProgress": 0.5199568959372707,
+        "velocity": 0,
+        "composition": {
+          "stageId": "S00",
+          "beat": "B",
+          "progress": 0.5199568959372707
+        },
+        "score": {
+          "scene": {
+            "id": "S00",
+            "anchor": null,
+            "place": "轴前序幕 / 旧工作台与当前航行位置",
+            "gaze": "工作台 → 照片 → 仪表 → 窗外",
+            "phases": {
+              "A": "旧物被取出",
+              "B": "照片匹配接场，转到当前舱内",
+              "C": "仪表启动，视线抬向窗外"
+            },
+            "bridge": "同一照片和仪器的形状/手部动作接力；完成启动段后才移动原 +9 相机",
+            "lines": [
+              {
+                "from": 0.3,
+                "to": 0.55,
+                "text": "有些东西，我已经忘了怎样使用。",
+                "kind": "thought"
+              }
+            ],
+            "caution": "视线转移与启动目前仅为脚本占位；不新建完整3D室内，不改原轨迹",
+            "implemented": false
+          },
+          "stageId": "S00",
+          "progress": 0.5199568959372707,
+          "beat": "B",
+          "action": "以记忆插页交代这些东西曾被使用、后来被保存。",
+          "gaze": "仪器 → 模型、图纸和照片",
+          "bridge": "选定工作室照片作为接场物",
+          "dialogue": [
+            {
+              "from": 0.3,
+              "to": 0.55,
+              "text": "有些东西，我已经忘了怎样使用。",
+              "kind": "thought"
+            }
+          ],
+          "dialogueState": "present",
+          "mode": "authoring-preview"
+        },
+        "signals": {
+          "quality": "unavailable",
+          "variantId": null,
+          "signals": []
+        },
+        "historyPersisted": false,
+        "artworkRendered": false
+      }
+    },
+    "stopped": {
+      "p": -6,
+      "time": 6.149700000000019,
+      "state": {
+        "version": 1,
+        "mode": "script-preview",
+        "position": -6,
+        "scale": 9,
+        "introProgress": 0.5199568959372707,
+        "velocity": 0,
+        "composition": {
+          "stageId": "S00",
+          "beat": "B",
+          "progress": 0.5199568959372707
+        },
+        "score": {
+          "scene": {
+            "id": "S00",
+            "anchor": null,
+            "place": "轴前序幕 / 旧工作台与当前航行位置",
+            "gaze": "工作台 → 照片 → 仪表 → 窗外",
+            "phases": {
+              "A": "旧物被取出",
+              "B": "照片匹配接场，转到当前舱内",
+              "C": "仪表启动，视线抬向窗外"
+            },
+            "bridge": "同一照片和仪器的形状/手部动作接力；完成启动段后才移动原 +9 相机",
+            "lines": [
+              {
+                "from": 0.3,
+                "to": 0.55,
+                "text": "有些东西，我已经忘了怎样使用。",
+                "kind": "thought"
+              }
+            ],
+            "caution": "视线转移与启动目前仅为脚本占位；不新建完整3D室内，不改原轨迹",
+            "implemented": false
+          },
+          "stageId": "S00",
+          "progress": 0.5199568959372707,
+          "beat": "B",
+          "action": "以记忆插页交代这些东西曾被使用、后来被保存。",
+          "gaze": "仪器 → 模型、图纸和照片",
+          "bridge": "选定工作室照片作为接场物",
+          "dialogue": [
+            {
+              "from": 0.3,
+              "to": 0.55,
+              "text": "有些东西，我已经忘了怎样使用。",
+              "kind": "thought"
+            }
+          ],
+          "dialogueState": "present",
+          "mode": "authoring-preview"
+        },
+        "signals": {
+          "quality": "unavailable",
+          "variantId": null,
+          "signals": []
+        },
+        "historyPersisted": false,
+        "artworkRendered": false
+      }
+    }
+  },
+  "passed": true
+}

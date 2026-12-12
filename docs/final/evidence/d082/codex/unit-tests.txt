@@ -1,0 +1,18 @@
+✔ same spatial progress restores exact beat in both directions and later scenes stay blank (2.442137ms)
+✔ key voyage uses one bounded exponent and returns through reversible prelude (8.312671ms)
+✔ wheel normalizes modes, cancels reversal and rejects invalid input (0.629375ms)
+✔ archive saves only visited IDs, deduplicates and sanitizes corrupt/old/blocked storage (1.789492ms)
+✔ radar has no synthetic returns and enforces contract (0.317017ms)
+✔ first slice carries the same photo and map across scenes, and alignment remains unresolved (0.56313ms)
+✔ old deletion exists before current revision; circle and date are separate reversible actions (0.309788ms)
+✔ panels do not disclose the next action early; first record keeps the third number empty (0.249665ms)
+✔ transition score follows all existing anchors but cannot manufacture return/revisit scenes (0.433038ms)
+✔ dialogue waits for the relevant action and leaves the main spectacle silent (0.290506ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.162832
