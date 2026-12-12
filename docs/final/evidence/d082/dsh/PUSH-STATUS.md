@@ -1,7 +1,7 @@
-# 推送状态（2026-12-12）
+# 推送状态（2026-12-13 已推送）
 
-分支 `dsh/d082-space` 的提交已全部落在本地工作树：
-`/Users/zhwei/Documents/dev/graybox-d082-dsh`
+分支 `dsh/d082-space` 已推送到 `origin`：
+`https://github.com/PseudoPau/graybox/tree/dsh/d082-space`
 
 | 提交 | 内容 |
 |---|---|
@@ -11,6 +11,19 @@
 | `7f2aa1b` | 运行时图层隐藏说明与 hash |
 | `4536c6e` | 云幕/纸幕边界过渡、去掉内部构件剔除、SEAM 基线诊断 |
 | 后续文档提交 | DELIVERY/RESULTS/handoff 的过渡修复说明 |
+
+## 最终结果
+
+2026-12-13 重试成功：
+
+```
+ * [new branch] dsh/d082-space -> dsh/d082-space
+Branch 'dsh/d082-space' set up to track remote branch 'dsh/d082-space' from 'origin'.
+```
+
+远端分支：`origin/dsh/d082-space`。本地工作树仍为 `/Users/zhwei/Documents/dev/graybox-d082-dsh`。
+
+## 先前失败记录（保留）
 
 ## 尝试与结果
 
