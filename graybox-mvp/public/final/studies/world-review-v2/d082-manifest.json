@@ -248,9 +248,11 @@
   ],
   "query": "?variant=d082-space",
   "notes": [
-    "baseline bytes untouched; variant only removes scene-graph references and appends meshes",
+    "baseline bytes untouched; the variant appends meshes only and hides the listed baseline nodes with runtime layers inside the slice",
     "M01 arches and rigging are swept from arc-length samples with parallel-transport frames and variable radius",
     "water and bank are generated from one exact waterline (no per-station offset fins)",
-    "floor height fades to the datum before the approach axis and at the edges"
-  ]
+    "floor height fades to the datum before the approach axis and at the edges",
+    "outside 2.55 <= scale <= 6.95 the variant groups and material tints are disabled, so +9…+7 and +2…0 match the baseline"
+  ],
+  "hiddenBy": "runtime render layers (baseline node data stays in the GLB; no scene-graph removal)"
 }

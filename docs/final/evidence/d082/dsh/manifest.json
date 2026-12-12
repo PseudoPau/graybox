@@ -26,12 +26,12 @@
   "hashes": {
     "baselineGlb": "774ed3622bd8864cdbafd9c7f31248c20eb5a74cba154aa51f9ad795d5743317",
     "variantGlb": "176627a457a380df19b062175eb3e6de52adc512a66459bc120ed63dec46f32b",
-    "manifest": "ca33dca94bf11ebfee15aeb1b01a5fe72949ceaa46b205ea997263d71b8e4474",
+    "manifest": "8751d88d0d11d939b77751d7ea7ff5ef41a5105b3384bd39dcbaed5842ac2464",
     "adapter": "ffac6b3b5808b39aefb6d228a93fbfc2e46cbdd673fc0123f567c7039e1319bb",
     "passage": "2fd49219ce9b6bb12075f774d22636b8947d9228c0f9022820a6d77b5d6286ac",
     "worldHtml": "a8779405100edca65e9f4afd04d08131eaf3b527dd0d9439c82ec04fcb343fb4",
     "runtime": "73e80904ef24b29eaa58f4db10037e538dfc55da93bbe96a8f33c6d337d64884",
-    "build": "74f72eec979a234b7c6231c2172a80f6d7afaf5090b50b091283081eca355f8f"
+    "build": "649cf628d548d12751c06996d9fe3994a4fdb9e8f4b0b8fab2a30b968746460b"
   },
   "stateEvidence": {
     "baseline": [
@@ -51,7 +51,7 @@
           "position": -6,
           "coordinate": 9,
           "boost": false,
-          "stage": "A / 世界的整体与作用场"
+          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
         }
       },
       {
@@ -70,7 +70,7 @@
           "position": -5.333333333333333,
           "coordinate": 8,
           "boost": false,
-          "stage": "A / 世界的整体与作用场"
+          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
         }
       },
       {
@@ -89,7 +89,7 @@
           "position": -4.666666666666667,
           "coordinate": 7,
           "boost": false,
-          "stage": "A / 地形与聚集网络"
+          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
         }
       },
       {
@@ -108,7 +108,7 @@
           "position": -4,
           "coordinate": 6,
           "boost": false,
-          "stage": "A / 地形与聚集网络"
+          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
         }
       },
       {
@@ -127,7 +127,7 @@
           "position": -3.3333333333333335,
           "coordinate": 5,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -146,7 +146,7 @@
           "position": -2.6666666666666665,
           "coordinate": 4,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -165,7 +165,7 @@
           "position": -2,
           "coordinate": 3,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -184,7 +184,7 @@
           "position": -1.3333333333333333,
           "coordinate": 2,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -203,7 +203,7 @@
           "position": -0.6666666666666666,
           "coordinate": 1,
           "boost": false,
-          "stage": "B / 叠合黑面与视差缝隙"
+          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
         }
       },
       {
@@ -222,7 +222,7 @@
           "position": 0,
           "coordinate": 0,
           "boost": false,
-          "stage": "B / 叠合黑面与视差缝隙"
+          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
         }
       },
       {
@@ -241,7 +241,7 @@
           "position": 0.6666666666666666,
           "coordinate": -1,
           "boost": false,
-          "stage": "B / 叠合黑面与视差缝隙"
+          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
         }
       },
       {
@@ -260,7 +260,7 @@
           "position": 1.3333333333333333,
           "coordinate": -2,
           "boost": false,
-          "stage": "B → D / 材料缝隙"
+          "stage": "B \u2192 D / \u6750\u6599\u7f1d\u9699"
         }
       },
       {
@@ -279,7 +279,7 @@
           "position": 2,
           "coordinate": -3,
           "boost": false,
-          "stage": "D / 层间物质"
+          "stage": "D / \u5c42\u95f4\u7269\u8d28"
         }
       },
       {
@@ -298,7 +298,7 @@
           "position": 2.6666666666666665,
           "coordinate": -4,
           "boost": false,
-          "stage": "E / 位移与截取"
+          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
         }
       },
       {
@@ -317,7 +317,7 @@
           "position": 3.3333333333333335,
           "coordinate": -5,
           "boost": false,
-          "stage": "E / 位移与截取"
+          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
         }
       },
       {
@@ -336,7 +336,7 @@
           "position": 4,
           "coordinate": -6,
           "boost": false,
-          "stage": "E → F / 规则与生成"
+          "stage": "E \u2192 F / \u89c4\u5219\u4e0e\u751f\u6210"
         }
       },
       {
@@ -355,7 +355,7 @@
           "position": 4.666666666666667,
           "coordinate": -7,
           "boost": false,
-          "stage": "F / 运动中的表征"
+          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
         }
       },
       {
@@ -374,7 +374,7 @@
           "position": 5.333333333333333,
           "coordinate": -8,
           "boost": false,
-          "stage": "F / 运动中的表征"
+          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
         }
       },
       {
@@ -414,7 +414,7 @@
           "position": -6,
           "coordinate": 9,
           "boost": false,
-          "stage": "A / 世界的整体与作用场"
+          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
         }
       },
       {
@@ -433,7 +433,7 @@
           "position": -5.333333333333333,
           "coordinate": 8,
           "boost": false,
-          "stage": "A / 世界的整体与作用场"
+          "stage": "A / \u4e16\u754c\u7684\u6574\u4f53\u4e0e\u4f5c\u7528\u573a"
         }
       },
       {
@@ -452,7 +452,7 @@
           "position": -4.666666666666667,
           "coordinate": 7,
           "boost": false,
-          "stage": "A / 地形与聚集网络"
+          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
         }
       },
       {
@@ -471,7 +471,7 @@
           "position": -4,
           "coordinate": 6,
           "boost": false,
-          "stage": "A / 地形与聚集网络"
+          "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
         }
       },
       {
@@ -490,7 +490,7 @@
           "position": -3.3333333333333335,
           "coordinate": 5,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -509,7 +509,7 @@
           "position": -2.6666666666666665,
           "coordinate": 4,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -528,7 +528,7 @@
           "position": -2,
           "coordinate": 3,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -547,7 +547,7 @@
           "position": -1.3333333333333333,
           "coordinate": 2,
           "boost": false,
-          "stage": "C / 地貌中的构造群"
+          "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
         }
       },
       {
@@ -566,7 +566,7 @@
           "position": -0.6666666666666666,
           "coordinate": 1,
           "boost": false,
-          "stage": "B / 叠合黑面与视差缝隙"
+          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
         }
       },
       {
@@ -585,7 +585,7 @@
           "position": 0,
           "coordinate": 0,
           "boost": false,
-          "stage": "B / 叠合黑面与视差缝隙"
+          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
         }
       },
       {
@@ -604,7 +604,7 @@
           "position": 0.6666666666666666,
           "coordinate": -1,
           "boost": false,
-          "stage": "B / 叠合黑面与视差缝隙"
+          "stage": "B / \u53e0\u5408\u9ed1\u9762\u4e0e\u89c6\u5dee\u7f1d\u9699"
         }
       },
       {
@@ -623,7 +623,7 @@
           "position": 1.3333333333333333,
           "coordinate": -2,
           "boost": false,
-          "stage": "B → D / 材料缝隙"
+          "stage": "B \u2192 D / \u6750\u6599\u7f1d\u9699"
         }
       },
       {
@@ -642,7 +642,7 @@
           "position": 2,
           "coordinate": -3,
           "boost": false,
-          "stage": "D / 层间物质"
+          "stage": "D / \u5c42\u95f4\u7269\u8d28"
         }
       },
       {
@@ -661,7 +661,7 @@
           "position": 2.6666666666666665,
           "coordinate": -4,
           "boost": false,
-          "stage": "E / 位移与截取"
+          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
         }
       },
       {
@@ -680,7 +680,7 @@
           "position": 3.3333333333333335,
           "coordinate": -5,
           "boost": false,
-          "stage": "E / 位移与截取"
+          "stage": "E / \u4f4d\u79fb\u4e0e\u622a\u53d6"
         }
       },
       {
@@ -699,7 +699,7 @@
           "position": 4,
           "coordinate": -6,
           "boost": false,
-          "stage": "E → F / 规则与生成"
+          "stage": "E \u2192 F / \u89c4\u5219\u4e0e\u751f\u6210"
         }
       },
       {
@@ -718,7 +718,7 @@
           "position": 4.666666666666667,
           "coordinate": -7,
           "boost": false,
-          "stage": "F / 运动中的表征"
+          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
         }
       },
       {
@@ -737,7 +737,7 @@
           "position": 5.333333333333333,
           "coordinate": -8,
           "boost": false,
-          "stage": "F / 运动中的表征"
+          "stage": "F / \u8fd0\u52a8\u4e2d\u7684\u8868\u5f81"
         }
       },
       {
@@ -777,7 +777,7 @@
         "position": -4,
         "coordinate": 6,
         "boost": false,
-        "stage": "A / 地形与聚集网络"
+        "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
       },
       "variant": {
         "fps": 20,
@@ -792,7 +792,7 @@
         "position": -4,
         "coordinate": 6,
         "boost": false,
-        "stage": "A / 地形与聚集网络"
+        "stage": "A / \u5730\u5f62\u4e0e\u805a\u96c6\u7f51\u7edc"
       }
     },
     {
@@ -810,7 +810,7 @@
         "position": -3.3333333333333335,
         "coordinate": 5,
         "boost": false,
-        "stage": "C / 地貌中的构造群"
+        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
       },
       "variant": {
         "fps": 20,
@@ -825,7 +825,7 @@
         "position": -3.3333333333333335,
         "coordinate": 5,
         "boost": false,
-        "stage": "C / 地貌中的构造群"
+        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
       }
     },
     {
@@ -843,7 +843,7 @@
         "position": -2.6666666666666665,
         "coordinate": 4,
         "boost": false,
-        "stage": "C / 地貌中的构造群"
+        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
       },
       "variant": {
         "fps": 29.940119760471216,
@@ -858,7 +858,7 @@
         "position": -2.6666666666666665,
         "coordinate": 4,
         "boost": false,
-        "stage": "C / 地貌中的构造群"
+        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
       }
     },
     {
@@ -876,7 +876,7 @@
         "position": -2,
         "coordinate": 3,
         "boost": false,
-        "stage": "C / 地貌中的构造群"
+        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
       },
       "variant": {
         "fps": 29.940119760484258,
@@ -891,7 +891,7 @@
         "position": -2,
         "coordinate": 3,
         "boost": false,
-        "stage": "C / 地貌中的构造群"
+        "stage": "C / \u5730\u8c8c\u4e2d\u7684\u6784\u9020\u7fa4"
       }
     }
   ],
@@ -1080,7 +1080,7 @@
       "pond-mirror",
       "ring-observatory"
     ],
-    "bearingRule": "0° = camera forward, clockwise; right = +90°",
+    "bearingRule": "0\u00b0 = camera forward, clockwise; right = +90\u00b0",
     "distanceUnit": "Three.js scene units (not metres)",
     "occlusion": "optical signals are ray-tested; blocked strength is multiplied by 0.15 and the signal is still reported"
   },

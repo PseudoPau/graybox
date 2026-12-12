@@ -2,7 +2,9 @@
 //
 //   node graybox-mvp/public/final/studies/world-review-v2/space/build-variant.mjs
 //
-// The baseline GLB is read-only. Every added mesh is generated from the
+// The baseline GLB is read-only. Baseline nodes stay in the graph and are
+// hidden by the runtime layers inside the D082 slice, so +9…+7 and +2…0 keep
+// their original scene graph. Every added mesh is generated from the
 // Morphogenesis kernel or the seeded terrain functions in this directory; the
 // manifest records the source hash, hidden nodes, seeds and parameters so the
 // variant can be reproduced and the baseline recovered byte-for-byte.
