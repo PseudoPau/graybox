@@ -211,13 +211,14 @@ def mat(name,c,scale=80,rough=.78,depth=.0004,stretch=(1,1,1),metal=0):
  v=new('ShaderNodeVectorMath');v.operation='MULTIPLY';v.inputs[1].default_value=stretch;v.location=(-810,0);link(a,'Object',v,0)
  n=new('ShaderNodeTexNoise');n.location=(-590,0);n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=4;link(v,0,n,0)
  r=new('ShaderNodeValToRGB');r.location=(-355,200)
- for i,e in enumerate(r.color_ramp.elements):e.position=.26+i*.48;e.color=(*(x*(.42 if not i else 1.28) for x in c),1)
+ contrast={"Plaster":.052,"Wood":.19,"BoardOak":.16,"Water":.12,"Gold":.2,"Red":.12}.get(name.split("__")[-1],.17)
+ for i,e in enumerate(r.color_ramp.elements):e.position=.26+i*.48;e.color=(*(x*(.9+contrast*(2*i-1)) for x in c),1)
  link(n,0,r,0);link(r,0,p,0)
  h=new('ShaderNodeBump');h.location=(-192,-140);h.inputs['Distance'].default_value=depth;h.inputs['Strength'].default_value=.32;link(n,0,h,'Height');link(h,0,p,'Normal')
  return m
 import json
 s.render.resolution_x=1440;s.render.resolution_y=900
-s.world.color=(.34,.47,.59)
+s.world.color=(.28,.38,.5)
 for label,c,v,f in batches:
  k=label.split('__')[-1]
  if k=='Water':
@@ -225,7 +226,7 @@ for label,c,v,f in batches:
  me=b.data.meshes.new(label);me.from_pydata([(x,-z,y) for x,y,z in zip(*[iter(v)]*3)],[],list(zip(*[iter(f)]*3)));me.update()
  o=b.data.objects.new(label,me);s.collection.objects.link(o)
  c={'Plaster':(.68,.64,.51),'Water':(.128,.41,.418),'BoardOak':(.58,.335,.153),'Gold':(.87,.48,.105),'BoardDark':(.065,.133,.14),'Red':(.8,.032,.009)}.get(k,c)
- settings={'Water':(6,.105,.003,(1,3,1),.48),'Wood':(5,.52,.001,(18,19,1)),'BoardOak':(5,.46,.001,(.65,25,29)),'Gold':(80,.26,.00012,(1,1,1),.84),'Red':(120,.31,.0001),'Plaster':(20,.84,.002)}
+ settings={'Water':(6,.105,.002,(1,3,1),.48),'Wood':(5,.52,.001,(18,19,1)),'BoardOak':(5,.46,.001,(.65,25,29)),'Gold':(80,.26,.00012,(1,1,1),.84),'Red':(120,.31,.0001),'Plaster':(95,.84,.00045)}
  m=mat(label,c,*settings.get(k,(165,.78,.00055)));me.materials.append(m)
  bs=m.node_tree.nodes.get('Principled BSDF')
  if k.startswith('Light'):
@@ -278,7 +279,7 @@ b.ops.object.light_add(type='SPOT',location=(.653,.186,1.29))
 lamp=b.context.object;lamp.data.energy=14;lamp.data.color=(1,.57,.24);lamp.data.spot_size=1.54;lamp.data.spot_blend=.76;lamp.data.shadow_soft_size=.065
 lamp.rotation_euler=Vector((-.48,-.21,-1)).to_track_quat('-Z','Y').to_euler()
 b.ops.object.camera_add(location=(1.16,-3.86,1.59));s.camera=b.context.object;s.camera.data.lens=36;s.camera.rotation_euler=(Vector((-.12,0,.91))-s.camera.location).to_track_quat('-Z','Y').to_euler()
-b.ops.object.light_add(type='SUN',location=(-3.25,4.53,3.4));l=b.context.object;l.rotation_euler=(-l.location).to_track_quat('-Z','Y').to_euler();l.data.energy=6.4;l.data.color=(1,.79,.54);l.data.angle=.045
+b.ops.object.light_add(type='SUN',location=(-3.25,4.53,3.4));l=b.context.object;l.rotation_euler=(-l.location).to_track_quat('-Z','Y').to_euler();l.data.energy=7.2;l.data.color=(1,.79,.54);l.data.angle=.045
 b.ops.object.light_add(type="AREA",location=(-1.55,-1.12,2.02));a=b.context.object;a.data.energy=32;a.data.size=2.1;a.data.color=(.77,.89,1);a.rotation_euler=(Vector((0,0,.65))-a.location).to_track_quat("-Z","Y").to_euler()
 s.use_nodes=True;t=s.node_tree;t.nodes.clear()
 r=t.nodes.new('CompositorNodeRLayers');g=t.nodes.new('CompositorNodeGlare');g.glare_type='FOG_GLOW';g.threshold=1.2;g.size=7;g.mix=-.74
