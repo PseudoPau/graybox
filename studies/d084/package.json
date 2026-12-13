@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"test":"node contracts/check.mjs"},"dependencies":{"three":"0.182.0"}}

@@ -1,0 +1,3 @@
+你是 Graybox D084 的资产生产负责人。现在按目标模式直接开发，持续完成 B01–B05，不要停在计划或第一批。仓库 PseudoPau/graybox。先 git fetch origin，检查 git worktree list 和 git status。只在 dsh/d084-production 独立工作树操作。首次从仓库根执行 git worktree add -b dsh/d084-production ../graybox-d084-dsh origin/dsh/d084-production。若已有本地分支则复用该分支或已有工作树，保留所有未提交内容。用 git symbolic-ref --short HEAD 核实，不能用 D082 工作树、主线或 Codex 分支代替。
+进入新工作树，依次读 studies/d084/README.md、contracts/README.md、DSH_START.md、handoff/codex/000.md，后三项均在 studies/d084 下。每批前后 fetch，读取 origin/codex/d084-integration 的 studies/d084/handoff/codex/ 最新回执。按文档的 ID、目录、接口与验收要求执行。第一批交圆规、分规、三角尺、比例尺。两种尺度都要可检查，真实验证，不得用占位冒充。
+每批独立提交实现和证据，再提交 handoff/dsh/Bxx.md 标明实现 SHA。只推 dsh/d084-production，核对远端，报告批次、交接 SHA、报告路径及未测项。不要等待回执才继续。Codex 负责集成和返修要求，禁止自行合入 integration、main 或部署。执行结束给出所有批次清单和真实阻塞项。
