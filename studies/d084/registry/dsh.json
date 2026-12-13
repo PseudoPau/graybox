@@ -96,6 +96,54 @@
       "source": "原创程序建模（DSH/D084），黄铜折叠取景框、十字准线与木柄",
       "rights": "original",
       "batch": "B02"
+    },
+    {
+      "id": "F-001",
+      "name": "折页",
+      "entry": "assets/carriers/folded-sheet.mjs",
+      "source": "原创程序建模（DSH/D084），V 形折页纸张，0..1 UV 笔迹载体",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-002",
+      "name": "卷纸",
+      "entry": "assets/carriers/scroll.mjs",
+      "source": "原创程序建模（DSH/D084），卷轴纸与木轴，0..1 UV 笔迹载体",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-003",
+      "name": "描图纸",
+      "entry": "assets/carriers/tracing-paper.mjs",
+      "source": "原创程序建模（DSH/D084），半透明描图纸与底层蓝色构造图",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-004",
+      "name": "蓝晒图",
+      "entry": "assets/carriers/cyanotype.mjs",
+      "source": "原创程序建模（DSH/D084），蓝晒蓝纸与程序生成港湾图像（非照片）",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-005",
+      "name": "底片",
+      "entry": "assets/carriers/negative.mjs",
+      "source": "原创程序建模（DSH/D084），35mm 齿孔底片与程序生成负像，非外部照片",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-006",
+      "name": "画布",
+      "entry": "assets/carriers/canvas.mjs",
+      "source": "原创程序建模（DSH/D084），木框绷布与亚麻织纹，笔迹转厚涂",
+      "rights": "original",
+      "batch": "B03"
     }
   ]
 }

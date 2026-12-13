@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-12-13T18:24:28.577Z",
+  "note": "Demo strokes are transient; no carrier stores or uploads user data.",
+  "demo": "asset-tests/strokes-demo.json",
+  "items": [
+    {
+      "id": "F-001",
+      "name": "折页",
+      "surface": "surface",
+      "uv": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      "strokes": 6,
+      "strokeMeshes": 2,
+      "fiberMeshes": 1,
+      "embossedVertices": 340,
+      "maxLiftMm": 0.449,
+      "idempotent": true,
+      "ok": true
+    },
+    {
+      "id": "F-002",
+      "name": "卷纸",
+      "surface": "surface",
+      "uv": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      "strokes": 6,
+      "strokeMeshes": 1,
+      "fiberMeshes": 1,
+      "embossedVertices": 451,
+      "maxLiftMm": 0.45,
+      "idempotent": true,
+      "ok": true
+    },
+    {
+      "id": "F-003",
+      "name": "描图纸",
+      "surface": "surface",
+      "uv": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      "strokes": 6,
+      "strokeMeshes": 7,
+      "fiberMeshes": 1,
+      "embossedVertices": 336,
+      "maxLiftMm": 0.35,
+      "idempotent": true,
+      "ok": true
+    },
+    {
+      "id": "F-004",
+      "name": "蓝晒图",
+      "surface": "surface",
+      "uv": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      "strokes": 6,
+      "strokeMeshes": 2,
+      "fiberMeshes": 0,
+      "embossedVertices": 318,
+      "maxLiftMm": 0.395,
+      "idempotent": true,
+      "ok": true
+    },
+    {
+      "id": "F-005",
+      "name": "底片",
+      "surface": "surface",
+      "uv": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      "strokes": 6,
+      "strokeMeshes": 1,
+      "fiberMeshes": 0,
+      "embossedVertices": 18,
+      "maxLiftMm": 0.245,
+      "idempotent": true,
+      "ok": true
+    },
+    {
+      "id": "F-006",
+      "name": "画布",
+      "surface": "surface",
+      "uv": {
+        "u": [
+          0,
+          1
+        ],
+        "v": [
+          0,
+          1
+        ]
+      },
+      "strokes": 6,
+      "strokeMeshes": 6,
+      "fiberMeshes": 0,
+      "embossedVertices": 409,
+      "maxLiftMm": 0.549,
+      "idempotent": true,
+      "ok": true
+    }
+  ]
+}

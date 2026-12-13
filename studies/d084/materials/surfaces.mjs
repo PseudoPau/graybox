@@ -134,6 +134,10 @@ export function makeMaterials(T, { seed = 83, variant = 'world' } = {}) {
     color: worn ? 0xd4bd9c : 0xdec9a9,
     roughness: worn ? 0.56 : 0.46, metalness: 0, envMapIntensity: 0.55,
   })
+  const woodDark = wood.clone()
+  woodDark.color.set(worn ? 0xa07a52 : 0xb08a60)
+  woodDark.roughness = worn ? 0.62 : 0.52
+
   const acrylic = new T.MeshPhysicalMaterial({
     color: 0xffffff, metalness: 0,
     roughness: 0.045, transmission: 0.97, thickness: 0.0028, ior: 1.49,
@@ -165,9 +169,9 @@ export function makeMaterials(T, { seed = 83, variant = 'world' } = {}) {
   const plaster = new T.MeshStandardMaterial({ color: worn ? 0xd6cdba : 0xe3dac8, roughness: 0.92, metalness: 0 })
   const whitePaint = new T.MeshStandardMaterial({ color: 0xefe7d6, roughness: 0.5, metalness: 0 })
 
-  const all = [brass, brassDark, steel, blueSteel, enamel, enamelSoft, wood, acrylic, acrylicEdge,
+  const all = [brass, brassDark, steel, blueSteel, enamel, enamelSoft, wood, woodDark, acrylic, acrylicEdge,
     red, graphite, rubber, glass, paper, ink, plaster, whitePaint]
-  return { brass, brassDark, steel, blueSteel, enamel, enamelSoft, wood, acrylic, acrylicEdge,
+  return { brass, brassDark, steel, blueSteel, enamel, enamelSoft, wood, woodDark, acrylic, acrylicEdge,
     red, graphite, rubber, glass, paper, ink, plaster, whitePaint, all }
 }
 

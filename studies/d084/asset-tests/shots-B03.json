@@ -1,0 +1,358 @@
+{
+  "batch": "B03",
+  "shots": [
+    {
+      "name": "F-001-world-hero",
+      "id": "F-001",
+      "variant": "world",
+      "view": "hero"
+    },
+    {
+      "name": "F-001-archive-hero",
+      "id": "F-001",
+      "variant": "archive",
+      "view": "hero"
+    },
+    {
+      "name": "F-001-world-strokes",
+      "id": "F-001",
+      "variant": "world",
+      "view": "hero",
+      "strokes": true
+    },
+    {
+      "name": "F-001-world-detail",
+      "id": "F-001",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0,
+        0.1,
+        0
+      ],
+      "cam": [
+        0.03,
+        0.2,
+        0.24
+      ],
+      "fov": 26,
+      "detailFit": 1,
+      "strokes": true
+    },
+    {
+      "name": "F-001-world-submerged",
+      "id": "F-001",
+      "variant": "world",
+      "view": "hero",
+      "strokes": true,
+      "stage": "submerged"
+    },
+    {
+      "name": "F-001-world-stained",
+      "id": "F-001",
+      "variant": "world",
+      "view": "hero",
+      "stage": "stained"
+    },
+    {
+      "name": "F-001-world-drift",
+      "id": "F-001",
+      "variant": "world",
+      "view": "hero",
+      "strokes": true,
+      "stage": "drift",
+      "time": 3.2
+    },
+    {
+      "name": "F-002-world-front",
+      "id": "F-002",
+      "variant": "world",
+      "view": "front"
+    },
+    {
+      "name": "F-002-archive-front",
+      "id": "F-002",
+      "variant": "archive",
+      "view": "front"
+    },
+    {
+      "name": "F-002-world-strokes",
+      "id": "F-002",
+      "variant": "world",
+      "view": "front",
+      "strokes": true
+    },
+    {
+      "name": "F-002-world-detail",
+      "id": "F-002",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0,
+        0.2,
+        0.01
+      ],
+      "cam": [
+        0.02,
+        0.26,
+        0.35
+      ],
+      "fov": 26,
+      "detailFit": 1,
+      "strokes": true
+    },
+    {
+      "name": "F-002-world-submerged",
+      "id": "F-002",
+      "variant": "world",
+      "view": "front",
+      "strokes": true,
+      "stage": "submerged"
+    },
+    {
+      "name": "F-002-world-stained",
+      "id": "F-002",
+      "variant": "world",
+      "view": "front",
+      "stage": "stained"
+    },
+    {
+      "name": "F-003-world-front",
+      "id": "F-003",
+      "variant": "world",
+      "view": "front"
+    },
+    {
+      "name": "F-003-archive-front",
+      "id": "F-003",
+      "variant": "archive",
+      "view": "front"
+    },
+    {
+      "name": "F-003-world-strokes",
+      "id": "F-003",
+      "variant": "world",
+      "view": "front",
+      "strokes": true
+    },
+    {
+      "name": "F-003-world-detail",
+      "id": "F-003",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0,
+        0.16,
+        0
+      ],
+      "cam": [
+        0.04,
+        0.2,
+        0.3
+      ],
+      "fov": 26,
+      "detailFit": 1,
+      "strokes": true
+    },
+    {
+      "name": "F-003-world-submerged",
+      "id": "F-003",
+      "variant": "world",
+      "view": "front",
+      "strokes": true,
+      "stage": "submerged"
+    },
+    {
+      "name": "F-003-world-stained",
+      "id": "F-003",
+      "variant": "world",
+      "view": "front",
+      "stage": "stained"
+    },
+    {
+      "name": "F-004-world-front",
+      "id": "F-004",
+      "variant": "world",
+      "view": "front"
+    },
+    {
+      "name": "F-004-archive-front",
+      "id": "F-004",
+      "variant": "archive",
+      "view": "front"
+    },
+    {
+      "name": "F-004-world-strokes",
+      "id": "F-004",
+      "variant": "world",
+      "view": "front",
+      "strokes": true
+    },
+    {
+      "name": "F-004-world-detail",
+      "id": "F-004",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0,
+        0.16,
+        0
+      ],
+      "cam": [
+        0.04,
+        0.2,
+        0.3
+      ],
+      "fov": 26,
+      "detailFit": 1,
+      "strokes": true
+    },
+    {
+      "name": "F-004-world-submerged",
+      "id": "F-004",
+      "variant": "world",
+      "view": "front",
+      "stage": "submerged"
+    },
+    {
+      "name": "F-004-world-stained",
+      "id": "F-004",
+      "variant": "world",
+      "view": "front",
+      "stage": "stained"
+    },
+    {
+      "name": "F-005-world-front",
+      "id": "F-005",
+      "variant": "world",
+      "view": "front"
+    },
+    {
+      "name": "F-005-archive-front",
+      "id": "F-005",
+      "variant": "archive",
+      "view": "front"
+    },
+    {
+      "name": "F-005-world-strokes",
+      "id": "F-005",
+      "variant": "world",
+      "view": "front",
+      "strokes": true
+    },
+    {
+      "name": "F-005-world-detail",
+      "id": "F-005",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0,
+        0.04,
+        0
+      ],
+      "cam": [
+        0.03,
+        0.09,
+        0.2
+      ],
+      "fov": 26,
+      "detailFit": 1,
+      "strokes": true
+    },
+    {
+      "name": "F-005-world-submerged",
+      "id": "F-005",
+      "variant": "world",
+      "view": "front",
+      "stage": "submerged"
+    },
+    {
+      "name": "F-005-world-stained",
+      "id": "F-005",
+      "variant": "world",
+      "view": "front",
+      "stage": "stained"
+    },
+    {
+      "name": "F-006-world-front",
+      "id": "F-006",
+      "variant": "world",
+      "view": "front"
+    },
+    {
+      "name": "F-006-archive-front",
+      "id": "F-006",
+      "variant": "archive",
+      "view": "front"
+    },
+    {
+      "name": "F-006-world-strokes",
+      "id": "F-006",
+      "variant": "world",
+      "view": "front",
+      "strokes": true
+    },
+    {
+      "name": "F-006-world-raking",
+      "id": "F-006",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0,
+        0.11,
+        0
+      ],
+      "cam": [
+        0.02,
+        0.15,
+        0.3
+      ],
+      "fov": 26,
+      "detailFit": 1,
+      "strokes": true,
+      "raking": true
+    },
+    {
+      "name": "F-006-world-submerged",
+      "id": "F-006",
+      "variant": "world",
+      "view": "front",
+      "strokes": true,
+      "stage": "submerged"
+    },
+    {
+      "name": "F-006-world-stained",
+      "id": "F-006",
+      "variant": "world",
+      "view": "front",
+      "stage": "stained"
+    },
+    {
+      "name": "F-001-world-raking",
+      "id": "F-001",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0,
+        0.1,
+        0
+      ],
+      "cam": [
+        0.02,
+        0.1,
+        0.3
+      ],
+      "fov": 26,
+      "detailFit": 1,
+      "strokes": true,
+      "raking": true
+    }
+  ]
+}

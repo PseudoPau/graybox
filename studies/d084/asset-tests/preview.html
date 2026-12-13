@@ -127,6 +127,12 @@ try {
   if (hide) for (const n of hide.split(',')) { const o = root.getObjectByName(n); if (o) o.visible = false }
   const state = {}
   if (open !== null && !Number.isNaN(open)) state.open = Math.max(0, Math.min(1, open))
+  const stage = q.get('stage')
+  if (stage) state.mode = stage
+  if (q.get('strokes')) {
+    const demo = await (await fetch('/asset-tests/strokes-demo.json')).json()
+    state.strokes = demo.strokes
+  }
   asset.update({ time, dt: 0, state })
 
   root.updateMatrixWorld(true)
@@ -196,6 +202,7 @@ try {
   key.target.position.copy(center)
   scene.add(key.target)
   const lightDir = new THREE.Vector3(0.7, 1.5, 0.9).normalize()
+  if (q.get('raking')) lightDir.set(0.95, 0.16, 0.55).normalize()
   key.position.copy(center).addScaledVector(lightDir, Math.max(0.8, sphere.radius * 5.5))
   const shadowR = Math.max(0.03, Math.min(3.5, sphere.radius * 1.15))
   key.shadow.camera.left = -shadowR; key.shadow.camera.right = shadowR
@@ -276,7 +283,7 @@ try {
   metricsBox.textContent = JSON.stringify(metrics)
   window.__metrics = metrics
   capId.textContent = id + ' · ' + name
-  capDesc.textContent = variant + ' / ' + view + (state.open !== undefined ? ' / open ' + state.open.toFixed(2) : '')
+  capDesc.textContent = variant + ' / ' + view + (state.open !== undefined ? ' / open ' + state.open.toFixed(2) : '') + (state.mode ? ' / ' + state.mode : '') + (state.strokes ? ' / strokes' : '')
   capMeta.textContent = `${size.x.toFixed(3)}×${size.y.toFixed(3)}×${size.z.toFixed(3)} m · ${metrics.triangles} tris · ${metrics.meshes} draws`
   window.__ready = true
 } catch (e) {

@@ -1,0 +1,1794 @@
+{
+  "generatedAt": "2026-12-13T18:24:16.064Z",
+  "localDate": "2026-12-14",
+  "renderer": "WebKit WebGL",
+  "note": "Headless Chrome WebGL2 / ANGLE SwiftShader (CPU rasteriser). Not a GPU benchmark.",
+  "shots": [
+    {
+      "name": "F-001-archive-hero",
+      "file": "handoff/dsh/evidence/B03/F-001-archive-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "archive",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-001-world-detail",
+      "file": "handoff/dsh/evidence/B03/F-001-world-detail.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-001-world-drift",
+      "file": "handoff/dsh/evidence/B03/F-001-world-drift.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-001-world-hero",
+      "file": "handoff/dsh/evidence/B03/F-001-world-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-001-world-raking",
+      "file": "handoff/dsh/evidence/B03/F-001-world-raking.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-001-world-stained",
+      "file": "handoff/dsh/evidence/B03/F-001-world-stained.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-001-world-strokes",
+      "file": "handoff/dsh/evidence/B03/F-001-world-strokes.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-001-world-submerged",
+      "file": "handoff/dsh/evidence/B03/F-001-world-submerged.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-001",
+        "name": "折页",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 4,
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "drawCalls": 3,
+        "sceneDrawCalls": 5,
+        "glTriangles": 10772,
+        "bbox": {
+          "min": [
+            -0.13,
+            0,
+            -0.01707
+          ],
+          "max": [
+            0.13,
+            0.17,
+            0.01707
+          ]
+        },
+        "size": [
+          0.26,
+          0.17,
+          0.03414
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-002-archive-front",
+      "file": "handoff/dsh/evidence/B03/F-002-archive-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-002",
+        "name": "卷纸",
+        "variant": "archive",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "drawCalls": 12,
+        "sceneDrawCalls": 14,
+        "glTriangles": 22380,
+        "bbox": {
+          "min": [
+            -0.135,
+            0,
+            -0.0216
+          ],
+          "max": [
+            0.135,
+            0.3367,
+            0.0216
+          ]
+        },
+        "size": [
+          0.27,
+          0.3367,
+          0.0432
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-002-world-detail",
+      "file": "handoff/dsh/evidence/B03/F-002-world-detail.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-002",
+        "name": "卷纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "drawCalls": 12,
+        "sceneDrawCalls": 14,
+        "glTriangles": 22380,
+        "bbox": {
+          "min": [
+            -0.135,
+            0,
+            -0.0216
+          ],
+          "max": [
+            0.135,
+            0.3367,
+            0.0216
+          ]
+        },
+        "size": [
+          0.27,
+          0.3367,
+          0.0432
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-002-world-front",
+      "file": "handoff/dsh/evidence/B03/F-002-world-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-002",
+        "name": "卷纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "drawCalls": 12,
+        "sceneDrawCalls": 14,
+        "glTriangles": 22380,
+        "bbox": {
+          "min": [
+            -0.135,
+            0,
+            -0.0216
+          ],
+          "max": [
+            0.135,
+            0.3367,
+            0.0216
+          ]
+        },
+        "size": [
+          0.27,
+          0.3367,
+          0.0432
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-002-world-stained",
+      "file": "handoff/dsh/evidence/B03/F-002-world-stained.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-002",
+        "name": "卷纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "drawCalls": 12,
+        "sceneDrawCalls": 14,
+        "glTriangles": 22380,
+        "bbox": {
+          "min": [
+            -0.135,
+            0,
+            -0.0216
+          ],
+          "max": [
+            0.135,
+            0.3367,
+            0.0216
+          ]
+        },
+        "size": [
+          0.27,
+          0.3367,
+          0.0432
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-002-world-strokes",
+      "file": "handoff/dsh/evidence/B03/F-002-world-strokes.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-002",
+        "name": "卷纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "drawCalls": 12,
+        "sceneDrawCalls": 14,
+        "glTriangles": 22380,
+        "bbox": {
+          "min": [
+            -0.135,
+            0,
+            -0.0216
+          ],
+          "max": [
+            0.135,
+            0.3367,
+            0.0216
+          ]
+        },
+        "size": [
+          0.27,
+          0.3367,
+          0.0432
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-002-world-submerged",
+      "file": "handoff/dsh/evidence/B03/F-002-world-submerged.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-002",
+        "name": "卷纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "drawCalls": 12,
+        "sceneDrawCalls": 14,
+        "glTriangles": 22380,
+        "bbox": {
+          "min": [
+            -0.135,
+            0,
+            -0.0216
+          ],
+          "max": [
+            0.135,
+            0.3367,
+            0.0216
+          ]
+        },
+        "size": [
+          0.27,
+          0.3367,
+          0.0432
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-003-archive-front",
+      "file": "handoff/dsh/evidence/B03/F-003-archive-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-003",
+        "name": "描图纸",
+        "variant": "archive",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 15,
+        "glTriangles": 32326,
+        "bbox": {
+          "min": [
+            -0.11,
+            0,
+            -0.0046
+          ],
+          "max": [
+            0.11,
+            0.28,
+            0.0046
+          ]
+        },
+        "size": [
+          0.22,
+          0.28,
+          0.0092
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-003-world-detail",
+      "file": "handoff/dsh/evidence/B03/F-003-world-detail.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-003",
+        "name": "描图纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 15,
+        "glTriangles": 32326,
+        "bbox": {
+          "min": [
+            -0.11,
+            0,
+            -0.0046
+          ],
+          "max": [
+            0.11,
+            0.28,
+            0.0046
+          ]
+        },
+        "size": [
+          0.22,
+          0.28,
+          0.0092
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-003-world-front",
+      "file": "handoff/dsh/evidence/B03/F-003-world-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-003",
+        "name": "描图纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 15,
+        "glTriangles": 32326,
+        "bbox": {
+          "min": [
+            -0.11,
+            0,
+            -0.0046
+          ],
+          "max": [
+            0.11,
+            0.28,
+            0.0046
+          ]
+        },
+        "size": [
+          0.22,
+          0.28,
+          0.0092
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-003-world-stained",
+      "file": "handoff/dsh/evidence/B03/F-003-world-stained.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-003",
+        "name": "描图纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 15,
+        "glTriangles": 32326,
+        "bbox": {
+          "min": [
+            -0.11,
+            0,
+            -0.0046
+          ],
+          "max": [
+            0.11,
+            0.28,
+            0.0046
+          ]
+        },
+        "size": [
+          0.22,
+          0.28,
+          0.0092
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-003-world-strokes",
+      "file": "handoff/dsh/evidence/B03/F-003-world-strokes.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-003",
+        "name": "描图纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 15,
+        "glTriangles": 32326,
+        "bbox": {
+          "min": [
+            -0.11,
+            0,
+            -0.0046
+          ],
+          "max": [
+            0.11,
+            0.28,
+            0.0046
+          ]
+        },
+        "size": [
+          0.22,
+          0.28,
+          0.0092
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-003-world-submerged",
+      "file": "handoff/dsh/evidence/B03/F-003-world-submerged.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-003",
+        "name": "描图纸",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 13,
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 15,
+        "glTriangles": 32326,
+        "bbox": {
+          "min": [
+            -0.11,
+            0,
+            -0.0046
+          ],
+          "max": [
+            0.11,
+            0.28,
+            0.0046
+          ]
+        },
+        "size": [
+          0.22,
+          0.28,
+          0.0092
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-004-archive-front",
+      "file": "handoff/dsh/evidence/B03/F-004-archive-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-004",
+        "name": "蓝晒图",
+        "variant": "archive",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 7,
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 6,
+        "sceneDrawCalls": 8,
+        "glTriangles": 14464,
+        "bbox": {
+          "min": [
+            -0.125,
+            0,
+            -0.00251
+          ],
+          "max": [
+            0.125,
+            0.31,
+            0.00251
+          ]
+        },
+        "size": [
+          0.25,
+          0.31,
+          0.00502
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-004-world-detail",
+      "file": "handoff/dsh/evidence/B03/F-004-world-detail.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-004",
+        "name": "蓝晒图",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 7,
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 6,
+        "sceneDrawCalls": 8,
+        "glTriangles": 14464,
+        "bbox": {
+          "min": [
+            -0.125,
+            0,
+            -0.00251
+          ],
+          "max": [
+            0.125,
+            0.31,
+            0.00251
+          ]
+        },
+        "size": [
+          0.25,
+          0.31,
+          0.00502
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-004-world-front",
+      "file": "handoff/dsh/evidence/B03/F-004-world-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-004",
+        "name": "蓝晒图",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 7,
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 6,
+        "sceneDrawCalls": 8,
+        "glTriangles": 14464,
+        "bbox": {
+          "min": [
+            -0.125,
+            0,
+            -0.00251
+          ],
+          "max": [
+            0.125,
+            0.31,
+            0.00251
+          ]
+        },
+        "size": [
+          0.25,
+          0.31,
+          0.00502
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-004-world-stained",
+      "file": "handoff/dsh/evidence/B03/F-004-world-stained.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-004",
+        "name": "蓝晒图",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 7,
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 6,
+        "sceneDrawCalls": 8,
+        "glTriangles": 14464,
+        "bbox": {
+          "min": [
+            -0.125,
+            0,
+            -0.00251
+          ],
+          "max": [
+            0.125,
+            0.31,
+            0.00251
+          ]
+        },
+        "size": [
+          0.25,
+          0.31,
+          0.00502
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-004-world-strokes",
+      "file": "handoff/dsh/evidence/B03/F-004-world-strokes.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-004",
+        "name": "蓝晒图",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 7,
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 6,
+        "sceneDrawCalls": 8,
+        "glTriangles": 14464,
+        "bbox": {
+          "min": [
+            -0.125,
+            0,
+            -0.00251
+          ],
+          "max": [
+            0.125,
+            0.31,
+            0.00251
+          ]
+        },
+        "size": [
+          0.25,
+          0.31,
+          0.00502
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-004-world-submerged",
+      "file": "handoff/dsh/evidence/B03/F-004-world-submerged.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-004",
+        "name": "蓝晒图",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 7,
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 6,
+        "sceneDrawCalls": 8,
+        "glTriangles": 14464,
+        "bbox": {
+          "min": [
+            -0.125,
+            0,
+            -0.00251
+          ],
+          "max": [
+            0.125,
+            0.31,
+            0.00251
+          ]
+        },
+        "size": [
+          0.25,
+          0.31,
+          0.00502
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-005-archive-front",
+      "file": "handoff/dsh/evidence/B03/F-005-archive-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-005",
+        "name": "底片",
+        "variant": "archive",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 9,
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 9,
+        "glTriangles": 6780,
+        "bbox": {
+          "min": [
+            -0.15004,
+            0,
+            -0.00038
+          ],
+          "max": [
+            0.15004,
+            0.09008,
+            0.00038
+          ]
+        },
+        "size": [
+          0.30008,
+          0.09008,
+          0.00077
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-005-world-detail",
+      "file": "handoff/dsh/evidence/B03/F-005-world-detail.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-005",
+        "name": "底片",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 9,
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 9,
+        "glTriangles": 6780,
+        "bbox": {
+          "min": [
+            -0.15004,
+            0,
+            -0.00038
+          ],
+          "max": [
+            0.15004,
+            0.09008,
+            0.00038
+          ]
+        },
+        "size": [
+          0.30008,
+          0.09008,
+          0.00077
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-005-world-front",
+      "file": "handoff/dsh/evidence/B03/F-005-world-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-005",
+        "name": "底片",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 9,
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 9,
+        "glTriangles": 6780,
+        "bbox": {
+          "min": [
+            -0.15004,
+            0,
+            -0.00038
+          ],
+          "max": [
+            0.15004,
+            0.09008,
+            0.00038
+          ]
+        },
+        "size": [
+          0.30008,
+          0.09008,
+          0.00077
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-005-world-stained",
+      "file": "handoff/dsh/evidence/B03/F-005-world-stained.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-005",
+        "name": "底片",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 9,
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 9,
+        "glTriangles": 6780,
+        "bbox": {
+          "min": [
+            -0.15004,
+            0,
+            -0.00038
+          ],
+          "max": [
+            0.15004,
+            0.09008,
+            0.00038
+          ]
+        },
+        "size": [
+          0.30008,
+          0.09008,
+          0.00077
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-005-world-strokes",
+      "file": "handoff/dsh/evidence/B03/F-005-world-strokes.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-005",
+        "name": "底片",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 9,
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 9,
+        "glTriangles": 6780,
+        "bbox": {
+          "min": [
+            -0.15004,
+            0,
+            -0.00038
+          ],
+          "max": [
+            0.15004,
+            0.09008,
+            0.00038
+          ]
+        },
+        "size": [
+          0.30008,
+          0.09008,
+          0.00077
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-005-world-submerged",
+      "file": "handoff/dsh/evidence/B03/F-005-world-submerged.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-005",
+        "name": "底片",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 9,
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 12,
+        "sceneDrawCalls": 9,
+        "glTriangles": 6780,
+        "bbox": {
+          "min": [
+            -0.15004,
+            0,
+            -0.00038
+          ],
+          "max": [
+            0.15004,
+            0.09008,
+            0.00038
+          ]
+        },
+        "size": [
+          0.30008,
+          0.09008,
+          0.00077
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-006-archive-front",
+      "file": "handoff/dsh/evidence/B03/F-006-archive-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-006",
+        "name": "画布",
+        "variant": "archive",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 12,
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 11,
+        "sceneDrawCalls": 13,
+        "glTriangles": 19498,
+        "bbox": {
+          "min": [
+            -0.152,
+            0,
+            -0.016
+          ],
+          "max": [
+            0.152,
+            0.22,
+            0.016
+          ]
+        },
+        "size": [
+          0.304,
+          0.22,
+          0.03201
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-006-world-front",
+      "file": "handoff/dsh/evidence/B03/F-006-world-front.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-006",
+        "name": "画布",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 12,
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 11,
+        "sceneDrawCalls": 13,
+        "glTriangles": 19498,
+        "bbox": {
+          "min": [
+            -0.152,
+            0,
+            -0.016
+          ],
+          "max": [
+            0.152,
+            0.22,
+            0.016
+          ]
+        },
+        "size": [
+          0.304,
+          0.22,
+          0.03201
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-006-world-raking",
+      "file": "handoff/dsh/evidence/B03/F-006-world-raking.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-006",
+        "name": "画布",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 12,
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 11,
+        "sceneDrawCalls": 13,
+        "glTriangles": 19498,
+        "bbox": {
+          "min": [
+            -0.152,
+            0,
+            -0.016
+          ],
+          "max": [
+            0.152,
+            0.22,
+            0.016
+          ]
+        },
+        "size": [
+          0.304,
+          0.22,
+          0.03201
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-006-world-stained",
+      "file": "handoff/dsh/evidence/B03/F-006-world-stained.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-006",
+        "name": "画布",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 12,
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 11,
+        "sceneDrawCalls": 13,
+        "glTriangles": 19498,
+        "bbox": {
+          "min": [
+            -0.152,
+            0,
+            -0.016
+          ],
+          "max": [
+            0.152,
+            0.22,
+            0.016
+          ]
+        },
+        "size": [
+          0.304,
+          0.22,
+          0.03201
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-006-world-strokes",
+      "file": "handoff/dsh/evidence/B03/F-006-world-strokes.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-006",
+        "name": "画布",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 12,
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 11,
+        "sceneDrawCalls": 13,
+        "glTriangles": 19498,
+        "bbox": {
+          "min": [
+            -0.152,
+            0,
+            -0.016
+          ],
+          "max": [
+            0.152,
+            0.22,
+            0.016
+          ]
+        },
+        "size": [
+          0.304,
+          0.22,
+          0.03201
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "F-006-world-submerged",
+      "file": "handoff/dsh/evidence/B03/F-006-world-submerged.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "F-006",
+        "name": "画布",
+        "variant": "world",
+        "view": "front",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 12,
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "drawCalls": 11,
+        "sceneDrawCalls": 13,
+        "glTriangles": 19498,
+        "bbox": {
+          "min": [
+            -0.152,
+            0,
+            -0.016
+          ],
+          "max": [
+            0.152,
+            0.22,
+            0.016
+          ]
+        },
+        "size": [
+          0.304,
+          0.22,
+          0.03201
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    }
+  ]
+}
