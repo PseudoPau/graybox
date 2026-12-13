@@ -1,0 +1,186 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Gray Books · 潮汐工作室</title>
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#152e35;color:#fff9e6;font:14px system-ui;overflow:hidden}canvas,#veil{position:fixed;width:100%;height:100%;inset:0}#veil{pointer-events:none;background:linear-gradient(#10252b80,transparent 19%,transparent 70%,#08252acf)}header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;gap:12px}header{top:4%;letter-spacing:3px;font:12px monospace}footer{bottom:5%;align-items:end}button{cursor:pointer;font:inherit;border:1px solid #fff7;border-radius:30px;padding:10px 17px;background:#142d32aa;color:inherit}button:hover{background:#a9442f}#info{flex:1;text-shadow:0 1px 5px #123}h2{font:normal clamp(22px,3vw,42px) serif;margin:6px 0}#go{background:#ffedc9;color:#273637;border:none;font-weight:bold}#mark{position:fixed;transform:translate(-50%,-50%);border-radius:100%;padding:0;width:40px;height:40px;font:23px serif;box-shadow:0 0 0 7px #fff3;animation:pulse 2s infinite} @keyframes pulse{50%{box-shadow:0 0 0 13px #fff0}}#sheet{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-1deg);width:min(80vw,660px);background:repeating-linear-gradient(0deg,#6953370a 0 1px,transparent 1px 25px),#fff5da;color:#343d39;padding:4vmin;box-shadow:3px 5px #b59c73,7px 10px #943b22,0 14px 90px #14282988;text-align:center;font:20px serif}#ink{position:static;width:100%;height:33vh;cursor:crosshair}small{font:12px monospace;letter-spacing:2px}#sheet p{margin:6px}#track{height:2px;background:#fff4;flex:1}#bar{height:100%;background:#ffe3ac} [hidden]{display:none!important}@media(max-width:650px){header{letter-spacing:0;font-size:10px}footer{flex-wrap:wrap;font-size:12px}button{padding:8px 12px}#info{flex-basis:100%}}
+</style>
+<canvas id="world"></canvas><div id="veil"></div><header>GRAY BOOKS　/　潮汐工作室<div id="track"><div id="bar"></div></div><button id="sound">声音 关</button><button id="restart">重来</button></header>
+<button id="mark">＋</button><div id="sheet" hidden><small id="folio"></small><canvas width="960" height="420" id="ink"></canvas><p id="words"></p></div>
+<footer><div id="info"><small id="num"></small><h2 id="title1"></h2><span id="hint"></span></div><button id="back">←</button><button id="go"></button></footer>
+<style>
+#trip{position:fixed;inset:0;z-index:4;background:#102330;color:#fff3d7;--red:#ef593c}#trip header,#trip footer{z-index:2}#trip:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#07152299,transparent 23%,transparent 63%,#061424dc)}
+#trip button{font-size:14px}#helm{background:#ffedc9;color:#273637}#log{position:fixed;top:13%;right:4%;padding:22px;background:#132b33ed;max-height:65vh;overflow:auto;touch-action:pan-y;line-height:1.85;z-index:5;min-width:240px}#log *{touch-action:pan-y}
+#flight{inset:0}#scope{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(44vh,66vw);height:min(44vh,66vw);z-index:1;cursor:grab}#roomMap{position:fixed;right:4%;top:13%;z-index:3}#tinfo{flex:1;text-shadow:0 1px 6px #000}#index{color:#ffdc90}#trip footer{gap:7px}#trip h2{margin:6px 0}#trip header{letter-spacing:1px}#trip header span{flex:1}#trip #tips{opacity:.86;font:11px monospace;position:fixed;bottom:1.4%;left:4%;letter-spacing:1px;z-index:2}
+@media(max-width:700px){#tinfo{flex-basis:100%}#trip button{padding:8px 11px;font-size:12px}#trip h2{font-size:23px}#trip header{gap:4px}#trip footer{bottom:6%}#trip #tips{font-size:9px}#msg{font-size:12px}}
+</style>
+<section id="trip"><canvas id="flight"></canvas><canvas width="500" height="500" id="scope"></canvas>
+<header><span>GRAY BOOKS　 /　首航</span><button id="journal">航图</button><button id="audioToggle">声音 关</button><button id="reset">重来</button></header>
+<footer><div id="tinfo"><small id="index"></small><h2 id="sceneName"></h2><span id="msg"></span></div><button id="reverse">←</button><button id="helm">启程</button></footer>
+<div id="tips">滚轮航行　 /　← →　 /　拖动观察　 /　M 航图</div></section><button id="roomMap" hidden>航图</button><div id="log" hidden></div><script>
+const $=id=>document.getElementById(id),gl=$('world').getContext('webgl2',{antialias:true,preserveDrawingBuffer:true})
+if(!gl){$('hint').innerText='需要开启 WebGL 2，请使用桌面浏览器';throw Error('WebGL 2')}
+const model=/*SCENE*/
+const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),unit=a=>a.map(x=>x/(Math.hypot(...a)||1)),cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a],mix=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),clamp=x=>Math.max(0,Math.min(1,x))
+let groups=[[],[],[],[],[]]
+for(let [name,col,v,f] of model){
+ for(let i=0;i<f.length;i+=3){
+ let tri=f.slice(i,i+3).map(j=>v.slice(j*3,j*3+3)),n=unit(cross(sub(tri[1],tri[0]),sub(tri[2],tri[0])))
+ let part=name.startsWith('Orrery')?1:name=='Water'?2:tri.every(([x,y,z])=>x>=-.69&&x<=-.25&&z>.41&&z<.61&&y<.49)?3:name.startsWith('Book')?4:0
+ let k=name.startsWith('Light')?1:name.endsWith('Gold')?2:name.includes('Wood')||name=='BoardOak'?3:0
+ for(let p of tri)groups[part].push(...p,...n,...col,k)
+ }}
+const prog=gl.createProgram()
+function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,'#version 300 es\nprecision highp float;\n'+src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(prog,s)}
+shader(gl.VERTEX_SHADER,`layout(location=0)in vec3 pos;layout(location=1)in vec3 norm;layout(location=2)in vec3 col;layout(location=3)in float kind;
+uniform vec3 eye,right,up,fwd,shift;uniform float aspect,zoom,part,pass;
+out vec3 p,n,c;out float k;
+vec3 light(vec3 a){return vec3(dot(a,vec3(.906,0,-.423)),dot(a,vec3(.202,.879,.432))-.8,dot(a,vec3(.372,-.477,.797)))/vec3(2.65,2.65,6.);}
+void main(){p=pos+shift;if(part==2.)p.xz*=4.;n=norm;c=col;k=kind;vec3 a=p-eye;float z=dot(a,fwd);gl_Position=pass==1.?vec4(light(p),1.):vec4(zoom*dot(a,right)/aspect,zoom*dot(a,up),1.003*z-.045,z);}`)
+shader(gl.FRAGMENT_SHADER,`in vec3 p,n,c;in float k;uniform sampler2D shadow;uniform vec3 eye;uniform float part,pass,t,day,wet;out vec4 color;
+float hash(vec2 q){return fract(52.982*fract(dot(q,vec2(.06711,.005837))));}
+void main(){
+if(pass==1.){color=vec4(1);return;}
+vec3 V=normalize(eye-p),N=dot(n,V)<0.?-n:n,L=normalize(vec3(-.372,.477,-.797));
+vec3 uv=vec3(dot(p,vec3(.906,0,-.423)),dot(p,vec3(.202,.879,.432))-.8,dot(p,vec3(.372,-.477,.797)))/vec3(2.65,2.65,6.)*.5+.5;
+float sun=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)sun+=step(uv.z-.00065,texture(shadow,uv.xy+vec2(i,j)/1536.).r)/9.;
+vec3 paper=c;if(k==3.)paper*=.94+.06*sin(250.*(p.z+p.y)+4.*sin(p.x*13.+p.z*32.));
+vec3 lum=vec3(.36,.44,.48)*(.89+.31*N.y)+sun*vec3(2.5,1.91,1.28)*max(dot(L,N),0.);
+vec3 d=vec3(.65,1.29,-.18)-p;
+lum+=vec3(1.,.54,.22)*max(dot(N,normalize(d)),0.)*.17/(.05+dot(d,d));
+vec3 rgb=paper*lum;
+if(k==2.)rgb+=c*(.32+1.3*pow(1.-abs(dot(N,V)),2.)+3.*pow(max(dot(normalize(V+L),N),0.),24.));
+if(k==1.)rgb=c*1.55;
+if(part==2.){
+float r=length((p.xz-vec2(-.47,.51))*vec2(1.,1.45));
+float w=sin(p.z*106.+sin(p.x*14.+t)*2.+t)+.65*sin(92.*r-t*3.)*exp(-r*2.);
+vec3 ray=reflect(-V,normalize(vec3(.014*cos(p.x*39.+t),1.,.028*w)));
+vec3 hit=p+ray*((-1.06-p.z)/ray.z);
+float glass=step(-1.92,hit.x)*step(hit.x,.42)*step(.75,hit.y)*step(hit.y,2.4)*step(.03,fract((hit.x+.14)/.59));
+rgb=vec3(.085,.31,.31)*(.65+sun*.67+.08*w)+glass*vec3(.55,.54,.41)*(.65+.19*w)+.085*smoothstep(.89,1.,sin(104.*r-3.*t))*exp(-2.*r);
+}
+rgb=mix(rgb,vec3(.7,.8,.8),min(.31,length(p-eye)*.022));
+rgb=rgb*(2.51*rgb+.03)/(rgb*(2.43*rgb+.59)+.14);
+color=vec4(pow(max(rgb,vec3(0)),vec3(.46))+(hash(gl_FragCoord.xy)-.5)*.034,1.);}`)
+gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog)
+const u=k=>gl.getUniformLocation(prog,k),set=(k,x)=>gl.uniform1f(u(k),x),vec=(k,x)=>gl.uniform3fv(u(k),x)
+let data=groups.flat()
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW)
+for(let i=0;i<4;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i==3?1:3,gl.FLOAT,false,40,i*12)}
+const fb=gl.createFramebuffer(),tex=gl.createTexture()
+gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,1536,1536)
+for(let q of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,q,gl.NEAREST)
+gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.enable(gl.DEPTH_TEST)
+const stages=[
+['涨潮前','桌上有一本我以为丢了的书。','登船',[-.47,.27,.51]],
+['纸船','滚轮向前或上划，沿水面驶向桌沿。','靠岸',[-.45,.72,.45]],
+['桌沿','从这里看，桌腿像两座桥墩。','登上工作台',[-.44,1.22,-.16]],
+['港湾','沿着图纸上的刻度对齐灯塔。左右拖动画面。','微调',[-.68,1.35,-.19]],
+['重合','灯塔的位置和图纸吻合了。右边有什么？','查看行星仪',[.59,1.09,.21]],
+['轨道','拖动黄铜圆环，让金点落进红色缺口。','转动一格',[.59,1.09,.21]],
+['松动的底座','听见了吗？木座下面有纸页摩擦的声音。','抬起行星仪',[.59,.89,.21]],
+['书签','藏在模型下面的，原来是我自己的笔记。','翻开笔记本',[.59,.832,.21]],
+['航行记录','刚刚走过的路，留在了纸上。','拆开信封'],
+['一封信','窗外的潮水开始退去。','回到工作室'],
+['退潮','在纸上画一条线，留下你的第一笔。','落笔'],
+['新的起点','你留下的线已经成为下一次旅程的起点。','再航行一次']]
+const poses=[[1.2,1.58,3.85,-.1,.91,0],[-.25,.31,1.53,-.46,.27,.48],[-.42,.42,.87,-.45,.71,.44],[-.46,1.32,1.19,-.46,1.03,0],[-.04,1.53,1.58,-.12,.97,0],[.66,1.32,1.10,.59,1.07,.21],[.78,1.31,1.11,.59,1,.21],[.62,1.44,.75,.59,.82,.21],[.62,1.44,.75,.59,.82,.21],[.62,1.44,.75,.59,.82,.21],[1.16,1.58,3.86,-.12,.91,0],[1.16,1.58,3.86,-.12,.91,0]]
+let stage=0,pose=poses[0],align=-.34,angle=0,lift=0,dirty=true,drag=null,last=0,since=0,ctx,silent=true,ink=$('ink'),pen=ink.getContext('2d'),strokes=[],drawing=false,trail=0
+const ring=document.createElement('canvas');ring.width=ring.height=360;ring.style='position:fixed;width:min(42vh,60vw);height:min(42vh,60vw);transform:translate(-50%,-50%);cursor:grab';document.body.append(ring)
+const rc=ring.getContext('2d')
+function tone(f){if(silent||!ctx)return;let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.06;g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.85);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.9)}
+$('sound').onclick=()=>{ctx??=new AudioContext;ctx.resume();silent=!silent;$('sound').textContent=silent?'声音 关':'声音 开';tone(330)}
+function page(){
+ pen.clearRect(0,0,960,420);pen.lineWidth=3;pen.strokeStyle='#456361'
+ if(stage===8){
+ for(let j=0;j<10;j++){pen.beginPath();for(let i=0;i<=240;i++){let a=i*Math.PI/120,r=74+j*12+19*Math.sin(4*a)+12*Math.cos(7*a);pen.lineTo(480+r*1.8*Math.cos(a),213+r*.87*Math.sin(a))}pen.stroke()}
+ pen.strokeStyle='#b2402c';pen.lineWidth=6;pen.setLineDash([12,10]);pen.beginPath();for(let [x,y] of [[72,385],[260,320],[350,173],[522+align*100,206],[725,90],[860,58]])pen.lineTo(x,y);pen.stroke();pen.setLineDash([])
+ }else if(stage===9){pen.strokeRect(210,60,540,300);pen.beginPath();pen.moveTo(210,60);pen.lineTo(480,246);pen.lineTo(750,60);pen.stroke();pen.fillStyle='#bf462d';pen.beginPath();pen.arc(480,246,28,0,7);pen.fill()}
+ else {pen.strokeStyle='#bc3824';pen.lineWidth=5;pen.lineCap='round';for(let s of strokes){pen.beginPath();for(let p of s)pen.lineTo(...p);pen.stroke()}}
+}
+function enter(i){if(i===12&&window.alphaReset)return alphaReset();if(i<0&&window.alphaBack)return alphaBack();
+ stage=Math.max(0,Math.min(11,i));since=performance.now();drag=null;dirty=true;drawing=false
+ if(!stage){align=-.34;angle=0;strokes=[];trail=0}
+ if(stage===10&&trail>=24)strokes=strokes.slice();if(stage==3)align=-.34;if(stage==5)angle=0
+ let [name,caption,action]=stages[stage]
+ $('num').textContent=String(stage+1).padStart(2,'0')+'  /  12';$('title1').textContent=name;$('hint').textContent=caption;$('go').textContent=action;$('back').disabled=!stage
+ $('bar').style.width=(stage/11*100)+'%';$('mark').hidden=stage>=8||stage===5||stage===3
+ ring.hidden=stage!==3&&stage!==5;$('sheet').hidden=stage<8
+ $('folio').textContent=['17  /  18  /  19','GRAY BOOKS','21  /  重新开始','GRAY BOOKS   ·   完'][stage-8]||''
+ $('words').textContent=stage===9?'从0开始但不要从0开始':stage===8?'水面　·　灯塔　·　轨道':stage===11?'我的下一张图':''
+ if(stage>=8)page();window.alphaStage?.(stage)
+ tone([220,247,294,330,392,440,494,523,587,659,740,880][stage])
+}
+function tune(x){
+ if(stage===3){align=Math.max(-.5,Math.min(.5,x));if(Math.abs(align)<.022){align=0;enter(4)}}
+ else if(stage===5){angle=x;if(Math.abs(Math.atan2(Math.sin(x-2.1),Math.cos(x-2.1)))<.15)enter(6)}
+}
+function go(){
+ if(performance.now()-since<330)return
+ if(stage===3)tune(align>.02?align-.085:align+.085)
+ else if(stage===5)tune(angle+.30)
+ else if(stage===10&&trail<24){$('hint').textContent='在上面的纸上按住鼠标或手指，画一条线。';return}
+ else enter(stage+1)
+}
+$('go').onclick=$('mark').onclick=go;$('back').onclick=()=>enter(stage-1);$('restart').onclick=()=>window.alphaReset()
+function point(e){let b=ink.getBoundingClientRect();return [(e.clientX-b.x)*960/b.width,(e.clientY-b.y)*420/b.height]}
+ink.onpointerdown=e=>{if(stage<10){go();return}if(stage!==10)return;ink.setPointerCapture(e.pointerId);drawing=true;strokes.push([point(e)])}
+ink.onpointermove=e=>{if(!drawing)return;let p=point(e),s=strokes.at(-1);trail+=Math.hypot(...sub(p,s.at(-1)));s.push(p);page();if(trail>=24)$('go').textContent='合上笔记本'}
+ink.onpointerup=ink.onpointercancel=()=>drawing=false
+function polar(e){let b=ring.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)}
+for(let el of [ring,$('world')]){
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,align,polar(e),angle]}
+ el.onpointermove=e=>{if(!drag)return
+ if(stage===3)tune(drag[2]+(e.clientX-drag[0])/Math.min(620,innerWidth))
+ else if(stage===5){let d=polar(e)-drag[3];tune(drag[4]+d)}
+ else if(stage===1&&drag[1]-e.clientY>48)go()}
+ el.onpointerup=el.onpointercancel=()=>drag=null
+}
+onwheel=e=>{if(stage===1&&performance.now()-since>600&&e.deltaY>0)go()}
+onkeydown=e=>{if(e.repeat)return;if(['ArrowRight',' ','Enter'].includes(e.key)){e.preventDefault();go()}else if(e.key==='ArrowLeft'){if(stage===3)tune(align-.085);else if(stage===5)tune(angle-.3);else enter(stage-1)}else if(e.key==='Escape')enter(stage-1)}
+function gauge(x,y){
+ ring.style.left=x+'px';ring.style.top=y+'px';rc.clearRect(0,0,360,360);rc.save();rc.translate(180,180)
+ rc.strokeStyle='#fff5d5';rc.lineWidth=3;rc.shadowBlur=5;rc.shadowColor='#243433'
+ rc.beginPath();rc.arc(0,0,138,0,7);rc.stroke()
+ if(stage===3){rc.strokeStyle='#b53822';rc.strokeRect(-9,-40,18,80);rc.fillStyle='#fff6d2';rc.fillRect(align*300-4,-45,8,90)}
+ else{for(let j=0;j<48;j++){rc.rotate(Math.PI/24);rc.fillStyle='#fff3c5';rc.fillRect(139,0,j%4===0?16:6,2)}
+ rc.rotate(2.1);rc.strokeStyle='#ec5037';rc.lineWidth=10;rc.beginPath();rc.arc(0,0,138,-.15,.15);rc.stroke();rc.rotate(angle-2.1);rc.fillStyle='#ffd659';rc.beginPath();rc.arc(138,0,14,0,7);rc.fill();rc.strokeStyle='#fff';rc.lineWidth=2;rc.stroke()}
+ rc.restore()
+}
+let startPose=pose,oldStage=-1
+function frame(now){if(!$('trip').hidden){requestAnimationFrame(frame);return}
+ let dt=Math.min(.08,(now-last)/1000);last=now
+ let W=innerWidth,H=innerHeight,A=W/H,Z=2.85*Math.min(1,A/1.28),S=Math.min(devicePixelRatio||1,1.6,1800/W)
+ if(gl.canvas.width!==Math.floor(W*S)||gl.canvas.height!==Math.floor(H*S)){gl.canvas.width=Math.floor(W*S);gl.canvas.height=Math.floor(H*S)}
+ if(stage!==oldStage){oldStage=stage;startPose=pose}
+ let a=clamp((now-since)/(stage===10?2200:1350));a=a*a*(3-2*a)
+ let target=poses[stage].slice()
+ if(stage===3)target[0]+=align
+ pose=mix(startPose,target,a)
+ let eye=pose.slice(0,3),aim=pose.slice(3)
+ if(stage===1)eye[1]+=.012*Math.sin(now*.0016)
+ const F=unit(sub(aim,eye)),R=unit(cross(F,[0,1,0])),U=cross(R,F)
+ vec('eye',eye);vec('fwd',F);vec('right',R);vec('up',U);set('aspect',A);set('zoom',Z);set('t',now*.001)
+ let prev=lift;lift+=((stage>=7&&stage<10?1:0)-lift)*Math.min(1,dt*3.5)
+ if(Math.abs(prev-lift)>.00001)dirty=true
+ function draw(pass){
+ set('pass',pass);gl.bindFramebuffer(gl.FRAMEBUFFER,pass?fb:null);gl.bindTexture(gl.TEXTURE_2D,pass?null:tex)
+ gl.viewport(0,0,pass?1536:gl.canvas.width,pass?1536:gl.canvas.height)
+ gl.clearColor(.75,.84,.83,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+ let off=0
+ groups.forEach((g,i)=>{
+ let shift=[0,0,0]
+ if(i===1)shift=[-.79*clamp((lift-.3)/.7),.35*Math.min(1,lift*3.33),0]
+ if(i===3)shift=[0,.006*Math.sin(now*.0016),stage===0?.45:stage===1?.45*(1-a):0]
+ set('part',i);vec('shift',shift)
+ if(!(i===2&&pass)&&!(stage>=10&&(i===2||i===3)))gl.drawArrays(gl.TRIANGLES,off,g.length/10)
+ off+=g.length/10})
+ }
+ if(dirty){draw(1);dirty=false}
+ draw(0)
+ if(stage<8){
+ let q=sub(stages[stage][3],eye),z=Math.max(.01,dot(q,F)),x=W/2+H/2*Z*dot(q,R)/z,y=H/2-H/2*Z*dot(q,U)/z
+ let m=$('mark');m.style.left=Math.min(W-28,Math.max(28,x))+'px';m.style.top=Math.min(H*.72,Math.max(75,y))+'px'
+ if(stage===3||stage===5)gauge(stage===3?x-align*300*ring.getBoundingClientRect().width/360:x,y)
+ }
+ requestAnimationFrame(frame)
+}
+enter(0);requestAnimationFrame(frame)
+</script><script>/*VOYAGE*/</script></html>
