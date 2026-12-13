@@ -1,1 +1,37 @@
-{"version":1,"items":[]}
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "D-001",
+      "name": "圆规",
+      "entry": "assets/tools/compass.mjs",
+      "source": "原创程序建模（DSH/D084），参照现实弹簧圆规与制图圆规构造",
+      "rights": "original",
+      "batch": "B01"
+    },
+    {
+      "id": "D-002",
+      "name": "分规",
+      "entry": "assets/tools/dividers.mjs",
+      "source": "原创程序建模（DSH/D084），参照弹簧分规构造",
+      "rights": "original",
+      "batch": "B01"
+    },
+    {
+      "id": "D-003",
+      "name": "透明三角尺",
+      "entry": "assets/tools/set-square.mjs",
+      "source": "原创程序建模（DSH/D084），30-60-90 亚克力三角尺，毫米刻度与黄铜挂孔",
+      "rights": "original",
+      "batch": "B01"
+    },
+    {
+      "id": "D-004",
+      "name": "比例尺",
+      "entry": "assets/tools/scale-ruler.mjs",
+      "source": "原创程序建模（DSH/D084），三棱六刻度比例尺，黄铜端板与嵌色槽",
+      "rights": "original",
+      "batch": "B01"
+    }
+  ]
+}
