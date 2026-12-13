@@ -8,7 +8,7 @@ assert kind==b'JSON'
 doc=json.loads(glb[20:20+size])
 assert {m['name'] for m in doc['nodes']} == {v[0] for v in data}
 n=sum(doc['accessors'][p['attributes']['POSITION']]['count'] for m in doc['meshes'] for p in m['primitives'])
-assert n==15320*3 and len(data)==19
+assert n==12689*3 and len(data)==20
 jobs=[]
 for look in ('raw','clay','paper'):
     d=validate(json.loads((ROOT/'evidence'/(look+'.json')).read_text()))

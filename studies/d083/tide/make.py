@@ -77,42 +77,62 @@ for x in [-.88,.84]:
   box('BoardOak',x,.26,a*.33,.38,.035,.04)
  box('BoardOak',x,.7,0,.36,.08,.52)
 box('BoardOak',0,.37,-.27,2,.06,.04)
-# cut contours folded over the edge
-for k in range(13):
- for side in [-1,1]:
-  V=[];F=[]
-  for j in range(101):
-   t=j*.016
-   u=min(pi/2,max(0,(t-.765)/.064))
-   r=.064+k*.009
-   y=.739+r*cos(u)-max(0,t-.765-.064*pi/2)
-   z=min(t,.765)-.37+r*sin(u)
-   m=-.45+.081*sin(t*7)+.033*cos(t*16)
-   for w in [.016+k*.016*(1+.32*sin(12*t+k*.09+side)),.394+.034*sin(17*t+side)-k*.006]:
-    V.append((m+side*w,y,z))
-   if j:F.append((2*j-2,2*j,2*j+1,2*j-1)[::side])
-  add(['White','Board','Ivory','White','Rose','White'][k%6],V,F)
+# Removable harbour study on a basswood plinth
+box('Wood',-.36,.817,0,1.34,.034,.718)
+box('Lake',-.36,.837,0,1.31,.006,.69)
+for i in range(16):
+ h=.84+i*.012
+ def shore(x):
+  return .22-.023*i+.084*sin(7*x)+.036*sin(16*x)-.14*exp(-((x+.12)/.18)**2)
+ for j in range(48):
+  a=-1+j*1.26/48;b=a+1.26/48
+  pts=[(a,-.332),(a,max(-.331,shore(a))),(b,max(-.331,shore(b))),(b,-.332)]
+  add('Board' if i%4==0 else 'White',[(x,y,z) for y in (h,h+.012) for x,z in pts],
+      [(3,2,1,0),(4,5,6,7),(1,2,6,5),(0,1,5,4),(2,3,7,6)])
+# Beacon and lantern gallery
+x,z=-.68,-.19
+for a,b,r,q,c in [(0,.036,.089,.089,'Slate'),(.036,.17,.069,.051,'White'),(.17,.22,.051,.045,'Red'),(.22,.28,.045,.039,'White'),(.28,.293,.073,.073,'Slate'),(.293,.359,.039,.039,'Gold'),(.359,.4,.063,.001,'Red')]:
+ rod(c,(x,1.032+a,z),(x,1.032+b,z),r,q,16)
+for j in range(8):
+ a=j*pi/4
+ rod('Slate',(x+.066*cos(a),1.325,z+.066*sin(a)),(x+.066*cos(a),1.36,z+.066*sin(a)),.002)
+ring('Slate',x,1.36,z,.066,pi/2)
+for j in range(3):
+ x=-.505+.098*j
+ box('Slate',x,1.006,-.246,.088,.052,.126)
+ box('Ivory',x,1.066,-.246,.085,.068,.123)
+ for end in [-.3075,-.1845]:add("Ivory",[(x-.0425,1.1,end),(x+.0425,1.1,end),(x,1.139,end)],[(0,1,2)])
+ for sign in [-1,1]:
+  add('Clay',[(x,y,z) for x,y in [(x,1.139),(x+.048*sign,1.10)] for z in [-.314,-.178]],[(0,1,3,2)])
+# Wharf
+for i in range(15):box('Wood',-.47,.895,.075+i*.017,.093,.011,.016)
+for x in [-.51,-.43]:
+ for z in [.11,.21,.303]:rod('Wood',(x,.84,z),(x,.916,z),.005)
 box('Water',-.2,.009,.55,3.64,.018,2.7)
-for j in range(6):ring('Mint',-.42,.019,.57,.19+j*.058,pi/2,.001)
-for i in range(28):
- x=U(-.78,-.19);z=U(-.33,.11);h=U(.99,1.38)
- rod('Slate',(x,.81,z),(x,h,z),.002)
- if i%4==0:box('Red',x+.024,h-.013,z,.048,.026,.002)
-for i in range(4):
- x=.15+i*.085
- wire(x,1.04,-.2,.18,.48,.27,'Wood')
+# Toy sloop, hull straddles the waterline
+x,z=-.47,.51
+for sign in [-1,1]:
+ for j in range(24):
+  add('Red',[(x+.215*cos(t),y,z+sign*r*sin(t)) for y,r in [(-.003,.039),(.085,.092)] for t in [j*pi/24,(j+1)*pi/24]],[(0,1,3,2)])
+add('Board',[(x+.215*cos(j*pi/24),.085,z+.092*sin(j*pi/24)) for j in range(48)],[tuple(range(48))])
+rod('Wood',(x,.085,z),(x,.475,z),.006)
+rod('Wood',(x-.166,.122,z),(x+.153,.122,z),.004)
+for w,h in [(-.16,.449),(.139,.376)]:
+ add('White' if w<0 else 'Board',[(x,.122,z),(x+w,.122,z),(x,h,z)],[(0,1,2)])
+add('Red',[(x,.475,z),(x,.441,z),(x-.081,.464,z)],[(0,1,2)])
 for i in range(10):box('Ivory' if i%3 else 'Board',.61+U(-.02,.02),.806+i*.009,-.205,.42,.009,.29)
 for y,c,h in [(.805,'Wine',.01),(.825,'Ivory',.03),(.845,'Red',.01)]:box(c,.59,y,.21,.32,h,.39)
 box('Red',.43,.825,.21,.012,.05,.39)
-line('Red',[(.66,.829,.41),(.67,.81,.46),(.69,.71,.49),(.65,.43,.51),(.7,.03,.58),(.87,.025,.8),(1.09,.025,.77)],.006)
+add('Red',[(x,y,z) for y,z in [(.829,.405),(.804,.449),(.798,.456),(.713,.459)] for x in [.644,.663]],[(0,1,3,2),(2,3,5,4),(4,5,7,6)])
+# Brass rule and sharpened red pencil
+box('Gold',-.24,.803,.401,.59,.006,.033)
+for j in range(58):box('Slate',-.526+j*.01,.8064,.39,.001,.0005,.011 if j%5==0 else .005)
+rod('Red',(.318,.808,.315),(.387,.808,.093),.008,n=6)
+rod('Board',(.387,.808,.093),(.394,.808,.071),.008,.001)
 for x in [1.46,2.06]:box('BoardDark',x,1,.53,.055,2,.63)
 for y in [.1,.55,1,1.45,1.9]:
  box('BoardDark',1.76,y,.53,.66,.04,.66)
  for j in range(8):box(random.choice(['Leather','Slate','Board','Wood']),1.53+j*.06,y+.18,.61,.052,.32,.32)
-for i in range(30):
- x=U(-1.4,-1);h=U(.7,1.72)
- line('Wood',[(-1.26,0,.17),(x,h*.65,.17),(x+(x+1.26)*.87,h,.22)],.002)
- rod('Board',(x+(x+1.26)*.87,h,.22),(x+(x+1.26)*.93,h+.08,.22),.013,.001)
 out=Path('assets/'+sys.argv[1]+'.json')
 out.with_suffix('.tmp').write_text(json.dumps([[c,C[c],v,f] for c,(v,f) in D.items()],separators=(',',':')))
 out.with_suffix('.tmp').replace(out)

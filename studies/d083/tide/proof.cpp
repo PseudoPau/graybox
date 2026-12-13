@@ -25,14 +25,18 @@ int mode;
 V shade(V eye,V d,int depth){
  float t=40;int h=hit(eye,d,t);if(h<0)return V{.27,.38,.46};
  auto q=T[h];V p=eye+t*d,n=unit(cross(q.b-q.a,q.c-q.a));if(dot(n,d)>0)n=-n;
- if(p.z<-3)return q.col*1.4f;
+ if(p.z<-3)return q.col*.91f;
  V col=mode==0?V{.76,.76,.76}:q.col;
  V light=unit(V{-2.11,2.75,-4.53});
- float dist=(-1.5f-p.z)/4.53f*5.71f;
+ float dist=(1.5f+p.z)/4.53f*5.71f;
  float direct=hit(p,light,dist)<0?max(0.f,dot(n,light)):0;
  float ao=0;for(int z=0;z<6;z++){float ang=z*2.4f;V e=unit(n+V{cosf(ang),sinf(ang),.23f+z*.11f});dist=.25;hit(p,e,dist);ao+=dist/.25f/6;}
- V c=col*(V{.155,.205,.26}*(.83f+.44f*n.y)*(.21f+.79f*ao)+V{2.4,1.93,1.26}*direct);
+ V c=col*(V{.29,.36,.42}*(.83f+.44f*n.y)*(.21f+.79f*ao)+V{2.4,1.93,1.35}*direct);
  if(mode==2){
+ if(col.x==.44f || col.x==.62f){
+   float grain=p.z*360+4*sinf(9*p.x+23*p.z)+p.y*550;
+   c*=.91f+.055f*sinf(grain)+.035f*cosf(3*grain);
+ }
  if(!depth&&col.x==.075f){n=unit(n+V{.006f*sinf(p.z*93),0,.012f*cosf(p.x*42+p.z*99)});c=c*.42f+.58f*shade(p,d-2.f*dot(n,d)*n,1);}
  else c*=.975f+.05f*(rand()/float(RAND_MAX));}
  return c;}
@@ -41,4 +45,4 @@ int main(int argc,char**argv){
  mode=atoi(argv[1]);V eye={1.86,1.43,2.43},f=unit(V{0,.83,0}-eye),r=unit(cross(f,V{0,1,0})),up=cross(r,f);
  for(int j=0;j<700;j++)for(int i=0;i<1100;i++){
  V color=shade(eye,unit(f+up*((350-j)/1100.f)+r*((i-550)/1100.f)),0);
- for(int k=0;k<3;k++){float a=color[k];putchar(int(255*powf(a/(a+.59f),.51f)));}}}
+ for(int k=0;k<3;k++){float a=color[k]*(1.f-.38f*(powf((i-550)/1100.f,2)+powf((j-350)/700.f,2))); float film=(a*(2.51f*a+.03f))/(a*(2.43f*a+.59f)+.14f);putchar(int(255*powf(min(1.f,film),.4545f)));}}}

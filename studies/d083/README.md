@@ -1,3 +1,10 @@
+# D083 · 港湾工作室 / 第二版
+![CPU 固定机位](tide/proof.png)
+
+当前入口 tide/make.py → bash build.sh → python3 verify.py。港湾地形、灯塔、栈桥、帆船、短书签，20 组 12689 三角形。CPU 预览修正了负数阴影射线长度，启用反射、木纹、色调映射和边缘压暗。仅用于构图和光影判断。GLB 无这些后处理。旧 evidence 目录的三张图和 blend 都属于 0fe5933，Render.command 复用旧机位参数生成新版，尚未验证。DSH 的窗外模块继续独立工作，保持灯塔轮廓清晰。
+
+---
+
 # D083 · Tide 固定机位验证 / 2026-12-13
 基线 7ee2d05，当前只做虚假工作室。baseline-v1/D083.md 为早期设计记录，本次只收录文字，未复制其中引用的参考图及归档。此次取本地 sample-v4，未核实与另存 Graybox-Tide.zip 相同。无主线改动。
 
