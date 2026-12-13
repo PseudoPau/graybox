@@ -68,7 +68,7 @@ for (const item of items) {
       if (!near(center.z, 0, 0.003)) problems.push(`z centre ${center.z}`)
       for (const n of [...b0.min.toArray(), ...b0.max.toArray()]) if (!Number.isFinite(n)) problems.push('non-finite bbox')
       // Joint extremes, when the asset exposes an opening.
-      if (item.id === 'D-001' || item.id === 'D-002' || item.id === 'D-005' || item.id === 'D-008' || item.id === 'D-011' || item.id === 'D-012') {
+      if (['D-001','D-002','D-008','D-011','D-012'].includes(item.id)) {
         const extremes = []
         for (const open of [0, 0.5, 1]) {
           a.update({ time: 1, dt: 0, state: { open } })
@@ -78,7 +78,8 @@ for (const item of items) {
         v.extremes = extremes
         const dx = Math.abs(extremes[2].size[0] - extremes[0].size[0])
         const dy = Math.abs(extremes[2].size[1] - extremes[0].size[1])
-        if (dx < 0.001 && dy < 0.001) problems.push('open 0..1 produces no measurable travel')
+        const dz = Math.abs(extremes[2].size[2] - extremes[0].size[2])
+        if (Math.max(dx, dy, dz) < 0.001) problems.push('open 0..1 produces no measurable travel')
       }
       // Determinism: a fresh instance must match at t=2.
       const d = await mod.create({ THREE, id: item.id, seed: 83, variant })

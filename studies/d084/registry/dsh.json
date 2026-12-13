@@ -32,6 +32,70 @@
       "source": "原创程序建模（DSH/D084），三棱六刻度比例尺，黄铜端板与嵌色槽",
       "rights": "original",
       "batch": "B01"
+    },
+    {
+      "id": "D-005",
+      "name": "丁字尺",
+      "entry": "assets/tools/t-square.mjs",
+      "source": "原创程序建模（DSH/D084），600mm 榉木丁字尺，透明刃边与黄铜螺钉",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-006",
+      "name": "量角器",
+      "entry": "assets/tools/protractor.mjs",
+      "source": "原创程序建模（DSH/D084），180° 亚克力量角器，1° 刻度与中心十字",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-007",
+      "name": "曲线板",
+      "entry": "assets/tools/french-curve.mjs",
+      "source": "原创程序建模（DSH/D084），变曲率亚克力曲线板，三处真实开孔",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-008",
+      "name": "平行尺",
+      "entry": "assets/tools/parallel-ruler.mjs",
+      "source": "原创程序建模（DSH/D084），双木条黄铜连杆平行尺，平行四边形行程",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-009",
+      "name": "针管笔",
+      "entry": "assets/tools/technical-pen.mjs",
+      "source": "原创程序建模（DSH/D084），0.6mm 针管笔，笔帽反套、滚花握位",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-010",
+      "name": "放大镜",
+      "entry": "assets/tools/magnifier.mjs",
+      "source": "原创程序建模（DSH/D084），黄铜镜圈、木柄与玻璃镜片",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-011",
+      "name": "卷尺",
+      "entry": "assets/tools/tape-measure.mjs",
+      "source": "原创程序建模（DSH/D084），3m 卷尺，分段伸缩尺带与真实刻度",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-012",
+      "name": "取景器",
+      "entry": "assets/tools/viewfinder.mjs",
+      "source": "原创程序建模（DSH/D084），黄铜折叠取景框、十字准线与木柄",
+      "rights": "original",
+      "batch": "B02"
     }
   ]
 }
