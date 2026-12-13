@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+proof
+Tide.bin
+queue/
+renders/
+worker.lock
+run-*/
+*.blend1
