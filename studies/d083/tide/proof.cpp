@@ -25,13 +25,13 @@ int mode;
 V shade(V eye,V d,int depth){
  float t=40;int h=hit(eye,d,t);if(h<0)return V{.27,.38,.46};
  auto q=T[h];V p=eye+t*d,n=unit(cross(q.b-q.a,q.c-q.a));if(dot(n,d)>0)n=-n;
- if(p.z<-3)return q.col*.91f;
+ if(p.z<-3)return q.col*.98f;
  V col=mode==0?V{.76,.76,.76}:q.col;
  V light=unit(V{-2.11,2.75,-4.53});
  float dist=(1.5f+p.z)/4.53f*5.71f;
  float direct=hit(p,light,dist)<0?max(0.f,dot(n,light)):0;
  float ao=0;for(int z=0;z<6;z++){float ang=z*2.4f;V e=unit(n+V{cosf(ang),sinf(ang),.23f+z*.11f});dist=.25;hit(p,e,dist);ao+=dist/.25f/6;}
- V c=col*(V{.29,.36,.42}*(.83f+.44f*n.y)*(.21f+.79f*ao)+V{2.4,1.93,1.35}*direct);
+ V c=col*(V{.31,.35,.38}*(.83f+.44f*n.y)*(.21f+.79f*ao)+V{2.75,2.12,1.42}*direct);
  if(mode==2){
  if(col.x==.44f || col.x==.62f){
    float grain=p.z*360+4*sinf(9*p.x+23*p.z)+p.y*550;

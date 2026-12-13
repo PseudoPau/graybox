@@ -5,8 +5,9 @@ random.seed(61)
 U=random.uniform
 C=dict(Board=(.87,.73,.52),BoardWhite=(.95,.9,.76),Ivory=(.94,.87,.7),White=(1,.97,.86),Clay=(.82,.38,.24),Rose=(.94,.59,.44),Mint=(.39,.7,.64),Lake=(.15,.52,.51),Water=(.19,.67,.67),Red=(.93,.044,.012),Gold=(1,.55,.065),Slate=(.105,.16,.16),Ink=(.008,.009,.014),Night=(.014,.045,.09),LightWire=(.98,.92,.7),LightSky=(.61,.8,.85),LightSun=(1,.71,.27),Magenta=(1,.009,.32),Wine=(.32,.022,.11),Leather=(.28,.084,.036),Wood=(.62,.35,.17),LightCloud=(1,.91,.75))
 D={}
+group=""
 def add(c,V,F):
- v,f=D.setdefault(c,([],[]));off=len(v)//3
+ v,f=D.setdefault(group+c,([],[]));off=len(v)//3
  v.extend(round(x,6) for p in V for x in p)
  for face in F:
   for i in range(2,len(face)):f.extend(off+k for k in (face[0],face[i-1],face[i]))
@@ -52,6 +53,7 @@ def wheel(x,y,z,r):
   rod('Wood',(x,y,z),(X,Y,z),.0014);box('Gold' if i%3 else 'Red',X,Y-.013,z,.019,.021,.024)
  for j in [-1,1]:rod('Ivory',(x,y,z+.02),(x+j*r*.52,y-r*1.33,z+.02),.005)
 C.update(Plaster=(.34,.42,.39),BoardOak=(.44,.23,.083),BoardDark=(.055,.07,.062),Water=(.075,.205,.205),LightMist=(.52,.68,.65),LightBay=(.24,.43,.47),LightHull=(.084,.165,.19),LightSky=(1,.92,.73),Red=(.68,.024,.008))
+box('Plaster',-3.44,1.6,1,.12,3.2,4.2)
 box('Slate',0,-.055,0,10,.1,9)
 box('Plaster',0,.35,-1.15,9,.7,.12)
 for x in [-3.93,2.42]:box('Plaster',x,2,-1.15,4,2.6,.12)
@@ -76,7 +78,30 @@ for x in [-.88,.84]:
   for b in [-1,1]:rod('Wood',(x+a*.12,0,b*.42),(x+a*.12,.74,b*.17),.039,n=4)
   box('BoardOak',x,.26,a*.33,.38,.035,.04)
  box('BoardOak',x,.7,0,.36,.08,.52)
-box('BoardOak',0,.37,-.27,2,.06,.04)
+# Braced trestles with bolted cross rails
+for x in [-.88,.84]:
+ for k in [-1,1]:
+  rod('Wood',(x+k*.12,.26,-.33),(x+k*.12,.26,.33),.026,n=4)
+  for side in [-1,1]:
+   rod('Gold',(x+k*.12,.26,side*.35),(x+k*.12,.26,side*.37),.011)
+box('BoardOak',-.02,.26,-.29,1.83,.044,.044)
+# Cabinet at the left of the shared window
+for y in [.88,1.28,1.68,2.08]:
+ box('BoardOak',-2.65,y,-.93,1.29,.032,.31)
+ for x in [-3.1,-2.21]:
+  rod('Slate',(x,y-.019,-.8),(x,y-.21,-1.09),.009)
+for i in range(4):
+ box('Board' if i%2 else 'Ivory',-2.39,.913+i*.034,-.935,.424,.034,.243)
+for i in range(3):
+ rod('Ivory',(-2.80+i*.089,.94,-1.065),(-2.80+i*.089,.94,-.781),.043,n=16)
+ rod('Wood',(-2.80+i*.089,.94,-.781),(-2.80+i*.089,.94,-.78),.026,n=16)
+for i in range(7):
+ box(['Ivory','Wood','Board','Slate'][i%4],-2.35+i*.044,1.428,-.94,.041,.264,.2)
+orbits(-2.49,1.875,-.93,.158)
+rod('Gold',(-2.49,1.696,-.93),(-2.49,1.875,-.93),.009)
+# Repeat the harbour viaduct beyond the window
+for i in range(9):arch(-5.6+i*.54,.14,-3.4,.54,.51,.11,'LightHull')
+box('LightHull',-3.44,.67,-3.4,4.86,.044,.14)
 # Removable harbour study on a basswood plinth
 box('Wood',-.36,.817,0,1.34,.034,.718)
 box('Lake',-.36,.837,0,1.31,.006,.69)
@@ -87,7 +112,7 @@ for i in range(16):
  for j in range(48):
   a=-1+j*1.26/48;b=a+1.26/48
   pts=[(a,-.332),(a,max(-.331,shore(a))),(b,max(-.331,shore(b))),(b,-.332)]
-  add('Board' if i%4==0 else 'White',[(x,y,z) for y in (h,h+.012) for x,z in pts],
+  add({1:'Lake',4:'Clay',7:'Rose',11:'Board',14:'Ivory'}.get(i,'White'),[(x,y,z) for y in (h,h+.012) for x,z in pts],
       [(3,2,1,0),(4,5,6,7),(1,2,6,5),(0,1,5,4),(2,3,7,6)])
 # Beacon and lantern gallery
 x,z=-.68,-.19
@@ -120,19 +145,47 @@ rod('Wood',(x-.166,.122,z),(x+.153,.122,z),.004)
 for w,h in [(-.16,.449),(.139,.376)]:
  add('White' if w<0 else 'Board',[(x,.122,z),(x+w,.122,z),(x,h,z)],[(0,1,2)])
 add('Red',[(x,.475,z),(x,.441,z),(x-.081,.464,z)],[(0,1,2)])
-for i in range(10):box('Ivory' if i%3 else 'Board',.61+U(-.02,.02),.806+i*.009,-.205,.42,.009,.29)
+for i in range(5):box('Ivory' if i%3 else 'Board',.61+U(-.02,.02),.806+i*.009,-.205,.42,.009,.29)
+# Hinged task lamp on the right rear corner
+x,z=.993,-.186
+rod('Red',(x,.8,z),(x,.838,z),.126,.112,32)
+arm=[(x,.838,z),(x,1.006,z),(1.118,1.267,z),(.835,1.476,z)]
+for offset in [-.022,.022]:
+ line('Red',[(a,b,c+offset) for a,b,c in arm],.011)
+for a,b,c in arm[1:]:
+ rod('Slate',(a,b,c-.042),(a,b,c+.042),.027)
+ rod('Gold',(a,b,c+.042),(a,b,c+.048),.013)
+rod('Red',arm[-1],(.764,1.405,z),.042)
+rod('Red',(.764,1.405,z),(.686,1.327,z),.058,.137,32)
+rod('Board',(.686,1.327,z),(.684,1.325,z),.131,n=32)
+group='Book__'
 for y,c,h in [(.805,'Wine',.01),(.825,'Ivory',.03),(.845,'Red',.01)]:box(c,.59,y,.21,.32,h,.39)
 box('Red',.43,.825,.21,.012,.05,.39)
 add('Red',[(x,y,z) for y,z in [(.829,.405),(.804,.449),(.798,.456),(.713,.459)] for x in [.644,.663]],[(0,1,3,2),(2,3,5,4),(4,5,7,6)])
+# Lift-off orrery, its feet straddle the journal
+group='Orrery__'
+for x in [.413,.767]:
+ box('Wood',x,.829,.208,.02,.058,.409)
+# Recessed pull slot leaves the cloth marker free
+for a,b in [(.423,.633),(.674,.757)]:
+ box('Wood',(a+b)/2,.829,.418,b-a,.058,.012)
+box('Wood',.6535,.849,.418,.041,.018,.012)
+box('BoardDark',.59,.868,.208,.383,.02,.416)
+box('Gold',.59,.88,.208,.377,.004,.41)
+for y,r,h in [(.882,.145,.019),(.901,.109,.021),(.922,.033,.152)]:
+ rod('Wood' if r>.11 else 'Gold',(.59,y,.208),(.59,y+h,.208),r,n=32)
+orbits(.59,1.091,.208,.184)
+rod('Gold',(.59,.915,.208),(.59,1.29,.208),.005)
+group=''
 # Brass rule and sharpened red pencil
 box('Gold',-.24,.803,.401,.59,.006,.033)
 for j in range(58):box('Slate',-.526+j*.01,.8064,.39,.001,.0005,.011 if j%5==0 else .005)
-rod('Red',(.318,.808,.315),(.387,.808,.093),.008,n=6)
-rod('Board',(.387,.808,.093),(.394,.808,.071),.008,.001)
+rod('Red',(.318,.808,.315),(.376,.808,.093),.008,n=6)
+rod('Board',(.376,.808,.093),(.383,.808,.071),.008,.001)
 for x in [1.46,2.06]:box('BoardDark',x,1,.53,.055,2,.63)
 for y in [.1,.55,1,1.45,1.9]:
  box('BoardDark',1.76,y,.53,.66,.04,.66)
  for j in range(8):box(random.choice(['Leather','Slate','Board','Wood']),1.53+j*.06,y+.18,.61,.052,.32,.32)
 out=Path('assets/'+sys.argv[1]+'.json')
-out.with_suffix('.tmp').write_text(json.dumps([[c,C[c],v,f] for c,(v,f) in D.items()],separators=(',',':')))
+out.with_suffix('.tmp').write_text(json.dumps([[c,C[c.split("__")[-1]],v,f] for c,(v,f) in D.items()],separators=(',',':')))
 out.with_suffix('.tmp').replace(out)
