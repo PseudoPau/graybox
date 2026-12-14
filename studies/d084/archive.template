@@ -3,14 +3,14 @@
 *{box-sizing:border-box}body{margin:0;background:#182e37;color:#fffaec;font:14px system-ui;overflow:hidden;user-select:none}button{cursor:pointer;border:1px solid #fff6;border-radius:22px;color:inherit;background:#1128349e;padding:10px 16px;font:inherit;touch-action:manipulation}button:hover{background:#b84026;color:white}#flight,#shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #shade{pointer-events:none;background:linear-gradient(#081f31a3,transparent 22%,transparent 66%,#102636e8)}
 header,footer{position:fixed;left:4%;right:4%;display:flex;gap:10px;align-items:center}header{top:4%}footer{bottom:5%;align-items:end}b{letter-spacing:3px;font:600 14px monospace;letter-spacing:3px}#grow,footer section{flex:1}small{font:12px monospace;letter-spacing:2px}h1,h2{font:normal clamp(24px,3vw,42px) Georgia,serif;margin:.25em 0}#help{opacity:.87;font-size:13px}#rail{position:fixed;bottom:2%;height:2px;background:#ffffff40;left:4%;right:4%}#progress{height:100%;background:#ffbe80}#counter{color:#ffd8a0}
-#notices{position:fixed;top:16%;width:100%;text-align:center;pointer-events:none;text-shadow:0 1px 5px #000}#finds{position:fixed;inset:0;pointer-events:none}#finds button{position:absolute;pointer-events:auto;padding:0;background:none;border:0;border-radius:0;filter:drop-shadow(3px 7px 5px #0b22294d);transition:filter .2s}#finds button:hover{filter:drop-shadow(0 0 8px white)}#finds canvas{width:100%;display:block}#finds button:after{content:'＋';position:absolute;right:-9px;top:-10px;background:#be4227;color:white;border-radius:100%;font:18px/24px serif;width:24px}#finds button.got:after{content:'✓';background:#355a52}#finds button.got{opacity:.46}
+#notices{position:fixed;top:16%;width:100%;text-align:center;pointer-events:none;text-shadow:0 1px 5px #000}#finds{position:fixed;inset:0;pointer-events:none}#finds button{touch-action:none;position:absolute;pointer-events:auto;padding:0;background:none;border:0;border-radius:0;filter:drop-shadow(3px 7px 5px #0b22294d);transition:filter .2s}#finds button:hover{filter:drop-shadow(0 0 8px white)}#finds canvas{width:100%;display:block}#finds button:after{content:'';position:absolute;top:8%;right:8%;width:6px;height:6px;border-radius:50%;background:#fff7c8;box-shadow:0 0 8px #fff9bf;animation:glint 4s infinite} @keyframes glint{0%,60%,100%{opacity:0;transform:scale(.2)}78%{opacity:.96;transform:scale(1)}}#finds button:is(:hover,:focus-visible):after{animation:none;background:#ef5534;outline:1px solid white;outline-offset:4px}
 dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);border:none;background:#f4ecdb;color:#253d40;box-shadow:5px 6px #bbac94,10px 12px #983924}dialog::backdrop{background:#09243099;backdrop-filter:blur(6px)}dialog button{background:none;border-color:#485e5e77}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:13px;margin:20px 0}#grid button{padding:10px;border-radius:2px;text-align:left;font-size:12px}#grid canvas{display:block;width:100%;margin-bottom:9px}#paper{width:100%;aspect-ratio:2;background:repeating-linear-gradient(#fff8e7 0 25px,#dedcc9 26px);touch-action:none;cursor:crosshair}#story{line-height:1.8}#detail{max-width:390px;width:100%;display:block;margin:auto}#begin,#seal{background:#fce6b9;color:#243438}#seal{background:#ae3a20;color:white}#stats{position:fixed;left:4%;top:12%}[hidden]{display:none!important}
 @media(max-width:650px){footer{flex-wrap:wrap}footer section{flex-basis:100%}button{padding:8px 12px;font-size:12px}b{font-size:11px;letter-spacing:1px}#help{font-size:11px}#stats{top:13%}header{gap:5px}}
 </style>
 <canvas id="flight"></canvas><canvas id="scope" hidden></canvas><div id="shade"></div><div id="finds"></div>
 <header><b>GRAY BOOKS</b><span id="grow"></span><small id="counter"></small><button id="library">收藏册　B</button></header>
 <small id="stats"></small><div id="notices"></div>
-<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击 ＋ 采集 · 拖动环顾 · 空格悬停</div></section>
+<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击物件拓印 · 拖动环顾 · 空格悬停</div></section>
 <button id="reverse">倒航</button><button id="hold">悬停</button><button id="speed">加速</button><button id="begin">打开工具箱 ↗</button></footer>
 <div id="rail"><div id="progress"></div></div>
 <dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav></dialog>
@@ -73,7 +73,7 @@ function objectFor(item,variant){
    instance={root:page,update(){},dispose(){tex.dispose();page.geometry.dispose();page.material.dispose()}}
  }
  const holder=new T.Group(),node=instance.root
- instance.update({time:0,dt:0,state:{open:.7}})
+ instance.update({time:0,dt:0,state:{open:.7,mode:variant==="archive"?"drift":item[3]>11?"stained":item[3]>6.5&&item[3]<8?"submerged":"drift"}})
  const pivot=new T.Group();pivot.add(node);holder.add(pivot)
  const bounds=new T.Box3().setFromObject(node,true),extent=bounds.getSize(new T.Vector3())
  pivot.position.sub(bounds.getCenter(new T.Vector3()))
@@ -81,23 +81,64 @@ function objectFor(item,variant){
  return {holder,instance}
 }
 let objects=[],viewer=null
+// x, y, station, span, pitch, roll, motion. Stations share the voyage's 14-unit spacing.
+const berths={
+ 'C-001':[-1.2,.65,.74,1.05,-.28,.26,'orbit'],
+ 'B-001':[1.25,-.34,1.86,1.3,-.85,-.2,'tide'],
+ 'C-002':[-1.92,-.92,2.76,1.65,-.84,.4,'tide'],
+ 'B-002':[2,.27,3.97,.57,0,.03],
+ 'A-001':[-2.4,1.48,5.14,1.36,0,.12,'hang'],
+ 'B-003':[2,-.27,5.955,.94,0,-.08],
+ 'C-003':[-1.23,-1.79,7.1,1.1,-.5,.5,'tide'],
+ 'A-002':[1.89,.05,7.98,.95,0,0,'spin'],
+ 'A-003':[-1.75,.75,9.99,1.64,0,-.06],
+ 'C-004':[1.27,.22,11.12,1.15,-.18,-.15,'leaf'],
+ 'A-004':[-1.42,-1.18,12.22,1.72,-1.23,.3],
+ 'B-004':[.98,1.21,14.6,1.34,.45,.39,'leaf'],
+ 'D-001':[-2,1.74,1.99,1.58,0,0],
+ 'D-002':[1.94,.22,2.02,1.45,0,-.22],
+ 'D-003':[1.84,-1.51,3.32,2,-.45,.46],
+ 'D-004':[-1.93,1.77,4.45,2.24,0,.25],
+ 'D-005':[1.37,-1.53,5.72,2.7,-.28,.12],
+ 'D-006':[-1.94,-.56,6.045,1.68,0,1.56],
+ 'D-007':[-1.02,-1.35,7.52,1.53,-.33,.75,'tide'],
+ 'D-008':[1.08,-1.6,8.35,2.5,-.36,-.13],
+ 'D-009':[.72,-.42,9.96,2.14,0,-.59],
+ 'D-010':[-1.07,.49,10.86,1.22,.2,.47],
+ 'D-011':[1.24,-1.09,11.86,1.42,-.47,-.2],
+ 'D-012':[-1.43,.91,12.87,1.67,.4,-.35,'leaf'],
+ 'F-001':[1.47,-.66,13.32,1.25,-.2,.38,'leaf'],
+ 'F-002':[-.75,1.53,13.83,1.54,.36,-.9,'leaf'],
+ 'F-003':[-1.45,-.57,14.23,1.75,-.51,.61,'leaf'],
+ 'F-004':[1.34,-1.3,15.23,1.73,-.86,.27,'leaf'],
+ 'F-005':[-1.44,.57,15.84,1.23,.2,-.65,'leaf'],
+ 'F-006':[.87,-1.22,16.22,1.85,-1.13,-.33,'tide']
+}
+function berth(item,k){
+ const [x,y,at,span,pitch,roll,motion]=berths[item[0]]||[(k%2?1:-1)*1.04,railHeight(item[3])+.35*sin(k),item[3],1.22,-.18,.26,'leaf']
+ item[3]=at
+ const obj=objectFor(item,'world')
+ obj.holder.scale.multiplyScalar(span/1.58)
+ return {...obj,x,y,span,pitch,roll,motion}
+}
 function updateObjects(){
- objects.forEach(({holder,instance},k)=>{
+ objects.forEach(({holder,x,y,span,pitch,roll,motion},k)=>{
    const at=items[k][3],d=at-pos,el=cards[k]
-   holder.visible=d<1.05&&d>-.51
+   holder.visible=d<1.85&&d>-.8
    el.hidden=true
    if(!holder.visible)return
-   const drift=sin(clock*.72+k)
-   const pivot=holder.children[0]
-   pivot.remove(instance.root)
-   instance.update({time:clock,dt:1/60,state:{mode:at>6.5&&at<8?'submerged':at>11?'stained':'drift',open:.58+.2*drift}})
-   pivot.add(instance.root)
-   holder.position.set((k%2?1:-1)*1.53,railHeight(at)+.47*sin(k*2.2)+.15*drift,-14*at+1.1)
-   holder.rotation.set(.11*drift,.35*sin(clock*.53+k),.21*cos(k+clock*.42))
+   const t=clock*.64+k,wave=sin(t)
+   holder.position.set(x,y,-14*at)
+   holder.rotation.set(pitch,0,roll)
+   if(motion==='orbit'){holder.position.x+=.85*wave;holder.position.y+=.33*cos(t);holder.rotation.z+=.28*wave}
+   if(motion==='leaf'){holder.position.x+=.19*wave;holder.position.y+=.24*cos(t);holder.rotation.y=.65*wave;holder.rotation.z+=.21*cos(t)}
+   if(motion==='tide'){holder.position.y+=.09*wave;holder.rotation.x+=.09*cos(t)}
+   if(motion==='spin')holder.rotation.z=clock*.47
+   if(motion==='hang')holder.rotation.y=.76*wave
    const p=holder.position.clone().project(cam)
-   if(p.z>1||p.z< -1||Math.abs(p.x)>.96||Math.abs(p.y)>.8||d>.69||d<-.32)return
+   if(p.z>1||p.z< -1||Math.abs(p.x)>.97||Math.abs(p.y)>.8||d>.69||d<-.42||db.found[items[k][0]])return
    el.hidden=false;el.style.left=(1+p.x)*.5*innerWidth+'px';el.style.top=(1-p.y)*.5*innerHeight+'px'
-   const size=Math.min(176,Math.max(52,innerHeight*.18/(1+d)))
+   const size=Math.min(175,Math.max(44,span*innerHeight*cam.projectionMatrix.elements[5]/(2*Math.max(1,8+14*d))))
    el.style.width=size+'px';el.style.height=size+'px';el.style.transform='translate(-50%,-50%)'
  })
 }
@@ -124,8 +165,13 @@ function inspect(item){
 function populate(){
  for(const o of objects){scene.remove(o.holder);o.instance.dispose()}
  $('finds').replaceChildren();items=[...catalogue,...instruments,...db.drawings.map(d=>[d.id,'第 '+d.run+' 航的手稿','这是你在第 '+d.run+' 次抵达工作室时画下的线。',d.at,d.lines])]
- objects=items.map(item=>objectFor(item,"world"));objects.forEach(o=>scene.add(o.holder))
- cards=items.map((item,j)=>{let b=document.createElement('button');b.setAttribute("aria-label",item[1]);b.title='采集 '+item[0];b.className=db.found[item[0]]?'got':'';b.hidden=true;b.onclick=()=>{take(item);b.className='got'};$('finds').append(b);return b});count()
+ objects=items.map(berth);objects.forEach(o=>scene.add(o.holder))
+ cards=items.map((item,j)=>{let b=document.createElement('button');b.setAttribute("aria-label",item[1]);b.className=db.found[item[0]]?'got':'';b.hidden=true
+ let moved=false
+ b.onpointerdown=e=>{moved=false;startLook(e)}
+ b.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>6)moved=true;moveLook(e)}
+ b.onpointerup=b.onpointercancel=()=>drag=null
+ b.onclick=e=>{if(moved&&e?.detail)return;take(item);b.className='got'};$('finds').append(b);return b});count()
 }
 function index(){
  $('head').textContent='航行收藏册';$('folio').textContent='THE LIVING ARCHIVE　/　'+String(db.run).padStart(2,'0')
@@ -192,8 +238,10 @@ onkeydown=e=>{if(book.open||e.repeat)return;let k=e.key.toLowerCase();if(k==='b'
  if(['arrowup','arrowright','w'].includes(k))fly(4)}
 onkeyup=e=>{if(['arrowup','arrowdown','arrowleft','arrowright','w','s'].includes(e.key.toLowerCase()))rate=1}
 canvas.onwheel=e=>{e.preventDefault();fly(Math.min(5,Math.max(-4,rate+Math.sign(e.deltaY)*.65)))}
-canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,turn,tilt]}
-canvas.onpointermove=e=>{if(drag){turn=Math.max(-1.13,Math.min(1.13,drag[2]-(e.clientX-drag[0])*.004));tilt=Math.max(-.65,Math.min(.65,drag[3]+(e.clientY-drag[1])*.004))}}
+function startLook(e){e.currentTarget.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,turn,tilt]}
+canvas.onpointerdown=startLook
+canvas.onpointermove=moveLook
+function moveLook(e){if(drag){turn=Math.max(-1.13,Math.min(1.13,drag[2]-(e.clientX-drag[0])*.004));tilt=Math.max(-.65,Math.min(.65,drag[3]+(e.clientY-drag[1])*.004))}}
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null
 function resize(){r.setPixelRatio(Math.min(devicePixelRatio,1.4));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?76:55;cam.updateProjectionMatrix()}
 onresize=resize;resize();populate()
@@ -209,7 +257,7 @@ function frame(t){
  let j=Math.floor(pos),f=pos-j
  scene.background.setHex(colors[j]).lerp(new T.Color(colors[j+1]),f)
  scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=pos<1.4?44:29
- toolbox.visible=pos<1;sheet.position.x=-4*smooth(pos*5);toolbox.position.y=-3*smooth((pos-.13)*3)
+ toolbox.visible=pos<1;toolbox.position.x=1.01*smooth((pos-.27)/.33);sheet.position.x=-4*smooth(pos*5);toolbox.position.y=-3*smooth((pos-.13)*3)
  for(let o of rain)o.position.y=o.position.y<-2?6:o.position.y-dt*1.6
  sky.visible=pos<1.9
  sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-.85&&n<pos+2.48)
