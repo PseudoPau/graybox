@@ -428,7 +428,7 @@ function frame(t){
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=pause?'继续':'悬停';$('speed').textContent=Math.abs(cruise)>=2.95?'巡航':'加速';$('reverse').textContent=cruise<0?'正航':'倒航'
 
 }
-if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},state(){return{pos,end:ended,pause,speed,found:Object.keys(db.found)}}}
+if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,end:ended,pause,speed,found:Object.keys(db.found)}}}
 requestAnimationFrame(frame)
 })()
 </script></html>
