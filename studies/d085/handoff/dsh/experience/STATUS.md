@@ -10,10 +10,10 @@
 
 ## Art Direction Compiler round (2026-12-14)
 - Remote base: `15bc74a`; local protected before integration: `86dc0ca`; docs integration commit `b869e41`. Candidate implementation: local `9d5943f`; remote implementation commit `b878d6d`.
-- T01: `shoreEdge` shared by trees/reeds/roots/low mist; D-004/D-005 lowered and shrunk; `artRules.t01.mist` A/B 1.0 / 0.32. Evidence `evidence/art-translation/t01/`.
+- T01: `shoreEdge` shared by trees/reeds/roots/low mist; D-004/D-005 and A-001 lowered/shrunk; `artRules.t01.mist` A/B 1.0 / 0.32. Evidence `evidence/art-translation/t01/`.
 - T02: three line portals + recursive inner arches + tangential voussoir nodes; pure-line fallback via `t02.structure=0, t02.recursive=0`; evidence `t02/`.
 - T03: A-010 collection now drives five arcs + four color fields + eight radial rays; `t03.field=0` A/B; real click, reload, reset, next voyage checked; evidence `t03/` and `E03-*`.
-- T04: P1 candidate only. Sections 14/15 inherited loop bundles cleared, 10 seeded branch fans added, `veins` hidden after 12.35; dense/sparse/side frames. Residual hoop geometry at 15 still reads as tangle — not accepted; see `rules/T04.md`.
+- T04: P1 candidate only. Sections 14/15 inherited loop bundles cleared, 10 seeded branch fans added, `veins` hidden after 12.35; dense/sparse/side frames. The thick rings still visible at 15 are B-004 “Endless House”, now shrunk 1.34→0.66; T04 remains visually unresolved — not accepted; see `rules/T04.md`.
 - Full flight: hardware ANGLE Metal, forward to 17.86, reverse to 0.21, only favicon 404; `evidence/full-flight-artdirection.webm`.
 - Candidate regression: A-010 collected, reload retained, reset cleared, next voyage retained; `evidence/art-translation/regression.json`.
 - Performance: HTML 17.1 MB, load ~3.0 s, ~57 fps (headless ANGLE Metal); `evidence/art-translation/performance.json`.

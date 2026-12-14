@@ -9,7 +9,7 @@
 - T01 landscape: shared shore datum, low mist parameter, D-004/D-005 removed from the floating-card role. Evidence `evidence/art-translation/t01/`.
 - T02 arch: three line portals + recursive inner arch + tangential stone nodes; line-only fallback. Evidence `evidence/art-translation/t02/`.
 - T03 abstraction: A-010 now drives arcs, color fields and radial rays; persistence tested. Evidence `evidence/art-translation/t03/`.
-- T04 paper/fiber: **P1 candidate only**; inherited 14/15 loops cleared and a seeded fan added, but a residual hoop tangle remains at 15. Not accepted.
+- T04 paper/fiber: **P1 candidate only**; inherited 14/15 loops cleared and a seeded fan added, but B-004 “Endless House” hoops still dominate 15 even after shrinking (1.34→0.66). Not accepted.
 - Full forward/reverse video `evidence/full-flight-artdirection.webm`; performance `evidence/art-translation/performance.json` (17.1 MB, 3.0 s, 57 fps headless ANGLE Metal).
 
 ## Current experience
@@ -19,7 +19,7 @@
 - E03: collecting Kandinsky A-010 removes disc and opens five colored arcs; survives reset (found empty) and refresh; reverse from arrival decreases pos.
 
 ## Known gaps
-- A-001 (Calder mobile) still reads as a suspended object at some views; D-004/D-005 are lowered/shrunk but not fully reattached.
+- A-001 (Calder mobile) is lower/smaller but still reads as a suspended object at some views; D-004/D-005 are lowered/shrunk but not fully reattached.
 - E02 is now a pure line-arch/portal event with piers; the physical bridge is hidden only in the 5.55–6.55 window; 5.2/6.0/6.8 evidence captured.
 - E03 next-voyage persistence recorded: run 2 still has A-010 and open arcs (`E03-next-voyage.png`).
 - Full forward/reverse continuous flight recorded in `evidence/full-flight.webm`; forward reaches 17.86, reverse to 0.18, no console errors.
