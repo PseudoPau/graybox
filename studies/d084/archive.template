@@ -10,14 +10,15 @@ dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);borde
 <canvas id="flight"></canvas><canvas id="scope" hidden></canvas><div id="shade"></div><div id="finds"></div>
 <header><b>GRAY BOOKS</b><span id="grow"></span><small id="counter"></small><button id="library">收藏册　B</button></header>
 <small id="stats"></small><div id="notices"></div>
-<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击图版采集 · 拖动环顾 · 空格悬停</div></section>
+<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击 ＋ 采集 · 拖动环顾 · 空格悬停</div></section>
 <button id="reverse">倒航</button><button id="hold">悬停</button><button id="speed">加速</button><button id="begin">打开工具箱 ↗</button></footer>
 <div id="rail"><div id="progress"></div></div>
 <dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav></dialog>
 <script>const model=/*ROOM*/;
 /*ENGINE*/
+const camera=cam;
 ;(()=>{
-const {sin,cos}=Math;const $=id=>document.getElementById(id),canvas=$('flight'),book=$('log'),paper=$('paper'),clip=x=>Math.min(1,Math.max(0,x)),smooth=x=>clip(x)**2*(3-2*clip(x)),scene=Qt,cam=ci
+const {sin,cos}=Math;const $=id=>document.getElementById(id),canvas=$('flight'),book=$('log'),paper=$('paper'),clip=x=>Math.min(1,Math.max(0,x)),smooth=x=>clip(x)**2*(3-2*clip(x)),scene=s,cam=camera
 const catalogue=[
 ['C-001','尺度','把观察距离乘十。原先的整体，变成下一眼里的一个点。',.95],
 ['B-001','球形纪念碑','布雷的牛顿纪念碑方案。想象自己站在一颗空心的星球里面。',1.86],
@@ -56,19 +57,85 @@ function art(item){
  g.strokeStyle='#bf4126';g.lineWidth=4;line(-165,94,164,-62);return c
 }
 function take(item){if(!db.found[item[0]]){db.found[item[0]]=db.run;save();notice('已拓印　 ·　'+item[1])}else notice('已在第 '+db.found[item[0]]+' 航收藏')}
+const stops=[1.58,2.23,3.32,4.58,5.64,6.61,7.58,8.51,9.45,10.83,11.73,12.84,13.32,13.83,14.23,15.23,15.84,16.57]
+const instruments=registry.map((v,i)=>[v.id,v.name,v.source,stops[i]])
+function objectFor(item,variant){
+ const id=item[0],vendor=factories[id]
+ let instance
+ if(vendor){
+   instance=vendor({THREE:T,id,variant,seed:83})
+ }else{
+   const tex=new T.CanvasTexture(art(item));tex.colorSpace=T.SRGBColorSpace
+   const page=new T.Mesh(new T.PlaneGeometry(1,.72,16,8),new T.MeshStandardMaterial({map:tex,side:T.DoubleSide}))
+   const p=page.geometry.attributes.position
+   for(let i=0;i<p.count;i++)p.setZ(i,.04*Math.sin(p.getX(i)*6+p.getY(i)))
+   page.geometry.computeVertexNormals()
+   instance={root:page,update(){},dispose(){tex.dispose();page.geometry.dispose();page.material.dispose()}}
+ }
+ const holder=new T.Group(),node=instance.root
+ instance.update({time:0,dt:0,state:{open:.7}})
+ const pivot=new T.Group();pivot.add(node);holder.add(pivot)
+ const bounds=new T.Box3().setFromObject(node,true),extent=bounds.getSize(new T.Vector3())
+ pivot.position.sub(bounds.getCenter(new T.Vector3()))
+ holder.scale.setScalar(1.58/Math.max(...extent))
+ return {holder,instance}
+}
+let objects=[],viewer=null
+function updateObjects(){
+ objects.forEach(({holder,instance},k)=>{
+   const at=items[k][3],d=at-pos,el=cards[k]
+   holder.visible=d<1.05&&d>-.51
+   el.hidden=true
+   if(!holder.visible)return
+   const drift=sin(clock*.72+k)
+   const pivot=holder.children[0]
+   pivot.remove(instance.root)
+   instance.update({time:clock,dt:1/60,state:{mode:at>6.5&&at<8?'submerged':at>11?'stained':'drift',open:.58+.2*drift}})
+   pivot.add(instance.root)
+   holder.position.set((k%2?1:-1)*1.53,railHeight(at)+.47*sin(k*2.2)+.15*drift,-14*at+1.1)
+   holder.rotation.set(.11*drift,.35*sin(clock*.53+k),.21*cos(k+clock*.42))
+   const p=holder.position.clone().project(cam)
+   if(p.z>1||p.z< -1||Math.abs(p.x)>.96||Math.abs(p.y)>.8||d>.69||d<-.32)return
+   el.hidden=false;el.style.left=(1+p.x)*.5*innerWidth+'px';el.style.top=(1-p.y)*.5*innerHeight+'px'
+   const size=Math.min(176,Math.max(52,innerHeight*.18/(1+d)))
+   el.style.width=size+'px';el.style.height=size+'px';el.style.transform='translate(-50%,-50%)'
+ })
+}
+function inspect(item){
+ if(!factories[item[0]])return art(item)
+ if(!viewer){
+   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true}),space=new T.Scene(),eye=new T.PerspectiveCamera(37,1.45,.01,30)
+   renderer.setSize(580,400,false);eye.position.z=3.1
+   const key=new T.DirectionalLight(0xffead0,2.2);key.position.set(3,5,5);space.add(key,new T.HemisphereLight(0xffffff,0x888888,2))
+   viewer={renderer,space,eye}
+ }
+ const {renderer,space,eye}=viewer
+ if(viewer.prev){space.remove(viewer.prev.holder);viewer.prev.instance.dispose()}
+ const obj=objectFor(item,'archive');viewer.prev=obj;space.add(obj.holder)
+ const el=renderer.domElement;el.style.touchAction='none';el.style.cursor='grab'
+ function paint(){renderer.render(space,eye)}
+ let prev
+ el.onpointerdown=e=>{prev=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)}
+ el.onpointermove=e=>{if(prev){obj.holder.rotation.y+=(e.clientX-prev[0])*.016;obj.holder.rotation.x+=(e.clientY-prev[1])*.016;prev=[e.clientX,e.clientY];paint()}}
+ el.onpointerup=el.onpointercancel=()=>prev=null
+ paint();return el
+}
+
 function populate(){
- $('finds').replaceChildren();items=[...catalogue,...db.drawings.map(d=>[d.id,'第 '+d.run+' 航的手稿','这是你在第 '+d.run+' 次抵达工作室时画下的线。',d.at,d.lines])]
- cards=items.map((item,j)=>{let b=document.createElement('button');b.append(art(item));b.title='采集 '+item[0];b.className=db.found[item[0]]?'got':'';b.hidden=true;b.onclick=()=>{take(item);b.className='got'};$('finds').append(b);return b});count()
+ for(const o of objects){scene.remove(o.holder);o.instance.dispose()}
+ $('finds').replaceChildren();items=[...catalogue,...instruments,...db.drawings.map(d=>[d.id,'第 '+d.run+' 航的手稿','这是你在第 '+d.run+' 次抵达工作室时画下的线。',d.at,d.lines])]
+ objects=items.map(item=>objectFor(item,"world"));objects.forEach(o=>scene.add(o.holder))
+ cards=items.map((item,j)=>{let b=document.createElement('button');b.setAttribute("aria-label",item[1]);b.title='采集 '+item[0];b.className=db.found[item[0]]?'got':'';b.hidden=true;b.onclick=()=>{take(item);b.className='got'};$('finds').append(b);return b});count()
 }
 function index(){
  $('head').textContent='航行收藏册';$('folio').textContent='THE LIVING ARCHIVE　/　'+String(db.run).padStart(2,'0')
- $('story').textContent='A 艺术　 B 建筑绘图　 C 方法　 H 航行者手稿。图版为原创示意。'
+ $('story').textContent='A 艺术　 B 建筑绘图　 C 方法　 D 工具　 F 载体　 H 航行者手稿。图版为原创示意。'
  $('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
  $('seal').hidden=!ended;$('seal').textContent='翻到末页 →'
  for(const item of items){let b=document.createElement('button'),got=db.found[item[0]]
- if(got)b.append(art(item));b.append(got?item[1]:item[0]+'　·　'+lc[Math.round(item[3])])
- b.onclick=()=>{if(!got){$('story').textContent='下一次，留意「'+lc[Math.round(item[3])]+'」附近。';return}
- $('head').textContent=item[1];$('story').textContent=item[2]+'　／　第 '+got+' 航采集';let c=art(item);c.id='detail';$('grid').replaceChildren();$('story').prepend(c);$('returnBook').hidden=false}
+ if(got&&!factories[item[0]])b.append(art(item));b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
+ b.onclick=()=>{if(!got){$('story').textContent='下一次，留意「'+names[Math.round(item[3])]+'」附近。';return}
+ $('head').textContent=item[1];$('story').textContent=item[2]+'　／　第 '+got+' 航采集';let c=inspect(item);c.id='detail';$('grid').replaceChildren();$('story').prepend(c);$('returnBook').hidden=false}
  $('grid').append(b)}
  book.scrollTop=0
 }
@@ -88,30 +155,30 @@ $('seal').onclick=()=>{
  db.run++;strokes=[];ended=false;book.close();populate();save();pos=0;rate=1;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
 }
 // The desk is in the same coordinate system as the retreating water.
-let room=new Mn;scene.add(room);room.position.set(0,-1.62,-245);room.scale.setScalar(4)
+let room=new T.Group;scene.add(room);room.position.set(0,-1.62,-245);room.scale.setScalar(4)
 let boat=[],water
 for(let [id,c,v,f] of model){
  let pieces=[[],[]]
  for(let a=0;a<f.length;a+=3){
  let tri=f.slice(a,a+3).map(k=>v.slice(k*3,k*3+3)),isBoat=tri.every(([x,y,z])=>x>=-.69&&x<=-.25&&z>.41&&z<.61&&y<.49)
  pieces[+isBoat].push(...tri.flat())}
- pieces.forEach((vs,j)=>{if(!vs.length)return;let g=new yt;g.setAttribute('position',new Ze(vs,3));g.computeVertexNormals()
- let m=new Zs({color:new Ue(...c),side:sn,roughness:.61});if(id.startsWith('Light'))m.emissive.copy(m.color)
- let o=new Nt(g,m);room.add(o);if(j)boat.push(o);if(id==='Water'){water=o;o.scale.set(6,1,5)}})
+ pieces.forEach((vs,j)=>{if(!vs.length)return;let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(vs,3));g.computeVertexNormals()
+ let m=new T.MeshStandardMaterial({color:new T.Color(...c),side:T.DoubleSide,roughness:.61});if(id.startsWith('Light'))m.emissive.copy(m.color)
+ let o=new T.Mesh(g,m);room.add(o);if(j)boat.push(o);if(id==='Water'){water=o;o.scale.set(6,1,5)}})
 }
-Di[16].visible=false
+sections[16].visible=false
 // Shallow pigment pools in place of suspended beads.
-Gt=Di[12];Gt.clear()
+root=sections[12];root.clear()
 for(let j=0;j<54;j++){
- let x=at(-8,8),z=at(-7,7),y=-1.68+Math.min(1.38,Math.abs(x)*.21)
- for(let k=0;k<4;k++)Pn([0x2e9996,0xc7593c,0xe39e46,0xedccb0,0xbb7380][(j+k)%5],x,y+k*.06,z,1.87-k*.32,.27,1.22-k*.17)}
-ct(0x7d4941,0,-1.34,0,20,.1,14);au()
+ let x=u(-8,8),z=u(-7,7),y=-1.68+Math.min(1.38,Math.abs(x)*.21)
+ for(let k=0;k<4;k++)ball([0x2e9996,0xc7593c,0xe39e46,0xedccb0,0xbb7380][(j+k)%5],x,y+k*.06,z,1.87-k*.32,.27,1.22-k*.17)}
+box(0x7d4941,0,-1.34,0,20,.1,14);batch()
 // A narrow irregular cut through the black paint, fixed in place.
-tu.visible=false;Di[10].clear();Gt=Di[10];ct(bt,0,-3.3,0,29,.23,26)
+black.visible=false;sections[10].clear();root=sections[10];box(P,0,-3.3,0,29,.23,26)
 for(let side of [-1,1])for(let j=0;j<112;j++){
  let y=j*.056-3.14,w=.06+.028*sin(j*.47)+.012*cos(j*1.59)
- ct([0x08080b,0x09090b,0x08090a][j%3],side*(3.12+w)/2,y,at(-.009,.009),3.12-w,.058,.12)}
-au()
+ box([0x08080b,0x09090b,0x08090a][j%3],side*(3.12+w)/2,y,u(-.009,.009),3.12-w,.058,.12)}
+batch()
 let limit=17.86
 function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}rate=v;ended=false;$('begin').hidden=true}
 $('begin').onclick=()=>{if(ended)openBook();else fly(1)}
@@ -128,9 +195,9 @@ canvas.onwheel=e=>{e.preventDefault();fly(Math.min(5,Math.max(-4,rate+Math.sign(
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,turn,tilt]}
 canvas.onpointermove=e=>{if(drag){turn=Math.max(-1.13,Math.min(1.13,drag[2]-(e.clientX-drag[0])*.004));tilt=Math.max(-.65,Math.min(.65,drag[3]+(e.clientY-drag[1])*.004))}}
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null
-function resize(){dr.setPixelRatio(Math.min(devicePixelRatio,1.4));dr.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?76:55;cam.updateProjectionMatrix()}
+function resize(){r.setPixelRatio(Math.min(devicePixelRatio,1.4));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?76:55;cam.updateProjectionMatrix()}
 onresize=resize;resize();populate()
-let colors=[...jh,0x97bfc2,0xbaccc3]
+let colors=[...rgb,0x97bfc2,0xbaccc3]
 function railHeight(pos){return 1.64*(1-smooth(pos*2))+4.7*smooth((pos-1)/.39)*(1-smooth((pos-1.68)/.42))-1.1*smooth(pos-6)*(1-smooth(pos-7))}
 function frame(t){
  requestAnimationFrame(frame)
@@ -140,14 +207,14 @@ function frame(t){
  if(pos===0&&speed<0){speed=0;pause=true}
  if(pos===limit&&speed>0){ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册';openBook()}}
  let j=Math.floor(pos),f=pos-j
- scene.background.setHex(colors[j]).lerp(new Ue(colors[j+1]),f)
+ scene.background.setHex(colors[j]).lerp(new T.Color(colors[j+1]),f)
  scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=pos<1.4?44:29
- fr.visible=pos<1;So.position.x=-4*smooth(pos*5);fr.position.y=-3*smooth((pos-.13)*3)
- for(let o of lu)o.position.y=o.position.y<-2?6:o.position.y-dt*1.6
- cc.visible=pos<1.9
- Di.forEach((o,n)=>o.visible=n!==16&&n>=pos-.85&&n<pos+2.48)
- s0.position.x=6*sin(clock*.7);r0.visible=false;nu.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
- Di[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
+ toolbox.visible=pos<1;sheet.position.x=-4*smooth(pos*5);toolbox.position.y=-3*smooth((pos-.13)*3)
+ for(let o of rain)o.position.y=o.position.y<-2?6:o.position.y-dt*1.6
+ sky.visible=pos<1.9
+ sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-.85&&n<pos+2.48)
+ car.position.x=6*sin(clock*.7);thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
+ sections[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
  let z=8-14*pos,y=railHeight(pos)
  let climb=smooth((pos-17.35)/.51)
  if(pos>16)z=-216-14*(pos-16)+2.5*climb
@@ -155,23 +222,13 @@ function frame(t){
  for(let b of boat)b.position.y=.006*sin(clock*2)
  cam.position.set(-.78*smooth(pos-16),y+climb*4.35+.018*sin(clock),z)
  cam.rotation.order='YXZ';cam.rotation.set(tilt-.21*(1-smooth(pos*2))-.52*smooth(pos-1)*(1-smooth(pos-2))+.35*smooth((pos-17)/.42)-.7*climb,turn,0)
- dr.render(scene,cam)
+ cam.updateMatrixWorld();updateObjects();r.render(scene,cam)
  let idx=Math.round(pos)
  $('address').textContent='N° '+String(db.run).padStart(2,'0')+'　/　'+(idx===0?'原点':'10 ^ '+(10-idx))
- $('place').textContent=lc[idx];$('stats').textContent=pause?'Ⅱ　悬停':run?(speed<0?'◀ ':'▶ ')+Math.abs(speed).toFixed(1)+' ×':'D084　/　THE LIVING ARCHIVE'
+ $('place').textContent=names[idx];$('stats').textContent=pause?'Ⅱ　悬停':run?(speed<0?'◀ ':'▶ ')+Math.abs(speed).toFixed(1)+' ×':'D084　/　THE LIVING ARCHIVE'
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=ended?'翻阅':pause?'继续':'悬停';$('speed').textContent=rate>=3?'巡航':'加速'
- cards.forEach((el,k)=>{
- let at=items[k][3],d=at-pos
- el.hidden=d>.89||d<-.39
- if(el.hidden)return
- let p=new P((k%2?1:-1)*1.48,railHeight(at)+.51*sin(k*2.2)+.14*sin(clock*1.1+k),-14*at+1.1).project(cam)
- if(p.z>1||p.z< -1){el.hidden=true;return}
- let x=(1+p.x)*.5*innerWidth,h=(1-p.y)*.5*innerHeight
- el.style.left=x+'px';el.style.top=h+'px';el.style.width=Math.min(innerWidth*.31,Math.max(64,innerHeight*.18/(1+d)))+'px'
- el.style.transform='translate(-50%,-50%) rotate('+(sin(k)*14+4*sin(clock+k))+'deg)'
- el.style.opacity=clip((.89-d)*4)*clip((d+.39)*5)*(el.className?.length ? .6 : 1)
- })
+
 }
 requestAnimationFrame(frame)
 })()
-})();</script></html>
+</script></html>

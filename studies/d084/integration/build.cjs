@@ -1,0 +1,9 @@
+const fs=require('fs'),read=x=>fs.readFileSync(x,'utf8')
+const template=read('archive.template')
+const world=read('../d083/tide/voyage.js').split('function map()')[0]
+const registry=JSON.parse(read('registry/dsh.json')).items
+const imports=registry.map((e,i)=>'import {create as make'+i+'} from "./'+e.entry+'"').join('\n')
+const mods=registry.map((e,i)=>JSON.stringify(e.id)+':make'+i).join(',')
+const src=imports+'\nconst factories={'+mods+'}, registry='+JSON.stringify(registry)+';\n'+world+'\n'+template.split('/*ENGINE*/')[1].split('</script>')[0]
+const code=require('esbuild').buildSync({stdin:{contents:src,resolveDir:process.cwd()},nodePaths:require('module').globalPaths,bundle:true,write:false,minify:true,legalComments:'inline'}).outputFiles[0].text
+fs.writeFileSync('LivingArchive.html',template.split('/*ENGINE*/')[0].replace('/*ROOM*/',()=>read('../d083/tide/assets/tide.json'))+code.replaceAll('</script','<\\/script')+'</script></html>')

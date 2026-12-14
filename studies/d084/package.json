@@ -1,1 +1,13 @@
-{"private":true,"type":"module","scripts":{"test":"node contracts/check.mjs"},"dependencies":{"three":"0.182.0"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node contracts/check.mjs"
+  },
+  "dependencies": {
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}
