@@ -1,0 +1,371 @@
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>GRAY BOOKS　／　潮汐档案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#182e37;color:#fffaec;font:14px system-ui;overflow:hidden;user-select:none}button{cursor:pointer;border:1px solid #fff6;border-radius:22px;color:inherit;background:#1128349e;padding:10px 16px;font:inherit;touch-action:manipulation}button:hover{background:#b84026;color:white}#flight,#shade{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#shade{pointer-events:none;background:linear-gradient(#081f31a3,transparent 22%,transparent 66%,#102636e8)}
+header,footer{position:fixed;left:4%;right:4%;display:flex;gap:10px;align-items:center}header{top:4%}footer{bottom:5%;align-items:end}b{letter-spacing:3px;font:600 14px monospace;letter-spacing:3px}#grow,footer section{flex:1}small{font:12px monospace;letter-spacing:2px}h1,h2{font:normal clamp(24px,3vw,42px) Georgia,serif;margin:.25em 0}#help{opacity:.87;font-size:13px}#rail{position:fixed;bottom:2%;height:2px;background:#ffffff40;left:4%;right:4%}#progress{height:100%;background:#ffbe80}#counter{color:#ffd8a0}
+#notices{position:fixed;top:16%;width:100%;text-align:center;pointer-events:none;text-shadow:0 1px 5px #000}#finds{position:fixed;inset:0;pointer-events:none}#finds button{touch-action:none;position:absolute;pointer-events:auto;padding:0;background:none;border:0;border-radius:0;filter:drop-shadow(3px 7px 5px #0b22294d);transition:filter .2s}#finds button:hover{filter:drop-shadow(0 0 8px white)}#finds canvas{width:100%;display:block}#finds button:after{content:'';position:absolute;top:8%;right:8%;width:6px;height:6px;border-radius:50%;background:#fff7c8;box-shadow:0 0 8px #fff9bf;animation:glint 4s infinite} @keyframes glint{0%,60%,100%{opacity:0;transform:scale(.2)}78%{opacity:.96;transform:scale(1)}}#finds button:is(:hover,:focus-visible):after{animation:none;background:#ef5534;outline:1px solid white;outline-offset:4px}
+dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);border:none;background:#f4ecdb;color:#253d40;box-shadow:5px 6px #bbac94,10px 12px #983924}dialog::backdrop{background:#09243099;backdrop-filter:blur(6px)}dialog button{background:none;border-color:#485e5e77}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:13px;margin:20px 0}#grid button{padding:10px;border-radius:2px;text-align:left;font-size:12px}#grid canvas,#grid img{display:block;width:100%;margin-bottom:9px}#paper{width:100%;aspect-ratio:2;background:repeating-linear-gradient(#fff8e7 0 25px,#dedcc9 26px);touch-action:none;cursor:crosshair}#story{line-height:1.8}#detail{max-width:390px;width:100%;display:block;margin:auto}#begin,#seal{background:#fce6b9;color:#243438}#seal{background:#ae3a20;color:white}#stats{position:fixed;left:4%;top:12%}[hidden]{display:none!important}
+@media(max-width:650px){footer{flex-wrap:wrap}footer section{flex-basis:100%}button{padding:8px 12px;font-size:12px}b{font-size:11px;letter-spacing:1px}#help{font-size:11px}#stats{top:13%}header{gap:5px}}
+</style>
+<canvas id="flight"></canvas><canvas id="scope" hidden></canvas><div id="shade"></div><div id="finds"></div>
+<header><b>GRAY BOOKS</b><span id="grow"></span><small id="counter"></small><button id="library">收藏册　B</button></header>
+<small id="stats"></small><div id="notices"></div>
+<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击物件入册 · 拖动环顾 · 空格悬停</div></section>
+<button id="reverse">倒航</button><button id="hold">悬停</button><button id="speed">加速</button><button id="begin">掀开盒盖 ↗</button></footer>
+<div id="rail"><div id="progress"></div></div>
+<dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav></dialog>
+<script>const model=/*ROOM*/;
+/*ENGINE*/
+import {create as pigment} from '../d084/environments/black-pigment.mjs'
+import {create as strata} from '../d084/environments/color-strata.mjs'
+import {create as wetland} from '../d084/environments/capillary-wetland.mjs'
+
+const camera=cam;
+;(()=>{
+const {sin,cos}=Math;const $=id=>document.getElementById(id),canvas=$('flight'),book=$('log'),paper=$('paper'),clip=x=>Math.min(1,Math.max(0,x)),smooth=x=>clip(x)**2*(3-2*clip(x)),scene=s,cam=camera
+const catalogue=[
+['C-001','尺度','把观察距离乘十。原先的整体，变成下一眼里的一个点。',.95],
+['B-001','球形纪念碑','布雷的牛顿纪念碑方案。想象自己站在一颗空心的星球里面。',1.86],
+['C-002','等高线','线越挤，坡越陡。试着用目光还原一座山。',2.76],
+['B-002','行走城市','Ron Herron 想象过会迁徙的城市。把房屋看作一台有腿的机器。',4.1],
+['A-001','风动雕塑','Alexander Calder 的悬挂雕塑靠平衡与气流改变构图。',5.13],
+['B-003','想象的监狱','Piranesi 让楼梯、桥梁和视线在同一张版画里迷路。',6.07],
+['C-003','剖面','沿一条假想的切线，看看水下还剩下什么。',7.18],
+['A-002','自行车轮','Duchamp 把车轮放到凳子上。还剩下什么运动？',8.05],
+['A-003','黑方块','卡济米尔·马列维奇 · 1924 · 俄罗斯国家博物馆。航行中的纵向切口来自 Graybox。',10],
+['C-004','轴测分解','保持投影方向，让叠在一起的构件分离。',11.12],
+['A-004','螺旋形防波堤','Robert Smithson 用岩石把一条线伸进盐湖。水位会改写它。',12.33],
+['B-004','无尽之屋','Frederick Kiesler。地板向上弯曲，墙壁与顶棚之间失去了接缝。',14.6],
+['A-005','韦克拜迪尔斯泰德的风车','雅各布·范·雷斯达尔 · 约 1670 · 阿姆斯特丹国立博物馆。工作室窗外的天空借自这幅画。',17.68],
+['A-006','赤道丛林','亨利·卢梭 · 1909 · 美国国家美术馆。右侧的白色花序从暗绿阔叶之间探出来。',12.52/14],
+['A-007','麦田与丝柏','文森特·梵高 · 1889 · 大都会艺术博物馆。右侧的丝柏向天空卷起，树冠也带着风的方向。',16.45/14],
+['A-008','孤树','卡斯帕·大卫·弗里德里希 · 1822 · 柏林老国家美术馆。树冠中央露出一截枯枝，枝下是牧人和羊群。',20.6/14]
+]
+const key='graybooks.archive.1'
+let db={run:1,found:{},drawings:[]},memory=false
+try{let old=JSON.parse(localStorage.getItem(key));if(old?.run&&old.found&&Array.isArray(old.drawings))db=old}catch{memory=true}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{memory=true}count()}
+function count(){$('counter').textContent=Object.keys(db.found).length+' / '+items.length+(memory?' · 仅本页':'')}
+let items=[],cards=[],strokes=[],active=null,ended=false,clock=0,last=0,run=false,pause=false,rate=1,speed=0,pos=0,drag=null,turn=0,tilt=0,timer
+function notice(str){$('notices').textContent=str;clearTimeout(timer);timer=setTimeout(()=>$('notices').textContent='',2500)}
+function trace(g,lines,w,h){g.strokeStyle='#bf4228';g.lineWidth=w/250;g.lineCap='round';g.lineJoin='round';for(const line of lines){g.beginPath();for(const [x,y] of line)g.lineTo(x*w,y*h);g.stroke()}}
+/*GROVE*/
+function art(item){
+ if(plates[item[0]]||grove[item[0]]){const img=document.createElement('img');img.src=plates[grove[item[0]]?.file||item[0]];img.alt=item[1];return img}
+ let c=document.createElement('canvas');c.width=400;c.height=288;let g=c.getContext('2d'),id=catalogue.indexOf(item)
+ g.fillStyle=id===6?'#b9dacf':'#fff1d2';g.fillRect(0,0,400,288);g.fillStyle='#183e44';g.font='16px monospace';g.fillText(item[0],18,26)
+ if(item[4]){g.translate(0,44);trace(g,item[4],400,200);return c}
+ g.translate(200,146);g.lineWidth=2.5;g.strokeStyle='#19484e'
+ function line(a,b,x,y){g.beginPath();g.moveTo(a,b);g.lineTo(x,y);g.stroke()}
+ function oval(x,y,w,h){g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.stroke()}
+ if(id===3){g.fillRect(-110,-55,220,83);for(let j=-3;j<4;j++){line(j*28,28,j*43,99);g.clearRect(j*28-4,-42,10,16)}}
+ else if(id===4){for(let j=0;j<5;j++){let y=j*33-85;line(-102+j*25,y,118-j*9,y);line(0,y,0,y-33);oval(-100+j*25,y+14,21,12);oval(110-j*9,y+12,13,8)}}
+ else if(id===5||id===6||id===9){for(let j=0;j<9;j++){let y=84-j*20,x=id===5?j*19-74:0;line(x-76,y,x,y-28);line(x,y-28,x+76,y);line(x+76,y,x,y+28);line(x,y+28,x-76,y)}if(id===6)g.fillRect(-144,-5,288,7)}
+ else if([2,10,11].includes(id)){g.beginPath();for(let j=0;j<1200;j++){let t=j*.054,d=j*.082;g.lineTo(d*(1.15+.19*sin(t*3))*cos(t),d*sin(t*(id===11?2:1)))}g.stroke()}
+ else {for(let j=1;j<=8;j++){let r=j*13;if(id===1)oval(0,0,r,104);else if(id===7){oval(0,0,100,100);line(100*cos(j*.39),100*sin(j*.39),-100*cos(j*.39),-100*sin(j*.39))}else oval(0,0,r,r)}}
+ g.strokeStyle='#bf4126';g.lineWidth=4;line(-165,94,164,-62);return c
+}
+function take(item){if(!db.found[item[0]]){db.found[item[0]]=db.run;save();notice('已入册　 ·　'+item[1])}else notice('已在第 '+db.found[item[0]]+' 航收藏')}
+const stops=[1.58,2.23,3.32,4.58,5.64,6.61,7.58,8.51,9.45,10.83,11.73,12.84,13.32,13.83,14.23,15.23,15.84,16.57]
+const instruments=registry.map((v,i)=>[v.id,v.name,v.source,stops[i]])
+function plateObject(item){
+ const holder=new T.Group(),image=art(item),map=new T.Texture(image)
+ image.onload=()=>map.needsUpdate=true
+ if(image.complete)map.needsUpdate=true
+ map.colorSpace=T.SRGBColorSpace
+ const mat=new T.MeshBasicMaterial({map,fog:item[0]==="A-003",side:T.DoubleSide,toneMapped:false})
+ if(item[0]==='A-003'){
+   const g=new T.BufferGeometry()
+   g.setAttribute('position',new T.Float32BufferAttribute(face,3))
+   g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2))
+   holder.add(new T.Mesh(g,mat))
+ }else holder.add(new T.Mesh(new T.PlaneGeometry(9.4,7.755),mat))
+ return {holder,instance:{dispose(){holder.children.forEach(m=>m.geometry.dispose());map.dispose();mat.dispose()}}}
+}
+function objectFor(item,variant){
+ const id=item[0],vendor=factories[id]
+ let instance
+ if(vendor){
+   instance=vendor({THREE:T,id,variant,seed:83})
+ }else{
+   const sheetArt=art(item)
+   if(!item[4]&&[1,3,5,9].includes(catalogue.indexOf(item))){
+     const ctx=sheetArt.getContext('2d')
+     ctx.globalCompositeOperation='destination-out';ctx.beginPath()
+     ctx.moveTo(400,0);ctx.lineTo(314,0);ctx.lineTo(335,18);ctx.lineTo(334,25);ctx.lineTo(359,38);ctx.lineTo(373,56);ctx.lineTo(400,66);ctx.fill()
+   }
+   const tex=new T.CanvasTexture(sheetArt);tex.colorSpace=T.SRGBColorSpace
+   const page=new T.Mesh(new T.PlaneGeometry(1,.72,16,8),new T.MeshStandardMaterial({map:tex,alphaTest:.48,side:T.DoubleSide}))
+   const p=page.geometry.attributes.position
+   for(let i=0;i<p.count;i++)p.setZ(i,.04*Math.sin(p.getX(i)*6+p.getY(i)))
+   page.geometry.computeVertexNormals()
+   instance={root:page,update(){},dispose(){tex.dispose();page.geometry.dispose();page.material.dispose()}}
+ }
+ const holder=new T.Group(),node=instance.root
+ instance.update({time:0,dt:0,state:{open:.7,mode:variant==="archive"?"drift":item[3]>11?"stained":item[3]>6.5&&item[3]<8?"submerged":"drift"}})
+ const pivot=new T.Group();pivot.add(node);holder.add(pivot)
+ const bounds=new T.Box3().setFromObject(node,true),extent=bounds.getSize(new T.Vector3())
+ pivot.position.sub(bounds.getCenter(new T.Vector3()))
+ holder.scale.setScalar(1.58/Math.max(...extent))
+ return {holder,instance}
+}
+let objects=[],viewer=null
+// x, y, station, span, pitch, roll, motion. Stations share the voyage's 14-unit spacing.
+const berths={
+ 'C-001':[-1.62,.52,3.58,.68,-.28,.26,'leaf'],
+ 'B-001':[1.25,-.34,1.86,1.3,-.85,-.2,'tide'],
+ 'C-002':[-1.92,-.92,2.76,1.65,-.84,.4,'tide'],
+ 'B-002':[2,.27,3.97,.57,0,.03],
+ 'A-001':[-2.4,1.48,5.14,1.36,0,.12,'hang'],
+ 'B-003':[2,-.27,5.955,.94,0,-.08],
+ 'C-003':[-1.23,-1.79,7.1,1.1,-.5,.5,'tide'],
+ 'A-002':[1.89,.05,7.98,.95,0,0,'spin'],
+ 
+ 'C-004':[.78,.22,11.12,.65,-.18,-.15],
+ 'A-004':[-2.62,-1.59,12.22,1.72,-1.49,.3],
+ 'B-004':[.98,1.21,14.6,1.34,.45,.39,'leaf'],
+ 'D-001':[-2,1.74,1.99,1.58,0,0],
+ 'D-002':[1.94,.22,2.02,1.45,0,-.22],
+ 'D-003':[1.84,-1.51,3.32,2,-.45,.46],
+ 'D-004':[-1.93,1.77,4.45,2.24,0,.25],
+ 'D-005':[1.37,-1.53,5.72,2.7,-.28,.12],
+ 'D-006':[-1.94,-.56,6.045,1.68,0,1.56],
+ 'D-007':[-1.02,-1.35,7.52,1.53,-.33,.75,'tide'],
+ 'D-008':[1.08,-1.6,8.35,2.5,-.36,-.13],
+ 'D-009':[-1.84,-.91,9.05,1.72,0,-.59],
+ 'D-010':[-.76,.49,10.86,.61,.2,.47],
+ 'D-011':[1.24,-1.31,11.86,1.42,-.47,-.2],
+ 'D-012':[-1.43,.91,12.87,1.67,.4,-.35,'leaf'],
+ 'F-001':[1.7,-1.36,13.06,1.25,-1.46,.04],
+ 'F-002':[-.75,1.53,13.83,1.54,.36,-.9,'leaf'],
+ 'F-003':[-1.45,-.57,14.23,1.75,-.51,.61,'leaf'],
+ 'F-004':[1.34,-1.3,15.23,1.73,-.86,.27,'leaf'],
+ 'F-005':[-1.44,.57,15.84,1.23,.2,-.65,'leaf'],
+ 'F-006':[.87,-1.22,16.22,1.85,-1.13,-.33,'tide']
+}
+function berth(item,k){
+ if(grove[item[0]])return specimen(item,grove[item[0]])
+ if(plates[item[0]]){
+   const windowView=item[0]==='A-005'
+   return {...plateObject(item),x:windowView?-3.02:0,y:windowView?4.64:2.95,span:windowView?9.4:9,pitch:0,roll:0,z:windowView?-249.92:-138.48}
+ }
+ const [x,y,at,span,pitch,roll,motion]=berths[item[0]]||[(k%2?1:-1)*1.04,railHeight(item[3])+.35*sin(k),item[3],1.22,-.18,.26,'leaf']
+ item[3]=at
+ const obj=objectFor(item,'world')
+ obj.holder.scale.multiplyScalar(span/1.58)
+ return {...obj,x,y,span,pitch,roll,motion}
+}
+function updateObjects(){
+ objects.forEach(({holder,x,y,span,pitch,roll,motion,z},k)=>{
+   const at=items[k][3],d=at-pos,el=cards[k]
+   const id=items[k][0],isView=id==='A-005'
+   holder.visible=!db.found[id]&&d<(id==="A-003"?2.48:1.85)&&d>-.8
+   el.hidden=true
+   if(!holder.visible)return
+   const t=clock*.64+k,wave=sin(t)
+   holder.position.set(x,y,z??-14*at)
+   holder.rotation.set(pitch,0,roll)
+   if(objects[k].cut){wind(objects[k],el);return}
+   if(motion==='orbit'){holder.position.x+=.85*wave;holder.position.y+=.33*cos(t);holder.rotation.z+=.28*wave}
+   if(motion==='leaf'){holder.position.x+=.19*wave;holder.position.y+=.24*cos(t);holder.rotation.y=.65*wave;holder.rotation.z+=.21*cos(t)}
+   if(motion==='tide'){holder.position.y+=.09*wave;holder.rotation.x+=.09*cos(t)}
+   if(motion==='spin')holder.rotation.z=clock*.47
+   if(motion==='hang')holder.rotation.y=.76*wave
+   const p=holder.position.clone().project(cam)
+   if(plates[id]){
+     const half=span/2
+     const project=(a,b)=>new T.Vector3(x+a*half,y+b*(isView?3.46:4.5),z).project(cam)
+     const lo=project(-1,-1),hi=project(1,1)
+     if(p.z>1||p.z< -1||d>(isView?.85:.69)||hi.x< -1||lo.x>1||hi.y< -1||lo.y>1)return
+     el.hidden=false
+     Object.assign(el.style,{left:(1+lo.x)*innerWidth/2+'px',top:(1-hi.y)*innerHeight/2+'px',width:(hi.x-lo.x)*innerWidth/2+'px',height:(hi.y-lo.y)*innerHeight/2+'px'})
+     return
+   }
+   if(p.z>1||p.z< -1||Math.abs(p.x)>.97||Math.abs(p.y)>.8||d>.69||d<-.42||db.found[items[k][0]])return
+   el.hidden=false;el.style.left=(1+p.x)*.5*innerWidth+'px';el.style.top=(1-p.y)*.5*innerHeight+'px'
+   const size=Math.min(175,Math.max(44,span*innerHeight*cam.projectionMatrix.elements[5]/(2*Math.max(1,8+14*d))))
+   el.style.width=size+'px';el.style.height=size+'px';el.style.transform='translate(-50%,-50%)'
+ })
+}
+function inspect(item){
+ if(!factories[item[0]])return art(item)
+ if(!viewer){
+   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true}),space=new T.Scene(),eye=new T.PerspectiveCamera(37,1.45,.01,30)
+   renderer.setSize(580,400,false);eye.position.z=3.1
+   const key=new T.DirectionalLight(0xffead0,2.2);key.position.set(3,5,5);space.add(key,new T.HemisphereLight(0xffffff,0x888888,2))
+   viewer={renderer,space,eye}
+ }
+ const {renderer,space,eye}=viewer
+ if(viewer.prev){space.remove(viewer.prev.holder);viewer.prev.instance.dispose()}
+ const obj=objectFor(item,'archive');viewer.prev=obj;space.add(obj.holder)
+ const el=renderer.domElement;el.style.touchAction='none';el.style.cursor='grab'
+ function paint(){renderer.render(space,eye)}
+ let prev
+ el.onpointerdown=e=>{prev=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)}
+ el.onpointermove=e=>{if(prev){obj.holder.rotation.y+=(e.clientX-prev[0])*.016;obj.holder.rotation.x+=(e.clientY-prev[1])*.016;prev=[e.clientX,e.clientY];paint()}}
+ el.onpointerup=el.onpointercancel=()=>prev=null
+ paint();return el
+}
+
+function populate(){
+ for(const o of objects){scene.remove(o.holder);o.instance.dispose()}
+ $('finds').replaceChildren();items=[...catalogue,...instruments,...db.drawings.map(d=>[d.id,'第 '+d.run+' 航的手稿','这是你在第 '+d.run+' 次抵达工作室时画下的线。',d.at,d.lines])]
+ objects=items.map(berth);objects.forEach((o,k)=>{o.holder.visible=!db.found[items[k][0]];scene.add(o.holder)})
+ cards=items.map((item,j)=>{let b=document.createElement('button');b.setAttribute("aria-label",item[1]);b.className=db.found[item[0]]?'got':'';b.hidden=true
+ let moved=false
+ b.onpointerdown=e=>{moved=false;startLook(e)}
+ b.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>6)moved=true;moveLook(e)}
+ b.onpointerup=b.onpointercancel=()=>drag=null
+ b.onpointerenter=()=>b.hot=true;b.onpointerleave=()=>b.hot=false
+ b.onclick=e=>{if((moved&&e?.detail)||!touches(objects[j],e))return;take(item);objects[j].holder.visible=false;b.hidden=true;b.className='got'};$('finds').append(b);return b});count()
+}
+function index(){
+ $('head').textContent='航行收藏册';$('folio').textContent='THE LIVING ARCHIVE　/　'+String(db.run).padStart(2,'0')
+ $('story').textContent='A 艺术　 B 建筑绘图　 C 方法　 D 工具　 F 载体　 H 航行者手稿。馆藏图像与绘图研究。'
+ $('story').append(document.createElement('br'),jungleCredit);$('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
+ $('seal').hidden=!ended;$('seal').textContent='翻到末页 →'
+ for(const item of items){let b=document.createElement('button'),got=db.found[item[0]]
+ if(got&&!factories[item[0]]){let thumb=art(item);thumb.alt='';b.append(thumb)}b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
+ b.onclick=()=>{if(!got){$('story').textContent='下一次，留意「'+names[Math.round(item[3])]+'」附近。';return}
+ $('head').textContent=item[1];$('story').textContent=item[2]+'　／　第 '+got+' 航采集';let c=inspect(item);c.id='detail';$('grid').replaceChildren();if(grove[item[0]])provenance(grove[item[0]],c);else $('story').prepend(c);$('returnBook').hidden=false}
+ $('grid').append(b)}
+ book.scrollTop=0
+}
+function openBook(){index();book.showModal()}
+$('library').onclick=openBook;$('returnBook').onclick=index;$('closeBook').onclick=()=>book.close()
+book.onclose=()=>{if(ended)pause=true;active=null}
+function repaint(){let g=paper.getContext('2d');g.clearRect(0,0,1000,500);trace(g,strokes,1000,500)}
+function mark(e){let b=paper.getBoundingClientRect();active.push([clip((e.clientX-b.x)/b.width),clip((e.clientY-b.y)/b.height)]);repaint()}
+paper.onpointerdown=e=>{paper.setPointerCapture(e.pointerId);active=[];strokes.push(active);mark(e)}
+paper.onpointermove=e=>{if(active)mark(e)}
+paper.onpointerup=paper.onpointercancel=()=>active=null
+$('erase').onclick=()=>{strokes.pop();repaint()}
+$('seal').onclick=()=>{
+ if(paper.hidden){$('grid').replaceChildren();$('story').textContent='画一笔，下一航在世界里找回它。';$('head').textContent='从0开始但不要从0开始';$('returnBook').hidden=paper.hidden=$('erase').hidden=false;$('seal').textContent='封存并再次启航';repaint();return}
+ if(!strokes.some(l=>l.length>1)){$('story').textContent='请在纸上拖动，留下至少一条线。';return}
+ db.drawings.push({id:'H-'+String(db.run).padStart(3,'0'),run:db.run,at:2.39+((db.run-1)*3.71)%13,lines:strokes})
+ db.run++;strokes=[];ended=false;book.close();populate();save();pos=0;rate=1;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
+}
+// The desk is in the same coordinate system as the retreating water.
+let room=new T.Group;scene.add(room);room.position.set(0,-1.62,-245);room.scale.setScalar(4)
+let boat=[],water
+for(let [id,c,v,f] of model){
+ let pieces=[[],[]]
+ for(let a=0;a<f.length;a+=3){
+ let tri=f.slice(a,a+3).map(k=>v.slice(k*3,k*3+3)),isBoat=tri.every(([x,y,z])=>x>=-.69&&x<=-.25&&z>.41&&z<.61&&y<.49)
+ pieces[+isBoat].push(...tri.flat())}
+ pieces.forEach((vs,j)=>{if(!vs.length)return;let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(vs,3));g.computeVertexNormals()
+ let m=new T.MeshStandardMaterial({color:new T.Color(...c),side:T.DoubleSide,roughness:.61});if(id.startsWith('Light'))m.emissive.copy(m.color)
+ let o=new T.Mesh(g,m);room.add(o);if(j)boat.push(o);if(id==='Water'){water=o;o.scale.set(6,1,5)}})
+}
+sections[16].visible=false
+// B04 review. One continuous slab, no second chamber at station 9.
+sections[9].clear()
+for(const [n,make,depth] of [[10,pigment,1],[11,pigment,1],[12,strata,.58],[13,wetland,.71]]){
+ const env=make({THREE:T,id:'S-0'+n,seed:83,variant:'world'}).root
+ env.position.set(0,-1.55,0)
+ env.scale.set(1,n===10?9/6.5:1,depth)
+ sections[n].clear();sections[n].add(env)
+ if(n===11){
+   for(const o of env.children)if(o.name.startsWith('fissure')||(!o.name&&o.geometry?.type==='BoxGeometry')){
+     o.scale.z=2.23;o.position.z=2.5
+   }
+   env.position.y-=.025
+   env.getObjectByName('ground').scale.z=.55
+   for(const side of ['left','right']){
+     const wall=env.getObjectByName('fissure-'+side)
+     wall.material=wall.material.clone()
+     wall.material.roughness=.83;wall.material.clearcoat=.04
+     wall.material.color.setHex(side==='left'?0x352a30:0x202632)
+   }
+   const rake=new T.PointLight(0xffb28d,1.3,9)
+   rake.position.set(.38,1.1,1);env.add(rake)
+ }
+}
+const slab=sections[10].getObjectByName('black-square')
+const front=slab.geometry.attributes.position, normals=slab.geometry.attributes.normal
+const veil=new T.Mesh(new T.PlaneGeometry(6,5),new T.MeshBasicMaterial({color:0x100e11,transparent:true,depthWrite:false,fog:false}))
+veil.position.set(0,.7,-2.65);sections[10].add(veil)
+slab.material=slab.material.clone()
+const face=[],uvs=[]
+for(let i=0;i<front.count;i+=3){
+ if(normals.getZ(i)<.999||front.getZ(i)<1.97)continue
+ for(let j=i;j<i+3;j++){
+   const x=front.getX(j),y=front.getY(j)
+   face.push(x,(y-3.25)*9/6.5,0);uvs.push(x/9+.5,y/6.5)
+ }
+}
+if(!face.length)throw Error('Missing front cap')
+names[10]='穿过颜料';names[11]='黑色峡谷';names[12]='潮湿的颜料';names[13]='毛细湿地'
+const jungleCredit=document.createElement('small')
+jungleCredit.textContent='林中拾到的植物，可以在原画里找到它生长的位置。'
+let limit=17.86
+function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}rate=v;ended=false;$('begin').hidden=true}
+$('begin').onclick=()=>{if(ended)openBook();else fly(1)}
+$('reverse').onclick=()=>fly(-2)
+$('speed').onclick=()=>fly(rate>=3?1:3)
+$('hold').onclick=()=>{if(ended){openBook();return}if(!run||pause)fly(1);else {pause=true;speed=0}}
+onkeydown=e=>{if(book.open||e.repeat)return;let k=e.key.toLowerCase();if(k==='b'){openBook();return}
+ if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()
+ if(k===' '&&!e.repeat)$('hold').click()
+ if(['arrowdown','arrowleft','s'].includes(k))fly(-3)
+ if(['arrowup','arrowright','w'].includes(k))fly(4)}
+onkeyup=e=>{if(['arrowup','arrowdown','arrowleft','arrowright','w','s'].includes(e.key.toLowerCase()))rate=1}
+canvas.onwheel=e=>{e.preventDefault();fly(Math.min(5,Math.max(-4,rate+Math.sign(e.deltaY)*.65)))}
+function startLook(e){e.currentTarget.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,turn,tilt]}
+canvas.onpointerdown=startLook
+canvas.onpointermove=moveLook
+function moveLook(e){if(drag){turn=Math.max(-1.13,Math.min(1.13,drag[2]-(e.clientX-drag[0])*.004));tilt=Math.max(-.65,Math.min(.65,drag[3]+(e.clientY-drag[1])*.004))}}
+canvas.onpointerup=canvas.onpointercancel=()=>drag=null
+function resize(){r.setPixelRatio(Math.min(devicePixelRatio,1.4));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?76:55;cam.updateProjectionMatrix()}
+onresize=resize;resize();populate()
+let colors=[...rgb,0x97bfc2,0xbaccc3]
+/*INSIDE*/
+names[0]='盒中世界';names[1]='赤道丛林'
+function railHeight(pos){return .46*(1-smooth(pos))-1.1*smooth(pos-6)*(1-smooth(pos-7))}
+function frame(t){
+ requestAnimationFrame(frame)
+ let dt=Math.min(.09,(t-last)/1000);last=t;if(book.open||document.hidden)return;clock+=dt
+ if(run&&!pause){
+ speed+=(rate-speed)*(1-Math.exp(-3*dt));pos=Math.max(0,Math.min(limit,pos+dt*speed*.135))
+ if(pos===0&&speed<0){speed=0;pause=true}
+ if(pos===limit&&speed>0){ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册';openBook()}}
+ let j=Math.floor(pos),f=pos-j
+ scene.background.setHex(colors[j]).lerp(new T.Color(colors[j+1]),f)
+ scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=pos<1.4?44:29
+ approach()
+ sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-(n===10?1.4:1.04)&&n<pos+2.48)
+ car.position.x=6*sin(clock*.7);thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
+ sections[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
+ let z=8-14*pos,y=railHeight(pos)
+ if(pos<1.45){
+   const distance=Math.max(20,10/cam.aspect)
+   const seek=smooth((pos-.12)/.51),fall=smooth((pos-.44)/.61)
+   z=-9.25+(distance-6*seek)*(1-fall)+3.25*fall-14*(pos-1)*smooth((pos-.85)/.25)
+
+ }
+ let climb=smooth((pos-17.35)/.51)
+ if(pos>16)z=-216-14*(pos-16)+2.5*climb
+ room.visible=pos>14.85
+ for(let b of boat)b.position.y=.006*sin(clock*2)
+ cam.position.set(-.78*smooth(pos-16),y+climb*4.35+.018*sin(clock),z)
+ cam.rotation.order='YXZ';cam.rotation.set(tilt+.14*smooth(pos-8.4)*(1-smooth((pos-9.7)/.65))-.19*smooth(pos-11)*(1-smooth(pos-13))-.032*(1-smooth(pos))-.11*sin(Math.PI*smooth((pos-1)/.95))+.35*smooth((pos-17)/.42)-.7*climb,turn,0)
+ if(pos<1.1){
+   const angle=.68*(1-smooth((pos-.1)/.54))
+   const distance=z+9.25
+   cam.position.set(0,-distance*sin(angle),distance*cos(angle)-9.25)
+   cam.rotation.x=tilt+angle+.09*(1-smooth(pos/.45))
+ }
+ veil.material.opacity=.97*(1-smooth((pos-9.74)/.62))
+ veil.visible=veil.material.opacity>.005
+ slab.material.color.setHex(db.found['A-003']?0xbfa580:0x100e11)
+ cam.updateMatrixWorld();updateObjects();r.render(scene,cam)
+ let idx=Math.round(pos)
+ $('address').textContent='N° '+String(db.run).padStart(2,'0')+'　/　'+(idx===0?'原点':'10 ^ '+(10-idx))
+ $('place').textContent=names[idx];$('stats').textContent=pause?'Ⅱ　悬停':run?(speed<0?'◀ ':'▶ ')+Math.abs(speed).toFixed(1)+' ×':'D085　/　INSIDE'
+ $('progress').style.width=pos/limit*100+'%';$('hold').textContent=ended?'翻阅':pause?'继续':'悬停';$('speed').textContent=rate>=3?'巡航':'加速'
+
+}
+requestAnimationFrame(frame)
+})()
+</script></html>
