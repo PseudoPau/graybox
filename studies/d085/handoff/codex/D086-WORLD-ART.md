@@ -15,8 +15,8 @@ Branch: `dsh/d086-world-art` (from integration content baseline `2580c8e`; see D
 
 ## Codex owns / needs to integrate
 
-- Global timing and event windows for T02/T04; current `sections[14]/[15].clear()` and membrane visibility are DSH candidate hooks.
-- Collection state and F-series cards around the membrane; DSH has not moved/changed their collectible state.
+- Global timing and event windows for T02/T04; `artRules.t02.morph` plus current `sections[14]/[15].clear()` and membrane visibility are DSH candidate hooks.
+- Collection state and paper works (卷纸/描图纸/蓝晒图/底片) around the membrane; DSH has not moved/changed their collectible state.
 - Any change to observation/holding/braking; DSH smoke preserved existing Codex core tests.
 
 ## Tests run
@@ -28,6 +28,6 @@ Branch: `dsh/d086-world-art` (from integration content baseline `2580c8e`; see D
 
 ## Known open
 
-- F-series white cards cross the membrane; route near 15.4 has large blank membrane surfaces. Not final art.
+- Paper works still float beside the membrane; route near 15.4 has large blank membrane surfaces. Not final art.
 - T02 morph not yet implemented.
 - B-004 studio visibility needs visual check (find button available around 17.0–17.5).

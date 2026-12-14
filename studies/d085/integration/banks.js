@@ -1,5 +1,5 @@
 // Plates share textures between archive and scenery. Deform the cut edges in depth.
-const artRules={t01:{mist:1},t02:{structure:0,recursive:0},t03:{field:0,bedfield:1,rays:1}}
+const artRules={t01:{mist:1},t02:{structure:0,recursive:0,morph:0},t03:{field:0,bedfield:1,rays:1}}
 const paints={}
 for(const [key,w] of Object.entries(works)){
  const im=document.createElement('img'),tex=new T.Texture(im)
@@ -405,14 +405,25 @@ const tidePassage=(()=>{
 const portalEvent=new T.Group();scene.add(portalEvent)
 const portalPlanes=[]
 // Ink arches: three scaled line-arches that only read as one at the bridge view.
-const portalLines=[],portalInners=[],portalBlocks=[]
+const portalLines=[],portalInners=[],portalBlocks=[],portalBands=[],portalProjections=[]
 const portalStone=new T.MeshBasicMaterial({color:0x6b5441,transparent:true,opacity:.68,depthWrite:false})
+const portalBandMat=new T.MeshStandardMaterial({color:0xc5b49b,roughness:.72,metalness:0,transparent:true,opacity:0,side:T.DoubleSide,depthWrite:false})
+const portalProjectionMat=new T.LineBasicMaterial({color:0x5f4b3a,transparent:true,opacity:0,depthWrite:false})
+function bandGeometry(pts,inner=.86){
+ const pos=[],idx=[]
+ for(const p of pts){pos.push(p.x,p.y,0,p.x*inner,p.y*inner,0)}
+ for(let k=0;k<pts.length-1;k++){const a=k*2;idx.push(a,a+2,a+1,a+1,a+2,a+3)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return g
+}
 for(let i=0;i<3;i++){
  const r=1.25*(i+1),pts=[new T.Vector3(-r,-1.15,0),new T.Vector3(-r,0,0)]
  for(let j=0;j<=64;j++){const a=Math.PI-j*Math.PI/64;pts.push(new T.Vector3(r*Math.cos(a),r*Math.sin(a),0))}
  pts.push(new T.Vector3(r,-1.15,0))
  const line=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x2a211a,transparent:true,opacity:.9,depthWrite:false}))
  line.position.set(.30,.25,-80-4*i);portalEvent.add(line);portalLines.push(line)
+ // T02: same skeleton, three representations. DSH exposes the local parameter; Codex owns its time.
+ const band=new T.Mesh(bandGeometry(pts),portalBandMat.clone());band.position.copy(line.position);portalEvent.add(band);portalBands.push(band)
+ const ghost=new T.Line(new T.BufferGeometry().setFromPoints(pts),portalProjectionMat.clone());ghost.position.copy(line.position);ghost.position.z+=.38;ghost.scale.setScalar(1.025);portalEvent.add(ghost);portalProjections.push(ghost)
  // Recursive second arch from the same center and spring line.
  const ri=r*.56,ip=[new T.Vector3(-ri,-1.15,0),new T.Vector3(-ri,0,0)]
  for(let j=0;j<=40;j++){const a=Math.PI-j*Math.PI/40;ip.push(new T.Vector3(ri*Math.cos(a),ri*Math.sin(a),0))}
@@ -459,8 +470,8 @@ for(let i=0;i<5;i++){
 // Codex can replace this placement/stage with its continuous event timing.
 sections[14].clear();sections[15].clear()
 const membraneRoute=createMembrane(T, stageParams(.82), {fibers:14})
-membraneRoute.group.scale.setScalar(1.05)
-membraneRoute.group.position.set(6.15,-1.25,-14*15.1)
+membraneRoute.group.scale.setScalar(.86)
+membraneRoute.group.position.set(4.75,-1.05,-14*15.02)
 membraneRoute.group.rotation.y=.28
 scene.add(membraneRoute.group)
 // Local interface for review; Codex owns global timing.
@@ -474,7 +485,9 @@ function artEvents(dt){
   const peek=.35+.55*smooth(1-Math.abs(pos-6)/1.1)
   portalLines.forEach((l,i)=>{l.material.opacity=peek;l.rotation.z=.015*Math.sin(clock*.3+i)*(1-target)})
   portalInners.forEach((l,i)=>{l.visible=!!artRules.t02.recursive;l.material.opacity=peek*.58;l.rotation.z=.015*Math.sin(clock*.3+i+1)*(1-target)})
-  portalBlocks.forEach(({b,depth,inner})=>{b.visible=!!artRules.t02.structure&&(artRules.t02.recursive||!inner);b.material.opacity=.58+.22*smooth(1-Math.abs(pos-6)/1.1);b.rotation.x=.06*Math.sin(clock*.28+depth)})
+  portalBlocks.forEach(({b,depth,inner})=>{b.visible=(!!artRules.t02.structure||artRules.t02.morph>.22)&&(artRules.t02.recursive||!inner);b.material.opacity=.58+.22*smooth(1-Math.abs(pos-6)/1.1);b.scale.setScalar(.72+.28*smooth((artRules.t02.morph-.2)/.5));b.rotation.x=.06*Math.sin(clock*.28+depth)})
+  portalBands.forEach((m,i)=>{m.visible=artRules.t02.morph>.01;m.material.opacity=.46*smooth(artRules.t02.morph*1.45)})
+  portalProjections.forEach((l,i)=>{l.visible=artRules.t02.morph>.45;l.material.opacity=.32*smooth((artRules.t02.morph-.42)/.45)})
   portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
  }
  windRibbons.forEach((g,i)=>{g.rotation.x=.22*sin(clock*.92+i*.7);g.rotation.z=.16*sin(clock*.71+i*.9)})
