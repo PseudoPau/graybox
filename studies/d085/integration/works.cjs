@@ -20,7 +20,7 @@ try{
   const part=partSpec?w.parts.find(p=>p.id===partSpec)||w.parts[0]:w.parts[0]
   const file=folder+part.file,out=path.join(tmp,key+'.png')
   const page=part.usage==='material'||/-page$/.test(part.file)
-  const size=page?760:['cloud','red','storm','bridge','ruskin','serlio'].includes(key)?640:520
+  const size=page?760:['cloud','red','storm','bridge','ruskin','serlio'].includes(key)?560:440
   if(process.platform==='darwin')execFileSync('sips',['-Z',String(size),file,'--out',out])
   else execFileSync('convert',[file,'-resize',size+'x'+size+'>',out])
   const {credit,source,license,rights}=w

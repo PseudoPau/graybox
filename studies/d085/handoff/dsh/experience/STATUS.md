@@ -29,11 +29,11 @@
 - New evidence: `evidence/B-events/voyage-*.png`, `E02-side-v2.png`, `E03-before-v2.png`, `E03-after-v2.png`, `reverse-v2.png`, `regression.json`.
 
 ## In progress / known issues
-- E01 still has some floating collectible maquettes and a few paper cards; needs a second composition pass, but the biggest waterfall card is gone.
+- E01 still has floating collectible maquettes; the biggest waterfall card is gone. Needs a final composition pass.
 - E02 now has a single-arch crop and ink line-arches; the 6.0 view reads as nested arch frames, but the original procedural bridge still dominates. Could go further with a pure line event.
 - E03 before/after, refresh, reset, and next-voyage persistence are tested: run 2 still shows A-010 found and the arcs open (`E03-next-voyage.png`).
 - `ruskin/serlio/vitruvius` remain loaded but unused; `camera/claude` now placed in the studio. Four page scans remain in the library but are out of runtime.
-- HTML is ~18 MB after removing unused page scans; still needs load/frame timing.
+- HTML is ~17.1 MB after runtime texture downsample; headless SwiftShader load ~6.2 s and ~3.5 fps (software, not a GPU baseline).
 - Reverse is functional but headless SwiftShader is slow; real browser reverse test needs longer/again.
 - Browser console only favicon 404; no JS errors in captured run.
 

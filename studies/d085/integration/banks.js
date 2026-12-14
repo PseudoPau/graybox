@@ -356,10 +356,11 @@ const portalPlanes=[]
 // Ink arches: three scaled line-arches that only read as one at the bridge view.
 const portalLines=[]
 for(let i=0;i<3;i++){
- const r=1.45*(i+1),pts=[]
+ const r=1.25*(i+1),pts=[new T.Vector3(-r,-1.15,0),new T.Vector3(-r,0,0)]
  for(let j=0;j<=64;j++){const a=Math.PI-j*Math.PI/64;pts.push(new T.Vector3(r*Math.cos(a),r*Math.sin(a),0))}
+ pts.push(new T.Vector3(r,-1.15,0))
  const line=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x2a211a,transparent:true,opacity:.9,depthWrite:false}))
- line.position.set(.30,1.05,-80-4*i);portalEvent.add(line);portalLines.push(line)
+ line.position.set(.30,.25,-80-4*i);portalEvent.add(line);portalLines.push(line)
 }
 // E03: collection opens a set of Kandinsky-derived arcs around the disc berth.
 const discEvent=new T.Group();discEvent.position.set(-1.04,1.18,-14*11.2);scene.add(discEvent)

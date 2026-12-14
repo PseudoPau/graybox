@@ -13,10 +13,10 @@
 
 ## Known gaps
 - E01 still has floating collectible maquettes and some paper-card quality; needs second art pass.
-- E02 is now a pure line-arch event with the physical bridge hidden only in the 5.55–6.55 window; 5.2/6.0/6.8 evidence captured.
+- E02 is now a pure line-arch/portal event with piers; the physical bridge is hidden only in the 5.55–6.55 window; 5.2/6.0/6.8 evidence captured.
 - E03 next-voyage persistence recorded: run 2 still has A-010 and open arcs (`E03-next-voyage.png`).
 - No continuous video; sequence screenshots + real interaction regression.
-- HTML ~18 MB; headless SwiftShader reverse is slow; measure real frame time.
+- HTML ~17.1 MB; headless SwiftShader load ~6.2 s / ~3.5 fps; this is a software baseline, not a GPU measurement. Real-browser timing still needed.
 - Studio camera/Claude tabletop cards need final visual check (CC BY attribution retained in runtime source list).
 
 ## Evidence
