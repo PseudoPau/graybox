@@ -1,0 +1,44 @@
+{
+  "workId": "hiroshige-mist",
+  "title": "Morning Mist at Mishima",
+  "artist": "Utagawa Hiroshige",
+  "date": "ca. 1833",
+  "source": "https://www.metmuseum.org/art/collection/search/36520",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Utagawa Hiroshige, Morning Mist at Mishima, ca. 1833, The Metropolitan Museum of Art; image CC0; full plate preserved as an opaque material panel, not cut out.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "hiroshige-mist-material",
+      "kind": "cloud",
+      "file": "material.png",
+      "color": "#8f9a9a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整幅画面作为横长材质板，雾带纹理缓慢流动",
+      "usage": "material",
+      "material": "full-frame plate, no cutout"
+    }
+  ]
+}

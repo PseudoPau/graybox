@@ -1,0 +1,44 @@
+{
+  "workId": "kano-mist",
+  "title": "Landscape",
+  "artist": "Kano Motonobu",
+  "date": "16th century",
+  "source": "https://www.metmuseum.org/art/collection/search/45070",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Kano Motonobu, Landscape, 16th century, The Metropolitan Museum of Art; image CC0; full plate preserved as an opaque material panel, not cut out.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "kano-mist-material",
+      "kind": "cloud",
+      "file": "material.png",
+      "color": "#8f8a7e",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整幅挂轴作为竖长材质板，像晾晒的布慢摆",
+      "usage": "material",
+      "material": "full-frame plate, no cutout"
+    }
+  ]
+}

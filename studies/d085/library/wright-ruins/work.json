@@ -1,0 +1,44 @@
+{
+  "workId": "wright-ruins",
+  "title": "Roman ruins (Smaller Italian sketchbook, leaf 1)",
+  "artist": "Joseph Wright of Derby",
+  "date": "1774–75",
+  "source": "https://www.metmuseum.org/art/collection/search/405720",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Joseph Wright of Derby, Roman ruins (Smaller Italian sketchbook, leaf 1), 1774–75, The Metropolitan Museum of Art; image CC0; full plate preserved as an opaque material panel, not cut out.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "wright-ruins-material",
+      "kind": "architecture",
+      "file": "material.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整幅素描作为材质板，像漂浮的旧纸",
+      "usage": "material",
+      "material": "full-frame plate, no cutout"
+    }
+  ]
+}
