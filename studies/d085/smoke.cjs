@@ -35,3 +35,19 @@ console.log('PASS valley finds')
 click('library');click('reset');click('cancelReset');assert.equal(get('counter').textContent,'4 / 37')
 click('reset');click('confirmReset');tick(1);assert.equal(get('counter').textContent,'0 / 37');assert(!get('log').open);init();assert.equal(get('counter').textContent,'0 / 37')
 console.log('PASS manual ending and reset')
+
+
+
+const template=require('fs').readFileSync('archive.template','utf8')
+const nav=template.slice(template.indexOf('const heldDirections='),template.indexOf('canvas.onwheel='))
+const input={book:{open:false},$:get,rate:1,fly:v=>input.rate=v}
+vm.runInNewContext(nav,input)
+const keyEvent=key=>({key,preventDefault(){}})
+input.onkeydown(keyEvent('w'))
+input.onkeydown(keyEvent('s'))
+assert.equal(input.rate,-3)
+input.onkeyup(keyEvent('s'))
+assert.equal(input.rate,3)
+input.onblur()
+assert.equal(input.rate,1)
+console.log('PASS overlapping directions and blur')
