@@ -41,13 +41,13 @@ I read `codex/d086-continuous-world` `764c252` (based on `2580c8e`). It adds `im
 - `node integration/build.cjs`
 - `node smoke.cjs`: preserved manuscript, valley finds, manual ending/reset, overlapping directions/blur, braking/reversal 12/30/60/120 Hz
 - `node contracts/check.cjs 71`: 68 works / 71 parts
-- 3× forward to 17.86 / reverse to 0.239 (46.75s / 44.26s); normal-speed 11.4–16.4 recording ends at 16.44 in 37.7s; only favicon 404.
-- Pause/resume, reverse, seek-and-resume, visible F work collection (0/36→1/36), B-004 collection and reset verified. Local load 4.24s, 60fps at 14.5 (headless ANGLE Metal).
+- 3× forward to 17.86 / reverse to 0.228 (46.53s / 44.30s); normal-speed 11.4–16.4 recording ends at 16.44 in 37.4s; only favicon 404.
+- Pause/resume, reverse, seek-and-resume, visible F work collection (0/36→1/36), B-004 collection and reset verified. Local load 4.16s, 60fps at 14.5 (headless ANGLE Metal).
 - Same-view before/after 11.5..16.3 at 1440×900; compare evidence under `handoff/dsh/experience/evidence/d087/`.
 
 ## Known open
 
 - Inside 14.4–15.4 is dark / has wide blank shell surfaces; no second membrane added.
 - Paper works are tethered, not yet truly embedded; moving them into the shell hid them and was reverted.
-- T01/A-001 and underwater P1 are not redone this round.
+- P1 additions are DSH-only layers: `underwater.js` (rail ties/gauges/mooring at 7–8), `life.js` (six paper birds at 2.3–4.35), A-001 long bank stay, and three fibre tethers per F paper work. They add no state, no Catalogue changes, and use fixed visibility windows.
 - D087 route currently uses static field defaults; your global time/imprint integration is still needed.

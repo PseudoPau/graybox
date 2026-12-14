@@ -6,7 +6,7 @@
 <p class="lead"><span class="tag">进行中</span>用更少的生成规则组织更丰富的空间：黑方块切口暴露材料 → 沉积场给河床着色并抬升膜面 → 一根纤维、一张膜、六件纸质作品 → 开口进入工作室。</p>
 <p class="links"><a href="LivingArchive.html">打开 D087 完整航程 ↗</a><a href="stream-local/index.html">3D 局部原型（自由查看）↗</a><a href="after-all-contact.jpg">38 点全航程 contact sheet ↗</a><a href="before-after.png">11.5–16.3 同视角前后对照 ↗</a><a href="#candidates">候选 A/B/C ↗</a><a href="#field">共享场规则 ↗</a></p>
 <p class="meta">分支 <span class="code">dsh/d087-spatial-continuity</span> · 基线 D086 <span class="code">65f11de</span> 内容树 · 未合并 main / 未发布</p>
-<div class="note"><b>本轮结论：</b>T03/T04 现在是同一沉积场的两个读者；T04 不再是一张岸边雕塑，而是一张从湿床长出、包住观察者、框住工作室的连续壳面。T01/A-001 与水下工业 P1 仍未深化；T02 按指示保留纯线与局部实验。</div>
+<div class="note"><b>本轮结论：</b>T03/T04 现在是同一沉积场的两个读者；T04 不再是一张岸边雕塑，而是一张从湿床长出、包住观察者、框住工作室的连续壳面。T01/A-001 与水下工业 P1 做了局部补强；T02 按指示保留纯线与局部实验。</div>
 <iframe src="LivingArchive.html" title="D087 LivingArchive"></iframe>
 <h2>空间审计：断裂在哪里</h2>
 <p>D086 的河床色场已经成立，但它只是床面颜色；膜面在右岸独立出现，旧环束虽然更乱却有包裹感。D087 的审计结论是：问题不在单体形态，而在 <b>T03 → 纤维 → T04 → 纸质作品 → 工作室之间没有生成关系</b>。</p>
@@ -32,6 +32,9 @@
 <li><b>16.3</b>：壳面结束；回到 D086 工作室。B-004 仍在桌面线圈位置。</li>
 </ul>
 <figure><img src="stream-local-views.jpg" alt="Local 3D stream membrane views"><figcaption>局部 3D 原型（不含完整世界与事件）· outside / entry / inside / opening；真实路线见上方 LivingArchive 与录像。</figcaption></figure>
+<h2>P1 局部补强</h2>
+<div class="grid2"><figure><img src="p1-underwater.png" alt="Underwater P1 7.0"><figcaption>水下 7.0：轨枕、测水桩、轮毂系索；不遮挡黑方块入口。</figcaption></figure><figure><img src="p1-t01.png" alt="T01 paper birds"><figcaption>T01 3.5：六只折纸鸟在河谷上方；A-001 加长岸锚拉索。</figcaption></figure></div>
+<p class="meta">水下层、鸟群和长岸索均为独立可回退模块；未改 D083/Codex 航行核心，也不改变收藏数据。</p>
 <h2>接口与协作</h2>
 <p>DSH 负责：<span class="code">deposition.js</span>、<span class="code">stream-membrane.js</span>、河床调色、膜面与纸卡的纤维关系。Codex 负责：全局时间/事件窗口、<span class="code">imprint/discFrame</span> 如何进入场、收藏与手稿系统。</p>
 <p>新增模块不读写 <span class="code">db.found</span>、不改变 catalogue/works/parts。F 系列作品 ID、标签、收藏按钮和重置逻辑不变；纤维只在视觉上挂接到膜，并在作品已收藏时隐藏。</p>
@@ -39,7 +42,7 @@
 <h2>证据与当前缺口</h2>
 <p class="links"><a href="full-flight.webm">全航程 3× 正/倒航录像 ↗</a><a href="segment-t03-t04.webm">11.4–16.4 常速重点航段 ↗</a></p>
 <ul>
-<li>已通过 build、smoke（6 项）、<span class="code">68 works / 71 parts</span>；3× 正航 17.86、倒航到 0.239；F 作品收藏与 reset、暂停/seek 恢复已验证；只有 favicon 404。本地加载 4.24s，14.5 段 60fps（headless 样本）。</li>
+<li>已通过 build、smoke（6 项）、<span class="code">68 works / 71 parts</span>；3× 正航 17.86、倒航到 0.228；F 作品收藏与 reset、暂停/seek 恢复已验证；只有 favicon 404。本地加载 4.16s，14.5 段 60fps（headless 样本）。</li>
 <li>未完成：内部 14.4–15.4 偏暗、弧形大面较空；纸质作品仍为“纤维挂接”而不是完全嵌入（直接贴墙会把作品遮住，已回退）。</li>
 <li>未完成：P1 水下工业、T01/A-001；T02 按指示暂缓网格重构。</li>
 <li>未验证：Codex `imprint/discFrame` 正式接入后的动态场；当前 route 为静态默认场。</li>

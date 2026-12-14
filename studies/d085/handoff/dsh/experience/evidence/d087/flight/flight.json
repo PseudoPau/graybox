@@ -1,5 +1,5 @@
 {
-  "forwardMs": 46748,
+  "forwardMs": 46521,
   "arrived": {
     "pos": 17.86,
     "end": true,
@@ -7,9 +7,9 @@
     "speed": 0,
     "found": []
   },
-  "reverseMs": 44261,
+  "reverseMs": 44304,
   "reversed": {
-    "pos": 0.23916350034130204,
+    "pos": 0.22767250109196796,
     "end": false,
     "pause": false,
     "speed": -2.9999999999999996,
