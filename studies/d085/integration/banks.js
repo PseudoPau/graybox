@@ -73,6 +73,7 @@ function fragment(id){
  return {holder,x,y,span:Math.max(w,h),pitch,roll:0,motion:key,instance:{dispose(){holder.geometry.dispose();holder.material.dispose()}}}
 }
 function paperMotion(){
+ valley.visible=cam.position.z<1&&cam.position.z> -101
  for(const {object,t,key,x,y} of banks){
    const dist=t+cam.position.z
    object.visible=dist<38&&dist> -15
@@ -101,4 +102,85 @@ function onInk(id,holder,e){
  g.clearRect(0,0,1,1)
  g.drawImage(im,Math.floor(hit.uv.x*(im.width-1)),Math.floor((1-hit.uv.y)*(im.height-1)),1,1,0,0,1,1)
  return g.getImageData(0,0,1,1).data[3]>42
+}
+
+// Topographic shelves continue beneath the paintings. Use the same river datum on both sides.
+sections[4].clear();sections[5].clear()
+const valley=new T.Group();scene.add(valley)
+for(const side of [-1,1]){
+ const g=new T.PlaneGeometry(1,1,72,226),p=g.attributes.position,colors=[]
+ for(let i=0;i<p.count;i++){
+   const q=p.getX(i)+.5,t=32+56*(.5-p.getY(i))
+   const profile=smooth((t-32)/15)*(1-smooth((t-66)/21))
+   const toe=2.16+.37*cos(t*.47+side)+.34*sin(t*.21)
+   const x=toe+q*12
+   const rock=.54+.19*cos(t*.46+side*2+x*.39)+.14*sin(t*.93+x*.76)+.06*sin(t*2.8-x)
+   const crest=rock*profile*(1.9+4.3*q)*smooth(q*4)
+   const h=waterline(t)-.38+crest+.09*sin(crest*12)+.04*sin(19*x+t)
+   p.setXYZ(i,side*x,h,-t)
+   const c=new T.Color(0x536047).lerp(new T.Color(side<0?0x91705a:0x9d5038),smooth((h+1.85)/1.86))
+   c.lerp(new T.Color(0xeac89c),.17+.13*sin(crest*12)+.22*q)
+   colors.push(c.r,c.g,c.b)
+ }
+ g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals()
+ valley.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.93})))
+}
+// Reuse the grove's traced outlines without duplicating textures or adding duplicate finds.
+const trees=['A-007','A-008','A-006'].map(id=>specimen([id],grove[id]).holder)
+for(let n=0;n<33;n++){
+ const side=n%2?1:-1,t=36+n*1.27+sin(n*4)*.53
+ if((side<0&&t>61&&t<69)||(side>0&&t>57&&t<65))continue
+ const kind=t>64?n%3:(n%5===0?1:0),tree=trees[kind].clone()
+ const size=.47+.51*(.5+.5*sin(n*7.84))
+ tree.scale.set(side*size*(.74+.26*cos(n)),size,1)
+ tree.position.set(side*(2.72+.69*sin(n*1.92)),waterline(t)-.17,-t)
+ tree.rotation.y=-side*(.35+.34*sin(n*4))
+ valley.add(tree)
+}
+// Hand-built interpretations for the four drawing studies in this reach.
+const studies=new Set(['C-002','B-002','A-001','B-003'])
+function maquette(id){
+ const parent=root,node=new T.Group();root=node
+ const soot=0x242e31,ivory=0xe4d5b8,red=0xb93c20
+ if(id==='C-002'){
+  for(let k=0;k<9;k++){
+   const r=1-k*.095,pts=[]
+   for(let j=0;j<=84;j++){
+    const a=tau*j/84,d=r*(1+.105*sin(3*a+k*.14)+.065*cos(5*a))
+    pts.push([d*cos(a)+k*.039,k*.079,d*sin(a)*.73])
+   }
+   cable(k===5?red:ivory,pts,.018)
+  }
+ }else if(id==='A-001'){
+  rod(soot,[0,1.4,0],[0,.48,0],.009)
+  for(let i=0;i<3;i++){
+    const x=i*.21-.19,y=.47-i*.38,r=.79-i*.17
+    rod(soot,[x-r,y+.09,0],[x+r,y-.09,0],.013)
+    if(i<2)rod(soot,[x+.21,y-.03,0],[x+.21,y-.38,0],.011)
+    for(const s of [-1,1]){
+     const a=x+s*r,b=y-s*.09
+     rod(soot,[a,b,0],[a,b-.14,0],.009)
+     ball([soot,red,0xd79a25,ivory][(i*2+(s+1)/2)%4],a,b-.21,0,.19,.11,.033).rotation.z=s*.38
+    }
+  }
+ }else if(id==='B-002'){
+  ball(0xa89c82,0,.44,0,.89,.36,.39)
+  for(let j=-2;j<=2;j++){
+   box(soot,j*.29,.46,.32,.22,.098,.08)
+   for(const s of [-1,1]){
+    const a=[j*.27,.33,s*.23],b=[j*.41,-.03,s*.51],c=[b[0]+.12,-.47,b[2]]
+    rod(soot,a,b,.035);rod(soot,b,c,.025);ball(red,...b,.055);box(soot,...c,.16,.04,.11)
+   }
+  }
+  rod(soot,[.26,.63,0],[.26,1.19,0],.018);ball(red,.26,1.19,0,.06)
+ }else{
+  for(const s of [-1,1])for(const z of [-.39,.39])box(soot,s*.64,0,z,.083,2,.1)
+  for(let k=0;k<3;k++){
+   const s=k%2?1:-1
+   for(let j=0;j<10;j++)box(k===1?0xaa7252:ivory,s*(j*.13-.585),-.89+k*.57+j*.057,k*.33-.33,.14,.065,.31)
+   box(soot,0,-.93+k*.57,0,1.46,.065,1)
+  }
+ }
+ root=parent
+ return {root:node,update(){},dispose(){node.children.forEach(o=>o.geometry.dispose())}}
 }
