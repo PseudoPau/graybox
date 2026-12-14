@@ -1,0 +1,42 @@
+{
+  "workId": "egret2-badge",
+  "title": "Rank Badge with Egret",
+  "artist": "Unidentified Chinese maker",
+  "date": "early 18th century",
+  "source": "https://www.metmuseum.org/art/collection/search/68894",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Unidentified Chinese maker, Rank Badge with Egret, early 18th century, The Metropolitan Museum of Art; image CC0; badge cropped to its woven border; surrounding mat removed.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "egret2-badge-pattern",
+      "kind": "abstract",
+      "file": "badge.png",
+      "color": "#6a6a5a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0.05,
+          0.05
+        ],
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.95,
+          0.95
+        ],
+        [
+          0.05,
+          0.95
+        ]
+      ],
+      "motion": "织绣纹样悬空，沿中心缓慢旋转"
+    }
+  ]
+}

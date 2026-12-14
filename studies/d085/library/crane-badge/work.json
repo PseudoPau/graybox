@@ -1,0 +1,42 @@
+{
+  "workId": "crane-badge",
+  "title": "Rank Badge with Manchurian Crane, Wave and Cloud Motifs",
+  "artist": "Unidentified Chinese maker",
+  "date": "early 18th century",
+  "source": "https://www.metmuseum.org/art/collection/search/68861",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Unidentified Chinese maker, Rank Badge with Manchurian Crane, Wave and Cloud Motifs, early 18th century, The Metropolitan Museum of Art; image CC0; badge cropped to its woven border; surrounding paper removed.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "crane-badge-pattern",
+      "kind": "abstract",
+      "file": "badge.png",
+      "color": "#3b3b3b",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0.05,
+          0.05
+        ],
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.95,
+          0.95
+        ],
+        [
+          0.05,
+          0.95
+        ]
+      ],
+      "motion": "黑白织绣纹样悬空，沿中心旋转"
+    }
+  ]
+}

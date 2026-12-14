@@ -1,0 +1,42 @@
+{
+  "workId": "peacock-badge",
+  "title": "Rank Badge with Peacock",
+  "artist": "Unidentified Chinese maker",
+  "date": "18th century",
+  "source": "https://www.metmuseum.org/art/collection/search/69078",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Unidentified Chinese maker, Rank Badge with Peacock, 18th century, The Metropolitan Museum of Art; image CC0; badge cropped to its woven border; surrounding mount removed.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "peacock-badge-pattern",
+      "kind": "abstract",
+      "file": "badge.png",
+      "color": "#5a5a52",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0.05,
+          0.05
+        ],
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.95,
+          0.95
+        ],
+        [
+          0.05,
+          0.95
+        ]
+      ],
+      "motion": "织绣纹样悬空，沿中心缓慢旋转"
+    }
+  ]
+}
