@@ -5,12 +5,12 @@ for(const [key,w] of Object.entries(works)){
  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
  im.onload=()=>tex.needsUpdate=true;im.src=w.url;paints[key]=tex
 }
-function paperRelief(key,w,h,depth,opacity=1){
+function paperRelief(key,w,h,depth,opacity=1,edgeFade=false){
  const g=new T.PlaneGeometry(w,h,44,24),v=g.attributes.position,tint=[]
  for(let i=0;i<v.count;i++){
   const a=v.getX(i)/w,b=v.getY(i)/h
-  const bankEdge=['red','storm','cliff','bridge','cloud'].includes(key)
-  const alpha=bankEdge?smooth((.5-Math.abs(a))/.145)*smooth((b+.5)/.17):1
+  const edge=smooth((.5-Math.abs(a))/.13)*smooth((.5-Math.abs(b))/.11)
+  const alpha=edgeFade?edge:1
   tint.push(1,1,1,alpha)
   v.setZ(i,depth*(.53*cos(a*5)+.09*sin(a*11+b*3)+.15*b))
  }
@@ -32,7 +32,7 @@ for(const side of [-1,1]){
 }
 const banks=[]
 function bank(key,x,y,t,w,h,yaw,bend,opacity=1){
- const object=paperRelief(key,w,h,bend,opacity)
+ const object=paperRelief(key,w,h,bend,opacity,true)
  object.position.set(x,y,-t);object.rotation.y=yaw;scene.add(object)
  banks.push({object,t,key,x,y})
  return object
@@ -44,10 +44,14 @@ bank('cloud',4,4.4,56,23,7.8,-.24,1.6,.73)
 bank('red',7.85,2.05,57,19,10.68,-.78,2.1)
 bank('cliff',-4.6,2.36,55,9.7,9.5,1.06,1.25)
 bank('maple',3.3,1.35,63,3.55,7.2,-.74,.62)
-bank('falls',-3.35,1.68,67,2.32,8.55,.82,.83)
 bank('bridge',-5.9,1.39,75,13.1,7.2,1.23,.72)
 bank('bridge',6.1,1.1,78,13.1,7.2,-1.29,.72)
 bank('cloud',-3,4.8,97,30,10,.04,2,.59)
+// E01 additional ridge layers: same painting material at different depths and angles.
+bank('cliff',-6.6,2.8,36,18,7.4,.66,.95,.72)
+bank('red',6.9,3.1,43,16,8.2,-.52,1.12,.58)
+bank('storm',-7.1,4.4,51,25,9.6,.34,1.5,.5)
+bank('cloud',6.4,4.7,59,27,8.6,-.28,1.6,.46)
 // Project Wright's paper and stone onto the actual piers and arches.
 for(const o of sections[6].children){
  const g=o.geometry
@@ -138,6 +142,23 @@ for(let n=0;n<33;n++){
  tree.rotation.y=-side*(.35+.34*sin(n*4))
  valley.add(tree)
 }
+// E01 shore contact: low reeds and roots, not billboard vegetation.
+root=valley
+for(let n=0;n<86;n++){
+ const side=n%2?1:-1,t=35+n*.42+sin(n*3.1)*.4
+ if(t>70)break
+ const x=side*(2.05+.42*Math.sin(n*1.7)),h=.28+.58*(.5+.5*Math.sin(n*5.3))
+ blade([0x405b38,0x8a8b4d,0x6b6a43,0xb5a86a][n%4],x,waterline(t)-.06,-t,.10+.05*(n%3),h,.5*Math.sin(n))
+}
+for(let n=0;n<18;n++){
+ const side=n%2?1:-1,t=38+n*1.7
+ rod(0x5a4a32,[side*2.0,waterline(t)-.12,-t],[side*(2.25+.16*Math.sin(n)),waterline(t)+.08,-t-.4],.018)
+}
+// E01 mist veils close the far ridges without hiding the river.
+bank('cloud',-2.4,3.2,47,30,8.4,.02,1.4,.22)
+bank('cloud',2.2,3.8,57,34,9.0,-.04,1.6,.18)
+bank('cloud',-.6,4.4,67,38,9.6,.02,1.7,.14)
+
 // Hand-built interpretations for the four drawing studies in this reach.
 const studies=new Set(catalogue.slice(0,12).map(item=>item[0]).filter(id=>id!=='A-003'))
 function maquette(id){
@@ -328,3 +349,51 @@ const tidePassage=(()=>{
    })
  }
 })()
+
+// E02: three loggia planes at different depths. At the bridge view they overlap
+// into one arcade; sideways or fore/aft they separate. No invented 3D geometry.
+const portalEvent=new T.Group();scene.add(portalEvent)
+const portalPlanes=[]
+for(let i=0;i<3;i++){
+ const s=i+1
+ const mat=new T.MeshBasicMaterial({map:paints.bridge,transparent:true,alphaTest:.06,depthWrite:false,side:T.DoubleSide,toneMapped:false,opacity:.88})
+ const p=new T.Mesh(new T.PlaneGeometry(4.2*s,2.31*s),mat)
+ p.position.set(.30,1.05,-80-4*i);p.renderOrder=12+i
+ portalEvent.add(p);portalPlanes.push(p)
+}
+portalEvent.visible=false
+// E03: collection opens a set of Kandinsky-derived arcs around the disc berth.
+const discEvent=new T.Group();discEvent.position.set(-1.04,1.18,-14*11.2);scene.add(discEvent)
+const discArcs=[]
+const arcCols=[0xbe3b2b,0x2f5f86,0x6b557d,0x17151a,0xc59a4a]
+for(let i=0;i<5;i++){
+ const inner=.62+i*.18,outer=inner+.045
+ const g=new T.RingGeometry(inner,outer,48,1,i*.42,3.6-i*.18)
+ const m=new T.MeshBasicMaterial({color:arcCols[i],transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide,toneMapped:false})
+ const o=new T.Mesh(g,m);o.position.z=.02+i*.015;o.rotation.z=i*.33
+ discEvent.add(o);discArcs.push(o)
+}
+let portalFrame=0,discFrame=0
+function artEvents(dt){
+ portalEvent.visible=pos>4.9&&pos<7.3
+ if(portalEvent.visible){
+  const target=Math.max(0,1-Math.abs(pos-6.0)/.9)
+  portalEvent.rotation.z=.018*Math.sin(clock*.25)*(1-target)
+  portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
+ }
+ const found=!!db.found['A-010']
+ const want=found?1:0
+ discFrame+=(want-discFrame)*(1-Math.exp(-3.4*dt))
+ discEvent.visible=pos>10.35&&pos<12.6
+ if(discEvent.visible){
+  discEvent.rotation.z=.06*Math.sin(clock*.18)*(1-discFrame)+clock*.025*discFrame
+  discArcs.forEach((o,i)=>{
+   const a=discFrame
+   o.rotation.z=i*.33+clock*.12*(i%2?1:-1)*a
+   o.position.x=(i-2)*.10*a
+   o.position.y=(i%2?1:-1)*.05*a
+   o.scale.setScalar(1+.36*a+.035*Math.sin(clock*.7+i))
+   o.material.opacity=.14+.72*a
+  })
+ }
+}

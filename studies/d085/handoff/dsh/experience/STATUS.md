@@ -1,0 +1,40 @@
+# D085 experience · STATUS
+
+## Snapshot
+- Branch: `dsh/d085-experience` (worktree `~/Documents/dev/graybox-d085-experience`)
+- Base: `eb57942` (start pack), merged P03/P04 library through `d41f240`; 68 works / 71 parts
+- Runtime HTML: `studies/d085/LivingArchive.html` (generated)
+- Local server: `python3 -m http.server 8017` from `studies/d085`
+- Entry: http://127.0.0.1:8017/LivingArchive.html
+
+## Done
+- A0 baseline: real Chrome/WebGL forward screenshots at 0, 1, 3, 4.5, 6, 7.5, 9.5, 10, 11, 13, 15, 17.86; reverse started. Evidence `evidence/A0-baseline/`.
+- Asset merge: P03/P04 cherry-picked; `check.cjs 71` passes.
+- Runtime asset expansion: 20 keys in `integration/works.cjs`; sources heading now data-derived.
+- E01: paper edge fade fixed; four extra ridge layers at 36–59; screenshots at 1.4/3/4.5.
+- E02: three transparent bridge planes at z=-80/-84/-88; align at pos 6.0; screenshots at 5.2/6.0/6.8.
+- E03: Kandinsky collection event; disc disappears and five arcs open; tested by clicking the real find at pos 10.89; screenshots before/after at 10.89/11.4.
+- Build + smoke: build succeeds with `NODE_PATH=/Users/zhwei/Documents/dev/graybox/eyes/node_modules`; smoke PASS (4 assertions).
+- Debug hook only with `?debug=1` for deterministic evidence.
+
+## Latest iteration (post-A0)
+- E01 edges now fade on all paper banks; removed the giant floating waterfall card; added shore reeds/roots and three mist veils.
+- Runtime pages downsampled to 760, cutouts 640/520; HTML ~21 MB.
+- Real browser regression: collected A-010, reset through dialog (`found: []`), reverse moved from 17.86 to ~17.79 with speed ◀; only favicon 404.
+- New evidence: `evidence/B-events/voyage-*.png`, `E02-side-v2.png`, `E03-before-v2.png`, `E03-after-v2.png`, `reverse-v2.png`, `regression.json`.
+
+## In progress / known issues
+- E01 still has some floating collectible maquettes and a few paper cards; needs a second composition pass, but the biggest waterfall card is gone.
+- E02 alignment is readable as nested bridge arches; side view and 5.2/6.0/6.8 evidence captured. Could still make the alignment more explicit.
+- E03 before/after and reset are tested; next-voyage persistence and reverse arrival still to test.
+- `ruskin/serlio/vitruvius`, `camera/claude`, and page material are loaded but not placed; do not use as generic floating pages.
+- HTML is ~21 MB after runtime page inclusion; reduce page texture sizes if load/frame time is poor.
+- Reverse is functional but headless SwiftShader is slow; real browser reverse test needs longer/again.
+- Browser console only favicon 404; no JS errors in captured run.
+
+## Next
+1. E01 second pass: reduce/reframe large red/blue cards, add foreground shore contact.
+2. E02 side-view + reverse evidence; possibly swap bridge planes for Ruskin/Serlio fragments if cleaner.
+3. E03 persist/revisit/reset test; move arcs if occluded.
+4. Studio placement for camera/Claude with attribution.
+5. Full forward/reverse and interaction regression.

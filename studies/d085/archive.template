@@ -402,6 +402,7 @@ function frame(t){
  cam.position.x+=dx
  cam.rotation.y-=Math.atan((bend(pos+.44)-dx)/6.16)
  paperMotion()
+ artEvents(dt)
  const shade=smooth((pos-9.33)/1.09)*(1-smooth((pos-11.15)/1.24))
  scene.fog.color.lerp(new T.Color(0x30272a),shade)
  scene.background.lerp(new T.Color(0x554344),shade)
@@ -417,6 +418,7 @@ function frame(t){
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=pause?'继续':'悬停';$('speed').textContent=Math.abs(cruise)>=2.95?'巡航':'加速';$('reverse').textContent=cruise<0?'正航':'倒航'
 
 }
+if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},state(){return{pos,end:ended,pause,speed,found:Object.keys(db.found)}}}
 requestAnimationFrame(frame)
 })()
 </script></html>
