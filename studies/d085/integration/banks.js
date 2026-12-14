@@ -44,8 +44,6 @@ bank('cloud',4,4.4,56,23,7.8,-.24,1.6,.73)
 bank('red',7.85,2.05,57,19,10.68,-.78,2.1)
 bank('cliff',-4.6,2.36,55,9.7,9.5,1.06,1.25)
 bank('maple',3.3,1.35,63,3.55,7.2,-.74,.62)
-bank('bridge',-5.9,1.39,75,13.1,7.2,1.23,.72)
-bank('bridge',6.1,1.1,78,13.1,7.2,-1.29,.72)
 bank('cloud',-3,4.8,97,30,10,.04,2,.59)
 // E01 additional ridge layers: same painting material at different depths and angles.
 bank('cliff',-6.6,2.8,36,18,7.4,.66,.95,.72)
@@ -82,6 +80,7 @@ function paperMotion(){
  for(const {object,t,key,x,y} of banks){
    const dist=t+cam.position.z
    object.visible=dist<38&&dist> -15
+   if(key==='bridge'&&portalEvent.visible)object.visible=false
    if(key==='cloud')object.position.x=x+.57*sin(.13*clock+t)
    if(key==='falls')object.position.y=y+.052*sin(clock*3)
  }
@@ -354,14 +353,24 @@ const tidePassage=(()=>{
 // into one arcade; sideways or fore/aft they separate. No invented 3D geometry.
 const portalEvent=new T.Group();scene.add(portalEvent)
 const portalPlanes=[]
+const portalTex=paints.bridge.clone();portalTex.needsUpdate=true
+portalTex.repeat.set(.16,.50);portalTex.offset.set(.42,.10)
 for(let i=0;i<3;i++){
  const s=i+1
- const mat=new T.MeshBasicMaterial({map:paints.bridge,transparent:true,alphaTest:.06,depthWrite:false,side:T.DoubleSide,toneMapped:false,opacity:.88})
- const p=new T.Mesh(new T.PlaneGeometry(4.2*s,2.31*s),mat)
- p.position.set(.30,1.05,-80-4*i);p.renderOrder=12+i
+ const mat=new T.MeshBasicMaterial({map:portalTex,transparent:true,alphaTest:.06,depthWrite:false,side:T.DoubleSide,toneMapped:false,opacity:.94})
+ const p=new T.Mesh(new T.PlaneGeometry(3.5*s,3.5*s),mat)
+ p.position.set(.30,1.15,-80-4*i);p.renderOrder=12+i
  portalEvent.add(p);portalPlanes.push(p)
 }
 portalEvent.visible=false
+// Ink arches: three scaled line-arches that only read as one at the bridge view.
+const portalLines=[]
+for(let i=0;i<3;i++){
+ const r=1.45*(i+1),pts=[]
+ for(let j=0;j<=64;j++){const a=Math.PI-j*Math.PI/64;pts.push(new T.Vector3(r*Math.cos(a),r*Math.sin(a),0))}
+ const line=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x2a211a,transparent:true,opacity:.9,depthWrite:false}))
+ line.position.set(.30,1.05,-80-4*i);portalEvent.add(line);portalLines.push(line)
+}
 // E03: collection opens a set of Kandinsky-derived arcs around the disc berth.
 const discEvent=new T.Group();discEvent.position.set(-1.04,1.18,-14*11.2);scene.add(discEvent)
 const discArcs=[]
@@ -379,7 +388,8 @@ function artEvents(dt){
  if(portalEvent.visible){
   const target=Math.max(0,1-Math.abs(pos-6.0)/.9)
   portalEvent.rotation.z=.018*Math.sin(clock*.25)*(1-target)
-  portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
+  portalLines.forEach((l,i)=>{l.material.opacity=.35+.55*smooth(1-Math.abs(pos-6)/1.1);l.rotation.z=.015*Math.sin(clock*.3+i)*(1-target)})
+ portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
  }
  const found=!!db.found['A-010']
  const want=found?1:0

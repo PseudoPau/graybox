@@ -12,7 +12,7 @@
 - Asset merge: P03/P04 cherry-picked; `check.cjs 71` passes.
 - Runtime asset expansion: 20 keys in `integration/works.cjs`; sources heading now data-derived.
 - E01: paper edge fade fixed; four extra ridge layers at 36–59; screenshots at 1.4/3/4.5.
-- E02: three transparent bridge planes at z=-80/-84/-88; align at pos 6.0; screenshots at 5.2/6.0/6.8.
+- E02: three cropped bridge-arch planes + three ink line-arches at z=-80/-84/-88; procedural bridge banks removed during the event; 5.2/6.0/6.8 evidence `E02-*-arch.png`.
 - E03: Kandinsky collection event; disc disappears and five arcs open; tested by clicking the real find at pos 10.89; screenshots before/after at 10.89/11.4.
 - Build + smoke: build succeeds with `NODE_PATH=/Users/zhwei/Documents/dev/graybox/eyes/node_modules`; smoke PASS (4 assertions).
 - Debug hook only with `?debug=1` for deterministic evidence.
@@ -30,7 +30,7 @@
 
 ## In progress / known issues
 - E01 still has some floating collectible maquettes and a few paper cards; needs a second composition pass, but the biggest waterfall card is gone.
-- E02 alignment is readable as nested bridge arches; side view and 5.2/6.0/6.8 evidence captured. Could still make the alignment more explicit.
+- E02 now has a single-arch crop and ink line-arches; the 6.0 view reads as nested arch frames, but the original procedural bridge still dominates. Could go further with a pure line event.
 - E03 before/after and reset are tested; next-voyage persistence and reverse arrival still to test.
 - `ruskin/serlio/vitruvius` remain loaded but unused; `camera/claude` now placed in the studio. Four page scans remain in the library but are out of runtime.
 - HTML is ~18 MB after removing unused page scans; still needs load/frame timing.
