@@ -1,6 +1,6 @@
 # D085 Living Archive · DSH milestone review
 
-- Branch `dsh/d085-experience`; remote milestone `b25159c` (API commit), local worktree `a1e74ea` plus uncommitted studio/persistence pass.
+- Branch `dsh/d085-experience`; remote milestone `755a060` (API commit), local last commit `4660ec4`.
 - Library: P03/P04 merged, `check.cjs 71` → 68 works / 71 parts.
 - Run: `cd studies/d085 && python3 -m http.server 8017`, open `LivingArchive.html`.
 - Build: `NODE_PATH=/Users/zhwei/Documents/dev/graybox/eyes/node_modules node integration/build.cjs`; smoke PASS.
@@ -24,5 +24,7 @@
 - `evidence/B-events/`: voyage sequence, E01 variants, E02 side, E03 before/after, reset/reverse, `regression.json`.
 - `storyboard/storyboard-v2.png`, `ASSET-MAP.md`, `STATUS.md`.
 
-## Decision needed
-- Whether to keep studio tabletop cards (camera/Claude) at current scale/position, or remove from room and use only in later viewing event.
+## Acceptance position
+- Keep the studio tabletop cards; they read as objects on the desk at arrival.
+- E01/E02/E03 are all present on the continuous route; E02 is a pure line-portal event, E03 persists through refresh/reset/next voyage.
+- Remaining polish: E01 collectible maquettes, final route-wide color grade, and a real-GPU user session (current hardware numbers are headless ANGLE Metal).

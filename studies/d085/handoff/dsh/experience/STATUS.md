@@ -2,6 +2,7 @@
 
 ## Snapshot
 - Branch: `dsh/d085-experience` (worktree `~/Documents/dev/graybox-d085-experience`)
+- Remote milestone: `755a060` (API commit); local last commit `4660ec4`
 - Base: `eb57942` (start pack), merged P03/P04 library through `d41f240`; 68 works / 71 parts
 - Runtime HTML: `studies/d085/LivingArchive.html` (generated)
 - Local server: `python3 -m http.server 8017` from `studies/d085`
@@ -27,6 +28,12 @@
 - Runtime pages downsampled to 760, cutouts 640/520; HTML ~21 MB.
 - Real browser regression: collected A-010, reset through dialog (`found: []`), reverse moved from 17.86 to ~17.79 with speed ◀; only favicon 404.
 - New evidence: `evidence/B-events/voyage-*.png`, `E02-side-v2.png`, `E03-before-v2.png`, `E03-after-v2.png`, `reverse-v2.png`, `regression.json`.
+
+## Final acceptance snapshot
+- Full forward flight reaches 17.86; reverse reaches 0.18; no console errors; video 13.9 MB.
+- Hardware ANGLE Metal: load 4.2 s, 58.5 fps.
+- P03/P04 merged; 68 works / 71 parts.
+- E01/E02/E03 each have real browser before/after evidence.
 
 ## In progress / known issues
 - E01 still has floating collectible maquettes; the biggest waterfall card is gone. Needs a final composition pass.
