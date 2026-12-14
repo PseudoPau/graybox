@@ -1,0 +1,44 @@
+{
+  "workId": "fisheye-hall-page",
+  "title": "View in Fisheye perspective of a Hall with Columns and Cross Rib Vaulting",
+  "artist": "Hans Pesser",
+  "date": "ca. 1610–20",
+  "source": "https://www.metmuseum.org/art/collection/search/654212",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Hans Pesser, View in Fisheye perspective of a Hall with Columns and Cross Rib Vaulting, ca. 1610–20, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "fisheye-hall-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}

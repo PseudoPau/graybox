@@ -1,0 +1,44 @@
+{
+  "workId": "pozzo-perspective-page",
+  "title": "Perspectiva pictorum et architectorum",
+  "artist": "Andrea Pozzo",
+  "date": "1693",
+  "source": "https://www.metmuseum.org/art/collection/search/376192",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Andrea Pozzo, Perspectiva pictorum et architectorum, 1693, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "pozzo-perspective-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页，缓慢旋转",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}

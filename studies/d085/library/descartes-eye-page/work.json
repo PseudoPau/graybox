@@ -1,0 +1,44 @@
+{
+  "workId": "descartes-eye-page",
+  "title": "La Dioptrique, figure 11",
+  "artist": "René Descartes",
+  "date": "1637",
+  "source": "https://commons.wikimedia.org/wiki/File:Dioptrique_figure_11.jpg",
+  "license": "PD",
+  "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "credit": "René Descartes, La Dioptrique, figure 11, 1637; Wikimedia Commons, public domain; full diagram preserved as a material page.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "descartes-eye-page-page",
+      "kind": "abstract",
+      "file": "page.png",
+      "color": "#6f6a5e",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整幅图作为漂浮书页，像一张观看的说明",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}

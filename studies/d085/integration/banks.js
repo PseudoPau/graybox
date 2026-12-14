@@ -1,16 +1,17 @@
 // Plates share textures between archive and scenery. Deform the cut edges in depth.
+const artRules={t01:{mist:1},t02:{structure:0,recursive:0},t03:{field:1},t04:{density:1}}
 const paints={}
 for(const [key,w] of Object.entries(works)){
  const im=document.createElement('img'),tex=new T.Texture(im)
  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4
  im.onload=()=>tex.needsUpdate=true;im.src=w.url;paints[key]=tex
 }
-function paperRelief(key,w,h,depth,opacity=1){
+function paperRelief(key,w,h,depth,opacity=1,edgeFade=false){
  const g=new T.PlaneGeometry(w,h,44,24),v=g.attributes.position,tint=[]
  for(let i=0;i<v.count;i++){
   const a=v.getX(i)/w,b=v.getY(i)/h
-  const bankEdge=['red','storm','cliff','bridge','cloud'].includes(key)
-  const alpha=bankEdge?smooth((.5-Math.abs(a))/.145)*smooth((b+.5)/.17):1
+  const edge=smooth((.5-Math.abs(a))/.13)*smooth((.5-Math.abs(b))/.11)
+  const alpha=edgeFade?edge:1
   tint.push(1,1,1,alpha)
   v.setZ(i,depth*(.53*cos(a*5)+.09*sin(a*11+b*3)+.15*b))
  }
@@ -32,9 +33,9 @@ for(const side of [-1,1]){
 }
 const banks=[]
 function bank(key,x,y,t,w,h,yaw,bend,opacity=1){
- const object=paperRelief(key,w,h,bend,opacity)
+ const object=paperRelief(key,w,h,bend,opacity,true)
  object.position.set(x,y,-t);object.rotation.y=yaw;scene.add(object)
- banks.push({object,t,key,x,y})
+ banks.push({object,t,key,x,y,baseOpacity:opacity})
  return object
 }
 sections[3].clear()
@@ -44,10 +45,12 @@ bank('cloud',4,4.4,56,23,7.8,-.24,1.6,.73)
 bank('red',7.85,2.05,57,19,10.68,-.78,2.1)
 bank('cliff',-4.6,2.36,55,9.7,9.5,1.06,1.25)
 bank('maple',3.3,1.35,63,3.55,7.2,-.74,.62)
-bank('falls',-3.35,1.68,67,2.32,8.55,.82,.83)
-bank('bridge',-5.9,1.39,75,13.1,7.2,1.23,.72)
-bank('bridge',6.1,1.1,78,13.1,7.2,-1.29,.72)
 bank('cloud',-3,4.8,97,30,10,.04,2,.59)
+// E01 additional ridge layers: same painting material at different depths and angles.
+bank('cliff',-6.6,2.8,36,18,7.4,.66,.95,.72)
+bank('red',6.9,3.1,43,16,8.2,-.52,1.12,.58)
+bank('storm',-7.1,4.4,51,25,9.6,.34,1.5,.5)
+bank('cloud',6.4,4.7,59,27,8.6,-.28,1.6,.46)
 // Project Wright's paper and stone onto the actual piers and arches.
 for(const o of sections[6].children){
  const g=o.geometry
@@ -78,13 +81,15 @@ function paperMotion(){
  for(const {object,t,key,x,y} of banks){
    const dist=t+cam.position.z
    object.visible=dist<38&&dist> -15
+   if(key==='bridge'&&portalEvent.visible)object.visible=false
+   object.material.opacity=(banks.find(b=>b.object===object)?.baseOpacity??1)*(key==='cloud'?artRules.t01.mist:1)
    if(key==='cloud')object.position.x=x+.57*sin(.13*clock+t)
    if(key==='falls')object.position.y=y+.052*sin(clock*3)
  }
 }
 function sources(){
  const list=document.createElement('details'),heading=document.createElement('summary')
- heading.textContent='沿途图源 · 12 件';list.append(heading)
+ heading.textContent='沿途图源 · '+Object.keys(works).length+' 件';list.append(heading)
  for(const w of Object.values(works)){
    const p=document.createElement('p'),a=document.createElement('a')
    a.href=w.source;a.target='_blank';a.rel='noopener';a.textContent=w.credit+' ↗';a.style.color='#87462d'
@@ -105,6 +110,7 @@ function onInk(id,holder,e){
  return g.getImageData(0,0,1,1).data[3]>42
 }
 
+function shoreEdge(t,side){return 2.16+.37*cos(t*.47+side)+.34*sin(t*.21)}
 // Topographic shelves continue beneath the paintings. Use the same river datum on both sides.
 sections[4].clear();sections[5].clear()
 const valley=new T.Group();scene.add(valley)
@@ -113,7 +119,7 @@ for(const side of [-1,1]){
  for(let i=0;i<p.count;i++){
    const q=p.getX(i)+.5,t=32+56*(.5-p.getY(i))
    const profile=smooth((t-32)/15)*(1-smooth((t-66)/21))
-   const toe=2.16+.37*cos(t*.47+side)+.34*sin(t*.21)
+   const toe=shoreEdge(t,side)
    const x=toe+q*12
    const rock=.54+.19*cos(t*.46+side*2+x*.39)+.14*sin(t*.93+x*.76)+.06*sin(t*2.8-x)
    const crest=rock*profile*(1.9+4.3*q)*smooth(q*4)
@@ -134,10 +140,31 @@ for(let n=0;n<33;n++){
  const kind=t>64?n%3:(n%5===0?1:0),tree=trees[kind].clone()
  const size=.47+.51*(.5+.5*sin(n*7.84))
  tree.scale.set(side*size*(.74+.26*cos(n)),size,1)
- tree.position.set(side*(2.72+.69*sin(n*1.92)),waterline(t)-.17,-t)
+ tree.position.set(side*(shoreEdge(t,side)+.56+.62*sin(n*1.92)),waterline(t)-.17,-t)
  tree.rotation.y=-side*(.35+.34*sin(n*4))
  valley.add(tree)
 }
+// E01 shore contact: low reeds and roots, not billboard vegetation.
+root=valley
+for(let n=0;n<86;n++){
+ const side=n%2?1:-1,t=35+n*.42+sin(n*3.1)*.4
+ if(t>70)break
+ const x=side*(shoreEdge(t,side)-.12+.31*Math.sin(n*1.7)),h=.28+.58*(.5+.5*Math.sin(n*5.3))
+ blade([0x405b38,0x8a8b4d,0x6b6a43,0xb5a86a][n%4],x,waterline(t)-.06,-t,.10+.05*(n%3),h,.5*Math.sin(n))
+}
+for(let n=0;n<18;n++){
+ const side=n%2?1:-1,t=38+n*1.7
+ rod(0x5a4a32,[side*(shoreEdge(t,side)-.14),waterline(t)-.12,-t],[side*(shoreEdge(t,side)+.11+.16*Math.sin(n)),waterline(t)+.08,-t-.4],.018)
+}
+// E01 mist veils close the far ridges without hiding the river.
+bank('cloud',-2.4,3.2,47,30,8.4,.02,1.4,.22)
+bank('cloud',2.2,3.8,57,34,9.0,-.04,1.6,.18)
+bank('cloud',-.6,4.4,67,38,9.6,.02,1.7,.14)
+// T01 low weather bands ride the same shore/river datum; dense/sparse via artRules.t01.mist.
+bank('cloud',-2.1,1.05,41,24,2.6,.015,.85,.17)
+bank('cloud',1.9,1.2,50,26,2.8,-.02,1.0,.15)
+bank('cloud',-1.3,1.35,59,28,3.0,.03,1.1,.13)
+
 // Hand-built interpretations for the four drawing studies in this reach.
 const studies=new Set(catalogue.slice(0,12).map(item=>item[0]).filter(id=>id!=='A-003'))
 function maquette(id){
@@ -328,3 +355,126 @@ const tidePassage=(()=>{
    })
  }
 })()
+
+// E02: three loggia planes at different depths. At the bridge view they overlap
+// into one arcade; sideways or fore/aft they separate. No invented 3D geometry.
+const portalEvent=new T.Group();scene.add(portalEvent)
+const portalPlanes=[]
+// Ink arches: three scaled line-arches that only read as one at the bridge view.
+const portalLines=[],portalInners=[],portalBlocks=[]
+const portalStone=new T.MeshBasicMaterial({color:0x6b5441,transparent:true,opacity:.68,depthWrite:false})
+for(let i=0;i<3;i++){
+ const r=1.25*(i+1),pts=[new T.Vector3(-r,-1.15,0),new T.Vector3(-r,0,0)]
+ for(let j=0;j<=64;j++){const a=Math.PI-j*Math.PI/64;pts.push(new T.Vector3(r*Math.cos(a),r*Math.sin(a),0))}
+ pts.push(new T.Vector3(r,-1.15,0))
+ const line=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0x2a211a,transparent:true,opacity:.9,depthWrite:false}))
+ line.position.set(.30,.25,-80-4*i);portalEvent.add(line);portalLines.push(line)
+ // Recursive second arch from the same center and spring line.
+ const ri=r*.56,ip=[new T.Vector3(-ri,-1.15,0),new T.Vector3(-ri,0,0)]
+ for(let j=0;j<=40;j++){const a=Math.PI-j*Math.PI/40;ip.push(new T.Vector3(ri*Math.cos(a),ri*Math.sin(a),0))}
+ ip.push(new T.Vector3(ri,-1.15,0))
+ const inner=new T.Line(new T.BufferGeometry().setFromPoints(ip),new T.LineBasicMaterial({color:0x2a211a,transparent:true,opacity:.55,depthWrite:false}))
+ inner.position.copy(line.position);inner.position.z=.05;portalEvent.add(inner);portalInners.push(inner)
+ // Stone nodes (voussoirs) at the same angular skeleton. No new centre.
+ for(const [rr,base,angles,size,tang] of [[r,line,16,.075,.40],[ri,inner,10,.055,.28]]){
+  for(let k=0;k<angles;k++){
+   const a=(k+.5)*Math.PI/angles
+   const b=new T.Mesh(new T.BoxGeometry(size,tang,size*.8),portalStone)
+   b.position.set(.30+rr*Math.cos(a),.25+rr*Math.sin(a),base.position.z+.02)
+   b.rotation.z=a;portalEvent.add(b);portalBlocks.push({b,depth:i,inner:base===inner})
+  }
+ }
+}
+// E03: collection opens a set of Kandinsky-derived arcs around the disc berth.
+const discEvent=new T.Group();discEvent.position.set(-1.04,1.18,-14*11.2);scene.add(discEvent)
+const discArcs=[],discField=[],discRays=[]
+const arcCols=[0xbe3b2b,0x2f5f86,0x6b557d,0x17151a,0xc59a4a]
+const fieldSpecs=[
+ [0xbe3b2b,3.8,.16,.55,1.02,.05,-.34],
+ [0x2f5f86,1.1,2.9,-1.05,.88,.08,.24],
+ [0xc59a4a,2.7,.12,-.15,1.7,.04,-.52],
+ [0x17151a,1.25,1.65,.38,.86,.09,.72]
+]
+for(const [color,w,h,x,y,z,rot] of fieldSpecs){
+ const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color,transparent:true,opacity:.04,depthWrite:false,side:T.DoubleSide,toneMapped:false}))
+ m.position.set(x,y,z);m.rotation.z=rot;discEvent.add(m);discField.push(m)
+}
+for(let i=0;i<8;i++){
+ const a=i*Math.PI/4,pts=[new T.Vector3(.38*Math.cos(a),.38*Math.sin(a),.06),new T.Vector3(1.55*Math.cos(a),1.55*Math.sin(a),.06)]
+ const l=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:arcCols[i%arcCols.length],transparent:true,opacity:.18,depthWrite:false}))
+ l.rotation.z=i*.18;discEvent.add(l);discRays.push(l)
+}
+for(let i=0;i<5;i++){
+ const inner=.62+i*.18,outer=inner+.045
+ const g=new T.RingGeometry(inner,outer,48,1,i*.42,3.6-i*.18)
+ const m=new T.MeshBasicMaterial({color:arcCols[i],transparent:true,opacity:.16,depthWrite:false,side:T.DoubleSide,toneMapped:false})
+ const o=new T.Mesh(g,m);o.position.z=.02+i*.015;o.rotation.z=i*.33
+ discEvent.add(o);discArcs.push(o)
+}
+// T04: seeded fiber fans from the same shore/cleft datum. A/B by artRules.t04.density.
+const fiberRoot=new T.Group();scene.add(fiberRoot)
+const fiberBranches=[]
+function fiberLine(col,pts,width=.018,level=0){
+ if(pts.length<2)return
+ const l=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:col,transparent:true,opacity:.5,depthWrite:false}))
+ l.userData={level,base:.34+.16*(1-level/3)};fiberRoot.add(l);fiberBranches.push(l)
+}
+function branchFiber(x,y,z,dx,dy,dz,len,level,col,seed){
+ const n=5,pts=[]
+ for(let j=0;j<=n;j++){
+  const u=j/n
+  pts.push(new T.Vector3(x+dx*len*u+Math.sin(seed+u*4)*.12*u,y+dy*len*u+Math.sin(seed*1.7+u*5)*.09*u,z+dz*len*u))
+ }
+ fiberLine(col,pts,.018,level)
+ if(level<2){
+  for(let k=0;k<2;k++){
+   const q=pts[2+k],a=seed+k*1.4+level
+   branchFiber(q.x,q.y,q.z,dx+Math.cos(a)*.26,dy+Math.abs(Math.sin(a))*.18,dz+Math.sin(a)*.16,len*.52,level+1,col,seed+.7+k)
+  }
+ }
+}
+// Replace the inherited loop tangles at stations 14–15 with the controlled T04 fan.
+sections[14].clear();sections[15].clear()
+{
+ const seeds=[];
+ for(let side of [-1,1])for(let j=0;j<5;j++){
+  const t=188+j*5.2+side*1.4,x=side*(shoreEdge(t,side)-.10),y=waterline(t)+.16,z=-t
+  seeds.push([t,side,x,y,z])
+ }
+ for(const [t,side,x,y,z] of seeds){
+  const col=[0xe4d5b8,0x9e7d58,0xb93c20,0x5b8b84,0xd9c29a][Math.round(t)%5]
+  branchFiber(x,y,z,side*(.65+.2*Math.sin(t)),.55+.2*Math.sin(t*.7),.1,.80+ .3*Math.sin(t*.3),0,col,t*.37)
+ }
+}
+let portalFrame=0,discFrame=0
+function artEvents(dt){
+ portalEvent.visible=pos>4.9&&pos<7.3
+ if(portalEvent.visible){
+  const target=Math.max(0,1-Math.abs(pos-6.0)/.9)
+  portalEvent.rotation.z=.018*Math.sin(clock*.25)*(1-target)
+  const peek=.35+.55*smooth(1-Math.abs(pos-6)/1.1)
+  portalLines.forEach((l,i)=>{l.material.opacity=peek;l.rotation.z=.015*Math.sin(clock*.3+i)*(1-target)})
+  portalInners.forEach((l,i)=>{l.visible=!!artRules.t02.recursive;l.material.opacity=peek*.58;l.rotation.z=.015*Math.sin(clock*.3+i+1)*(1-target)})
+  portalBlocks.forEach(({b,depth,inner})=>{b.visible=!!artRules.t02.structure&&(artRules.t02.recursive||!inner);b.material.opacity=.58+.22*smooth(1-Math.abs(pos-6)/1.1);b.rotation.x=.06*Math.sin(clock*.28+depth)})
+  portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
+ }
+ fiberRoot.visible=pos>12.35&&pos<16.15
+ fiberBranches.forEach(b=>{b.visible=artRules.t04.density<.45?b.userData.level===0:true;b.material.opacity=b.userData.base*(artRules.t04.density<.45?1.25:1)})
+ const found=!!db.found['A-010']
+ const want=found?1:0
+ discFrame+=(want-discFrame)*(1-Math.exp(-3.4*dt))
+ discEvent.visible=pos>10.35&&pos<12.6
+ if(discEvent.visible){
+  discEvent.rotation.z=.06*Math.sin(clock*.18)*(1-discFrame)+clock*.025*discFrame
+  discArcs.forEach((o,i)=>{
+   const a=discFrame
+   o.rotation.z=i*.33+clock*.12*(i%2?1:-1)*a
+   o.position.x=(i-2)*.10*a
+   o.position.y=(i%2?1:-1)*.05*a
+   o.scale.setScalar(1+.36*a+.035*Math.sin(clock*.7+i))
+   o.material.opacity=.14+.72*a
+  })
+  discField.forEach((m,i)=>{m.visible=!!artRules.t03.field;m.material.opacity=.018+.25*discFrame;m.rotation.z=fieldSpecs[i][6]+(i%2?1:-1)*.16*discFrame;m.scale.setScalar(.92+.12*discFrame+.02*Math.sin(clock*.6+i))})
+  discRays.forEach((l,i)=>{l.visible=!!artRules.t03.field;l.material.opacity=.10+.52*discFrame;l.scale.set(1,.45+.55*discFrame+.08*Math.sin(clock*.5+i),1);l.rotation.z=i*.18+clock*.09*(i%2?1:-1)*discFrame})
+ }
+}

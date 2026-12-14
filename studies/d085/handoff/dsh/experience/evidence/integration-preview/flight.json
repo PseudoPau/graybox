@@ -1,0 +1,20 @@
+{
+  "arrived": {
+    "pos": 17.86,
+    "end": true,
+    "pause": true,
+    "speed": 0,
+    "found": []
+  },
+  "reversed": {
+    "pos": 0.21167055280464,
+    "end": false,
+    "pause": false,
+    "speed": -1.518480521291783,
+    "found": []
+  },
+  "errors": [
+    "console:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "videoBytes": 12216296
+}

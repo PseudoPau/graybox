@@ -1,0 +1,44 @@
+{
+  "workId": "piranesi-pompeii-plan-page",
+  "title": "Large plan of the entrance of the town of Pompeii, and its surrounding buildings, from \"Antiquités de Pompeïa, tome premier, Antiquités de la Grande Grèce...\" (Antiquities of Pompeii, volume one, Antiquities of Great Greece...), volume 1, plate 2",
+  "artist": "Francesco Piranesi",
+  "date": "1804",
+  "source": "https://www.metmuseum.org/art/collection/search/408020",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Francesco Piranesi, Large plan of the entrance of the town of Pompeii, and its surrounding buildings, from \"Antiquités de Pompeïa, tome premier, Antiquités de la Grande Grèce...\" (Antiquities of Pompeii, volume one, Antiquities of Great Greece...), volume 1, plate 2, 1804, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "piranesi-pompeii-plan-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页，像一张展开的城图",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}

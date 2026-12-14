@@ -1,0 +1,1209 @@
+[
+  {
+    "workId": "arch-fragment",
+    "part": "arch-fragment-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/463777",
+    "file": "object.png",
+    "size": [
+      1399,
+      647
+    ],
+    "bytes": 1907386,
+    "alphaCoverage": 0.8929,
+    "outlinePoints": 143,
+    "sha256": "d71d42c8ed3e8d15f3c5476611c8b69984b6c32acf30e9529e324f6e9b4b63ce"
+  },
+  {
+    "workId": "arch-model-a",
+    "part": "arch-model-a-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/317485",
+    "file": "object.png",
+    "size": [
+      1174,
+      1400
+    ],
+    "bytes": 2658432,
+    "alphaCoverage": 0.7913,
+    "outlinePoints": 202,
+    "sha256": "3984f3fdbe31e52fe2794a325e3bb245267cf3225e69a6f1eaabd5c55043820b"
+  },
+  {
+    "workId": "arch-model-b",
+    "part": "arch-model-b-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/317516",
+    "file": "object.png",
+    "size": [
+      895,
+      1400
+    ],
+    "bytes": 2243657,
+    "alphaCoverage": 0.8202,
+    "outlinePoints": 231,
+    "sha256": "6d42ee8d5ed576ee4653012d91caf2cf9ee7b2e6953eada190251f6ebf266592"
+  },
+  {
+    "workId": "arch-model-c",
+    "part": "arch-model-c-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/317517",
+    "file": "object.png",
+    "size": [
+      1337,
+      1500
+    ],
+    "bytes": 3428669,
+    "alphaCoverage": 0.6462,
+    "outlinePoints": 330,
+    "sha256": "7440c287bea9702a7c093baa0523c6a19329cf57e1bb2253dcdfae4b1d1b691b"
+  },
+  {
+    "workId": "arch-model-d",
+    "part": "arch-model-d-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/317472",
+    "file": "object.png",
+    "size": [
+      1102,
+      1500
+    ],
+    "bytes": 3341055,
+    "alphaCoverage": 0.8414,
+    "outlinePoints": 323,
+    "sha256": "daa6da485dea199b0194eafd07b2ab1995b7669c3a12012773883dfc4a7b0b90"
+  },
+  {
+    "workId": "arched-vestibule-page",
+    "part": "arched-vestibule-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/363294",
+    "file": "page.png",
+    "size": [
+      1024,
+      1600
+    ],
+    "bytes": 2504947,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "98ec51c67dc59477a8ad94a552a0c92e1c2fe891f00c65a9a2e2d4a499ddae33"
+  },
+  {
+    "workId": "bull-capital",
+    "part": "bull-capital-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/324025",
+    "file": "object.png",
+    "size": [
+      1399,
+      1400
+    ],
+    "bytes": 3243931,
+    "alphaCoverage": 0.6901,
+    "outlinePoints": 502,
+    "sha256": "d89ab0c9559cd5e030c6b39dce38b62ea6cb547ab7e0859b0d735e56962e1875"
+  },
+  {
+    "workId": "camera-obscura",
+    "part": "camera-obscura-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/631211",
+    "file": "object.png",
+    "size": [
+      1500,
+      1147
+    ],
+    "bytes": 2386518,
+    "alphaCoverage": 0.6751,
+    "outlinePoints": 89,
+    "sha256": "2c21e43258bcb200fb22475f6c32d3bb78fb8a8bd498594733b3e86c50fce39a"
+  },
+  {
+    "workId": "claude-glass",
+    "part": "claude-glass-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC BY",
+    "source": "https://commons.wikimedia.org/wiki/File:Claude_Lorrain_mirror_in_shark_skin_case,_believed_at_one_ti_Wellcome_L0057559.jpg",
+    "file": "object.png",
+    "size": [
+      1227,
+      1500
+    ],
+    "bytes": 3368156,
+    "alphaCoverage": 0.6256,
+    "outlinePoints": 291,
+    "sha256": "c5402be2e6c82357c1abb5dfe3147725a3f3a1650fa1f8dea677a98e195be3d6"
+  },
+  {
+    "workId": "column-capital-2",
+    "part": "column-capital-2-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/551890",
+    "file": "object.png",
+    "size": [
+      1500,
+      1047
+    ],
+    "bytes": 2896865,
+    "alphaCoverage": 0.7669,
+    "outlinePoints": 314,
+    "sha256": "4ca3591c9654b701e0ae59fdf6b38678b780d9b0d1411886b26b3f4f8eb2a803"
+  },
+  {
+    "workId": "column-capital",
+    "part": "column-capital-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/551889",
+    "file": "object.png",
+    "size": [
+      1400,
+      1013
+    ],
+    "bytes": 2491548,
+    "alphaCoverage": 0.7901,
+    "outlinePoints": 235,
+    "sha256": "b703dcbb5d0c609146c7ed77a445779dffe02f25eed48e1914766ae32377940a"
+  },
+  {
+    "workId": "constable-cloud",
+    "part": "constable-cloud-mass",
+    "kind": "cloud",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/727706",
+    "file": "cloud.png",
+    "size": [
+      1300,
+      469
+    ],
+    "bytes": 1116977,
+    "alphaCoverage": 0.7381,
+    "outlinePoints": 89,
+    "sha256": "19c70911c9f7782f8e1d2078055a82cfc43a7912eee6db1c6b52435262338008"
+  },
+  {
+    "workId": "corbel-c",
+    "part": "corbel-c-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/465968",
+    "file": "object.png",
+    "size": [
+      1500,
+      1048
+    ],
+    "bytes": 2168295,
+    "alphaCoverage": 0.484,
+    "outlinePoints": 273,
+    "sha256": "f0f1eaa3f15d00239651cdebe33eec08182a295b271f6c6cb27b9712f5e980a8"
+  },
+  {
+    "workId": "corbel-d",
+    "part": "corbel-d-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/471047",
+    "file": "object.png",
+    "size": [
+      1500,
+      723
+    ],
+    "bytes": 2058329,
+    "alphaCoverage": 0.7074,
+    "outlinePoints": 332,
+    "sha256": "cdac2c7501a6ebe93c9b4395740f0ce5bc1732530c7028f837a68065ccd9faf9"
+  },
+  {
+    "workId": "corbel-face",
+    "part": "corbel-face-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/463615",
+    "file": "object.png",
+    "size": [
+      1225,
+      1400
+    ],
+    "bytes": 3238655,
+    "alphaCoverage": 0.7729,
+    "outlinePoints": 361,
+    "sha256": "b293154f3be30b24ea78c4c5d718c30c581abf41e6091c1a7b43acf0d1e6c1c7"
+  },
+  {
+    "workId": "corbel-figure",
+    "part": "corbel-figure-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/467409",
+    "file": "object.png",
+    "size": [
+      980,
+      1400
+    ],
+    "bytes": 2616073,
+    "alphaCoverage": 0.8299,
+    "outlinePoints": 526,
+    "sha256": "e4782ddaa3436c3d253aabc044f8c7092bfbe1e35f57ad6b28ec113ecb425f0f"
+  },
+  {
+    "workId": "crane-badge",
+    "part": "crane-badge-pattern",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/68861",
+    "file": "badge.png",
+    "size": [
+      780,
+      800
+    ],
+    "bytes": 673133,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "5efaa4573d8639ce763b20dc5afc811f7cbfc0a86591741ac3f7084a142ce059"
+  },
+  {
+    "workId": "denis-cloud",
+    "part": "denis-cloud-mass",
+    "kind": "cloud",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/438642",
+    "file": "cloud.png",
+    "size": [
+      1400,
+      1213
+    ],
+    "bytes": 2897660,
+    "alphaCoverage": 0.1518,
+    "outlinePoints": 1129,
+    "sha256": "225d9e866047bb9c05c1cab1af6e2b545086c5cdede7cf70b5434e8b435ed83b"
+  },
+  {
+    "workId": "descartes-eye-page",
+    "part": "descartes-eye-page-page",
+    "kind": "abstract",
+    "usage": "material",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Dioptrique_figure_11.jpg",
+    "file": "page.png",
+    "size": [
+      1600,
+      908
+    ],
+    "bytes": 1286588,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "8e2620f6b2598450e224c4abcbaf7495f6872e1c1d4006f377dfb7eb1dbaed3c"
+  },
+  {
+    "workId": "diaper-badge",
+    "part": "diaper-badge-pattern",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/68934",
+    "file": "badge.png",
+    "size": [
+      795,
+      800
+    ],
+    "bytes": 1055202,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "9278663ef6367c9361fa152ebfbf04efdd0aecc2479e31c5b4832a588704d24d"
+  },
+  {
+    "workId": "durer-perspective-page",
+    "part": "durer-perspective-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/366555",
+    "file": "page.png",
+    "size": [
+      1600,
+      592
+    ],
+    "bytes": 2325874,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "2c612b35c9cbd66ebd3e913d11215132a3a999b6de3a6f225208c823afcafd7e"
+  },
+  {
+    "workId": "egret-badge",
+    "part": "egret-badge-pattern",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/68892",
+    "file": "badge.png",
+    "size": [
+      900,
+      816
+    ],
+    "bytes": 1583831,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "3a45ac477122b0d8e84e8920ea237b9f7da9f2a7aa37c7e82e8d48d78f3801a3"
+  },
+  {
+    "workId": "egret2-badge",
+    "part": "egret2-badge-pattern",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/68894",
+    "file": "badge.png",
+    "size": [
+      900,
+      847
+    ],
+    "bytes": 1458064,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "ec88a4043ac670ef10b8c1233d856295b0f5f511fcee504f939b5ec13c6af211"
+  },
+  {
+    "workId": "eisen-kegon",
+    "part": "eisen-kegon-fall",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/55150",
+    "file": "waterfall.png",
+    "size": [
+      379,
+      1400
+    ],
+    "bytes": 1137782,
+    "alphaCoverage": 0.6513,
+    "outlinePoints": 436,
+    "sha256": "375cf96628378ccc87481539df2d5f3d2e94292f1ee2ba1285d991d1b099cce8"
+  },
+  {
+    "workId": "fisheye-hall-page",
+    "part": "fisheye-hall-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/654212",
+    "file": "page.png",
+    "size": [
+      1600,
+      962
+    ],
+    "bytes": 3403139,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "19d057ee919b613d1f839267c00ee8fdaa17320b1c7e8b22b35c03808b194c47"
+  },
+  {
+    "workId": "helena-water",
+    "part": "helena-water-surface",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/899646",
+    "file": "water.png",
+    "size": [
+      1400,
+      693
+    ],
+    "bytes": 2223744,
+    "alphaCoverage": 0.5151,
+    "outlinePoints": 110,
+    "sha256": "01a0a9267a1f9bd12b45407dd5a65bbc19864884d1b177d83985a5cbf00162e0"
+  },
+  {
+    "workId": "hiroshige-mist",
+    "part": "hiroshige-mist-material",
+    "kind": "cloud",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/36520",
+    "file": "material.png",
+    "size": [
+      1083,
+      1600
+    ],
+    "bytes": 3133143,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "7b60cce365842d355667cab0ac7ef2bef0355811a731b7ce6599291b0cb0b773"
+  },
+  {
+    "workId": "hokusai-kanaya-fuji",
+    "part": "hokusai-kanaya-fuji-material",
+    "kind": "mountain",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/56365",
+    "file": "material.png",
+    "size": [
+      1600,
+      1093
+    ],
+    "bytes": 3881815,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "111fbac04e2829d26a68639ef36c0b6c9e1544bd66b45d5b539fa7cad19f7d96"
+  },
+  {
+    "workId": "hokusai-nakahara-fuji",
+    "part": "hokusai-nakahara-fuji-material",
+    "kind": "mountain",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/56384",
+    "file": "material.png",
+    "size": [
+      1600,
+      1074
+    ],
+    "bytes": 3726088,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "2129bf3f65aa9b87840b5960843d4fd39437f1aa3d75decfdc10bc67ad97a58f"
+  },
+  {
+    "workId": "hokusai-red-fuji-met",
+    "part": "hokusai-red-fuji-met-mass",
+    "kind": "mountain",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/55736",
+    "file": "fuji.png",
+    "size": [
+      1400,
+      787
+    ],
+    "bytes": 2517258,
+    "alphaCoverage": 0.509,
+    "outlinePoints": 1500,
+    "sha256": "40350ef14311d99b65222c4de36ef6e9f01893fc83054181da5ab2b69ab1ae24"
+  },
+  {
+    "workId": "hokusai-red-fuji",
+    "part": "hokusai-red-fuji-peak",
+    "kind": "mountain",
+    "usage": "cutout",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Fuji_southern_wind_clear_morning.jpg",
+    "file": "fuji.png",
+    "size": [
+      1400,
+      759
+    ],
+    "bytes": 2511944,
+    "alphaCoverage": 0.4776,
+    "outlinePoints": 858,
+    "sha256": "34238f92dd2d136ca057511112c0cf29713ae157c838e5464d507b304d2a9d00"
+  },
+  {
+    "workId": "hokusai-storm-fuji",
+    "part": "hokusai-storm-fuji-mass",
+    "kind": "mountain",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/36492",
+    "file": "fuji.png",
+    "size": [
+      1400,
+      800
+    ],
+    "bytes": 2114625,
+    "alphaCoverage": 0.7129,
+    "outlinePoints": 572,
+    "sha256": "c0412e95100b4b8401879713118d99a8f192241d101fad34241544e7bbbd7d48"
+  },
+  {
+    "workId": "hokusai-wave-crest",
+    "part": "hokusai-wave-crest-detail",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/39799",
+    "file": "crest.png",
+    "size": [
+      1400,
+      1015
+    ],
+    "bytes": 2873008,
+    "alphaCoverage": 0.2819,
+    "outlinePoints": 1344,
+    "sha256": "556405ed5815d18e1715250cfdc7a42165f19fbdbc4ed0e42df7f9ac36522ecd"
+  },
+  {
+    "workId": "hokusai-wave",
+    "part": "hokusai-wave-water",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/56186",
+    "file": "wave.png",
+    "size": [
+      1020,
+      1200
+    ],
+    "bytes": 2148086,
+    "alphaCoverage": 0.1976,
+    "outlinePoints": 21,
+    "sha256": "1b65b8061dec44d83b90047124f5ed6a8cfca1689dfcdba76b06f197bfa29e17"
+  },
+  {
+    "workId": "ionic-capital",
+    "part": "ionic-capital-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/252838",
+    "file": "object.png",
+    "size": [
+      900,
+      553
+    ],
+    "bytes": 526191,
+    "alphaCoverage": 0.4033,
+    "outlinePoints": 204,
+    "sha256": "1abce799b048cbd6224387abcb3150625a744c97db5911bbe6b08d2948eebde5"
+  },
+  {
+    "workId": "kameda-waterfall",
+    "part": "kameda-waterfall-lines",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/53465",
+    "file": "waterfall.png",
+    "size": [
+      380,
+      1100
+    ],
+    "bytes": 772285,
+    "alphaCoverage": 0.1672,
+    "outlinePoints": 556,
+    "sha256": "480ab450d6d0063f1324807d2bab7e89b35257010c0eafc1c48687a058e439fd"
+  },
+  {
+    "workId": "kandinsky-composition8",
+    "part": "kandinsky-composition8-motif",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_July_1923.jpg",
+    "file": "composition8.png",
+    "size": [
+      997,
+      1100
+    ],
+    "bytes": 1162239,
+    "alphaCoverage": 0.6914,
+    "outlinePoints": 39,
+    "sha256": "c426d3d1ed4e20722d93747497f4735fe7c5a87046fdfe500b4da3a681ce953f"
+  },
+  {
+    "workId": "kano-mist",
+    "part": "kano-mist-material",
+    "kind": "cloud",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/45070",
+    "file": "material.png",
+    "size": [
+      579,
+      1600
+    ],
+    "bytes": 1570983,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "ae8b413c24ef4fc7aa2e16f76f6bbdb87c9aca564a3cea6e6bfbc5f2a37225ee"
+  },
+  {
+    "workId": "kano-waterfall-maple",
+    "part": "kano-waterfall-maple-lines",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/45735",
+    "file": "waterfall.png",
+    "size": [
+      594,
+      1200
+    ],
+    "bytes": 1227633,
+    "alphaCoverage": 0.1963,
+    "outlinePoints": 1297,
+    "sha256": "fcd72d4976567f6f5a856a60f271dc194f66adbfe7c80d84686f99eb69804053"
+  },
+  {
+    "workId": "leopard-badge",
+    "part": "leopard-badge-pattern",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/68969",
+    "file": "badge.png",
+    "size": [
+      1000,
+      962
+    ],
+    "bytes": 2264794,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "c9a7b477dffe2e9e846ef03a348e5311aa39ca7816e1b97e238957cf6f5a508a"
+  },
+  {
+    "workId": "lionel-cloud",
+    "part": "lionel-cloud-mass",
+    "kind": "cloud",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/341074",
+    "file": "cloud.png",
+    "size": [
+      1200,
+      836
+    ],
+    "bytes": 1747335,
+    "alphaCoverage": 0.2142,
+    "outlinePoints": 710,
+    "sha256": "c1a131409cc4af708c3219e4fcbf620e57af00066a9d1396edb82576bc692681"
+  },
+  {
+    "workId": "lissitzky-proun93",
+    "part": "lissitzky-proun93-arcs",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Lissitzky_Proun_93.jpg",
+    "file": "proun93.png",
+    "size": [
+      898,
+      900
+    ],
+    "bytes": 838679,
+    "alphaCoverage": 0.0865,
+    "outlinePoints": 28,
+    "sha256": "9b958ef369c458670982b254bc9eb729f5566b02098233bbd0aa717cc41c1181"
+  },
+  {
+    "workId": "owen-jones-ornament",
+    "part": "owen-jones-ornament-panel10",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/891631",
+    "file": "ornament.png",
+    "size": [
+      900,
+      707
+    ],
+    "bytes": 1275359,
+    "alphaCoverage": 0.711,
+    "outlinePoints": 54,
+    "sha256": "3fe12e0aaec818be4ebc2de78b731fb21c34e06f7b78b49c3e026ecdf3cd1a91"
+  },
+  {
+    "workId": "palladio-four-books-page",
+    "part": "palladio-four-books-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/355053",
+    "file": "page.png",
+    "size": [
+      1081,
+      1600
+    ],
+    "bytes": 3187020,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "c8ea3b41b10c3d16d43ae67e93f410c9e212330e7f86111e577f214c38f2deba"
+  },
+  {
+    "workId": "palladio-villa-page",
+    "part": "palladio-villa-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/698058",
+    "file": "page.png",
+    "size": [
+      1121,
+      1600
+    ],
+    "bytes": 3498483,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "853fef67fa96bfa6facb7c74318f289d1b43ab699af8399d54493f5a0e4d217b"
+  },
+  {
+    "workId": "peacock-badge",
+    "part": "peacock-badge-pattern",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/69078",
+    "file": "badge.png",
+    "size": [
+      678,
+      700
+    ],
+    "bytes": 651103,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "e148e3a5ea931da40ea50b0afa6aa3b38b92b9eaeaeacf8b54e98e9b95f56eb4"
+  },
+  {
+    "workId": "piranesi-pompeii-plan-page",
+    "part": "piranesi-pompeii-plan-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/408020",
+    "file": "page.png",
+    "size": [
+      1600,
+      1118
+    ],
+    "bytes": 2833845,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "cdb8a23a8344a45a2115d6f62363a152d6be47548c0ab9874f6032d70ca27c63"
+  },
+  {
+    "workId": "piranesi-pompeii-view-page",
+    "part": "piranesi-pompeii-view-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/408024",
+    "file": "page.png",
+    "size": [
+      1600,
+      1112
+    ],
+    "bytes": 2942876,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "3405d8429bcf56f578a360c0bc7842a555b1c45907a42cf0e35df430c7bd4a3f"
+  },
+  {
+    "workId": "piranesi-sections-page",
+    "part": "piranesi-sections-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/408021",
+    "file": "page.png",
+    "size": [
+      1600,
+      1107
+    ],
+    "bytes": 3758838,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "c43883ecd70d9dc7a459573599576ae4ab4c0b163dd7a479b1f1b9dc9dbb2b90"
+  },
+  {
+    "workId": "polychrome-fragment",
+    "part": "polychrome-fragment-object",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/48783",
+    "file": "object.png",
+    "size": [
+      1304,
+      1500
+    ],
+    "bytes": 2198884,
+    "alphaCoverage": 0.9355,
+    "outlinePoints": 244,
+    "sha256": "c693fbce170a13863d645895b6a17d5b6a80da807d5686af51894998c9d5ec09"
+  },
+  {
+    "workId": "pozzo-perspective-page",
+    "part": "pozzo-perspective-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/376192",
+    "file": "page.png",
+    "size": [
+      1047,
+      1600
+    ],
+    "bytes": 3890605,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "ab87599409514968fefe4a336250c174bf45bf691e0de8b666c5bb9d1dc0cd30"
+  },
+  {
+    "workId": "ruskin-loggia-page",
+    "part": "ruskin-loggia-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/342383",
+    "file": "page.png",
+    "size": [
+      1014,
+      1600
+    ],
+    "bytes": 3061514,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "4b101463393b91d997032099ec6c954c0301717ada2dad1d809d2f1452c091aa"
+  },
+  {
+    "workId": "ruskin-loggia-page",
+    "part": "ruskin-loggia-page-cutout",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/342383",
+    "file": "cutout.png",
+    "size": [
+      761,
+      1200
+    ],
+    "bytes": 2587948,
+    "alphaCoverage": 0.7999,
+    "outlinePoints": 1003,
+    "sha256": "18bef61a6b3bf9cf9fb50cc93c10f21bc4d0c8f4dfd1661b5fa9e655219301a1"
+  },
+  {
+    "workId": "sacerdotal-atrium-page",
+    "part": "sacerdotal-atrium-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/335683",
+    "file": "page.png",
+    "size": [
+      977,
+      1600
+    ],
+    "bytes": 2872815,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "188ca0187ab698c15aa9426c21b0bce3f2ca3ea7adf57fedabc6fff883eadc7b"
+  },
+  {
+    "workId": "serlio-portal-page",
+    "part": "serlio-portal-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/356974",
+    "file": "page.png",
+    "size": [
+      1233,
+      1600
+    ],
+    "bytes": 4146234,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "2b390c006a9903d0747d56d30135be4541c16bc5c2120d09a8928057047274e4"
+  },
+  {
+    "workId": "serlio-portal-page",
+    "part": "serlio-portal-page-cutout",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/356974",
+    "file": "cutout.png",
+    "size": [
+      728,
+      1200
+    ],
+    "bytes": 2611797,
+    "alphaCoverage": 0.6805,
+    "outlinePoints": 3037,
+    "sha256": "ebe564d4b8ee14a48d50e67c8b98cc5d5d0110ab938232b596767bbfa0b9e5eb"
+  },
+  {
+    "workId": "serlio-third-book-page",
+    "part": "serlio-third-book-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/356957",
+    "file": "page.png",
+    "size": [
+      1185,
+      1600
+    ],
+    "bytes": 3211044,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "f666c024b6c59e2ea087ae421c94fd5c802777b9b022d90b17aa15560b88fb6e"
+  },
+  {
+    "workId": "shitao-cliff",
+    "part": "shitao-cliff-wall",
+    "kind": "mountain",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/49171",
+    "file": "cliff.png",
+    "size": [
+      1000,
+      980
+    ],
+    "bytes": 1989113,
+    "alphaCoverage": 0.3352,
+    "outlinePoints": 3114,
+    "sha256": "72fb1acfe9d155dea00bb7dca40254e38847980a427491a8ce8b5d9b781bdc36"
+  },
+  {
+    "workId": "shitao-mountain",
+    "part": "shitao-mountain-peak",
+    "kind": "mountain",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/49183",
+    "file": "mountain.png",
+    "size": [
+      689,
+      773
+    ],
+    "bytes": 891279,
+    "alphaCoverage": 0.0928,
+    "outlinePoints": 132,
+    "sha256": "a5a789a2bdc5adcf66fff607dbe9f2d6344a8b4b19577f0cdecca2f5e7803e4a"
+  },
+  {
+    "workId": "stage-set-page",
+    "part": "stage-set-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/344012",
+    "file": "page.png",
+    "size": [
+      1600,
+      1196
+    ],
+    "bytes": 3452945,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "1af6282869cfd7b8cd7f37a5d2e34de3bafa3a51ef30f4f8845599d4729d44c7"
+  },
+  {
+    "workId": "stencil-pines",
+    "part": "stencil-pines-pattern",
+    "kind": "abstract",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/70008",
+    "file": "stencil.png",
+    "size": [
+      696,
+      900
+    ],
+    "bytes": 291448,
+    "alphaCoverage": 0.4492,
+    "outlinePoints": 1011,
+    "sha256": "b7e703edf4a9f9c79c338e64214efdeaaa50a325f47c524cc9e5c9a34922722e"
+  },
+  {
+    "workId": "tani-waterfall",
+    "part": "tani-waterfall-lines",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/53466",
+    "file": "waterfall.png",
+    "size": [
+      380,
+      1100
+    ],
+    "bytes": 808606,
+    "alphaCoverage": 0.2383,
+    "outlinePoints": 919,
+    "sha256": "351ba26eebae9a7b49247a7169e012abe39e78d55201b855348ac4fbc37d1a4c"
+  },
+  {
+    "workId": "vitruvius-arch-page",
+    "part": "vitruvius-arch-page-page",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/366277",
+    "file": "page.png",
+    "size": [
+      1256,
+      1600
+    ],
+    "bytes": 3474805,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "c8696b96fcc9b4c49945aa5563629e55adac7b7d203d63c78dcc32e46ea2d8d5"
+  },
+  {
+    "workId": "vitruvius-arch-page",
+    "part": "vitruvius-arch-page-cutout",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/366277",
+    "file": "cutout.png",
+    "size": [
+      911,
+      1100
+    ],
+    "bytes": 2301470,
+    "alphaCoverage": 0.3484,
+    "outlinePoints": 1034,
+    "sha256": "aa56e5837c199409089806065aab3a85dde562ffcf4d43c7d1c8cf85e43bb576"
+  },
+  {
+    "workId": "wright-alcoves",
+    "part": "wright-alcoves-arches",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405722",
+    "file": "alcoves.png",
+    "size": [
+      1500,
+      1007
+    ],
+    "bytes": 3420222,
+    "alphaCoverage": 0.3504,
+    "outlinePoints": 309,
+    "sha256": "b479d804e8628c5935128612f8e8039f7ee41ea82c2c12426926747ec97e467e"
+  },
+  {
+    "workId": "wright-aqueduct",
+    "part": "wright-aqueduct-pier",
+    "kind": "architecture",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405721",
+    "file": "aqueduct.png",
+    "size": [
+      1200,
+      660
+    ],
+    "bytes": 1771584,
+    "alphaCoverage": 0.2495,
+    "outlinePoints": 58,
+    "sha256": "fb77e683ccde2205a0821b71dcbd0ac0696a6b4725eae7f6676b2a7125362c1b"
+  },
+  {
+    "workId": "wright-buildings",
+    "part": "wright-buildings-material",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405728",
+    "file": "material.png",
+    "size": [
+      1600,
+      1101
+    ],
+    "bytes": 3050556,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "604996e4b72390ef184c0264cc184a5d4a6ddd89a3f1b59c5c6fe44fcbd139d7"
+  },
+  {
+    "workId": "wright-ruins",
+    "part": "wright-ruins-material",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405720",
+    "file": "material.png",
+    "size": [
+      1600,
+      1204
+    ],
+    "bytes": 4089944,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "4e2340cdbea6e2e082fbb084ff6bb0f6880a7827ee620bad41805b876d420f7b"
+  },
+  {
+    "workId": "wright-street",
+    "part": "wright-street-material",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405729",
+    "file": "material.png",
+    "size": [
+      1600,
+      1105
+    ],
+    "bytes": 2930384,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "95af76753917ed2181d8c09cbbe718fa02874320c4b73c07b55879cd86c973af"
+  },
+  {
+    "workId": "wright-tower",
+    "part": "wright-tower-material",
+    "kind": "architecture",
+    "usage": "material",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405730",
+    "file": "material.png",
+    "size": [
+      1600,
+      1103
+    ],
+    "bytes": 3018448,
+    "alphaCoverage": 1.0,
+    "outlinePoints": 4,
+    "sha256": "f89d558913c852e4d0ae39b9ea70d58ce7caa520048b3856152bb84dd8b29a61"
+  },
+  {
+    "workId": "yanagawa-waterfall",
+    "part": "yanagawa-waterfall-fall",
+    "kind": "water",
+    "usage": "cutout",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/56838",
+    "file": "waterfall.png",
+    "size": [
+      409,
+      1400
+    ],
+    "bytes": 1060178,
+    "alphaCoverage": 0.7546,
+    "outlinePoints": 190,
+    "sha256": "afb1344e578ab5abd2f1964ec91e1a9ce7d3d019e4b5ee1b96423384c0de3508"
+  }
+]

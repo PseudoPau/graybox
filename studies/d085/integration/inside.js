@@ -193,7 +193,7 @@ function approach(){
  wash.uniforms.t.value=pos
  jungle.visible=pos>.45&&pos<2.53
  river.visible=pos>.69&&pos<17.83; pulse.value=clock
- veins.visible=pos>10.5&&pos<16.25
+ veins.visible=pos>10.5&&pos<12.35
  if(pos<1.92){
    const haze=smooth((pos-.68)/.27)*(1-smooth((pos-.98)/.51))
    scene.fog.near=10-8*haze;scene.fog.far=56-41*haze-27*smooth((pos-1.35)/.57)

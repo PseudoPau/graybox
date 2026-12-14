@@ -1,0 +1,43 @@
+{
+  "labels": [
+    "轴测分解",
+    "放大镜",
+    "构图八号 · 圆",
+    "Proun 93"
+  ],
+  "collected": {
+    "pos": 10.89,
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": [
+      "A-010"
+    ]
+  },
+  "reloaded": {
+    "pos": 11.4,
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": [
+      "A-010"
+    ]
+  },
+  "reset": {
+    "pos": 0,
+    "end": false,
+    "pause": false,
+    "speed": 0,
+    "found": []
+  },
+  "next": {
+    "pos": 0.0617116988931569,
+    "end": false,
+    "pause": false,
+    "speed": 0.9753850180730163,
+    "found": [
+      "A-010"
+    ]
+  },
+  "errs": []
+}

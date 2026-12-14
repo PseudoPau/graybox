@@ -20,6 +20,13 @@ Graybox 是我的 World Building 实验地，一个持续长大的开放世界�
 
 *连续尺度的视觉试画，作为后续空间构建的艺术方向，并非实时渲染。*
 
+## 临时集成预览 · 2026-12-14
+
+- 分支：`integration/graybox-unified-preview`（临时，不是发布版本）
+- 代码基线：Codex `codex/d085-integration` `9aa061e` + DSH `dsh/d085-experience` `4b3266c`；合并节点 `f6f1959`
+- 当前入口：[统一预览页](graybox-mvp/public/final/studies/integration-preview/index.html) · [所有场景目录](graybox-mvp/public/final/scenes.html) · [LivingArchive 源文件](studies/d085/LivingArchive.html)
+- 本页记录：分支处理状态、同机位前后对照、完整正/倒航录像、测试结果、已知设计问题。临时预览只用于整体检验，不替代作者验收。
+
 ## Building the World
 
 Graybox 以网页为运行环境，探索程序化构造、精制资产与艺术编排的协作方式。生成器、算法、材质和可执行 Skill 从实际创作需求中产生；必要时借助 Blender 等 DCC 或 AI 生产资产，再进入网页中的世界。这些能力既服务于当前世界，也逐渐成为我在其他 3D 创作、空间设计与工具研发中可以复用的个人技术资产。Graybox 是它们的试验场：在真实的创作问题中发现、构建、验证工具，再用新的工具打开下一轮创作。

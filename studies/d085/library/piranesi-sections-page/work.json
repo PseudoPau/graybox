@@ -1,0 +1,44 @@
+{
+  "workId": "piranesi-sections-page",
+  "title": "Cross-sections of Pompeii",
+  "artist": "Francesco Piranesi",
+  "date": "1804",
+  "source": "https://www.metmuseum.org/art/collection/search/408021",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Francesco Piranesi, Cross-sections, which show the different aspects of the buildings shown in the plan of Pompeii [the preceding plate], from \"Antiquités de Pompeïa, tome premier, Antiquités de la Grande Grèce...\" (Antiquities of Pompeii, volume one, Antiquities of Great Greece...), volume 1, plate 3, 1804, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "piranesi-sections-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页，像剖面被展开",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}

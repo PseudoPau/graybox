@@ -1,0 +1,9 @@
+{
+  "branch": "integration/graybox-unified-preview",
+  "renderer": "Chrome headless ANGLE Metal",
+  "viewport": "1440x900",
+  "loadMs": 3537,
+  "domMs": 3532,
+  "fps": 49.5,
+  "htmlBytes": 17120173
+}

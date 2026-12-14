@@ -1,0 +1,44 @@
+{
+  "workId": "palladio-four-books-page",
+  "title": "I quattro libri dell'architettura di Andrea Palladio. Ne'quale dopo un breue trattato de' cinque ordini",
+  "artist": "Andrea Palladio",
+  "date": "1581",
+  "source": "https://www.metmuseum.org/art/collection/search/355053",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Andrea Palladio, I quattro libri dell'architettura di Andrea Palladio. Ne'quale dopo un breue trattato de' cinque ordini, 1581, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "palladio-four-books-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页，保留图框",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}

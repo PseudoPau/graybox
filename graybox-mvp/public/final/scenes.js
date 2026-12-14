@@ -3,6 +3,8 @@
 // replacement for the older worlds.
 
 export const scenes = [
+  {id: 'unified-preview', title: 'D085 · 统一预览（临时集成）', entry: 'studies/integration-preview/index.html',
+   group: 'current', contract: false, note: 'Codex 9aa061e + DSH 4b3266c；临时集成，不是发布'},
   {id: 'letter', title: '沿折边进入湿信', entry: 'studies/production-recollection/letter-entry.html',
    group: 'current', contract: true, note: '纸、折边、纸内；W/S 可停可退'},
   {id: 'hill', title: '山丘 · 洞口与浅水', entry: 'studies/production-recollection/hill-slice.html',

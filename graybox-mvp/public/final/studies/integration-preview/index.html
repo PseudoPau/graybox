@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graybox · Unified Preview</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#ece9df;color:#22271f;font:14px/1.65 -apple-system,"Segoe UI","PingFang SC",sans-serif}main{max-width:1180px;margin:0 auto;padding:28px 22px 60px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.18em;color:#7c755f}.title{font:400 34px/1.15 Georgia,"Songti SC",serif;margin:8px 0 6px}.lead{max-width:880px;color:#4e5548}.badge{display:inline-block;padding:3px 9px;border:1px solid #b65c37;color:#9d4a2c;border-radius:999px;font-size:11px;margin-right:6px}.links a{color:#884b2f;margin-right:16px}.panel{background:#f7f4eb;border:1px solid #d3cdbd;padding:18px;margin:20px 0}.frame{width:100%;height:72vh;border:1px solid #c9c2b1;background:#1b2730}iframe{width:100%;height:100%;border:0}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #ddd6c5;vertical-align:top}th{font:10px ui-monospace,monospace;letter-spacing:.12em;color:#756d5a}h2{font:400 22px Georgia,"Songti SC",serif;margin:26px 0 10px}h3{font:600 13px ui-monospace,monospace;letter-spacing:.1em;color:#615b4b}img{max-width:100%;height:auto;border:1px solid #cfc7b4}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.note{background:#f0e7d8;border-left:4px solid #b65c37;padding:12px 16px}.code{font-family:ui-monospace,monospace;font-size:12px}.status-int{color:#315e46}.status-alt{color:#7e6a3c}.status-out{color:#8a4f3b}@media(max-width:760px){.grid{grid-template-columns:1fr}.title{font-size:28px}.frame{height:58vh}}
+</style>
+</head>
+<body><main>
+<p class="eyebrow">GRAYBOX · TEMPORARY UNIFIED PREVIEW · NOT A RELEASE</p>
+<h1 class="title">Graybox — Unified Preview</h1>
+<p class="lead"><span class="badge">临时集成</span> 这一页是 2026-12-14 的阶段性整体检验：Codex 的连续航行/制动/交互系统与 DSH 的艺术、资产候选第一次在同一份完整航程里运行。它不是正式版本，也不代表 T03/T04 的美术验收。</p>
+<div class="links"><a href="./LivingArchive.html" target="_blank">完整窗口打开 LivingArchive ↗</a><a href="./full-flight.webm" target="_blank">完整正航/倒航录像 ↗</a><a href="https://github.com/PseudoPau/graybox/blob/integration/graybox-unified-preview/studies/d085/handoff/dsh/experience/INTEGRATION-PREVIEW.md" target="_blank">集成报告 ↗</a></div>
+<section class="panel"><iframe src="./LivingArchive.html" title="Graybox unified preview LivingArchive" loading="lazy"></iframe></section>
+<p class="note"><b>当前快照：</b>Codex 基线 <span class="code">9aa061e</span> + DSH 艺术候选 <span class="code">4b3266c</span>；合并节点 <span class="code">f6f1959</span>；集成提交 <span class="code">7b2f092</span>。分支 <span class="code">integration/graybox-unified-preview</span>。T02 已按作者决定切换为纯线默认；T03/T04 的默认效果仍未冻结。</p>
+<h2>分支处理状态</h2>
+<table><thead><tr><th>分支</th><th>commit</th><th>状态</th><th>说明</th></tr></thead><tbody>
+<tr><td>codex/d085-integration</td><td>9aa061e</td><td class="status-int">已集成</td><td>最新稳定基线；制动、反向与交互修复保留。</td></tr>
+<tr><td>dsh/d085-experience</td><td>4b3266c</td><td class="status-int">已集成</td><td>P03/P04 资产、T01–T04 艺术候选、工作室乐器与证据快照。</td></tr>
+<tr><td>dsh/d085-library</td><td>d41f240</td><td class="status-int">已集成</td><td>68 works / 71 parts；运行库树与艺术快照无差异。</td></tr>
+<tr><td>codex/d084-* / dsh/d084-production / codex/d083-tide</td><td>05120168 / 3b804057 / 0476c249 / 3fa46776</td><td class="status-int">已集成（祖先）</td><td>D085 基线的历史依赖。</td></tr>
+<tr><td>codex/d082-narrative / dsh/d082-space</td><td>3cafbf2c / c0e3aa29</td><td class="status-alt">保留为备选</td><td>独立的 D082 world-review 叙事/空间线；未并入 D085 连续航行。</td></tr>
+<tr><td>dsh/d085-space（本地 WIP）</td><td>fc918c5</td><td class="status-alt">保留为备选</td><td>A-001 支撑、T01 岸石、T03 河床色域等未验收实验；本轮不进入整合。</td></tr>
+<tr><td>codex/world-building-system</td><td>5206775e</td><td class="status-alt">保留为备选</td><td>仅新增 CREATIVE-FRAMEWORK 文档，无运行时差异。</td></tr>
+<tr><td>study/g02–g05</td><td>e236fc41 / f8705412 / 1fb38b91 / 644a9995</td><td class="status-out">暂不纳入</td><td>Morphogenesis 实验，按要求不纳入。</td></tr>
+<tr><td>codex/explore-* / editorial-home-v1</td><td>—</td><td class="status-out">暂不纳入</td><td>Atlas/展览/编辑页面，非 D085 运行时。</td></tr>
+</tbody></table>
+<h2>这次整合改了什么</h2>
+<ul>
+<li>D085 连续航行、尺度转换、制动/反向/交互系统保持 Codex 最新实现。</li>
+<li>加入 DSH 的 P03/P04 资产与艺术规则：E01 山水层次、E02 门架、E03 收藏作用场、工作室观看工具。</li>
+<li>T02 纯线为当前默认；T01 dense；T03/T04 仍为阶段性候选，默认未冻结。</li>
+<li>唯一合并冲突是生成文件 <span class="code">LivingArchive.html</span>；从合并后的源重新生成，未手改。</li>
+</ul>
+<h2>已知问题（设计项，不是技术冲突）</h2>
+<ul>
+<li><b>T04 / B-004：</b>14.6–15 仍是候选纤维/无尽之屋环组；连续膜面原型尚未接入。</li>
+<li><b>T03：</b>当前仍是平面色域候选，地景耦合作用场是下一步。</li>
+<li><b>A-001：</b>悬挂收缩已有，但支撑/张力/风关系未进入本快照。</li>
+<li><b>T02：</b>纯线默认已切换；实体→表面→骨架→投影的连续变形未完成。</li>
+<li><b>T01：</b>dense 默认已保留；漂浮工具与地景嵌入仍有改进空间。</li>
+</ul>
+<h2>测试</h2>
+<ul>
+<li>build 通过；<span class="code">check.cjs 71</span> → <b>68 works / 71 parts</b>；<span class="code">smoke.cjs</span> 6 项 PASS（含 overlap/blur 与 12/30/60/120 Hz 制动）。</li>
+<li>真实浏览器：正航 17.86，倒航 0.2117；仅 favicon 404；无脚本错误。</li>
+<li>收藏 A-010 真点击、刷新保留、reset 清空、下一航保留；到达不自动开册、手动开册正常。</li>
+<li>性能：17.1 MB；headless ANGLE Metal 加载约 3.2–3.6 s；49.5–60.5 fps（并发会话影响）。</li>
+</ul>
+<h2>同机位对照</h2>
+<div class="grid"><div><h3>BEFORE / AFTER</h3><a href="./before-after.jpg"><img src="./before-after.jpg" alt="Codex 基线与集成版本的 3/6/11/13/15 同机位对照"></a></div><div><h3>12 STOPS</h3><a href="./contact-sheet.jpg"><img src="./contact-sheet.jpg" alt="12 个站位的集成版截图接触表"></a></div></div>
+<p class="lead" style="margin-top:24px">完整报告的源码路径：<span class="code">studies/d085/handoff/dsh/experience/INTEGRATION-PREVIEW.md</span>。原始分支保留；本次没有修改 Codex、DSH、library 原分支，没有改 main，没有发布。</p>
+</main></body></html>

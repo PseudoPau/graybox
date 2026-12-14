@@ -1,0 +1,29 @@
+{
+  "labels": [],
+  "after": {
+    "pos": 10.89,
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": [
+      "A-010"
+    ]
+  },
+  "reset": {
+    "pos": 0,
+    "end": false,
+    "pause": false,
+    "speed": 0,
+    "found": []
+  },
+  "rev": {
+    "pos": 17.786180933749016,
+    "end": false,
+    "pause": false,
+    "speed": -0.9608361049010129,
+    "found": []
+  },
+  "errs": [
+    "Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}
