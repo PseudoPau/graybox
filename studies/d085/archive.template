@@ -13,7 +13,8 @@ dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);borde
 <footer><section><small id="address"></small><h1 id="place"></h1><div id="help">滚轮调速 · 拖动环顾 · 点击收藏 · 空格悬停</div></section>
 <button id="reverse">倒航</button><button id="hold">悬停</button><button id="speed">加速</button><button id="begin">掀开盒盖 ↗</button></footer>
 <div id="rail"><div id="progress"></div></div>
-<dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav></dialog>
+<dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav><button id="reset">清空收藏并重新开始</button></dialog>
+<dialog id="verify"><h2>清空收藏并回到工具箱？</h2><p>已收集的物件将全部回到场景中。历次封存的手稿和航次记录会保留。当前未封存的笔迹会丢失。</p><nav><button id="cancelReset" autofocus>取消</button><button id="confirmReset">确认清空并重开</button></nav></dialog>
 <script>const model=/*ROOM*/;
 /*ENGINE*/
 import {create as pigment} from '../d084/environments/black-pigment.mjs'
@@ -56,15 +57,7 @@ function art(item){
  let c=document.createElement('canvas');c.width=400;c.height=288;let g=c.getContext('2d'),id=catalogue.indexOf(item)
  g.fillStyle=id===6?'#b9dacf':'#fff1d2';g.fillRect(0,0,400,288);g.fillStyle='#183e44';g.font='16px monospace';g.fillText(item[0],18,26)
  if(item[4]){g.translate(0,44);trace(g,item[4],400,200);return c}
- g.translate(200,146);g.lineWidth=2.5;g.strokeStyle='#19484e'
- function line(a,b,x,y){g.beginPath();g.moveTo(a,b);g.lineTo(x,y);g.stroke()}
- function oval(x,y,w,h){g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.stroke()}
- if(id===3){g.fillRect(-110,-55,220,83);for(let j=-3;j<4;j++){line(j*28,28,j*43,99);g.clearRect(j*28-4,-42,10,16)}}
- else if(id===4){for(let j=0;j<5;j++){let y=j*33-85;line(-102+j*25,y,118-j*9,y);line(0,y,0,y-33);oval(-100+j*25,y+14,21,12);oval(110-j*9,y+12,13,8)}}
- else if(id===5||id===6||id===9){for(let j=0;j<9;j++){let y=84-j*20,x=id===5?j*19-74:0;line(x-76,y,x,y-28);line(x,y-28,x+76,y);line(x+76,y,x,y+28);line(x,y+28,x-76,y)}if(id===6)g.fillRect(-144,-5,288,7)}
- else if([2,10,11].includes(id)){g.beginPath();for(let j=0;j<1200;j++){let t=j*.054,d=j*.082;g.lineTo(d*(1.15+.19*sin(t*3))*cos(t),d*sin(t*(id===11?2:1)))}g.stroke()}
- else {for(let j=1;j<=8;j++){let r=j*13;if(id===1)oval(0,0,r,104);else if(id===7){oval(0,0,100,100);line(100*cos(j*.39),100*sin(j*.39),-100*cos(j*.39),-100*sin(j*.39))}else oval(0,0,r,r)}}
- g.strokeStyle='#bf4126';g.lineWidth=4;line(-165,94,164,-62);return c
+ return c
 }
 function take(item){if(!db.found[item[0]]){db.found[item[0]]=db.run;save();notice('已入册　 ·　'+item[1])}else notice('已在第 '+db.found[item[0]]+' 航收藏')}
 const stops=[1.58,2.23,3.32,4.58,5.64,6.61,7.58,8.51,9.45,10.83,11.73,12.84,13.32,13.83,14.23,15.23,15.84,16.57]
@@ -237,11 +230,24 @@ function index(){
  $('story').append(document.createElement('br'),jungleCredit,sources());$('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
  $('seal').hidden=!ended;$('seal').textContent='翻到末页 →'
  for(const item of items){let b=document.createElement('button'),got=db.found[item[0]]
- if(got&&!factories[item[0]]){let thumb=art(item);thumb.alt='';b.append(thumb)}b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
+ if(got&&!factories[item[0]]&&!studies.has(item[0])){let thumb=art(item);thumb.alt='';b.append(thumb)}b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
  b.onclick=()=>{if(!got){$('story').textContent='下一次，留意「'+names[Math.round(item[3])]+'」附近。';return}
  $('head').textContent=item[1];$('story').textContent=item[2]+(studies.has(item[0])?'　空间演绎 · Graybox':'')+'　／　第 '+got+' 航采集';let c=inspect(item);c.id='detail';$('grid').replaceChildren();if(grove[item[0]])provenance(grove[item[0]],c);else $('story').prepend(c);$('returnBook').hidden=false}
  $('grid').append(b)}
  book.scrollTop=0
+}
+$('reset').onclick=()=>$('verify').showModal()
+$('cancelReset').onclick=()=>$('verify').close()
+$('confirmReset').onclick=()=>{
+ if(!$('verify').open)return
+ const clean={...db,found:{}}
+ try{localStorage.setItem(key,JSON.stringify(clean))}
+ catch{if(!memory){$('confirmReset').textContent='保存失败，点击重试';return}}
+ db=clean;strokes=[];active=drag=null
+ run=pause=ended=coasting=false;speed=pos=turn=tilt=clock=0;rate=cruise=1;boostKey=''
+ $('verify').close();book.close();populate()
+ $('begin').textContent='掀开盒盖 ↗';$('begin').hidden=false
+ notice('收藏已清空，已封存的手稿仍在')
 }
 function openBook(){index();book.showModal()}
 $('library').onclick=openBook;$('returnBook').onclick=index;$('closeBook').onclick=()=>book.close()
@@ -307,7 +313,7 @@ names[10]='穿过颜料';names[11]='黑色峡谷';names[12]='潮湿的颜料';na
 const jungleCredit=document.createElement('small')
 jungleCredit.textContent='林中拾到的植物，可以在原画里找到它生长的位置。'
 let limit=17.86
-function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}if(ended)speed=0;rate=v;ended=false;$('begin').hidden=true}
+function fly(v){run=true;pause=false;if(ended&&v>=0){pause=true;return}if(ended)speed=0;rate=v;ended=false;$('begin').hidden=true}
 $('begin').onclick=()=>{if(ended)openBook();else setCruise(1)}
 let cruise=1,boostKey='',coasting=false
 function setCruise(v){boostKey='';coasting=false;cruise=v;fly(v)}
@@ -322,6 +328,7 @@ onkeydown=e=>{
  if(book.open||e.repeat)return
  const k=e.key.toLowerCase()
  if(k==='b'){openBook();return}
+ if(k===' '&&e.target?.tagName==='BUTTON'&&ended)return
  if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()
  if(k===' '){$('hold').click();return}
  const dir=['arrowdown','arrowleft','s'].includes(k)?-1:['arrowup','arrowright','w'].includes(k)?1:0
@@ -356,7 +363,7 @@ function frame(t){
  if(run&&!pause){
  speed+=(rate-speed)*(1-Math.exp(-(coasting?9:4.5)*dt));if(coasting&&Math.abs(speed)<.025){pause=true;speed=0;coasting=false}pos=Math.max(0,Math.min(limit,pos+dt*speed*.135*(.73+.27*smooth((pos-.72)/.28))))
  if(pos===0&&speed<0&&rate<=0){speed=0;pause=true;coasting=false;cruise=rate=1;boostKey=''}
- if(pos===limit&&speed>0){ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册';openBook()}}
+ if(pos===limit&&speed>0){ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'}}
  let j=Math.floor(pos),f=pos-j
  scene.background.setHex(colors[j]).lerp(new T.Color(colors[j+1]),f)
  scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=29+15*(1-smooth((pos-1.12)/.8))

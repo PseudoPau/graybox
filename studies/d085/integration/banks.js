@@ -139,10 +139,55 @@ for(let n=0;n<33;n++){
  valley.add(tree)
 }
 // Hand-built interpretations for the four drawing studies in this reach.
-const studies=new Set(['C-002','B-002','A-001','B-003'])
+const studies=new Set(catalogue.slice(0,12).map(item=>item[0]).filter(id=>id!=='A-003'))
 function maquette(id){
  const parent=root,node=new T.Group();root=node
  const soot=0x242e31,ivory=0xe4d5b8,red=0xb93c20
+ if(id==='C-001'){
+  for(let i=0;i<5;i++){
+   const a=1.16*.56**i,z=-.68+i*.4
+   for(const s of [-1,1]){
+    rod(i===4?red:ivory,[-a,s*a,z],[a,s*a,z],.017)
+    rod(i===4?red:ivory,[s*a,-a,z],[s*a,a,z],.017)
+   }
+  }
+ }else if(id==='C-003'){
+  for(let j=0;j<16;j++){
+   const x=j*.119-.89,h=.48+.26*cos(x*4)+.17*sin(x*8)
+   box(j===8?red:ivory,x,h/2-.45,0,.106,h,.82)
+   box(soot,x,h-.44,0,.114,.025,.86)
+  }
+  box(0x467779,0,-.31,0,2,.026,1.21)
+ }else if(id==='C-004'){
+  for(const k of [-1,0,1]){
+   box(k===0?0x986445:ivory,0,k*.69,0,1.32,.088,1.05)
+   for(const x of [-.56,.56])for(const z of [-.43,.43]){
+    if(k<1)rod(soot,[x,k*.69,z],[x,k*.69+.36,z],.034)
+   }
+  }
+  node.rotation.y=.64;node.rotation.x=.38
+ }else if(id==='B-001'){
+  ball(0x33525a,0,.25,0,.69)
+  for(let i=0;i<4;i++)mesh(new T.CylinderGeometry(1-i*.08,1-i*.08,.09,48),ivory,0,-.53+i*.085,0)
+ }else if(id==='A-002'){
+  hoop(soot,0,.4,0,.65,.047)
+  for(let i=0;i<20;i++)rod(ivory,[0,.4,0],[.65*cos(i*tau/20),.4+.65*sin(i*tau/20),0],.012)
+  box(ivory,0,-.42,0,.76,.1,.65)
+  for(const s of [-1,1]){
+   rod(soot,[0,.4,s*.09],[0,-.4,0],.035)
+   for(const z of [-.24,.24])rod(ivory,[s*.27,-.4,z],[s*.38,-1,z],.043)
+  }
+ }else if(id==='A-004'){
+  const path=[]
+  for(let i=0;i<120;i++){const a=i*.135,r=.11+i*.007;path.push([r*cos(a),0,r*sin(a)])}
+  cable(0x91603e,path,.105);node.rotation.x=.78
+ }else if(id==='B-004'){
+  for(let i=0;i<18;i++){
+   const rib=hoop(i%4?ivory:soot,0,.12*sin(i*.5),i*.092-.78,.55+.16*cos(i*.53),.026)
+   rib.scale.x=1.4;rib.rotation.z=.4*sin(i*.3)
+  }
+  node.rotation.y=.76
+ }else
  if(id==='C-002'){
   for(let k=0;k<9;k++){
    const r=1-k*.095,pts=[]
