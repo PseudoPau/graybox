@@ -1,0 +1,196 @@
+{
+  "generatedAt": "2026-12-14T02:19:37.650Z",
+  "localDate": "2026-12-14",
+  "renderer": "WebKit WebGL",
+  "note": "Headless Chrome WebGL2 / ANGLE SwiftShader (CPU rasteriser). Not a GPU benchmark.",
+  "shots": [
+    {
+      "name": "S-013-channel",
+      "file": "handoff/dsh/evidence/B04/S-013-channel.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "S-013",
+        "name": "毛细湿地",
+        "variant": "world",
+        "view": "hero",
+        "mode": "scene",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 40,
+        "meshes": 42,
+        "triangles": 53940,
+        "materials": 18,
+        "textures": 0,
+        "drawCalls": 42,
+        "sceneDrawCalls": 46,
+        "glTriangles": 110214,
+        "bbox": {
+          "min": [
+            -8,
+            -0.06891,
+            -10.5
+          ],
+          "max": [
+            8,
+            0.50969,
+            10.5
+          ]
+        },
+        "size": [
+          16,
+          0.57861,
+          21
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "S-013-hero",
+      "file": "handoff/dsh/evidence/B04/S-013-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "S-013",
+        "name": "毛细湿地",
+        "variant": "world",
+        "view": "hero",
+        "mode": "scene",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 40,
+        "meshes": 42,
+        "triangles": 53940,
+        "materials": 18,
+        "textures": 0,
+        "drawCalls": 42,
+        "sceneDrawCalls": 46,
+        "glTriangles": 110214,
+        "bbox": {
+          "min": [
+            -8,
+            -0.06891,
+            -10.5
+          ],
+          "max": [
+            8,
+            0.50969,
+            10.5
+          ]
+        },
+        "size": [
+          16,
+          0.57861,
+          21
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "S-013-paper",
+      "file": "handoff/dsh/evidence/B04/S-013-paper.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "S-013",
+        "name": "毛细湿地",
+        "variant": "world",
+        "view": "hero",
+        "mode": "scene",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 40,
+        "meshes": 42,
+        "triangles": 53940,
+        "materials": 18,
+        "textures": 0,
+        "drawCalls": 42,
+        "sceneDrawCalls": 46,
+        "glTriangles": 110214,
+        "bbox": {
+          "min": [
+            -8,
+            -0.06891,
+            -10.5
+          ],
+          "max": [
+            8,
+            0.50969,
+            10.5
+          ]
+        },
+        "size": [
+          16,
+          0.57861,
+          21
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "S-013-path",
+      "file": "handoff/dsh/evidence/B04/S-013-path.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "S-013",
+        "name": "毛细湿地",
+        "variant": "world",
+        "view": "hero",
+        "mode": "scene",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 40,
+        "meshes": 42,
+        "triangles": 53940,
+        "materials": 18,
+        "textures": 0,
+        "drawCalls": 42,
+        "sceneDrawCalls": 46,
+        "glTriangles": 110214,
+        "bbox": {
+          "min": [
+            -8,
+            -0.06891,
+            -10.5
+          ],
+          "max": [
+            8,
+            0.50969,
+            10.5
+          ]
+        },
+        "size": [
+          16,
+          0.57861,
+          21
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    }
+  ]
+}
