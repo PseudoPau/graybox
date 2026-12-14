@@ -1,0 +1,110 @@
+{
+  "workId": "hokusai-wave",
+  "title": "Wave (七日夜)",
+  "artist": "Katsushika Hokusai",
+  "date": "19th century",
+  "source": "https://www.metmuseum.org/art/collection/search/56186",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Katsushika Hokusai, Wave, The Metropolitan Museum of Art, H. O. Havemeyer Collection, Bequest of Mrs. H. O. Havemeyer, 1929; image CC0; cropped to the wave, title masked, paper removed, tinted.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "hokusai-wave-water",
+      "kind": "water",
+      "color": "#607f93",
+      "anchor": [
+        0.5,
+        0.88
+      ],
+      "motion": "沿横轴缓慢起伏，波峰向 +X 推进，相邻水带可叠接",
+      "outline": [
+        [
+          0.6605,
+          0.8325
+        ],
+        [
+          0.6577,
+          0.8315
+        ],
+        [
+          0.6791,
+          0.8218
+        ],
+        [
+          0.7419,
+          0.7729
+        ],
+        [
+          0.7628,
+          0.7465
+        ],
+        [
+          0.8019,
+          0.7189
+        ],
+        [
+          0.7861,
+          0.7204
+        ],
+        [
+          0.7823,
+          0.7164
+        ],
+        [
+          0.7959,
+          0.7185
+        ],
+        [
+          0.8027,
+          0.7152
+        ],
+        [
+          0.8027,
+          0.7177
+        ],
+        [
+          0.8119,
+          0.7089
+        ],
+        [
+          0.8258,
+          0.6872
+        ],
+        [
+          0.8227,
+          0.6964
+        ],
+        [
+          0.8109,
+          0.7139
+        ],
+        [
+          0.7969,
+          0.7266
+        ],
+        [
+          0.7621,
+          0.7506
+        ],
+        [
+          0.7412,
+          0.7756
+        ],
+        [
+          0.7193,
+          0.7909
+        ],
+        [
+          0.6781,
+          0.8259
+        ],
+        [
+          0.6605,
+          0.8325
+        ]
+      ],
+      "file": "wave.png"
+    }
+  ]
+}
