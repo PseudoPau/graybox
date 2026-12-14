@@ -10,9 +10,14 @@ vm.compileFunction(src,Object.keys(ctx))(...Object.values(ctx))
 }
 function tick(n){while(n--)frame(time+=88)}
 function click(id){get(id).click()}
-init();click('begin');tick(1550);assert(!get('log').open);click('speed');tick(4);assert(!get('log').open);click('begin');assert(get('log').open);assert.equal(get('counter').textContent,'0 / 37')
+init();click('begin');tick(1550);assert(get("hold").hidden&&get("speed").hidden);assert(!get('log').open);click('speed');tick(4);assert(!get('log').open);click('begin');assert(get('log').open);assert.equal(get('counter').textContent,'0 / 37')
 click('seal');let p=get('paper');p.onpointerdown({clientX:25,clientY:50});p.onpointermove({clientX:125,clientY:100});p.onpointerup();click('seal')
 assert(prints>0,'missing overprint on reseal');prints=0;tick(199);let a=get('finds').children[37];assert(!a.hidden);a.click();assert(a.hidden);tick(2);assert(a.hidden);assert.equal(get('counter').textContent,'1 / 38');click('hold');tick(20);click('reverse');tick(15);assert(get('stats').textContent.includes('◀'));click('hold');tick(12);assert(get('stats').textContent.includes('悬停'));click('hold');tick(8);assert(get('stats').textContent.includes('◀'));click('reverse');tick(14);assert(get('stats').textContent.includes('▶'));init();assert(prints>0,'missing overprint on reload');assert.equal(get('counter').textContent,'1 / 38');console.log('PASS',JSON.stringify(data).slice(0,220))
+click('library');click('reset');click('confirmReset');init()
+assert.equal(get('counter').textContent,'0 / 38')
+const retained=JSON.parse(data['graybooks.archive.1'])
+assert.equal(retained.run,2);assert.equal(retained.drawings[0].id,'H-001')
+console.log('PASS preserved manuscript')
 // New maquettes retain the same catalogue positions and IDs as the old drawings.
 data={};init();click('begin')
 const studiesAt=[2,3,4,5],ids=['C-002','B-002','A-001','B-003']
