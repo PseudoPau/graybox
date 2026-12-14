@@ -19,12 +19,12 @@ Branch `dsh/d085-experience`; library merged through P04 (`d41f240`, 68 works / 
 | pool | helena-water | water.png | 1.5–3 | collectible pool | L1 | used |
 | disc | kandinsky-composition8 | composition8.png | 10.89 | E03 collected disc; arcs bloom | L5 | used |
 | proun | lissitzky-proun93 | proun93.png | 11.49 | later abstract plane | L1 | loaded |
-| camera | camera-obscura | object.png | studio / 16.3+ | viewing instrument | L2/L4 | loaded, not yet placed |
-| claude | claude-glass | object.png | studio / 16.3+ | viewing instrument (CC BY 4.0) | L2/L4 | loaded, not yet placed |
-| durer | durer-perspective-page | page | 0–1 | drawing/perspective page | L2 | loaded, not placed |
-| palladio | palladio-villa-page | page | 5.2–6.8 | plan/elevation material | L2 | loaded, standby |
-| piranesi | piranesi-pompeii-view-page | page | 5.2–6.8 | section/interior material | L2 | loaded, standby |
-| fisheye | fisheye-hall-page | page | 5.2–6.8 | perspective material | L2 | loaded, standby |
+| camera | camera-obscura | object.png | studio / 16.3+ | viewing instrument | L2/L4 | used, tabletop card |
+| claude | claude-glass | object.png | studio / 16.3+ | viewing instrument (CC BY 4.0) | L2/L4 | used, tabletop card |
+| durer | durer-perspective-page | page | — | drawing/perspective page | L2 | in library, not in runtime |
+| palladio | palladio-villa-page | page | — | plan/elevation material | L2 | in library, not in runtime |
+| piranesi | piranesi-pompeii-view-page | page | — | section/interior material | L2 | in library, not in runtime |
+| fisheye | fisheye-hall-page | page | — | perspective material | L2 | in library, not in runtime |
 
 ## Used source → rule
 - **E01**: Shitao cliff + Hokusai red/storm + Constable cloud + shore reeds/roots + mist veils → layered near/mid/far ridges, fog separation, side light. Result recorded at pos 2.4/3.4/4.6.
@@ -32,5 +32,5 @@ Branch `dsh/d085-experience`; library merged through P04 (`d41f240`, 68 works / 
 - **E03**: Kandinsky disc → collection removes the disc and opens five colored arcs around its berth; found state persists in `db.found['A-010']`.
 
 ## Not used yet / reasons
-- `camera`, `claude`, `durer`, `palladio`, `piranesi`, `fisheye`: loaded for attribution/standby, not placed because placement was not yet convincing; do not add as generic floating pages.
+- `durer`, `palladio`, `piranesi`, `fisheye`: in the library but removed from runtime to cut HTML weight; do not add as generic floating pages. `camera` and `claude` are placed on the studio tabletop.
 - `ruskin/serlio/vitruvius`: loaded; current E02 uses the cleaner bridge cutout. Re-test after the first event pass.

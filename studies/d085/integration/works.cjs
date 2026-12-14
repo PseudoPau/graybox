@@ -12,10 +12,6 @@ const selected={
  serlio:['serlio-portal-page','serlio-portal-page-cutout'],
  vitruvius:['vitruvius-arch-page','vitruvius-arch-page-cutout'],
  camera:['camera-obscura',0],claude:['claude-glass',0],
- durer:['durer-perspective-page','durer-perspective-page-page'],
- palladio:['palladio-villa-page','palladio-villa-page-page'],
- piranesi:['piranesi-pompeii-view-page','piranesi-pompeii-view-page-page'],
- fisheye:['fisheye-hall-page','fisheye-hall-page-page']
 }
 try{
  for(const [key,spec] of Object.entries(selected)){

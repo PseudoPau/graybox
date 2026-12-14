@@ -17,7 +17,12 @@
 - Build + smoke: build succeeds with `NODE_PATH=/Users/zhwei/Documents/dev/graybox/eyes/node_modules`; smoke PASS (4 assertions).
 - Debug hook only with `?debug=1` for deterministic evidence.
 
-## Latest iteration (post-A0)
+## Latest iteration (post-A0 / B1)
+- Runtime down to 16 keys; four unused page scans removed from HTML (21 MB → 18 MB).
+- Camera obscura and Claude glass placed as tabletop viewing instruments in the studio; screenshot `studio-instruments.png`.
+- Collection persistence across page reload verified: A-010 remains found at pos 11.4 after reload; `E03-refresh-persist.png`.
+- E03 reset + reverse already verified; see `regression.json`.
+
 - E01 edges now fade on all paper banks; removed the giant floating waterfall card; added shore reeds/roots and three mist veils.
 - Runtime pages downsampled to 760, cutouts 640/520; HTML ~21 MB.
 - Real browser regression: collected A-010, reset through dialog (`found: []`), reverse moved from 17.86 to ~17.79 with speed ◀; only favicon 404.
@@ -27,8 +32,8 @@
 - E01 still has some floating collectible maquettes and a few paper cards; needs a second composition pass, but the biggest waterfall card is gone.
 - E02 alignment is readable as nested bridge arches; side view and 5.2/6.0/6.8 evidence captured. Could still make the alignment more explicit.
 - E03 before/after and reset are tested; next-voyage persistence and reverse arrival still to test.
-- `ruskin/serlio/vitruvius`, `camera/claude`, and page material are loaded but not placed; do not use as generic floating pages.
-- HTML is ~21 MB after runtime page inclusion; reduce page texture sizes if load/frame time is poor.
+- `ruskin/serlio/vitruvius` remain loaded but unused; `camera/claude` now placed in the studio. Four page scans remain in the library but are out of runtime.
+- HTML is ~18 MB after removing unused page scans; still needs load/frame timing.
 - Reverse is functional but headless SwiftShader is slow; real browser reverse test needs longer/again.
 - Browser console only favicon 404; no JS errors in captured run.
 
@@ -36,5 +41,5 @@
 1. E01 second pass: reduce/reframe large red/blue cards, add foreground shore contact.
 2. E02 side-view + reverse evidence; possibly swap bridge planes for Ruskin/Serlio fragments if cleaner.
 3. E03 persist/revisit/reset test; move arcs if occluded.
-4. Studio placement for camera/Claude with attribution.
+4. Studio camera/Claude placement is in; check at arrival and preserve CC BY attribution.
 5. Full forward/reverse and interaction regression.

@@ -357,6 +357,14 @@ function resize(){r.setPixelRatio(Math.min(devicePixelRatio,1.4));r.setSize(inne
 onresize=resize;resize()
 let colors=[...rgb,0x97bfc2,0xbaccc3]
 /*INSIDE*/
+// Studio viewing instruments: flat evidence of looking, not a museum wall.
+const studioCards=new T.Group();scene.add(studioCards)
+{
+ const camCard=paperRelief('camera',1.8,1.28,.035,.94)
+ camCard.position.set(-4.15,2.15,-243.2);camCard.rotation.y=.20;studioCards.add(camCard)
+ const claudeCard=paperRelief('claude',1.2,1.55,.035,.94)
+ claudeCard.position.set(3.1,2.2,-243.2);claudeCard.rotation.y=-.22;studioCards.add(claudeCard)
+}
 populate()
 colors[1]=0xc1d8ca
 names[0]='盒中总图';names[1]='林地'
@@ -379,6 +387,7 @@ function frame(t){
  let climb=smooth((pos-17.35)/.51)
  if(pos>16)z=-216-14*(pos-16)+2.5*climb
  room.visible=pos>14.85
+ studioCards.visible=pos>16.15
  for(let b of boat)b.position.y=.006*sin(clock*2)
  cam.position.set(-.78*smooth(pos-16),y+climb*4.35+.018*sin(clock),z)
  cam.rotation.order='YXZ';cam.rotation.set(tilt+.14*smooth(pos-8.4)*(1-smooth((pos-9.7)/.65))-.19*smooth(pos-11)*(1-smooth(pos-13))-.032*(1-smooth(pos))-.11*sin(Math.PI*smooth((pos-1)/.95))+.35*smooth((pos-17)/.42)-.7*climb,turn,0)

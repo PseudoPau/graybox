@@ -1,0 +1,28 @@
+# D085 Living Archive · DSH milestone review
+
+- Branch `dsh/d085-experience`; remote milestone `b25159c` (API commit), local worktree `a1e74ea` plus uncommitted studio/persistence pass.
+- Library: P03/P04 merged, `check.cjs 71` → 68 works / 71 parts.
+- Run: `cd studies/d085 && python3 -m http.server 8017`, open `LivingArchive.html`.
+- Build: `NODE_PATH=/Users/zhwei/Documents/dev/graybox/eyes/node_modules node integration/build.cjs`; smoke PASS.
+
+## Current experience
+- Continuous voyage 0–17.86 retained; box → forest → valley → bridge → wheels → black square → valley/energy → paper/studio.
+- E01: layered cliff/storm/red/cloud ridges, four extra depth layers, mist veils, reeds/roots; evidence 2.4/3.4/4.6.
+- E02: three transparent bridge cutouts at z=-80/-84/-88, scale 1/2/3, nested at pos 6.0; evidence 5.2/6.0/6.8 and side view.
+- E03: collecting Kandinsky A-010 removes disc and opens five colored arcs; survives reset (found empty) and refresh; reverse from arrival decreases pos.
+
+## Known gaps
+- E01 still has floating collectible maquettes and some paper-card quality; needs second art pass.
+- E02 alignment is readable as nested arches but could be sharper at one view.
+- E03 next-voyage (new run) persistence not yet separately recorded.
+- No continuous video; sequence screenshots + real interaction regression.
+- HTML ~18 MB; headless SwiftShader reverse is slow; measure real frame time.
+- Studio camera/Claude tabletop cards need final visual check (CC BY attribution retained in runtime source list).
+
+## Evidence
+- `evidence/A0-baseline/`: baseline 0/1/3/4.5/6/7.5/9.5/10/11/13/15/17.86.
+- `evidence/B-events/`: voyage sequence, E01 variants, E02 side, E03 before/after, reset/reverse, `regression.json`.
+- `storyboard/storyboard-v2.png`, `ASSET-MAP.md`, `STATUS.md`.
+
+## Decision needed
+- Whether to keep studio tabletop cards (camera/Claude) at current scale/position, or remove from room and use only in later viewing event.
