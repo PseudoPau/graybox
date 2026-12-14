@@ -1,0 +1,96 @@
+{
+  "scope": "D085 Art Direction Compiler",
+  "baseline": "86dc0ca local + remote docs 15bc74a",
+  "browser": "Google Chrome headless, ANGLE Metal",
+  "viewport": "1440x900",
+  "dpr": 1,
+  "debug": true,
+  "art_rules": {
+    "t01": {
+      "mist": 1
+    },
+    "t02": {
+      "structure": 1,
+      "recursive": 1
+    },
+    "t03": {
+      "field": 1
+    },
+    "t04": {
+      "density": 1
+    }
+  },
+  "commands": {
+    "build": "NODE_PATH=/Users/zhwei/Documents/dev/graybox/eyes/node_modules node integration/build.cjs",
+    "smoke": "node smoke.cjs",
+    "checks": "node contracts/check.cjs 71",
+    "server": "python3 -m http.server 8017"
+  },
+  "baseline_frames": [
+    "pos-2_4",
+    "pos-3_4",
+    "pos-4_6",
+    "pos-5_2",
+    "pos-5_55",
+    "pos-6",
+    "pos-6_55",
+    "pos-6_8",
+    "pos-9_5",
+    "pos-10",
+    "pos-10_89",
+    "pos-11_4",
+    "pos-11_7",
+    "pos-13",
+    "pos-15",
+    "pos-16_3",
+    "pos-17_86"
+  ],
+  "variants": {
+    "t01": {
+      "dir": "t01",
+      "dense": "pos-3_4-dense.png",
+      "sparse": "pos-3_4-sparse.png",
+      "rule": "t01.mist=0.32 vs 1"
+    },
+    "t02": {
+      "dir": "t02",
+      "structure": "pos-6-structure.png",
+      "lineonly": "pos-6-lineonly.png",
+      "rule": "t02.structure/recursive=0 vs 1",
+      "side": "pos-6-side.png"
+    },
+    "t03": {
+      "dir": "t03",
+      "before": "pos-10_89-before.png",
+      "after": "pos-11_4-after.png",
+      "fieldoff": "pos-11_4-fieldoff.png",
+      "rule": "t03.field=0 vs 1"
+    },
+    "t04": {
+      "dir": "t04",
+      "dense": "pos-15-dense.png",
+      "sparse": "pos-15-sparse.png",
+      "rule": "t04.density=0 vs 1",
+      "status": "candidate, residual tangle"
+    }
+  },
+  "state_checks": {
+    "clicked": "A-010 via real #finds button at 10.89",
+    "refresh": "found A-010 retained; evidence/B-events/E03-refresh-persist.png",
+    "reset": "found [] after confirmReset; evidence/B-events/regression.json",
+    "next_voyage": "found A-010 retained in run 2; evidence/B-events/E03-next-voyage.png",
+    "reverse": "ArrowDown / reverse button decreased pos; full-flight.webm"
+  },
+  "final_evidence": {
+    "full_flight": "evidence/full-flight-artdirection.webm",
+    "full_flight_result": "forward 17.86; reverse 0.2057; favicon 404 only",
+    "interaction": "evidence/art-translation/regression.json",
+    "performance": "evidence/art-translation/performance.json",
+    "t03_evidence": [
+      "evidence/art-translation/t03/pos-10_89-before.png",
+      "evidence/art-translation/t03/pos-11_4-after.png",
+      "evidence/art-translation/t03/pos-11_4-fieldoff.png",
+      "evidence/art-translation/t03/pos-11_4-after-reload.png"
+    ]
+  }
+}

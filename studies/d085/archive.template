@@ -125,8 +125,8 @@ const berths={
  'D-001':[-2,1.74,1.99,1.58,0,0],
  'D-002':[1.94,.22,2.02,1.45,0,-.22],
  'D-003':[1.84,-1.51,3.32,2,-.45,.46],
- 'D-004':[-1.93,1.77,4.45,2.24,0,.25],
- 'D-005':[1.37,-1.53,5.72,2.7,-.28,.12],
+ 'D-004':[-2.45,-.78,4.45,.92,0,.25],
+ 'D-005':[2.38,-1.32,5.72,.92,-.14,.12],
  'D-006':[-1.94,-.56,6.045,1.68,0,1.56],
  'D-007':[-1.02,-1.35,7.52,1.53,-.33,.75,'tide'],
  'D-008':[1.08,-1.6,8.35,2.5,-.36,-.13],
@@ -426,7 +426,7 @@ function frame(t){
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=pause?'继续':'悬停';$('speed').textContent=Math.abs(cruise)>=2.95?'巡航':'加速';$('reverse').textContent=cruise<0?'正航':'倒航'
 
 }
-if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,end:ended,pause,speed,found:Object.keys(db.found)}}}
+if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,end:ended,pause,speed,found:Object.keys(db.found)}},groups(){return scene.children.map((o,i)=>({i,k:o.children.length,vis:o.visible,z:Math.round(o.position.z),type:o.type,first:o.children.slice(0,2).map(c=>c.geometry?.type)}))},probe(){const a=[];scene.traverse(o=>{if(o.isMesh&&o.visible){const p=new T.Vector3();o.getWorldPosition(p);if(p.z<-170&&p.z>-235&&['TubeGeometry','TorusGeometry','CylinderGeometry'].includes(o.geometry.type)){a.push({g:o.geometry.type,c:o.material.color?.getHex?.(),z:Math.round(p.z),k:o.parent?.children.length})}}});return a.slice(0,12)},info(){return sections.map((o,i)=>({i,visible:o.visible,kids:o.children.length,names:o.children.slice(0,3).map(c=>c.name||c.type)}))},rule(k,v){const [a,b]=k.split('.');if(!artRules[a])return;if(b)artRules[a][b]=v;else artRules[a]=v;return artRules[a]},rules(){return artRules},hideRoom(v){room.scale.setScalar(v?0:4);return room.scale.x}}
 requestAnimationFrame(frame)
 })()
 </script></html>

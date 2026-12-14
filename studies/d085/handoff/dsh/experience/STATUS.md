@@ -8,6 +8,17 @@
 - Local server: `python3 -m http.server 8017` from `studies/d085`
 - Entry: http://127.0.0.1:8017/LivingArchive.html
 
+## Art Direction Compiler round (2026-12-14)
+- Remote base: `15bc74a`; local protected before integration: `86dc0ca`; docs integration commit `b869e41`.
+- T01: `shoreEdge` shared by trees/reeds/roots/low mist; D-004/D-005 lowered and shrunk; `artRules.t01.mist` A/B 1.0 / 0.32. Evidence `evidence/art-translation/t01/`.
+- T02: three line portals + recursive inner arches + tangential voussoir nodes; pure-line fallback via `t02.structure=0, t02.recursive=0`; evidence `t02/`.
+- T03: A-010 collection now drives five arcs + four color fields + eight radial rays; `t03.field=0` A/B; real click, reload, reset, next voyage checked; evidence `t03/` and `E03-*`.
+- T04: P1 candidate only. Sections 14/15 inherited loop bundles cleared, 10 seeded branch fans added, `veins` hidden after 12.35; dense/sparse/side frames. Residual hoop geometry at 15 still reads as tangle — not accepted; see `rules/T04.md`.
+- Full flight: hardware ANGLE Metal, forward to 17.86, reverse to 0.21, only favicon 404; `evidence/full-flight-artdirection.webm`.
+- Candidate regression: A-010 collected, reload retained, reset cleared, next voyage retained; `evidence/art-translation/regression.json`.
+- Performance: HTML 17.1 MB, load ~3.0 s, ~57 fps (headless ANGLE Metal); `evidence/art-translation/performance.json`.
+- Visual status: implementation candidates exist; T01/T02/T03/ T04 still require author/ChatGPT visual review. Do not report art acceptance.
+
 ## Done
 - A0 baseline: real Chrome/WebGL forward screenshots at 0, 1, 3, 4.5, 6, 7.5, 9.5, 10, 11, 13, 15, 17.86; reverse started. Evidence `evidence/A0-baseline/`.
 - Asset merge: P03/P04 cherry-picked; `check.cjs 71` passes.

@@ -10,11 +10,11 @@ Branch `dsh/d085-experience`; library merged through P04 (`d41f240`, 68 works / 
 | cliff | shitao-cliff | cliff.png | 2.5–5.2 | rock/tree close layer | L3 | used / bank |
 | maple | kano-waterfall-maple | waterfall.png | 4.2–5.2 | small warm tree/water | L3 | used / bank |
 | falls | eisen-kegon | waterfall.png | — | waterfall column | L3 | loaded but not placed (removed floating card) |
-| bridge | wright-aqueduct | aqueduct.png | 5.2–7.3 | bridge + E02 nested portals | L3/L4 | used / bank + portal |
+| bridge | wright-aqueduct | aqueduct.png | 5.2–6.8 | E02 arch skeleton + reference | L3/L4 | used as skeleton/reference |
 | masonry | wright-ruins | ruins.png | 5–7 | bridge surface | L2 | used / section texture |
-| ruskin | ruskin-loggia-page | cutout | 5.2–6.8 | E02 candidate | L1/L4 | loaded; portal currently uses bridge |
-| serlio | serlio-portal-page | cutout | 5.2–6.8 | E02 candidate | L1/L4 | loaded, standby |
-| vitruvius | vitruvius-arch-page | cutout | 5.2–6.8 | E02 candidate | L1/L4 | loaded, standby |
+| ruskin | ruskin-loggia-page | cutout | 5.2–6.8 | E02 reference | L1/L4 | loaded, not placed |
+| serlio | serlio-portal-page | cutout | 5.2–6.8 | E02 reference | L1/L4 | loaded, not placed |
+| vitruvius | vitruvius-arch-page | cutout | 5.2–6.8 | E02 reference | L1/L4 | loaded, not placed |
 | wave | hokusai-wave | wave.png | 2–4 | water/paper shader | L2 | used / river shader |
 | pool | helena-water | water.png | 1.5–3 | collectible pool | L1 | used |
 | disc | kandinsky-composition8 | composition8.png | 10.89 | E03 collected disc; arcs bloom | L5 | used |
@@ -25,6 +25,12 @@ Branch `dsh/d085-experience`; library merged through P04 (`d41f240`, 68 works / 
 | palladio | palladio-villa-page | page | — | plan/elevation material | L2 | in library, not in runtime |
 | piranesi | piranesi-pompeii-view-page | page | — | section/interior material | L2 | in library, not in runtime |
 | fisheye | fisheye-hall-page | page | — | perspective material | L2 | in library, not in runtime |
+
+## Art Direction Compiler rule map
+- T01: `shitao-cliff` + Hokusai red/storm + Constable cloud → `shoreEdge` shared by tree/reeds/roots/low mist; `artRules.t01.mist`. See `art-direction/rules/T01.md`.
+- T02: `wright-aqueduct` skeleton (Ruskin/Serlio/Vitruvius as reference) → three portals + recursive inner arch + tangential voussoir nodes; `t02.structure/recursive`. See T02.md.
+- T03: `kandinsky-composition8` + existing A-003/A-010 state → disc center, arcs, color fields, radial tension lines; `t03.field`. See T03.md.
+- T04: existing paper/fiber/cleft material → seeded shore-edge branch fans; `sections[14]/[15]` inherited loops cleared; `t04.density`. Candidate, residual tangle at 15. See T04.md.
 
 ## Used source → rule
 - **E01**: Shitao cliff + Hokusai red/storm + Constable cloud + shore reeds/roots + mist veils → layered near/mid/far ridges, fog separation, side light. Result recorded at pos 2.4/3.4/4.6.

@@ -1,0 +1,7 @@
+{
+  "renderer": "Chrome headless ANGLE Metal",
+  "loadMs": 3005,
+  "domMs": 3002,
+  "fps": 57,
+  "htmlBytes": 17119897
+}
