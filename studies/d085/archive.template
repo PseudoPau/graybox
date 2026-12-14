@@ -85,7 +85,8 @@ function plateObject(item){
 function objectFor(item,variant){
  const id=item[0],vendor=factories[id]
  let instance
- if(vendor){
+ if(item[4])instance=wire(item[4])
+ else if(vendor){
    instance=vendor({THREE:T,id,variant,seed:83})
  }else{
    const sheetArt=art(item)
@@ -152,6 +153,10 @@ function berth(item,k){
  const [x,y,at,span,pitch,roll,motion]=berths[item[0]]||[(k%2?1:-1)*1.04,railHeight(item[3])+.35*sin(k),item[3],1.22,-.18,.26,'leaf']
  item[3]=at
  const obj=objectFor(item,'world')
+ if(item[4]){
+   obj.holder.scale.multiplyScalar(1.26)
+   return {...obj,x:k%2?-.85:.85,y:railHeight(at)-.43,span:2,pitch:-.26,roll:-.09,motion:'tide'}
+ }
  obj.holder.scale.multiplyScalar(span/1.58)
  return {...obj,x,y,span,pitch,roll,motion}
 }
@@ -244,7 +249,7 @@ $('seal').onclick=()=>{
  if(paper.hidden){$('grid').replaceChildren();$('story').textContent='画一笔，下一航在世界里找回它。';$('head').textContent='从0开始但不要从0开始';$('returnBook').hidden=paper.hidden=$('erase').hidden=false;$('seal').textContent='封存并再次启航';repaint();return}
  if(!strokes.some(l=>l.length>1)){$('story').textContent='请在纸上拖动，留下至少一条线。';return}
  db.drawings.push({id:'H-'+String(db.run).padStart(3,'0'),run:db.run,at:2.39+((db.run-1)*3.71)%13,lines:strokes})
- db.run++;strokes=[];ended=false;book.close();populate();save();pos=0;rate=1;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
+ db.run++;overprint();strokes=[];ended=false;book.close();populate();save();pos=0;rate=1;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
 }
 // The desk is in the same coordinate system as the retreating water.
 let room=new T.Group;scene.add(room);room.position.set(0,-1.62,-245);room.scale.setScalar(4)
@@ -260,32 +265,27 @@ for(let [id,c,v,f] of model){
 }
 sections[16].visible=false
 // B04 review. One continuous slab, no second chamber at station 9.
-sections[9].clear()
-for(const [n,make,depth] of [[10,pigment,1],[11,pigment,1],[12,strata,.58],[13,wetland,.71]]){
+sections[9].clear();sections[11].clear()
+for(const [n,make,depth] of [[10,pigment,1],[12,strata,.58],[13,wetland,.71]]){
  const env=make({THREE:T,id:'S-0'+n,seed:83,variant:'world'}).root
  env.position.set(0,-1.55,0)
  env.scale.set(1,n===10?9/6.5:1,depth)
  sections[n].clear();sections[n].add(env)
- if(n===11){
-   for(const o of env.children)if(o.name.startsWith('fissure')||(!o.name&&o.geometry?.type==='BoxGeometry')){
-     o.scale.z=2.23;o.position.z=2.5
+ for(const obj of env.children){
+   if(['ground','swamp-water','water-film'].includes(obj.name))obj.visible=false
+   if(['terrain','peat'].includes(obj.name)){
+     const v=obj.geometry.attributes.position
+     for(let i=0;i<v.count;i++){
+       const x=v.getX(i),z=v.getZ(i)
+       const edge=smooth((Math.abs(z)-8)/4)
+       v.setY(i,v.getY(i)-edge*.95-.31*(1-smooth((Math.abs(x)-1.1)/2)))
+     }
+     obj.geometry.computeVertexNormals()
    }
-   env.position.y-=.025
-   env.getObjectByName('ground').scale.z=.55
-   for(const side of ['left','right']){
-     const wall=env.getObjectByName('fissure-'+side)
-     wall.material=wall.material.clone()
-     wall.material.roughness=.83;wall.material.clearcoat=.04
-     wall.material.color.setHex(side==='left'?0x352a30:0x202632)
-   }
-   const rake=new T.PointLight(0xffb28d,1.3,9)
-   rake.position.set(.38,1.1,1);env.add(rake)
  }
 }
 const slab=sections[10].getObjectByName('black-square')
 const front=slab.geometry.attributes.position, normals=slab.geometry.attributes.normal
-const veil=new T.Mesh(new T.PlaneGeometry(6,5),new T.MeshBasicMaterial({color:0x100e11,transparent:true,depthWrite:false,fog:false}))
-veil.position.set(0,.7,-2.65);sections[10].add(veil)
 slab.material=slab.material.clone()
 const face=[],uvs=[]
 for(let i=0;i<front.count;i+=3){
@@ -318,9 +318,10 @@ canvas.onpointermove=moveLook
 function moveLook(e){if(drag){turn=Math.max(-1.13,Math.min(1.13,drag[2]-(e.clientX-drag[0])*.004));tilt=Math.max(-.65,Math.min(.65,drag[3]+(e.clientY-drag[1])*.004))}}
 canvas.onpointerup=canvas.onpointercancel=()=>drag=null
 function resize(){r.setPixelRatio(Math.min(devicePixelRatio,1.4));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?76:55;cam.updateProjectionMatrix()}
-onresize=resize;resize();populate()
+onresize=resize;resize()
 let colors=[...rgb,0x97bfc2,0xbaccc3]
 /*INSIDE*/
+populate()
 colors[1]=0xc1d8ca
 names[0]='盒中总图';names[1]='林地'
 function railHeight(pos){return .46*(1-smooth(pos))-1.1*smooth(pos-6)*(1-smooth(pos-7))}
@@ -355,8 +356,12 @@ function frame(t){
    cam.position.z-=.215*smooth((pos-.9)/.1)
    cam.rotation.x=tilt+angle-.032*smooth((pos-.84)/.16)*(1-smooth(pos))
  }
- veil.material.opacity=.97*(1-smooth((pos-9.74)/.62))
- veil.visible=veil.material.opacity>.005
+ cleft.visible=pos>8.1&&pos<13.55
+ const shade=smooth((pos-9.33)/1.09)*(1-smooth((pos-11.15)/1.24))
+ scene.fog.color.lerp(new T.Color(0x30272a),shade)
+ scene.background.lerp(new T.Color(0x554344),shade)
+ scene.fog.near-=6*shade;scene.fog.far-=7*shade
+ sun.intensity=3-2.12*shade
  slab.material.color.setHex(db.found['A-003']?0xbfa580:0x100e11)
  cam.updateMatrixWorld();updateObjects();r.render(scene,cam)
  let idx=pos<.86?0:Math.round(pos)

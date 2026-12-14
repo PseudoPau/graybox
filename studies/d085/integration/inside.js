@@ -43,11 +43,10 @@ box(0x484d4e,0,-4.1,.24,2.2,.88,.04)
 box(0xc3ac79,0,-4.1,.27,2,.68,.03)
 for(let i=0;i<12;i++)box(0x483e35,-.79+i*.14,-4.29,.29,.025,i%3?.1:.23,.02)
 batch()
-const planImg=document.createElement('img'),planMap=new T.Texture(planImg)
-planMap.colorSpace=T.SRGBColorSpace
-planImg.onload=()=>planMap.needsUpdate=true;planImg.src=plates.plan
+const planImg=document.createElement('img')
+planImg.src=plates.plan
 const wash=new T.ShaderMaterial({
- uniforms:{drawing:{value:planMap},forest:{value:null},t:{value:0}},
+ uniforms:{drawing:{value:null},forest:{value:null},t:{value:0}},
  transparent:true,depthWrite:false,
  vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:`varying vec2 q;uniform sampler2D drawing,forest;uniform float t;
@@ -116,33 +115,67 @@ for(const side of [-1,1]){
  panel.material.vertexColors=true;panel.material.transparent=true;panel.material.depthWrite=false
  panel.rotation.y=-side*1.20;panel.position.set(side*4.05,1.4,-14.4);jungle.add(panel)
 }
-function currentBed(start,end,height,width){
- const geo=new T.PlaneGeometry(width,end-start,56,180),v=geo.attributes.position,colors=[]
- geo.rotateX(-Math.PI/2)
- for(let i=0;i<v.count;i++){
-   const x=v.getX(i),z=v.getZ(i)-(start+end)/2,t=-z
-   const shore=Math.abs(x+.64*sin(t*.5)+.19*sin(t*.88))-1.78-.58*cos(t*.44)
-   const ridge=smooth(shore/3.8),f=sin(x*5+t*.88)*.019+.012*sin(13*x-t*2)
-   const h=height(t)+ridge*(.78+.29*cos(x+t*.38))+f
-   v.setXYZ(i,x,h,z)
-   const col=new T.Color(0x236967).lerp(new T.Color(0x81b7a0),.26+.22*sin(t*.8+x)+f*4)
-   col.lerp(new T.Color(0xe5c483),smooth((shore+.48)/.91)).lerp(new T.Color(0x606e40),ridge)
-   colors.push(col.r,col.g,col.b)
+// A single longitudinal profile. Station distance increases towards -Z.
+const levels=[[6,-1.68],[18,-1.68],[28,-1.54],[42,-2.15],[55,-1.98],[69,-2.32],[80,-1.6],[85,-1.6],[96,-2.42],[100,-2.42],[112,-1.5],[123,-1.49],[137,-1.48],[160,-1.41],[172,-1.46],[191,-1.46],[205,-1.88],[222,-1.46],[238,-1.82]]
+function waterline(t){
+ for(let j=1;j<levels.length;j++){
+  const [b,y]=levels[j],[a,x]=levels[j-1]
+  if(t<=b)return x+(y-x)*smooth((t-a)/(b-a))
  }
- geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals()
- const o=new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.36}))
- scene.add(o);return o
+ return -1.82
 }
-const stream=currentBed(6,33,t=>-1.68-.82*smooth((t-18)/7),18)
-const river=currentBed(65,135,t=>-2.72+1.12*smooth((t-69)/10)-.82*smooth((t-85)/9)+.92*smooth((t-100)/12)-1.5*smooth((t-117)/13),38)
-const marsh=currentBed(155,212,t=>-2.78+1.32*smooth((t-158)/10)-.42*smooth((t-191)/14),24)
+for(let j=2;j<=5;j++)for(const o of sections[j].children){
+ // Batched coast is the only surface of this tessellation in these stations.
+ if(o.geometry?.attributes.position.count===50*36*6)o.visible=false
+}
+const pulse={value:0}
+const satin=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.65})
+satin.onBeforeCompile=shader=>{
+ shader.uniforms.tideTime=pulse
+ shader.vertexShader='varying vec3 bed;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nbed=position;')
+ shader.fragmentShader='uniform float tideTime; varying vec3 bed;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+ #include <roughnessmap_fragment>
+ float s=-bed.z,x=bed.x;
+ float shore=abs(x+.64*sin(s*.5)+.19*sin(s*.88))-1.78-.58*cos(s*.44);
+ float wet=1.-smoothstep(-.42,.52,shore);
+ float a=s*12.+sin(x*2.7+s*2.)+.45*sin(x*12.+s*9.)+tideTime*1.3;
+ float b=sin(s*32.-tideTime*2.+sin(x*6.))*0.35+sin(a);
+ float fleck=fract(sin(dot(floor(bed.xz*vec2(59.,310.)),vec2(23.17,78.3)))*37852.);
+ float paper=smoothstep(173.,205.,s);
+ float thread=sin(x*117.+sin(s*1.5+x*4.)*3.);
+ diffuseColor.rgb*=.93+.13*fleck+.05*thread*paper;
+ float glint=smoothstep(.97,1.34,b)*wet*smoothstep(-.65,.87,sin(x*5.+s)+.46*sin(x*19.-s));
+ diffuseColor.rgb+=vec3(.19,.165,.103)*glint*(1.-paper);
+ roughnessFactor=mix(.91,.29+.085*b,wet*(1.-paper*.88));
+ `)
+}
+const bedGeo=new T.PlaneGeometry(38,232,120,980),bedV=bedGeo.attributes.position,bedColors=[]
+bedGeo.rotateX(-Math.PI/2)
+const pigmentPalette=[0x275856,0x86b5a6,0xe4bf81,0x657348,0x191c23,0xb85232,0xb69661,0x488b89,0xe9d4af].map(c=>new T.Color(c))
+for(let i=0;i<bedV.count;i++){
+ const x=bedV.getX(i),t=122-bedV.getZ(i)
+ const shore=Math.abs(x+.64*sin(t*.5)+.19*sin(t*.88))-1.78-.58*cos(t*.44)
+ const ridge=smooth(shore/3.8),f=sin(x*5+t*.88)*.019+.012*sin(13*x-t*2)
+ const black=smooth((t-119)/18)*(1-smooth((t-153)/14)),sand=smooth((t-154)/15),fiber=smooth((t-185)/29)
+ const h=waterline(t)+ridge*(.78+.29*cos(x+t*.38))+f
+ bedV.setXYZ(i,x,h,-t)
+ const [deep,pool,bank,moss,coal,rust,ochre,jade,linen]=pigmentPalette
+ const col=deep.clone().lerp(pool,.31+.22*sin(t*.8+x)+f*4)
+ col.lerp(bank,smooth((shore+.48)/.91)).lerp(moss,ridge)
+ col.lerp(coal,black*.97).lerp(rust,black*.34*smooth((shore+.8)/.54)*(1-ridge))
+ const dye=sin(x*3.3+t*.32+sin(t*.65+x))+.6*cos(x*2-t*.46)+f*5
+ col.lerp(jade,sand*.45).lerp(ochre,sand*smooth((dye+.41)/1.3)).lerp(rust,sand*smooth((dye-.68)/.9)).lerp(linen,fiber*.89)
+ bedColors.push(col.r,col.g,col.b)
+}
+bedGeo.setAttribute('color',new T.Float32BufferAttribute(bedColors,3));bedGeo.computeVertexNormals()
+const river=new T.Mesh(bedGeo,satin);scene.add(river)
 const veins=new T.Group();scene.add(veins);root=veins
 for(let k=0;k<12;k++){
  const side=k%2?1:-1,points=[]
  for(let j=0;j<=40;j++){
-   let t=171+j*.82,rise=smooth((t-186)/16)
+   let t=164+j*1.06,rise=smooth((t-184-k*.53)/15),bud=smooth((t-165-(k*7%13))/5)
    const a=k*.54+t*.24
-   points.push([side*(.24+k*.15)+.48*sin(a)+rise*.52*cos(a),-1.415+.023*sin(t*2+k)+rise*(1.58+1.24*sin(k)), -t])
+   points.push([side*(.24+k*.15)+.48*sin(a)+rise*.52*cos(a),waterline(t)-.29+.33*bud+.023*sin(t*2+k)+rise*(1.98+1.26*sin(k))-.9*smooth((t-201)/5), -t])
  }
  cable([0x5bbdb4,0xebac53,0xf3d981,0xcc5a43][k%4],points,.022+k*.002)
 }
@@ -154,12 +187,91 @@ function approach(){
  caseWorld.scale.set(cover,cover,1)
  tray.visible=lid.visible=pos<.798
  wash.uniforms.t.value=pos
- jungle.visible=stream.visible=pos>.45&&pos<2.53
- river.visible=pos>3.3&&pos<10.55
- marsh.visible=veins.visible=pos>10.5&&pos<16.25
+ jungle.visible=pos>.45&&pos<2.53
+ river.visible=pos>.69&&pos<17.83; pulse.value=clock
+ veins.visible=pos>10.5&&pos<16.25
  if(pos<1.55){
    const haze=smooth((pos-.68)/.27)*(1-smooth((pos-.98)/.51))
    scene.fog.near=10-8*haze;scene.fog.far=56-41*haze
    scene.fog.color.lerp(new T.Color(0xcbe6da),haze)
  }
 }
+// A palimpsest on the original drawing. Keep the underlying scan intact.
+const vellum=document.createElement('canvas');vellum.width=1536;vellum.height=1024
+const archiveMap=new T.CanvasTexture(vellum);archiveMap.colorSpace=T.SRGBColorSpace
+function overprint(){
+ if(!planImg.naturalWidth)return
+ const g=vellum.getContext('2d')
+ g.drawImage(planImg,0,0,1536,1024)
+ g.save();g.globalCompositeOperation='multiply'
+ for(const d of db.drawings.slice(-18)){
+   const age=db.run-d.run, x=42+((d.at-2.39)/13)*918,y=d.run%2?616:64+(d.run*73)%88
+   g.save();g.translate(x,y);g.rotate(.044*sin(d.run*4))
+   g.globalAlpha=age===1?.93:Math.max(.13,.53/Math.sqrt(age))
+   trace(g,d.lines,532,266)
+   g.font='italic 18px Georgia';g.fillStyle='#99391f';g.fillText('Nº '+String(d.run).padStart(2,'0'),0,292)
+   g.restore()
+ }
+ g.restore();archiveMap.needsUpdate=true;wash.uniforms.drawing.value=archiveMap
+}
+planImg.onload=overprint;overprint()
+// Sweep the player's line through space like a bent, lacquered copper wire.
+function wire(d){
+ const output=new T.Group(),pieces=[]
+ const enamel=new T.MeshStandardMaterial({color:0xb33119,metalness:.21,roughness:.39,emissive:0x421005})
+ for(const line of d){
+   const pts=[]
+   for(let i=0;i<line.length;i++){
+     const [x,y]=line[i],pt=new T.Vector3(x-.5,(.5-y)*.5,.046*sin(x*5+y*3))
+     if(!pts.length||pt.distanceTo(pts[pts.length-1])>.003)pts.push(pt)
+   }
+   if(pts.length<2)continue
+   const path=new T.CatmullRomCurve3(pts)
+   pieces.push(new T.TubeGeometry(path,Math.min(720,Math.max(16,pts.length*2)),.009,7,false))
+ }
+ if(!pieces.length)pieces.push(new T.SphereGeometry(.02,8,6))
+ const g=mergeGeometries(pieces);pieces.forEach(p=>p.dispose())
+ output.add(new T.Mesh(g,enamel))
+ return {root:output,update(){},dispose(){g.dispose();enamel.dispose()}}
+}
+// A cut through the paint. The two banks separate, exposing a raking light.
+const scarPhoto=document.createElement('img'),scarTex=new T.Texture(scarPhoto)
+scarTex.colorSpace=T.SRGBColorSpace
+scarPhoto.onload=()=>scarTex.needsUpdate=true;scarPhoto.src=plates['A-003']
+const cleft=new T.Group();scene.add(cleft)
+const slope=[[141,1.08,7],[144,1.26,6],[146,1.87,4.8],[148,3.4,3.9],[151,5.6,5.8],[154,4.7,4.2],[157,2.26,3.5],[159,2.05,2.4],[163,4.8,1.5],[167,7,.35]]
+for(const side of [-1,1]){
+ const points=[],uv=[],idx=[],rim=[],back=[]
+ for(let i=0;i<slope.length;i++){
+   const [t,r,h]=slope[i],bend=side===1?1.4*sin(i*.92):0
+   const x=side*(r+bend),top=h-.78+side*.52*sin(i*2)
+   const lip=x-side*(.26+.42*cos(i*1.6))
+   points.push(x,-2.8,-t,lip,top,-t)
+   uv.push(.14+.7*i/9,.18,.14+.7*i/9,.81)
+   rim.push([lip,top,-t]);back.push([x,-1.26+.12*cos(i),-t])
+   const a=i*2
+   if(i)idx.push(a-2,a-1,a,a-1,a+1,a)
+ }
+ const g=new T.BufferGeometry()
+ g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+ g.setIndex(idx);g.computeVertexNormals()
+ const m=new T.MeshStandardMaterial({map:scarTex,side:T.DoubleSide,roughness:.84,color:side<0?0xedc0a1:0xa7bcd4,emissive:side<0?0x180f10:0x111822,bumpMap:scarTex,bumpScale:.075})
+ cleft.add(new T.Mesh(g,m))
+ root=cleft
+ for(let i=1;i<rim.length;i++){
+   rod(0x724438,rim[i-1],rim[i],.064)
+   rod(0xb34521,back[i-1],back[i],.039)
+ }
+}
+// Thin sections of underpainting cut across the cavity, leaving the flight path clear.
+root=cleft
+for(let j=0;j<13;j++){
+ const t=144+j*1.44,a=.46*sin(j*.62),h=3.35+.82*cos(.68*j)
+ const beam=box(j===6?0xb84626:0x332b2c,0,h,-t,13,.24+j%3*.13,.58)
+ beam.rotation.z=a;beam.rotation.y=.24*sin(j*.71)
+ if(j%3===1)box(0xbb8250,0,h-.2,-t+.29,12,.033,.043).rotation.copy(beam.rotation)
+}
+const wick=new T.PointLight(0xffae70,23,10,2)
+wick.position.set(-2.3,1.6,-151);cleft.add(wick)
+const skylight=new T.PointLight(0xc0e7e7,14,9,2)
+skylight.position.set(1.1,2.2,-157);cleft.add(skylight)
