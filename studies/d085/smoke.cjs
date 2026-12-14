@@ -65,3 +65,12 @@ for(const rate of [0,-3]){
  for(const hz of [12,30,60])assert(Math.abs(simulate(hz,rate).pos-reference.pos)<.0002)
 }
 console.log('PASS braking and reversal at 12/30/60/120 Hz')
+
+const observe=vm.runInNewContext('('+template.slice(template.indexOf('function observeBridge'),template.indexOf('let imprint='))+')')
+let mark86=0
+for(const p of [5.4,5.84,6.1,5.84])mark86=observe(mark86,p,-.5,0,1,.08)
+assert.equal(mark86,0)
+for(let i=0;i<30;i++)mark86=observe(mark86,5.84,-.5,0,0,.08)
+assert(mark86>.95)
+for(const p of [7,11,15,11,6,5.84])assert.equal(observe(mark86,p,0,0,-1,.08),mark86)
+console.log('PASS paused observation and retracing')

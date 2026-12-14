@@ -49,7 +49,7 @@ const key='graybooks.archive.1'
 let db={run:1,found:{},drawings:[]},memory=false
 try{let old=JSON.parse(localStorage.getItem(key));if(old?.run&&old.found&&Array.isArray(old.drawings))db=old}catch{memory=true}
 function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{memory=true}count()}
-function count(){$('counter').textContent=Object.keys(db.found).length+' / '+items.length+(memory?' · 仅本页':'')}
+function count(){$('counter').textContent=items.filter(([id])=>db.found[id]).length+' / '+items.length+(memory?' · 仅本页':'')}
 let items=[],cards=[],strokes=[],active=null,ended=false,clock=0,last=0,run=false,pause=false,rate=1,speed=0,pos=0,drag=null,turn=0,tilt=0,timer
 function notice(str){$('notices').textContent=str;clearTimeout(timer);timer=setTimeout(()=>$('notices').textContent='',2500)}
 function trace(g,lines,w,h){g.strokeStyle='#bf4228';g.lineWidth=w/250;g.lineCap='round';g.lineJoin='round';for(const line of lines){g.beginPath();for(const [x,y] of line)g.lineTo(x*w,y*h);g.stroke()}}
@@ -242,10 +242,10 @@ $('reset').onclick=()=>$('verify').showModal()
 $('cancelReset').onclick=()=>$('verify').close()
 $('confirmReset').onclick=()=>{
  if(!$('verify').open)return
- const clean={...db,found:{}}
+ const clean={...db,found:{},imprint:0}
  try{localStorage.setItem(key,JSON.stringify(clean))}
  catch{if(!memory){$('confirmReset').textContent='保存失败，点击重试';return}}
- db=clean;strokes=[];active=drag=null
+ db=clean;imprint=discFrame=0;strokes=[];active=drag=null
  run=pause=ended=coasting=false;speed=pos=turn=tilt=clock=0;rate=cruise=1;heldDirections.clear()
  $('verify').close();book.close();populate()
  $('begin').textContent='掀开盒盖 ↗';$('begin').hidden=false
@@ -254,7 +254,7 @@ $('confirmReset').onclick=()=>{
 function openBook(){release();index();book.showModal()}
 $('library').onclick=openBook;$('returnBook').onclick=index;$('closeBook').onclick=()=>book.close()
 book.onclose=()=>{if(ended)pause=true;active=null}
-function repaint(){let g=paper.getContext('2d');g.clearRect(0,0,1000,500);trace(g,strokes,1000,500)}
+function repaint(){let g=paper.getContext('2d');g.clearRect(0,0,1000,500);g.globalAlpha=.25;trace(g,underdrawing(),1000,500);g.globalAlpha=1;trace(g,strokes,1000,500)}
 function mark(e){let b=paper.getBoundingClientRect();active.push([clip((e.clientX-b.x)/b.width),clip((e.clientY-b.y)/b.height)]);repaint()}
 paper.onpointerdown=e=>{paper.setPointerCapture(e.pointerId);active=[];strokes.push(active);mark(e)}
 paper.onpointermove=e=>{if(active)mark(e)}
@@ -263,7 +263,7 @@ $('erase').onclick=()=>{strokes.pop();repaint()}
 $('seal').onclick=()=>{
  if(paper.hidden){$('grid').replaceChildren();$('story').textContent='画一笔，下一航在世界里找回它。';$('head').textContent='从0开始但不要从0开始';$('returnBook').hidden=paper.hidden=$('erase').hidden=false;$('seal').textContent='封存并再次启航';repaint();return}
  if(!strokes.some(l=>l.length>1)){$('story').textContent='请在纸上拖动，留下至少一条线。';return}
- db.drawings.push({id:'H-'+String(db.run).padStart(3,'0'),run:db.run,at:2.39+((db.run-1)*3.71)%13,lines:strokes})
+ db.drawings.push({id:'H-'+String(db.run).padStart(3,'0'),run:db.run,at:2.39+((db.run-1)*3.71)%13,lines:[...underdrawing(),...strokes]})
  db.run++;overprint();strokes=[];ended=false;book.close();populate();save();pos=0;cruise=rate=1;heldDirections.clear();coasting=false;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
 }
 // The desk is in the same coordinate system as the retreating water.
@@ -372,6 +372,39 @@ populate()
 colors[1]=0xc1d8ca
 names[0]='盒中总图';names[1]='林地'
 function railHeight(pos){return .46*(1-smooth(pos))-1.1*smooth(pos-6)*(1-smooth(pos-7))}
+// D086: retain the strongest side view, independent of travel direction.
+function observeBridge(previous,p,yaw,pitch,velocity,dt){
+ const proximity=Math.max(0,1-Math.abs(p-5.84)/.55)
+ if(!proximity||Math.abs(velocity)>.25||Math.abs(pitch)>.45||Math.abs(yaw)>.85)return previous
+ const target=Math.max(-1,Math.min(1,-yaw*2))*proximity
+ if(Math.abs(target)<=Math.abs(previous))return previous
+ return previous+(target-previous)*(1-Math.exp(-1.8*dt))
+}
+let imprint=db.imprint||0
+function inheritView(dt){
+ if(run&&!ended)imprint=observeBridge(imprint,pos,turn,tilt,speed,dt)
+ if(Math.abs(imprint-(db.imprint||0))>.025){
+  db.imprint=imprint
+  save()
+ }
+ portalLines.forEach((line,i)=>line.position.x=.30+imprint*.52*i)
+ // Rotate the fan about the riverbed, preserving the bank contacts approximately.
+ fiberRoot.scale.y=1+.65*discFrame
+ fiberRoot.rotation.z=imprint*.19
+ sections[15].scale.x*=1+.18*discFrame
+}
+function underdrawing(){
+ const spread=db.found['A-010']?1:0
+ if(!spread&&Math.abs(imprint)<.025)return []
+ return portalLines.map((line,i)=>{
+  const a=line.geometry.attributes.position,out=[]
+  for(let n=0;n<a.count;n++){
+   const y=a.getY(n)
+   out.push([.5+.092*(a.getX(n)+line.position.x-.30)+imprint*y*.018,.68-y*(.088+.055*spread)])
+  }
+  return out
+ })
+}
 function frame(t){
  requestAnimationFrame(frame)
  let dt=Math.min(.09,(t-last)/1000);last=t;if(book.open||document.hidden)return;clock+=dt
@@ -424,6 +457,7 @@ function frame(t){
  cam.rotation.y-=Math.atan((bend(pos+.44)-dx)/6.16)
  paperMotion()
  artEvents(dt)
+ inheritView(dt)
  const shade=smooth((pos-9.33)/1.09)*(1-smooth((pos-11.15)/1.24))
  scene.fog.color.lerp(new T.Color(0x30272a),shade)
  scene.background.lerp(new T.Color(0x554344),shade)
