@@ -466,16 +466,25 @@ for(let i=0;i<5;i++){
  const o=new T.Mesh(g,m);o.position.z=.02+i*.015;o.rotation.z=i*.33
  discEvent.add(o);discArcs.push(o)
 }
-// D086 T04 route candidate: one continuous membrane replaces the old loop bundles at 14–15.
-// Codex can replace this placement/stage with its continuous event timing.
+// D087: T03/T04 joint experiment. One continuous stream sheet starts in the wet bed
+// (12.65), lets the observer enter, wraps around the paper works and opens before studio.
+// Codex owns the global field/time inputs; this is the DSH local placement candidate.
 sections[14].clear();sections[15].clear()
-const membraneRoute=createMembrane(T, stageParams(.82), {fibers:14})
-membraneRoute.group.scale.setScalar(.86)
-membraneRoute.group.position.set(4.75,-1.05,-14*15.02)
-membraneRoute.group.rotation.y=.28
-scene.add(membraneRoute.group)
-// Local interface for review; Codex owns global timing.
-if(typeof window!=='undefined')window.__dshMembrane={get:()=>membraneRoute.params,set(t){membraneRoute.rebuild(stageParams(t));return membraneRoute.params}}
+const streamRoute=createStreamMembrane(T,{},{fibers:30,roots:12})
+scene.add(streamRoute.group)
+// D087: the six paper works stay in their original collection slots; fibres tether
+// them to the stream surface so they belong to the membrane rather than float beside it.
+const paperThreads=[]
+for(const id of ['F-001','F-002','F-003','F-004','F-005','F-006']){
+ const spec=berths[id];if(!spec)continue
+ const at=spec[2],target=new T.Vector3(spec[0],spec[1],-14*at)
+ const attach=nearestStreamPoint(T,streamRoute.params,target);if(!attach)continue
+ const mid=target.clone().lerp(attach.pos,.52);mid.y+=.12
+ const curve=new T.CatmullRomCurve3([target,mid,attach.pos])
+ const mesh=new T.Mesh(new T.TubeGeometry(curve,18,.0085,5,false),new T.MeshBasicMaterial({color:0x4b3b2e,transparent:true,opacity:.78}))
+ scene.add(mesh);paperThreads.push({id,at,mesh})
+}
+if(typeof window!=='undefined')window.__dshStream={get:()=>streamRoute.params,depositionAtPos}
 let portalFrame=0,discFrame=0
 function artEvents(dt){
  portalEvent.visible=pos>4.9&&pos<7.3
@@ -491,9 +500,8 @@ function artEvents(dt){
   portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
  }
  windRibbons.forEach((g,i)=>{g.rotation.x=.22*sin(clock*.92+i*.7);g.rotation.z=.16*sin(clock*.71+i*.9)})
- membraneRoute.group.visible=pos>12.55&&pos<16.05
- membraneRoute.group.rotation.y=.28+.025*Math.sin(clock*.22)
- membraneRoute.group.position.y=-.55+.06*Math.sin(clock*.31)
+ streamRoute.group.visible=pos>12.45&&pos<16.12
+ paperThreads.forEach(t=>{t.mesh.visible=streamRoute.group.visible&&!db.found[t.id]&&pos>t.at-1.85&&pos<t.at+.8})
  const found=!!db.found['A-010']
  const want=found?1:0
  discFrame+=(want-discFrame)*(1-Math.exp(-3.4*dt))

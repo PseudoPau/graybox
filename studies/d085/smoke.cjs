@@ -4,7 +4,7 @@ function el(){return {naturalWidth:1536,setAttribute(){},style:{},children:[],ge
 const get=id=>els[id]??=el()
 const original=require('fs').readFileSync('LivingArchive.html','utf8');function init(){
 els={}
-let src=original.split('<script>')[1].split('</script>')[0].replace(/new \w+\(\{canvas:\w+,antialias:!0\}\)/,'({setSize(){},setPixelRatio(){},render(s,c){c.updateMatrixWorld();}})')
+let src=original.split('<script>')[1].split('</script>')[0].replace(/new [\w$]+\(\{canvas:[\w$]+,antialias:!0\}\)/,'({setSize(){},setPixelRatio(){},render(s,c){c.updateMatrixWorld();}})')
 const ctx={document:{getElementById:get,createElement:el},console,innerWidth:900,innerHeight:600,devicePixelRatio:1,localStorage:{getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v},requestAnimationFrame:f=>frame=f,setTimeout(){},clearTimeout(){}}
 vm.compileFunction(src,Object.keys(ctx))(...Object.values(ctx))
 }
