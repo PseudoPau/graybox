@@ -7,7 +7,7 @@
 
 **从 0 开始，但不要从 0 开始。**
 
-2022 年 Thesis 受挫，作者重新面对已有材料与半成品，尝试寻找可以继续创作的方向。过度开放却使创作不断扩张、难以收敛。2026 年求职受挫，作者再次回到过去积累的经验、知识与作品，希望借助 AI 做出一个更好的 Graybox。两次经历为作者口述；2022 原始作品文件与图版仍待定位，不能以新生成图冒充。
+Graybox 始于 2022 年的空间与表征实验。2026 年，创作回到既有材料，借助 AI、程序化生成与实时三维交互延续这一研究。作者提供了两张 2022 年的视频截图，原始文件已在 [2022 素材档案](https://github.com/PseudoPau/graybox/tree/gh-pages/assets/origin) 保留；原始视频与工程文件仍待定位。
 
 Graybox 是一种通过创造世界来认识和表达世界的方法，也是一项独立的艺术创作。放下原有目标与身份预设，保留经验、知识、审美和已有材料，在新的条件下重新组织与制作。开放提供可能性，作者通过判断与取舍使作品获得具体形态。AI 改变创作条件，并不决定创作目的。作品的体验与艺术质量优先于工具或技术体系的完整程度。
 
@@ -45,7 +45,7 @@ Graybox 是一种通过创造世界来认识和表达世界的方法，也是一
 
 | 类别 | 已有可追溯素材 | 需补入或整理 |
 | --- | --- | --- |
-| Genealogy | [作者关于早期黑方块的口述](final/ORIGIN-AND-REFERENCES.md)、[旧探索索引](../explorations/README.md) | 2022 Thesis 的作者原始图纸、手稿、模型、半成品、最早 Graybox 文件；记录年份与出处，不使用课程 brief 冒充个人成果。 |
+| Genealogy | [作者关于早期黑方块的口述](final/ORIGIN-AND-REFERENCES.md)、[旧探索索引](../explorations/README.md) | 已入库 [Merge 与 New Guided 原始截图](https://github.com/PseudoPau/graybox/tree/gh-pages/assets/origin)；继续补充 2022 年的图纸、手稿、模型、原始视频及工程文件，记录年份与出处。 |
 | Research | [场景参考](final/SCENE-REFERENCES.md)、[早期来源记录](final/ORIGIN-AND-REFERENCES.md) | 按五种创作语言关联原始作品、准确出处、引用权利、提取的方法及进入哪件作品；未核图版不作公开配图。 |
 | Works | [Continuous World](../graybox-mvp/public/final/studies/world-review-v2/world.html)、[Morphogenesis 实验](final/evidence/morphogenesis/MORPHOGENESIS-LAB.md)、[Gray Books D084 原型](https://github.com/PseudoPau/graybox/tree/codex/d084-experience/studies/d084) | 逐件整理核心体验、过程、关键取舍、运行截图、录屏与入口；候选和正式作品分开。 |
 | Toolkit | [生产体系](final/WORLD-BUILDING-SYSTEM.md)、[Morphogenesis 算法及实验记录](final/evidence/morphogenesis/MORPHOGENESIS-LAB.md) | 登记可复用生成器、参数、来源、限制及实际使用案例；未接入主世界的工具仍列为试验。 |
