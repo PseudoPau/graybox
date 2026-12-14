@@ -1,0 +1,102 @@
+[
+  {
+    "workId": "hokusai-wave",
+    "title": "Wave (七日夜)",
+    "artist": "Katsushika Hokusai",
+    "date": "19th century",
+    "part": "hokusai-wave-water",
+    "kind": "water",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/56186",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "wave.png",
+    "size": [
+      1020,
+      1200
+    ],
+    "bytes": 2148086,
+    "alphaCoverage": 0.1976,
+    "outlinePoints": 21,
+    "anchor": [
+      0.5,
+      0.88
+    ],
+    "color": "#607f93",
+    "sha256": "1b65b8061dec44d83b90047124f5ed6a8cfca1689dfcdba76b06f197bfa29e17"
+  },
+  {
+    "workId": "kandinsky-composition8",
+    "title": "Composition 8 (detail: black/purple disc)",
+    "artist": "Wassily Kandinsky",
+    "date": "July 1923",
+    "part": "kandinsky-composition8-motif",
+    "kind": "abstract",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_July_1923.jpg",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "composition8.png",
+    "size": [
+      741,
+      1000
+    ],
+    "bytes": 896103,
+    "alphaCoverage": 0.7515,
+    "outlinePoints": 53,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "color": "#b23a2c",
+    "sha256": "3ecc77f5cf634e83cc2d16e5c104212815b77159745e5499eb2d956a842ef0eb"
+  },
+  {
+    "workId": "shitao-mountain",
+    "title": "Landscape Painted on the Double Ninth Festival (detail)",
+    "artist": "Shitao (Zhu Ruoji)",
+    "date": "1705",
+    "part": "shitao-mountain-peak",
+    "kind": "mountain",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/49183",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "mountain.png",
+    "size": [
+      689,
+      773
+    ],
+    "bytes": 891279,
+    "alphaCoverage": 0.0928,
+    "outlinePoints": 132,
+    "anchor": [
+      0.5,
+      0.95
+    ],
+    "color": "#6f6758",
+    "sha256": "a5a789a2bdc5adcf66fff607dbe9f2d6344a8b4b19577f0cdecca2f5e7803e4a"
+  },
+  {
+    "workId": "wright-aqueduct",
+    "title": "Roman ruins Including an arched aqueduct and tower",
+    "artist": "Joseph Wright of Derby",
+    "date": "1774–75",
+    "part": "wright-aqueduct-pier",
+    "kind": "architecture",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405721",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "aqueduct.png",
+    "size": [
+      1200,
+      660
+    ],
+    "bytes": 1771584,
+    "alphaCoverage": 0.2495,
+    "outlinePoints": 58,
+    "anchor": [
+      0.5,
+      0.97
+    ],
+    "color": "#8d877a",
+    "sha256": "fb77e683ccde2205a0821b71dcbd0ac0696a6b4725eae7f6676b2a7125362c1b"
+  }
+]

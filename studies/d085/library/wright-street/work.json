@@ -1,0 +1,44 @@
+{
+  "workId": "wright-street",
+  "title": "Walled street and distant villa at Rome",
+  "artist": "Joseph Wright of Derby",
+  "date": "1774–75",
+  "source": "https://www.metmuseum.org/art/collection/search/405729",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Joseph Wright of Derby, Walled street and distant villa at Rome, 1774–75, The Metropolitan Museum of Art; image CC0; full plate preserved as an opaque material panel, not cut out.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "wright-street-material",
+      "kind": "architecture",
+      "file": "material.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整幅素描作为材质板，沿 Z 轴轻微摆动",
+      "usage": "material",
+      "material": "full-frame plate, no cutout"
+    }
+  ]
+}

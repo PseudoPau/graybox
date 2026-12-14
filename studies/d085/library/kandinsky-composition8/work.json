@@ -1,0 +1,182 @@
+{
+  "workId": "kandinsky-composition8",
+  "title": "Composition 8 (detail: black/purple disc)",
+  "artist": "Wassily Kandinsky",
+  "date": "July 1923",
+  "source": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_July_1923.jpg",
+  "license": "CC0",
+  "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit": "Wassily Kandinsky, Composition 8, July 1923, Art Gallery of New South Wales; photograph by Xyxyzyz via Wikimedia Commons, CC0; detail of the upper-left black/purple disc and its red halo, cut from the canvas.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "kandinsky-composition8-motif",
+      "kind": "abstract",
+      "color": "#b23a2c",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "motion": "绕中心缓慢旋转，圆弧与色面可穿行",
+      "outline": [
+        [
+          0.1807,
+          0.1092
+        ],
+        [
+          0.1225,
+          0.1592
+        ],
+        [
+          0.0693,
+          0.2284
+        ],
+        [
+          0.0291,
+          0.313
+        ],
+        [
+          0.0161,
+          0.3867
+        ],
+        [
+          0.0191,
+          0.4877
+        ],
+        [
+          0.0341,
+          0.556
+        ],
+        [
+          0.0693,
+          0.6269
+        ],
+        [
+          0.1205,
+          0.697
+        ],
+        [
+          0.2199,
+          0.7771
+        ],
+        [
+          0.3424,
+          0.8298
+        ],
+        [
+          0.4317,
+          0.848
+        ],
+        [
+          0.5532,
+          0.848
+        ],
+        [
+          0.6305,
+          0.8298
+        ],
+        [
+          0.6426,
+          0.909
+        ],
+        [
+          0.6677,
+          0.95
+        ],
+        [
+          0.7088,
+          0.9854
+        ],
+        [
+          0.9177,
+          0.9809
+        ],
+        [
+          0.9729,
+          0.9145
+        ],
+        [
+          0.9839,
+          0.879
+        ],
+        [
+          0.9839,
+          0.8362
+        ],
+        [
+          0.9729,
+          0.798
+        ],
+        [
+          0.9458,
+          0.7552
+        ],
+        [
+          0.8996,
+          0.7179
+        ],
+        [
+          0.8333,
+          0.697
+        ],
+        [
+          0.8745,
+          0.6451
+        ],
+        [
+          0.9147,
+          0.5614
+        ],
+        [
+          0.9347,
+          0.4877
+        ],
+        [
+          0.9347,
+          0.414
+        ],
+        [
+          0.9257,
+          0.3521
+        ],
+        [
+          0.8996,
+          0.283
+        ],
+        [
+          0.8313,
+          0.1665
+        ],
+        [
+          0.7641,
+          0.1028
+        ],
+        [
+          0.7048,
+          0.0673
+        ],
+        [
+          0.6084,
+          0.0309
+        ],
+        [
+          0.5151,
+          0.0146
+        ],
+        [
+          0.4287,
+          0.0146
+        ],
+        [
+          0.3534,
+          0.0264
+        ],
+        [
+          0.2741,
+          0.0546
+        ]
+      ],
+      "file": "composition8.png"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "workId": "hokusai-nakahara-fuji",
+  "title": "Nakahara in Sagami Province",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1830–32",
+  "source": "https://www.metmuseum.org/art/collection/search/56384",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Katsushika Hokusai, Nakahara in Sagami Province, ca. 1830–32, The Metropolitan Museum of Art; image CC0; full plate preserved as an opaque material panel, not cut out.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "hokusai-nakahara-fuji-material",
+      "kind": "mountain",
+      "file": "material.png",
+      "color": "#8f9a7f",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整幅画面作为漂浮材质板，沿 X 轴缓慢平移",
+      "usage": "material",
+      "material": "full-frame plate, no cutout"
+    }
+  ]
+}

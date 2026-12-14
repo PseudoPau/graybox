@@ -1,0 +1,42 @@
+{
+  "workId": "leopard-badge",
+  "title": "Rank Badge with Leopard, Wave and Sun Motifs",
+  "artist": "Unidentified Chinese maker",
+  "date": "late 18th century",
+  "source": "https://www.metmuseum.org/art/collection/search/68969",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Unidentified Chinese maker, Rank Badge with Leopard, Wave and Sun Motifs, late 18th century, The Metropolitan Museum of Art; image CC0; badge cropped to its woven border; surrounding mount removed.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "leopard-badge-pattern",
+      "kind": "abstract",
+      "file": "badge.png",
+      "color": "#8a6a3f",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0.05,
+          0.05
+        ],
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.95,
+          0.95
+        ],
+        [
+          0.05,
+          0.95
+        ]
+      ],
+      "motion": "织绣纹样悬空，沿中心缓慢旋转"
+    }
+  ]
+}

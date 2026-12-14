@@ -1,0 +1,42 @@
+{
+  "workId": "diaper-badge",
+  "title": "Rank Badge with Diaper Pattern and Wave Design",
+  "artist": "Unidentified Chinese maker",
+  "date": "late 18th–early 19th century",
+  "source": "https://www.metmuseum.org/art/collection/search/68934",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Unidentified Chinese maker, Rank Badge with Diaper Pattern and Wave Design, late 18th–early 19th century, The Metropolitan Museum of Art; image CC0; badge cropped to its woven border; surrounding paper removed.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "diaper-badge-pattern",
+      "kind": "abstract",
+      "file": "badge.png",
+      "color": "#2b2b2b",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0.05,
+          0.05
+        ],
+        [
+          0.95,
+          0.05
+        ],
+        [
+          0.95,
+          0.95
+        ],
+        [
+          0.05,
+          0.95
+        ]
+      ],
+      "motion": "几何纹样悬空，沿中心缓慢旋转"
+    }
+  ]
+}

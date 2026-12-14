@@ -1,0 +1,314 @@
+[
+  {
+    "workId": "constable-cloud",
+    "title": "Cloud study",
+    "artist": "John Constable",
+    "date": "1830–35",
+    "part": "constable-cloud-mass",
+    "kind": "cloud",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/727706",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "cloud.png",
+    "path": "library/constable-cloud/cloud.png",
+    "size": [
+      1300,
+      883
+    ],
+    "bytes": 2151217,
+    "alphaCoverage": 0.8635,
+    "outlinePoints": 21,
+    "anchor": [
+      0.5,
+      0.55
+    ],
+    "color": "#c6c0b4",
+    "sha256": "d718488c110c47f350282eaea335e6142fa1a77cd9c8d70c94b5011f8812399f"
+  },
+  {
+    "workId": "helena-water",
+    "title": "Water Lilies",
+    "artist": "Helena de Kay",
+    "date": "ca. 1870–77",
+    "part": "helena-water-surface",
+    "kind": "water",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/899646",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "water.png",
+    "path": "library/helena-water/water.png",
+    "size": [
+      1400,
+      709
+    ],
+    "bytes": 2156415,
+    "alphaCoverage": 0.8832,
+    "outlinePoints": 17,
+    "anchor": [
+      0.5,
+      0.9
+    ],
+    "color": "#4f6d5e",
+    "sha256": "6475d55774319c860beebb8915a4a7ada1f8e49dd002c982e6bd5401fec2f865"
+  },
+  {
+    "workId": "hiroshige-fuji",
+    "title": "Hara: Mount Fuji in the Morning",
+    "artist": "Utagawa Hiroshige",
+    "date": "ca. 1833–34",
+    "part": "hiroshige-fuji-peak",
+    "kind": "mountain",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/36935",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "fuji.png",
+    "path": "library/hiroshige-fuji/fuji.png",
+    "size": [
+      1200,
+      472
+    ],
+    "bytes": 1201904,
+    "alphaCoverage": 0.5283,
+    "outlinePoints": 20,
+    "anchor": [
+      0.5,
+      0.95
+    ],
+    "color": "#8e8a82",
+    "sha256": "094bc24cddf20fd422c8b83e5b6bebacc2f7973d5e3e895e1e39f1beab83e88d"
+  },
+  {
+    "workId": "hiroshige-sea",
+    "title": "The Sea at Miura in Sagami Province",
+    "artist": "Utagawa Hiroshige",
+    "date": "1858",
+    "part": "hiroshige-sea-band",
+    "kind": "water",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/55096",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "sea.png",
+    "path": "library/hiroshige-sea/sea.png",
+    "size": [
+      1350,
+      1400
+    ],
+    "bytes": 3382538,
+    "alphaCoverage": 0.8663,
+    "outlinePoints": 28,
+    "anchor": [
+      0.5,
+      0.9
+    ],
+    "color": "#6f9aa0",
+    "sha256": "8c5d8f1b4e674d1eb4b1de5152a3a577547af522483d77849ecd851038ac460a"
+  },
+  {
+    "workId": "hokusai-wave",
+    "title": "Wave (七日夜)",
+    "artist": "Katsushika Hokusai",
+    "date": "19th century",
+    "part": "hokusai-wave-water",
+    "kind": "water",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/56186",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "wave.png",
+    "path": "library/hokusai-wave/wave.png",
+    "size": [
+      1020,
+      1200
+    ],
+    "bytes": 2148086,
+    "alphaCoverage": 0.1976,
+    "outlinePoints": 21,
+    "anchor": [
+      0.5,
+      0.88
+    ],
+    "color": "#607f93",
+    "sha256": "1b65b8061dec44d83b90047124f5ed6a8cfca1689dfcdba76b06f197bfa29e17"
+  },
+  {
+    "workId": "kandinsky-composition8",
+    "title": "Composition 8 (detail: black/purple disc)",
+    "artist": "Wassily Kandinsky",
+    "date": "July 1923",
+    "part": "kandinsky-composition8-motif",
+    "kind": "abstract",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Composition_8,_July_1923.jpg",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "composition8.png",
+    "path": "library/kandinsky-composition8/composition8.png",
+    "size": [
+      741,
+      1000
+    ],
+    "bytes": 896103,
+    "alphaCoverage": 0.7515,
+    "outlinePoints": 53,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "color": "#b23a2c",
+    "sha256": "3ecc77f5cf634e83cc2d16e5c104212815b77159745e5499eb2d956a842ef0eb"
+  },
+  {
+    "workId": "lissitzky-proun93",
+    "title": "Proun 93",
+    "artist": "El Lissitzky",
+    "date": "c. 1923",
+    "part": "lissitzky-proun93-arcs",
+    "kind": "abstract",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Lissitzky_Proun_93.jpg",
+    "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "file": "proun93.png",
+    "path": "library/lissitzky-proun93/proun93.png",
+    "size": [
+      898,
+      900
+    ],
+    "bytes": 838679,
+    "alphaCoverage": 0.0865,
+    "outlinePoints": 28,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "color": "#3a3a3a",
+    "sha256": "9b958ef369c458670982b254bc9eb729f5566b02098233bbd0aa717cc41c1181"
+  },
+  {
+    "workId": "owen-jones-ornament",
+    "title": "Nineveh and Persia No. 1, plate XII (panel 10)",
+    "artist": "Owen Jones",
+    "date": "1868",
+    "part": "owen-jones-ornament-panel10",
+    "kind": "abstract",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/891631",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "ornament.png",
+    "path": "library/owen-jones-ornament/ornament.png",
+    "size": [
+      900,
+      707
+    ],
+    "bytes": 1275359,
+    "alphaCoverage": 0.711,
+    "outlinePoints": 54,
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "color": "#2e6f8f",
+    "sha256": "3fe12e0aaec818be4ebc2de78b731fb21c34e06f7b78b49c3e026ecdf3cd1a91"
+  },
+  {
+    "workId": "piranesi-aqua-claudia",
+    "title": "Aqueduct of Aqua Claudia near S. Stefano Rotondo",
+    "artist": "Giovanni Battista Piranesi",
+    "date": "18th century",
+    "part": "piranesi-aqua-claudia-arcade",
+    "kind": "architecture",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Aquaduct_Aqua_Claudia_te_Rome_Aquedotti_dell%27Acqua_Claudia_di_contro_S._Stefano_Rotondo_(titel_op_object)_Verscheidene_gezichten_op_het_oude_en_moderne_Rome_(serietitel)_Varie_Vedute_di_Roma_Antica_e_Moderna_(serietit,_RP-P-1959-267.jpg",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "file": "arcade.png",
+    "path": "library/piranesi-aqua-claudia/arcade.png",
+    "size": [
+      477,
+      900
+    ],
+    "bytes": 1246109,
+    "alphaCoverage": 0.5319,
+    "outlinePoints": 140,
+    "anchor": [
+      0.5,
+      0.95
+    ],
+    "color": "#8d8578",
+    "sha256": "ae8e0b32666062483c207b88d0e55e256359e79b98717f67ca51c36814b3cb5b"
+  },
+  {
+    "workId": "shitao-cliff",
+    "title": "Landscape with solitary figure (detail)",
+    "artist": "Shitao (Zhu Ruoji)",
+    "date": "1660s",
+    "part": "shitao-cliff-wall",
+    "kind": "mountain",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/49171",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "cliff.png",
+    "path": "library/shitao-cliff/cliff.png",
+    "size": [
+      959,
+      1100
+    ],
+    "bytes": 1808806,
+    "alphaCoverage": 0.1108,
+    "outlinePoints": 45,
+    "anchor": [
+      0.5,
+      0.95
+    ],
+    "color": "#6c6355",
+    "sha256": "abf872348b1ca85747c59173904fa17ac901ec48745ae77c440ae37a54d4569f"
+  },
+  {
+    "workId": "shitao-mountain",
+    "title": "Landscape Painted on the Double Ninth Festival (detail)",
+    "artist": "Shitao (Zhu Ruoji)",
+    "date": "1705",
+    "part": "shitao-mountain-peak",
+    "kind": "mountain",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/49183",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "mountain.png",
+    "path": "library/shitao-mountain/mountain.png",
+    "size": [
+      689,
+      773
+    ],
+    "bytes": 891279,
+    "alphaCoverage": 0.0928,
+    "outlinePoints": 132,
+    "anchor": [
+      0.5,
+      0.95
+    ],
+    "color": "#6f6758",
+    "sha256": "a5a789a2bdc5adcf66fff607dbe9f2d6344a8b4b19577f0cdecca2f5e7803e4a"
+  },
+  {
+    "workId": "wright-aqueduct",
+    "title": "Roman ruins Including an arched aqueduct and tower",
+    "artist": "Joseph Wright of Derby",
+    "date": "1774–75",
+    "part": "wright-aqueduct-pier",
+    "kind": "architecture",
+    "license": "CC0",
+    "source": "https://www.metmuseum.org/art/collection/search/405721",
+    "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "file": "aqueduct.png",
+    "path": "library/wright-aqueduct/aqueduct.png",
+    "size": [
+      1200,
+      660
+    ],
+    "bytes": 1771584,
+    "alphaCoverage": 0.2495,
+    "outlinePoints": 58,
+    "anchor": [
+      0.5,
+      0.97
+    ],
+    "color": "#8d877a",
+    "sha256": "fb77e683ccde2205a0821b71dcbd0ac0696a6b4725eae7f6676b2a7125362c1b"
+  }
+]

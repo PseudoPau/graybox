@@ -1,0 +1,44 @@
+{
+  "workId": "hokusai-kanaya-fuji",
+  "title": "Fuji Seen from Kanaya on the Tōkaidō",
+  "artist": "Katsushika Hokusai",
+  "date": "ca. 1830–32",
+  "source": "https://www.metmuseum.org/art/collection/search/56365",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Katsushika Hokusai, Fuji Seen from Kanaya on the Tōkaidō, ca. 1830–32, The Metropolitan Museum of Art; image CC0; full plate preserved as an opaque material panel, not cut out.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "hokusai-kanaya-fuji-material",
+      "kind": "mountain",
+      "file": "material.png",
+      "color": "#8f9a8f",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整幅画面作为漂浮材质板，沿 Y 轴轻微晃动",
+      "usage": "material",
+      "material": "full-frame plate, no cutout"
+    }
+  ]
+}
