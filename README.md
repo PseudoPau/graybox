@@ -23,7 +23,7 @@ Graybox 是我的 World Building 实验地，一个持续长大的开放世界�
 ## 临时集成预览 · 2026-12-14
 
 - 分支：`integration/graybox-unified-preview`（临时，不是发布版本）
-- 代码基线：Codex `codex/d085-integration` `9aa061e` + DSH `dsh/d085-experience` `4b3266c`；合并节点 `f6f1959`
+- 代码基线：Codex `codex/d085-integration` `9aa061e` + DSH `dsh/d085-experience` `4b3266c`；远端快照合并 `8086864`
 - 当前入口：[统一预览页](graybox-mvp/public/final/studies/integration-preview/index.html) · [所有场景目录](graybox-mvp/public/final/scenes.html) · [LivingArchive 源文件](studies/d085/LivingArchive.html)
 - 本页记录：分支处理状态、同机位前后对照、完整正/倒航录像、测试结果、已知设计问题。临时预览只用于整体检验，不替代作者验收。
 

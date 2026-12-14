@@ -1,8 +1,8 @@
 # Graybox · unified preview integration
 
 - Branch: `integration/graybox-unified-preview`
-- Snapshot merge: `f6f1959` (Codex `9aa061e` + DSH art snapshot)
-- First integration commit: `7b2f092` (T02 pure-line default + real-flight evidence)
+- Snapshot merge: remote `8086864` (local worktree merge `f6f1959`; Codex `9aa061e` + DSH art snapshot)
+- Integration content: T02 pure-line default, existing scene-catalogue entry, page and real-flight evidence; local protected worktree commits include `7b2f092` / `9a38b4d`
 - Codex baseline: `codex/d085-integration` `9aa061ef8c282f48265126caafb5259253d68d19`
 - DSH source: `dsh/d085-experience` `4b3266c0b792d2af1c27910c32b9d9e8d92f939b` (local evidence tip `b5ff55a`, code identical to remote)
 - Library assets: `dsh/d085-library` `d41f24010c43c70ec3d9557f24d5a142869444fb`; 68 works / 71 parts; content identical to art snapshot (verified with `git diff`).
@@ -32,14 +32,17 @@
 - `codex/explore-authored-exhibition`, `explore-design-archive`, `explore-integrated-agent`, `explore-scale-flight`, `explore-scale-route`, `explore-studio`: Atlas/website/exhibition work.
 - `codex/editorial-homepage-v1` is local-only; remote branch absent; not integrated.
 
-### 冲突与处理
+### 已被替代 / 待解决 / 冲突与处理
+- **已被明确替代**：无。D082 是并行 world-review 线，保留为备选；D084 及其祖先不是被替代，而是已进入 D085 基线。
+- **待解决的设计冲突（不是技术冲突）**：T03 平面色域是否最终改用河床耦合场；T04/B-004 是否用连续膜面重做并迁移 B-004；A-001 是否采用支撑/张力/风带；T02 进一步实体→表面→骨架→投影演化。
+- **技术冲突**：无残留。唯一冲突是生成的 `LivingArchive.html`，已从源重建。
 - Only conflict: generated `studies/d085/LivingArchive.html`. Resolved by rebuilding from the merged sources; no hand-edit.
 - `archive.template` auto-merged. Codex braking/reversal and DSH art helpers coexist; Codex tests pass.
 - No technical branch conflicts remain. Remaining items are design decisions, not merge conflicts:
   - T03 color fields (the current stage still uses flat color planes);
   - T04 fiber/B-004 (the current candidate still shows the 14.6–15 loop mass; the B-004 hoops have been shrunk);
   - A-001 support/tension (only the earlier shrink is in this snapshot; the paused WIP support is not integrated).
-- T02 pure-line default is applied in `7b2f092` (`artRules.t02.structure=0, recursive=0`), as decided in the art-direction review. T01 remains dense (`mist=1`).
+- T02 pure-line default is applied in the remote snapshot (`artRules.t02.structure=0, recursive=0`), as decided in the art-direction review. T01 remains dense (`mist=1`).
 
 ## Verification
 

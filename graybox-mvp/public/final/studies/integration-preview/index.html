@@ -14,7 +14,7 @@
 <p class="lead"><span class="badge">临时集成</span> 这一页是 2026-12-14 的阶段性整体检验：Codex 的连续航行/制动/交互系统与 DSH 的艺术、资产候选第一次在同一份完整航程里运行。它不是正式版本，也不代表 T03/T04 的美术验收。</p>
 <div class="links"><a href="./LivingArchive.html" target="_blank">完整窗口打开 LivingArchive ↗</a><a href="./full-flight.webm" target="_blank">完整正航/倒航录像 ↗</a><a href="https://github.com/PseudoPau/graybox/blob/integration/graybox-unified-preview/studies/d085/handoff/dsh/experience/INTEGRATION-PREVIEW.md" target="_blank">集成报告 ↗</a></div>
 <section class="panel"><iframe src="./LivingArchive.html" title="Graybox unified preview LivingArchive" loading="lazy"></iframe></section>
-<p class="note"><b>当前快照：</b>Codex 基线 <span class="code">9aa061e</span> + DSH 艺术候选 <span class="code">4b3266c</span>；合并节点 <span class="code">f6f1959</span>；集成提交 <span class="code">7b2f092</span>。分支 <span class="code">integration/graybox-unified-preview</span>。T02 已按作者决定切换为纯线默认；T03/T04 的默认效果仍未冻结。</p>
+<p class="note"><b>当前快照：</b>Codex 基线 <span class="code">9aa061e</span> + DSH 艺术候选 <span class="code">4b3266c</span>；远端快照合并 <span class="code">8086864</span>（本地合并节点 <span class="code">f6f1959</span>）。分支 <span class="code">integration/graybox-unified-preview</span>。T02 已按作者决定切换为纯线默认；T03/T04 的默认效果仍未冻结。</p>
 <h2>分支处理状态</h2>
 <table><thead><tr><th>分支</th><th>commit</th><th>状态</th><th>说明</th></tr></thead><tbody>
 <tr><td>codex/d085-integration</td><td>9aa061e</td><td class="status-int">已集成</td><td>最新稳定基线；制动、反向与交互修复保留。</td></tr>
@@ -27,6 +27,7 @@
 <tr><td>study/g02–g05</td><td>e236fc41 / f8705412 / 1fb38b91 / 644a9995</td><td class="status-out">暂不纳入</td><td>Morphogenesis 实验，按要求不纳入。</td></tr>
 <tr><td>codex/explore-* / editorial-home-v1</td><td>—</td><td class="status-out">暂不纳入</td><td>Atlas/展览/编辑页面，非 D085 运行时。</td></tr>
 </tbody></table>
+<p class="note"><b>状态说明：</b>无分支被明确替代；D082/D084 等保留为历史或备选。技术冲突无残留（唯一冲突是生成 HTML，已从源重建）。待解决的是设计项：T03 色域、T04/B-004、A-001 支撑、T02 的后续形态演化。</p>
 <h2>这次整合改了什么</h2>
 <ul>
 <li>D085 连续航行、尺度转换、制动/反向/交互系统保持 Codex 最新实现。</li>
