@@ -16,6 +16,10 @@ dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);borde
 <dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav></dialog>
 <script>const model=/*ROOM*/;
 /*ENGINE*/
+import {create as pigment} from './environments/black-pigment.mjs'
+import {create as strata} from './environments/color-strata.mjs'
+import {create as wetland} from './environments/capillary-wetland.mjs'
+
 const camera=cam;
 ;(()=>{
 const {sin,cos}=Math;const $=id=>document.getElementById(id),canvas=$('flight'),book=$('log'),paper=$('paper'),clip=x=>Math.min(1,Math.max(0,x)),smooth=x=>clip(x)**2*(3-2*clip(x)),scene=s,cam=camera
@@ -65,19 +69,12 @@ function plateObject(item){
  image.onload=()=>map.needsUpdate=true
  if(image.complete)map.needsUpdate=true
  map.colorSpace=T.SRGBColorSpace
- const mat=new T.MeshBasicMaterial({map,fog:false,side:T.DoubleSide,toneMapped:false})
+ const mat=new T.MeshBasicMaterial({map,fog:item[0]==="A-003",side:T.DoubleSide,toneMapped:false})
  if(item[0]==='A-003'){
-   // One scan on two banks. Match the cut in the underlying pigment.
-   for(const side of [-1,1]){
-     const g=new T.PlaneGeometry(1,1,1,112),{position:p,uv}=g.attributes
-     for(let i=0;i<p.count;i++){
-       const y=p.getY(i)*6.28,j=(y+3.14)/.056
-       const gap=.075+.028*sin(j*.47)+.012*cos(j*1.59)
-       const x=side*p.getX(i)>0?side*3.12:side*gap
-       p.setXYZ(i,x,y,0);uv.setXY(i,.5+x/6.24,.5+y/6.28)
-     }
-     holder.add(new T.Mesh(g,mat))
-   }
+   const g=new T.BufferGeometry()
+   g.setAttribute('position',new T.Float32BufferAttribute(face,3))
+   g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2))
+   holder.add(new T.Mesh(g,mat))
  }else holder.add(new T.Mesh(new T.PlaneGeometry(9.4,7.755),mat))
  return {holder,instance:{dispose(){holder.children.forEach(m=>m.geometry.dispose());map.dispose();mat.dispose()}}}
 }
@@ -111,7 +108,7 @@ function objectFor(item,variant){
 let objects=[],viewer=null
 // x, y, station, span, pitch, roll, motion. Stations share the voyage's 14-unit spacing.
 const berths={
- 'C-001':[-1.2,.65,.74,1.05,-.28,.26,'orbit'],
+ 'C-001':[-1.08,.52,1.34,.68,-.28,.26,'leaf'],
  'B-001':[1.25,-.34,1.86,1.3,-.85,-.2,'tide'],
  'C-002':[-1.92,-.92,2.76,1.65,-.84,.4,'tide'],
  'B-002':[2,.27,3.97,.57,0,.03],
@@ -120,8 +117,8 @@ const berths={
  'C-003':[-1.23,-1.79,7.1,1.1,-.5,.5,'tide'],
  'A-002':[1.89,.05,7.98,.95,0,0,'spin'],
  
- 'C-004':[1.27,.22,11.12,1.15,-.18,-.15,'leaf'],
- 'A-004':[-1.42,-1.18,12.22,1.72,-1.23,.3],
+ 'C-004':[.78,.22,11.12,.65,-.18,-.15],
+ 'A-004':[-2.62,-1.59,12.22,1.72,-1.49,.3],
  'B-004':[.98,1.21,14.6,1.34,.45,.39,'leaf'],
  'D-001':[-2,1.74,1.99,1.58,0,0],
  'D-002':[1.94,.22,2.02,1.45,0,-.22],
@@ -132,10 +129,10 @@ const berths={
  'D-007':[-1.02,-1.35,7.52,1.53,-.33,.75,'tide'],
  'D-008':[1.08,-1.6,8.35,2.5,-.36,-.13],
  'D-009':[-1.84,-.91,9.05,1.72,0,-.59],
- 'D-010':[-1.07,.49,10.86,1.22,.2,.47],
- 'D-011':[1.24,-1.09,11.86,1.42,-.47,-.2],
+ 'D-010':[-.76,.49,10.86,.61,.2,.47],
+ 'D-011':[1.24,-1.31,11.86,1.42,-.47,-.2],
  'D-012':[-1.43,.91,12.87,1.67,.4,-.35,'leaf'],
- 'F-001':[1.47,-.66,13.32,1.25,-.2,.38,'leaf'],
+ 'F-001':[1.7,-1.36,13.06,1.25,-1.46,.04],
  'F-002':[-.75,1.53,13.83,1.54,.36,-.9,'leaf'],
  'F-003':[-1.45,-.57,14.23,1.75,-.51,.61,'leaf'],
  'F-004':[1.34,-1.3,15.23,1.73,-.86,.27,'leaf'],
@@ -145,7 +142,7 @@ const berths={
 function berth(item,k){
  if(plates[item[0]]){
    const windowView=item[0]==='A-005'
-   return {...plateObject(item),x:windowView?-3.02:0,y:windowView?4.64:0,span:windowView?9.4:6.24,pitch:0,roll:0,z:windowView?-249.92:-139.91}
+   return {...plateObject(item),x:windowView?-3.02:0,y:windowView?4.64:2.95,span:windowView?9.4:9,pitch:0,roll:0,z:windowView?-249.92:-138.48}
  }
  const [x,y,at,span,pitch,roll,motion]=berths[item[0]]||[(k%2?1:-1)*1.04,railHeight(item[3])+.35*sin(k),item[3],1.22,-.18,.26,'leaf']
  item[3]=at
@@ -157,7 +154,7 @@ function updateObjects(){
  objects.forEach(({holder,x,y,span,pitch,roll,motion,z},k)=>{
    const at=items[k][3],d=at-pos,el=cards[k]
    const id=items[k][0],isView=id==='A-005'
-   holder.visible=!db.found[id]&&d<1.85&&d>-.8
+   holder.visible=!db.found[id]&&d<(id==="A-003"?2.48:1.85)&&d>-.8
    el.hidden=true
    if(!holder.visible)return
    const t=clock*.64+k,wave=sin(t)
@@ -171,7 +168,7 @@ function updateObjects(){
    const p=holder.position.clone().project(cam)
    if(plates[id]){
      const half=span/2
-     const project=(a,b)=>new T.Vector3(x+a*half,y+b*(isView?3.46:3.14),z).project(cam)
+     const project=(a,b)=>new T.Vector3(x+a*half,y+b*(isView?3.46:4.5),z).project(cam)
      const lo=project(-1,-1),hi=project(1,1)
      if(p.z>1||p.z< -1||d>(isView?.85:.69)||hi.x< -1||lo.x>1||hi.y< -1||lo.y>1)return
      el.hidden=false
@@ -218,7 +215,7 @@ function populate(){
 function index(){
  $('head').textContent='航行收藏册';$('folio').textContent='THE LIVING ARCHIVE　/　'+String(db.run).padStart(2,'0')
  $('story').textContent='A 艺术　 B 建筑绘图　 C 方法　 D 工具　 F 载体　 H 航行者手稿。馆藏图像与绘图研究。'
- $('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
+ $('story').append(document.createElement('br'),jungleCredit);$('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
  $('seal').hidden=!ended;$('seal').textContent='翻到末页 →'
  for(const item of items){let b=document.createElement('button'),got=db.found[item[0]]
  if(got&&!factories[item[0]])b.append(art(item));b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
@@ -255,18 +252,46 @@ for(let [id,c,v,f] of model){
  let o=new T.Mesh(g,m);room.add(o);if(j)boat.push(o);if(id==='Water'){water=o;o.scale.set(6,1,5)}})
 }
 sections[16].visible=false
-// Shallow pigment pools in place of suspended beads.
-root=sections[12];root.clear()
-for(let j=0;j<54;j++){
- let x=u(-8,8),z=u(-7,7),y=-1.68+Math.min(1.38,Math.abs(x)*.21)
- for(let k=0;k<4;k++)ball([0x2e9996,0xc7593c,0xe39e46,0xedccb0,0xbb7380][(j+k)%5],x,y+k*.06,z,1.87-k*.32,.27,1.22-k*.17)}
-box(0x7d4941,0,-1.34,0,20,.1,14);batch()
-// A narrow irregular cut through the black paint, fixed in place.
-black.visible=false;sections[10].clear();root=sections[10];box(P,0,-3.3,0,29,.23,26)
-for(let side of [-1,1])for(let j=0;j<112;j++){
- let y=j*.056-3.14,w=.06+.028*sin(j*.47)+.012*cos(j*1.59)
- box([0xc5ad8e,0xc7af91,0xc6ae90][j%3],side*(3.12+w)/2,y,u(-.009,.009),3.12-w,.058,.12)}
-batch()
+// B04 review. One continuous slab, no second chamber at station 9.
+sections[9].clear()
+for(const [n,make,depth] of [[10,pigment,1],[11,pigment,1],[12,strata,.58],[13,wetland,.71]]){
+ const env=make({THREE:T,id:'S-0'+n,seed:83,variant:'world'}).root
+ env.position.set(0,-1.55,0)
+ env.scale.set(1,n===10?9/6.5:1,depth)
+ sections[n].clear();sections[n].add(env)
+ if(n===11){
+   for(const o of env.children)if(o.name.startsWith('fissure')||(!o.name&&o.geometry?.type==='BoxGeometry')){
+     o.scale.z=2.23;o.position.z=2.5
+   }
+   env.position.y-=.025
+   env.getObjectByName('ground').scale.z=.55
+   for(const side of ['left','right']){
+     const wall=env.getObjectByName('fissure-'+side)
+     wall.material=wall.material.clone()
+     wall.material.roughness=.83;wall.material.clearcoat=.04
+     wall.material.color.setHex(side==='left'?0x352a30:0x202632)
+   }
+   const rake=new T.PointLight(0xffb28d,1.3,9)
+   rake.position.set(.38,1.1,1);env.add(rake)
+ }
+}
+const slab=sections[10].getObjectByName('black-square')
+const front=slab.geometry.attributes.position, normals=slab.geometry.attributes.normal
+const veil=new T.Mesh(new T.PlaneGeometry(6,5),new T.MeshBasicMaterial({color:0x100e11,transparent:true,depthWrite:false,fog:false}))
+veil.position.set(0,.7,-2.65);sections[10].add(veil)
+slab.material=slab.material.clone()
+const face=[],uvs=[]
+for(let i=0;i<front.count;i+=3){
+ if(normals.getZ(i)<.999||front.getZ(i)<1.97)continue
+ for(let j=i;j<i+3;j++){
+   const x=front.getX(j),y=front.getY(j)
+   face.push(x,(y-3.25)*9/6.5,0);uvs.push(x/9+.5,y/6.5)
+ }
+}
+if(!face.length)throw Error('Missing front cap')
+names[10]='穿过颜料';names[11]='黑色峡谷';names[12]='潮湿的颜料';names[13]='毛细湿地'
+const jungleCredit=document.createElement('small')
+jungleCredit.textContent='林间背景  ·  亨利·卢梭《赤道丛林》1909  /  National Gallery of Art'
 let limit=17.86
 function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}rate=v;ended=false;$('begin').hidden=true}
 $('begin').onclick=()=>{if(ended)openBook();else fly(1)}
@@ -288,7 +313,9 @@ canvas.onpointerup=canvas.onpointercancel=()=>drag=null
 function resize(){r.setPixelRatio(Math.min(devicePixelRatio,1.4));r.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?76:55;cam.updateProjectionMatrix()}
 onresize=resize;resize();populate()
 let colors=[...rgb,0x97bfc2,0xbaccc3]
-function railHeight(pos){return 1.64*(1-smooth(pos*2))+4.7*smooth((pos-1)/.39)*(1-smooth((pos-1.68)/.42))-1.1*smooth(pos-6)*(1-smooth(pos-7))}
+/*INSIDE*/
+names[0]='盒中世界';names[1]='赤道丛林'
+function railHeight(pos){return .46*(1-smooth(pos))-1.1*smooth(pos-6)*(1-smooth(pos-7))}
 function frame(t){
  requestAnimationFrame(frame)
  let dt=Math.min(.09,(t-last)/1000);last=t;if(book.open||document.hidden)return;clock+=dt
@@ -299,23 +326,28 @@ function frame(t){
  let j=Math.floor(pos),f=pos-j
  scene.background.setHex(colors[j]).lerp(new T.Color(colors[j+1]),f)
  scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=pos<1.4?44:29
- toolbox.visible=pos<1;toolbox.position.x=1.01*smooth((pos-.27)/.33);sheet.position.x=-4*smooth(pos*5);toolbox.position.y=-3*smooth((pos-.13)*3)
- for(let o of rain)o.position.y=o.position.y<-2?6:o.position.y-dt*1.6
- sky.visible=pos<1.9
- sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-.85&&n<pos+2.48)
+ approach()
+ sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-(n===10?1.4:1.04)&&n<pos+2.48)
  car.position.x=6*sin(clock*.7);thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
  sections[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
  let z=8-14*pos,y=railHeight(pos)
+ if(pos<1.45){
+   const close=8+Math.max(0,7.5/cam.aspect-8)
+   z=close-1.85*smooth(pos/.39)-(close+4.15)*smooth((pos-.38)/.74)-14*(pos-1)*smooth((pos-.85)/.36)
+ }
  let climb=smooth((pos-17.35)/.51)
  if(pos>16)z=-216-14*(pos-16)+2.5*climb
  room.visible=pos>14.85
  for(let b of boat)b.position.y=.006*sin(clock*2)
  cam.position.set(-.78*smooth(pos-16),y+climb*4.35+.018*sin(clock),z)
- cam.rotation.order='YXZ';cam.rotation.set(tilt-.21*(1-smooth(pos*2))-.52*smooth(pos-1)*(1-smooth(pos-2))+.35*smooth((pos-17)/.42)-.7*climb,turn,0)
+ cam.rotation.order='YXZ';cam.rotation.set(tilt+.14*smooth(pos-8.4)*(1-smooth((pos-9.7)/.65))-.19*smooth(pos-11)*(1-smooth(pos-13))-.032*(1-smooth(pos))-.11*sin(Math.PI*smooth((pos-1)/.95))+.35*smooth((pos-17)/.42)-.7*climb,turn,0)
+ veil.material.opacity=.97*(1-smooth((pos-9.74)/.62))
+ veil.visible=veil.material.opacity>.005
+ slab.material.color.setHex(db.found['A-003']?0xbfa580:0x100e11)
  cam.updateMatrixWorld();updateObjects();r.render(scene,cam)
  let idx=Math.round(pos)
  $('address').textContent='N° '+String(db.run).padStart(2,'0')+'　/　'+(idx===0?'原点':'10 ^ '+(10-idx))
- $('place').textContent=names[idx];$('stats').textContent=pause?'Ⅱ　悬停':run?(speed<0?'◀ ':'▶ ')+Math.abs(speed).toFixed(1)+' ×':'D084　/　THE LIVING ARCHIVE'
+ $('place').textContent=names[idx];$('stats').textContent=pause?'Ⅱ　悬停':run?(speed<0?'◀ ':'▶ ')+Math.abs(speed).toFixed(1)+' ×':'D084　/　INSIDE'
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=ended?'翻阅':pause?'继续':'悬停';$('speed').textContent=rate>=3?'巡航':'加速'
 
 }

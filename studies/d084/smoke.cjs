@@ -2,9 +2,9 @@ const vm=require('vm'),assert=require('assert')
 let data={},els={},frame,time=0
 function el(){return {setAttribute(){},style:{},children:[],getContext:()=>new Proxy({},{get:()=>()=>{}}),append(...children){this.children.push(...children)},replaceChildren(...children){this.children=children},prepend(){},showModal(){this.open=true},close(){this.open=false;this.onclose?.()},setPointerCapture(){},getBoundingClientRect(){return {x:0,y:0,width:500,height:250}},click(){this.onclick()}}}
 const get=id=>els[id]??=el()
-function init(){
+const original=require('fs').readFileSync('LivingArchive.html','utf8');function init(){
 els={}
-let src=require('fs').readFileSync('LivingArchive.html','utf8').split('<script>')[1].split('</script>')[0].replace(/new \w+\(\{canvas:\w+,antialias:!0\}\)/,'({setSize(){},setPixelRatio(){},render(s,c){c.updateMatrixWorld();}})')
+let src=original.split('<script>')[1].split('</script>')[0].replace(/new \w+\(\{canvas:\w+,antialias:!0\}\)/,'({setSize(){},setPixelRatio(){},render(s,c){c.updateMatrixWorld();}})')
 const ctx={document:{getElementById:get,createElement:el},console,innerWidth:900,innerHeight:600,devicePixelRatio:1,localStorage:{getItem:k=>data[k]??null,setItem:(k,v)=>data[k]=v},requestAnimationFrame:f=>frame=f,setTimeout(){},clearTimeout(){}}
 vm.runInNewContext(src,ctx)
 }
