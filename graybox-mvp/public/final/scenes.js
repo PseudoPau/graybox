@@ -3,6 +3,8 @@
 // replacement for the older worlds.
 
 export const scenes = [
+  {id: 'd087-spatial-continuity', title: 'D087 · 连续空间与材料因果', entry: 'studies/d087/index.html',
+   group: 'current', contract: false, note: 'T03/T04 共享沉积场；一张航线尺度壳面；进行中'},
   {id: 'd086-world-art', title: 'D086 · 空间与美术生产', entry: 'studies/d086/index.html',
    group: 'current', contract: false, note: '连续膜面原型 + T01/A-001/T03 继承；进行中，不是集成验收'},
   {id: 'unified-preview', title: 'D085 · 统一预览（临时集成）', entry: 'studies/integration-preview/index.html',

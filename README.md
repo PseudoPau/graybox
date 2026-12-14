@@ -20,6 +20,13 @@ Graybox 是我的 World Building 实验地，一个持续长大的开放世界�
 
 *连续尺度的视觉试画，作为后续空间构建的艺术方向，并非实时渲染。*
 
+## D087 · 连续空间与材料因果 · 2026-12-15
+
+- 分支：`dsh/d087-spatial-continuity`；基线 D086 内容，未合并 main
+- 当前入口：[D087 空间实验](graybox-mvp/public/final/studies/d087/index.html) · [LivingArchive](studies/d085/LivingArchive.html)
+- 记录：`studies/d085/handoff/dsh/experience/D087-SPATIAL-AUDIT.md`、`D087-DESIGN-DECISIONS.md`；Codex 交接 `studies/d085/handoff/codex/D087-CODEX-HANDOFF.md`。
+- 核心：`depositionAtPos` 共享场把 T03 色场、T04 连续壳面、纤维和纸质作品连成一条空间因果；一张膜，不做第二张。
+
 ## D086 · 空间与美术生产 · 2026-12-14
 
 - 分支：`dsh/d086-world-art`；从 D085 集成候选继续，不是发布版本
