@@ -17,6 +17,7 @@
 | `dsh/d085-library` | `d41f240` | 68 works / 71 parts; runtime content equal to art snapshot; library tree has no diff |
 | `codex/d084-integration`, `codex/d084-experience`, `dsh/d084-production`, `codex/d083-tide` | `05120168`, `3b804057`, `0476c249`, `3fa46776` | ancestors of the Codex D085 baseline; already included |
 | earlier `final-edition-slice`, `gbg-101`, genesis, `archive/genesis-slice-001`, `dev/genesis` | — | already ancestors/history of the base; no separate runtime to add |
+| older `explore-authored-exhibition`, `explore-integrated-agent`, `explore-scale-route`, `spark-split` | — | behind/ancestor of D085 base; included as history, not as new runtime |
 
 ### 保留为备选 / 未纳入
 | branch | commit | status |
@@ -25,11 +26,11 @@
 | `dsh/d082-space` | `c0e3aa29` | parallel D082 world-review space; diverged 8 / 58, 300 files; older world line, retained |
 | `dsh/d085-space` (local) | `fc918c5` | paused artwork WIP: A-001 cantilever, T01 boulders, T03 riverbed field, T02/T04 adjustments; not pushed and not integrated |
 | `codex/world-building-system` | `5206775e` | only `docs/CREATIVE-FRAMEWORK.md` ahead, no runtime change; retained as docs reference |
-| `codex/editorial-home-v1` | `c783a64` | editorial/site work, not runtime; excluded by scope |
+| `codex/editorial-home-v1` | `c783a64` | 6 ahead / 345 behind; editorial/site work, not runtime; excluded by scope |
 
 ### 暂不纳入（独立项目 / 网站）
 - `study/g02-tension`, `study/g03-assembly`, `study/g04-fold`, `study/g05-pressure`: Morphogenesis experiments, explicitly excluded.
-- `codex/explore-authored-exhibition`, `explore-design-archive`, `explore-integrated-agent`, `explore-scale-flight`, `explore-scale-route`, `explore-studio`: Atlas/website/exhibition work.
+- Newer Atlas/website work: `codex/explore-design-archive` (24 ahead), `codex/explore-scale-flight` (1 ahead), `codex/editorial-home-v1` (6 ahead); older `explore-authored-exhibition`, `explore-integrated-agent`, `explore-scale-route` are already ancestors of the D085 base. `codex/explore-studio` has no remote ref; only a local worktree.
 - `codex/editorial-homepage-v1` is local-only; remote branch absent; not integrated.
 
 ### 已被替代 / 待解决 / 冲突与处理
