@@ -36,7 +36,10 @@ const catalogue=[
 ['C-004','轴测分解','保持投影方向，让叠在一起的构件分离。',11.12],
 ['A-004','螺旋形防波堤','Robert Smithson 用岩石把一条线伸进盐湖。水位会改写它。',12.33],
 ['B-004','无尽之屋','Frederick Kiesler。地板向上弯曲，墙壁与顶棚之间失去了接缝。',14.6],
-['A-005','韦克拜迪尔斯泰德的风车','雅各布·范·雷斯达尔 · 约 1670 · 阿姆斯特丹国立博物馆。工作室窗外的天空借自这幅画。',17.68]
+['A-005','韦克拜迪尔斯泰德的风车','雅各布·范·雷斯达尔 · 约 1670 · 阿姆斯特丹国立博物馆。工作室窗外的天空借自这幅画。',17.68],
+['A-006','赤道丛林','亨利·卢梭 · 1909 · 美国国家美术馆。右侧的白色花序从暗绿阔叶之间探出来。',12.52/14],
+['A-007','麦田与丝柏','文森特·梵高 · 1889 · 大都会艺术博物馆。右侧的丝柏向天空卷起，树冠也带着风的方向。',16.45/14],
+['A-008','孤树','卡斯帕·大卫·弗里德里希 · 1822 · 柏林老国家美术馆。树冠中央露出一截枯枝，枝下是牧人和羊群。',20.6/14]
 ]
 const key='graybooks.archive.1'
 let db={run:1,found:{},drawings:[]},memory=false
@@ -46,8 +49,9 @@ function count(){$('counter').textContent=Object.keys(db.found).length+' / '+ite
 let items=[],cards=[],strokes=[],active=null,ended=false,clock=0,last=0,run=false,pause=false,rate=1,speed=0,pos=0,drag=null,turn=0,tilt=0,timer
 function notice(str){$('notices').textContent=str;clearTimeout(timer);timer=setTimeout(()=>$('notices').textContent='',2500)}
 function trace(g,lines,w,h){g.strokeStyle='#bf4228';g.lineWidth=w/250;g.lineCap='round';g.lineJoin='round';for(const line of lines){g.beginPath();for(const [x,y] of line)g.lineTo(x*w,y*h);g.stroke()}}
+/*GROVE*/
 function art(item){
- if(plates[item[0]]){const img=document.createElement('img');img.src=plates[item[0]];img.alt=item[1];return img}
+ if(plates[item[0]]||grove[item[0]]){const img=document.createElement('img');img.src=plates[grove[item[0]]?.file||item[0]];img.alt=item[1];return img}
  let c=document.createElement('canvas');c.width=400;c.height=288;let g=c.getContext('2d'),id=catalogue.indexOf(item)
  g.fillStyle=id===6?'#b9dacf':'#fff1d2';g.fillRect(0,0,400,288);g.fillStyle='#183e44';g.font='16px monospace';g.fillText(item[0],18,26)
  if(item[4]){g.translate(0,44);trace(g,item[4],400,200);return c}
@@ -108,7 +112,7 @@ function objectFor(item,variant){
 let objects=[],viewer=null
 // x, y, station, span, pitch, roll, motion. Stations share the voyage's 14-unit spacing.
 const berths={
- 'C-001':[-1.08,.52,1.34,.68,-.28,.26,'leaf'],
+ 'C-001':[-1.62,.52,3.58,.68,-.28,.26,'leaf'],
  'B-001':[1.25,-.34,1.86,1.3,-.85,-.2,'tide'],
  'C-002':[-1.92,-.92,2.76,1.65,-.84,.4,'tide'],
  'B-002':[2,.27,3.97,.57,0,.03],
@@ -140,6 +144,7 @@ const berths={
  'F-006':[.87,-1.22,16.22,1.85,-1.13,-.33,'tide']
 }
 function berth(item,k){
+ if(grove[item[0]])return specimen(item,grove[item[0]])
  if(plates[item[0]]){
    const windowView=item[0]==='A-005'
    return {...plateObject(item),x:windowView?-3.02:0,y:windowView?4.64:2.95,span:windowView?9.4:9,pitch:0,roll:0,z:windowView?-249.92:-138.48}
@@ -160,6 +165,7 @@ function updateObjects(){
    const t=clock*.64+k,wave=sin(t)
    holder.position.set(x,y,z??-14*at)
    holder.rotation.set(pitch,0,roll)
+   if(objects[k].cut){wind(objects[k],el);return}
    if(motion==='orbit'){holder.position.x+=.85*wave;holder.position.y+=.33*cos(t);holder.rotation.z+=.28*wave}
    if(motion==='leaf'){holder.position.x+=.19*wave;holder.position.y+=.24*cos(t);holder.rotation.y=.65*wave;holder.rotation.z+=.21*cos(t)}
    if(motion==='tide'){holder.position.y+=.09*wave;holder.rotation.x+=.09*cos(t)}
@@ -210,7 +216,8 @@ function populate(){
  b.onpointerdown=e=>{moved=false;startLook(e)}
  b.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>6)moved=true;moveLook(e)}
  b.onpointerup=b.onpointercancel=()=>drag=null
- b.onclick=e=>{if(moved&&e?.detail)return;take(item);objects[j].holder.visible=false;b.hidden=true;b.className='got'};$('finds').append(b);return b});count()
+ b.onpointerenter=()=>b.hot=true;b.onpointerleave=()=>b.hot=false
+ b.onclick=e=>{if((moved&&e?.detail)||!touches(objects[j],e))return;take(item);objects[j].holder.visible=false;b.hidden=true;b.className='got'};$('finds').append(b);return b});count()
 }
 function index(){
  $('head').textContent='航行收藏册';$('folio').textContent='THE LIVING ARCHIVE　/　'+String(db.run).padStart(2,'0')
@@ -218,9 +225,9 @@ function index(){
  $('story').append(document.createElement('br'),jungleCredit);$('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
  $('seal').hidden=!ended;$('seal').textContent='翻到末页 →'
  for(const item of items){let b=document.createElement('button'),got=db.found[item[0]]
- if(got&&!factories[item[0]])b.append(art(item));b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
+ if(got&&!factories[item[0]]){let thumb=art(item);thumb.alt='';b.append(thumb)}b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
  b.onclick=()=>{if(!got){$('story').textContent='下一次，留意「'+names[Math.round(item[3])]+'」附近。';return}
- $('head').textContent=item[1];$('story').textContent=item[2]+'　／　第 '+got+' 航采集';let c=inspect(item);c.id='detail';$('grid').replaceChildren();$('story').prepend(c);$('returnBook').hidden=false}
+ $('head').textContent=item[1];$('story').textContent=item[2]+'　／　第 '+got+' 航采集';let c=inspect(item);c.id='detail';$('grid').replaceChildren();if(grove[item[0]])provenance(grove[item[0]],c);else $('story').prepend(c);$('returnBook').hidden=false}
  $('grid').append(b)}
  book.scrollTop=0
 }
@@ -291,7 +298,7 @@ for(let i=0;i<front.count;i+=3){
 if(!face.length)throw Error('Missing front cap')
 names[10]='穿过颜料';names[11]='黑色峡谷';names[12]='潮湿的颜料';names[13]='毛细湿地'
 const jungleCredit=document.createElement('small')
-jungleCredit.textContent='林间背景  ·  亨利·卢梭《赤道丛林》1909  /  National Gallery of Art'
+jungleCredit.textContent='林中拾到的植物，可以在原画里找到它生长的位置。'
 let limit=17.86
 function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}rate=v;ended=false;$('begin').hidden=true}
 $('begin').onclick=()=>{if(ended)openBook();else fly(1)}
