@@ -10,15 +10,25 @@
 </head>
 <body><main>
 <p class="eyebrow">GRAYBOX · TEMPORARY UNIFIED PREVIEW · NOT A RELEASE</p>
-<h1 class="title">Graybox — D086</h1>
-<section class="panel"><h2>观察与留痕 · 734f202</h2>
-<p>在拱桥前（5.84 附近）停船，拖动视线偏向一侧。三道拱线会错开，较强的侧视决定后方纤维的倾斜。收取 A-010 后，色域展开的进度也控制纤维高度。到站后手动翻到末页，拱线按上述两项变化投影到纸上。</p>
-<p>试验性决定：封存时连底稿一起保存。清空收藏会消除当前侧视痕迹，保留已封存图纸。常速直行不产生侧视记录。</p>
-<p>审计 · 图纸入林、岸线、桥体切换、黑方块切口与纸船显隐仍以位置为主。车流、漂浮和拱线微动随时钟循环。此前桥与纤维各自响应局部位置，A-010 已跨航保存。本轮新增桥投影与色域两条继承关系。图纸至地景、工业水流至颜料、切口至材料的跨段作用仍待验证。</p>
-<p>17,120,991 字节单页。模拟航程及存档回归通过，渲染调用由测试替身代替。尚无 D086 实机帧率与录像。纤维整体旋转可能使根部离岸，底稿封存后颜色与手绘线一致，待作者评估。</p></section>
+<h1 class="title">Graybox · Continuous World</h1>
+<p>运行时 834f2d5 · D086 集成候选 · 尚未发布</p>
+<div class="links"><a href="./LivingArchive.html" target="_blank">进入完整航程 ↗</a><a href="./audit.txt">运行记录</a><a href="https://github.com/PseudoPau/graybox/blob/integration/graybox-continuous-world/studies/d085/handoff/codex/INTEGRATION-REPORT.md">分支矩阵与事件审计</a></div>
+<section class="panel"><iframe src="./LivingArchive.html" title="D086 continuous world" loading="lazy"></iframe></section>
+<h2>从一次侧看到一张手稿</h2>
+<p>拱桥前悬停，向侧面拖动。拱线偏移，表面和投影逐渐出现。继续航行，侧看的偏向留在膜面上。收取 A-010 会让膜面提前展开。抵达工作室后，手动打开收藏册翻到末页，可以在拱线投影上画画。清空收藏会消除本轮印迹，已封存的手稿保留。</p>
+<p>三种表征对照与工作室。左上为纯线，右上按位置显形，左下由侧看触发，右下为 17.25。候选保留首次直行时的纯线。</p>
+<img style="width:100%" src="observation.jpg" alt="纯线、按位置显形、侧看留痕与工作室">
+<p>原速画布录屏 · 桥前悬停、侧看、前进、倒航。软件渲染帧率很低，画布不含按钮。<a href="bridge.webm">打开录像</a></p>
+<video style="width:100%" controls preload="none" src="bridge.webm"></video>
+<h2>25 个相同航位 · 点击放大</h2>
+<p>Chromium 158，480 × 270，软件 WebGL。画面来自调试定位。起点与终点为定位状态。D086 定点图取自分离总图资源前的构建，桥前录像来自分离后的构建。</p>
+<details open><summary>候选 · 834f2d5 的场景逻辑</summary><a href="after.jpg"><img style="width:100%" src="after.jpg" alt="集成后航程"></a></details>
+<details><summary>基线 · 2580c8e</summary><a href="before.jpg"><img style="width:100%" src="before.jpg" alt="集成前航程"></a></details>
+<h2>验收边界</h2>
+<p>构建、68 件作品与 71 个部件、模拟往返、刷新与重置通过。实机验证了侧看与 B-004 收藏。完整实时正倒航录像、正常设备手感与空间美术仍待验收。下方旧版影像仅供对照。</p>
+<p>Codex · P1 检查 5.55–6.55 实体桥切换与 17.25 点击命中。DSH · P1 处理 12–15 河床向膜面过渡与 16–17 工作室构件悬空。保留黑方块切口和峡谷。待决定底稿是否和手绘线一同永久封存。</p>
 <h2>D085 基线资料 · 以下影像均为历史记录</h2><p class="lead"><span class="badge">临时集成</span> 这一页是 2026-12-14 的阶段性整体检验：Codex 的连续航行/制动/交互系统与 DSH 的艺术、资产候选第一次在同一份完整航程里运行。它不是正式版本，也不代表 T03/T04 的美术验收。</p>
-<div class="links"><a href="./LivingArchive.html" target="_blank">完整窗口打开 LivingArchive ↗</a><a href="./full-flight.webm" target="_blank">D085 基线正航/倒航录像 ↗</a><a href="https://github.com/PseudoPau/graybox/blob/integration/graybox-unified-preview/studies/d085/handoff/dsh/experience/INTEGRATION-PREVIEW.md" target="_blank">集成报告 ↗</a></div>
-<section class="panel"><iframe src="./LivingArchive.html" title="Graybox unified preview LivingArchive" loading="lazy"></iframe></section>
+<a href="./full-flight.webm">D085 历史正倒航录像</a>
 <p class="note"><b>当前快照：</b>Codex 基线 <span class="code">9aa061e</span> + DSH 艺术候选 <span class="code">4b3266c</span>；远端快照合并 <span class="code">8086864</span>（本地合并节点 <span class="code">f6f1959</span>）。分支 <span class="code">integration/graybox-unified-preview</span>。T02 已按作者决定切换为纯线默认；T03/T04 的默认效果仍未冻结。</p>
 <h2>分支处理状态</h2>
 <table><thead><tr><th>分支</th><th>commit</th><th>状态</th><th>说明</th></tr></thead><tbody>

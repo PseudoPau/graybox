@@ -4,6 +4,7 @@ fs.readFileSync=function(path,...args){
  const s=read.call(fs,path,...args)
  return path==='archive.template'?s.replace('function frame(t){',`
  globalThis.probe={
+  pos(){return pos},
   at(p){pos=p;run=pause=true;turn=p===5.84?-.5:0;speed=0},
   collect(){take(items.find(i=>i[0]==='A-010'))},
   state(){return [imprint,discFrame,membraneStep,underdrawing().length]},
@@ -26,6 +27,18 @@ init();probe.at(14);tick(20)
 const s=probe.state()
 assert(s[0]>.75&&s[2]===79&&s[3]===3)
 probe.at(5.84);tick(2);probe.at(14);tick(2)
+tick(18)
+assert.equal(probe.state()[2],s[2])
+click('hold');click('speed');tick(130)
+assert.equal(probe.pos(),17.86)
+assert(!get('log').open)
+click('reverse');click('speed');tick(235)
+assert(probe.pos()<14&&probe.pos()>9)
+assert(probe.state()[0]>.75)
+assert(JSON.parse(data['graybooks.archive.1']).found['A-010'])
+tick(400);assert.equal(probe.pos(),0)
+click('hold');click('speed');tick(620)
+assert.equal(probe.pos(),17.86)
 probe.finish();click('library');click('reset');click('confirmReset')
 init();tick(2)
 assert.deepEqual(probe.state(),[0,0,-1,0])

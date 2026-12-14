@@ -1,0 +1,79 @@
+Chromium 158 / SwiftShader / 480x270. Columns: build, sample, seek-to-screenshot ms (not frame time), debug state.
+after 0 512 {"pos":0,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 1 3991 {"pos":0.65,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 2 7195 {"pos":1.2,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 3 9119 {"pos":2.5,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 4 7207 {"pos":4,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 5 6316 {"pos":5.5,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 6 7632 {"pos":5.84,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 7 6322 {"pos":6.1,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 8 8282 {"pos":6.7,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 9 8432 {"pos":7.5,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 10 6293 {"pos":8.7,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 11 8525 {"pos":9.4,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 12 8378 {"pos":10,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 13 11946 {"pos":10.8,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 14 11611 {"pos":11.5,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 15 10384 {"pos":12.3,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":[]}
+after 16 11620 {"pos":13,"imprint":0,"membraneStep":6,"end":false,"pause":true,"speed":0,"found":[]}
+after 17 5829 {"pos":13.7,"imprint":0,"membraneStep":40,"end":false,"pause":true,"speed":0,"found":[]}
+after 18 1680 {"pos":14.2,"imprint":0,"membraneStep":73,"end":false,"pause":true,"speed":0,"found":[]}
+after 19 2776 {"pos":14.7,"imprint":0,"membraneStep":102,"end":false,"pause":true,"speed":0,"found":[]}
+after 20 2649 {"pos":15.2,"imprint":0,"membraneStep":119,"end":false,"pause":true,"speed":0,"found":[]}
+after 21 3370 {"pos":16,"imprint":0,"membraneStep":120,"end":false,"pause":true,"speed":0,"found":[]}
+after 22 2644 {"pos":16.8,"imprint":0,"membraneStep":120,"end":false,"pause":true,"speed":0,"found":[]}
+after 23 2690 {"pos":17.25,"imprint":0,"membraneStep":120,"end":false,"pause":true,"speed":0,"found":[]}
+after 24 1688 {"pos":17.86,"imprint":0,"membraneStep":120,"end":false,"pause":true,"speed":0,"found":[]}
+after b17.25 1852 {"pos":17.25,"imprint":0,"membraneStep":120,"end":false,"pause":true,"speed":0,"found":[]}
+B004 17.25 { x: 312.015625, y: 122.796875, width: 44, height: 44 }
+after b17 2924 {"pos":17,"imprint":0,"membraneStep":120,"end":false,"pause":true,"speed":0,"found":[]}
+B004 17 { x: 281.40625, y: 76.46875, width: 44, height: 44 }
+reload {
+  pos: 0,
+  imprint: 0,
+  membraneStep: -1,
+  end: false,
+  pause: false,
+  speed: 0,
+  found: [ 'B-004' ]
+}
+after route 15543 {"pos":5.84,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":["B-004"]}
+after line 6895 {"pos":5.84,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":["B-004"]}
+after observe 6711 {"pos":5.84,"imprint":0,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":["B-004"]}
+after held 7553 {"pos":5.84,"imprint":0.8477207542237444,"membraneStep":-1,"end":false,"pause":true,"speed":0,"found":["B-004"]}
+before 0 844 {"pos":0,"end":false,"pause":true,"speed":0,"found":[]}
+before 1 6006 {"pos":0.65,"end":false,"pause":true,"speed":0,"found":[]}
+before 2 7677 {"pos":1.2,"end":false,"pause":true,"speed":0,"found":[]}
+before 3 10226 {"pos":2.5,"end":false,"pause":true,"speed":0,"found":[]}
+before 4 10516 {"pos":4,"end":false,"pause":true,"speed":0,"found":[]}
+before 5 8444 {"pos":5.5,"end":false,"pause":true,"speed":0,"found":[]}
+before 6 7162 {"pos":5.84,"end":false,"pause":true,"speed":0,"found":[]}
+before 7 5697 {"pos":6.1,"end":false,"pause":true,"speed":0,"found":[]}
+before 8 7745 {"pos":6.7,"end":false,"pause":true,"speed":0,"found":[]}
+before 9 8934 {"pos":7.5,"end":false,"pause":true,"speed":0,"found":[]}
+before 10 5736 {"pos":8.7,"end":false,"pause":true,"speed":0,"found":[]}
+before 11 8437 {"pos":9.4,"end":false,"pause":true,"speed":0,"found":[]}
+before 12 10604 {"pos":10,"end":false,"pause":true,"speed":0,"found":[]}
+before 13 16950 {"pos":10.8,"end":false,"pause":true,"speed":0,"found":[]}
+before 14 13901 {"pos":11.5,"end":false,"pause":true,"speed":0,"found":[]}
+before 15 16459 {"pos":12.3,"end":false,"pause":true,"speed":0,"found":[]}
+before 16 20390 {"pos":13,"end":false,"pause":true,"speed":0,"found":[]}
+before 17 8138 {"pos":13.7,"end":false,"pause":true,"speed":0,"found":[]}
+before 18 6560 {"pos":14.2,"end":false,"pause":true,"speed":0,"found":[]}
+before 19 5756 {"pos":14.7,"end":false,"pause":true,"speed":0,"found":[]}
+before 20 4967 {"pos":15.2,"end":false,"pause":true,"speed":0,"found":[]}
+before 21 6258 {"pos":16,"end":false,"pause":true,"speed":0,"found":[]}
+before 22 4112 {"pos":16.8,"end":false,"pause":true,"speed":0,"found":[]}
+before 23 3005 {"pos":17.25,"end":false,"pause":true,"speed":0,"found":[]}
+before 24 1925 {"pos":17.86,"end":false,"pause":true,"speed":0,"found":[]}
+
+Bridge capture
+{
+  pos: 5.8577122590949395,
+  imprint: 0.8181852290987214,
+  membraneStep: -1,
+  end: false,
+  pause: false,
+  speed: -0.9954086364979826,
+  found: []
+}
