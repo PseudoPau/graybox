@@ -1,6 +1,6 @@
 # D085 Living Archive · DSH milestone review
 
-- Branch `dsh/d085-experience`; current art-direction work is based on remote `15bc74a` and protected local `86dc0ca`. Local docs integration: `b869e41`.
+- Branch `dsh/d085-experience`; current art-direction work is based on remote `15bc74a` and protected local `86dc0ca`. Docs integration `b869e41`; candidate implementation local `9d5943f` / remote `b878d6d`.
 - Library: P03/P04 merged, `check.cjs 71` → 68 works / 71 parts.
 - Run: `cd studies/d085 && python3 -m http.server 8017`, open `LivingArchive.html`.
 - Build: `NODE_PATH=/Users/zhwei/Documents/dev/graybox/eyes/node_modules node integration/build.cjs`; smoke PASS.

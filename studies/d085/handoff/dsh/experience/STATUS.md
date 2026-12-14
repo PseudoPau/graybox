@@ -9,7 +9,7 @@
 - Entry: http://127.0.0.1:8017/LivingArchive.html
 
 ## Art Direction Compiler round (2026-12-14)
-- Remote base: `15bc74a`; local protected before integration: `86dc0ca`; docs integration commit `b869e41`.
+- Remote base: `15bc74a`; local protected before integration: `86dc0ca`; docs integration commit `b869e41`. Candidate implementation: local `9d5943f`; remote implementation commit `b878d6d`.
 - T01: `shoreEdge` shared by trees/reeds/roots/low mist; D-004/D-005 lowered and shrunk; `artRules.t01.mist` A/B 1.0 / 0.32. Evidence `evidence/art-translation/t01/`.
 - T02: three line portals + recursive inner arches + tangential voussoir nodes; pure-line fallback via `t02.structure=0, t02.recursive=0`; evidence `t02/`.
 - T03: A-010 collection now drives five arcs + four color fields + eight radial rays; `t03.field=0` A/B; real click, reload, reset, next voyage checked; evidence `t03/` and `E03-*`.
