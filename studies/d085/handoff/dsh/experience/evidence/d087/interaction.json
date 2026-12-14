@@ -1,0 +1,68 @@
+{
+  "loadMs": 4241,
+  "forwardPaused": {
+    "a": {
+      "pos": 0.6675129794035892,
+      "end": false,
+      "pause": false,
+      "speed": 2.999955278374919,
+      "found": []
+    },
+    "held": {
+      "pos": 0.7198935483812731,
+      "end": false,
+      "pause": true,
+      "speed": 0,
+      "found": []
+    },
+    "resumed": {
+      "pos": 0.8833042776773947,
+      "end": false,
+      "pause": false,
+      "speed": 2.8842922555405854,
+      "found": []
+    },
+    "rev": {
+      "pos": 0.8872534691355521,
+      "end": false,
+      "pause": false,
+      "speed": -0.9369370788644984,
+      "found": []
+    }
+  },
+  "seekT04": {
+    "s0": {
+      "pos": 14.5,
+      "end": false,
+      "pause": true,
+      "speed": 0,
+      "found": []
+    },
+    "s1": {
+      "pos": 14.578806580626676,
+      "end": false,
+      "pause": false,
+      "speed": 0.9726639791106642,
+      "found": []
+    },
+    "s2": {
+      "pos": 14.599731689158977,
+      "end": false,
+      "pause": true,
+      "speed": 0,
+      "found": []
+    }
+  },
+  "paper": {
+    "labels": [
+      "卷纸"
+    ],
+    "beforeCount": "0 / 36",
+    "clicked": "卷纸",
+    "afterCount": "1 / 36"
+  },
+  "fps": 60,
+  "errors": [
+    "console:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}

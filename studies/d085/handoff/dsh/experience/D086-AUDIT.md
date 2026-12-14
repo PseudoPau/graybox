@@ -2,7 +2,7 @@
 
 **基线**：D085 集成候选（内容与远端 `integration/graybox-unified-preview` `2580c8e` 一致）+ D086 选择性继承的 `dsh/d085-space` `fc918c5` 实验。
 **工作分支**：`dsh/d086-world-art`。
-**阶段**：P0 审计；T04 已有局部原型和航线候选，T01/A-001/T03 已继承，T02 尚未收束。
+**阶段**：D086 完成 P0 审计；T04 已有局部原型与航线候选；T01/A-001/T03 已继承；T02 同骨架层显影已实现（默认纯线，网格级插值未做）。D087 继续以单张航线尺度壳面替换 T04 候选，见 `D087-*`。
 
 ## 方法
 
@@ -38,7 +38,7 @@ node contracts/check.cjs 71
 ```
 
 - 审计图：`evidence/d086/audit/`（38 stops + contact sheet）
-- 全航程连续运动：`evidence/d086/flight/`（最终版待重拍）
+- 全航程连续运动：`evidence/d086/flight/`（D086 最终版已拍：正航 45.99s/倒航 44.25s 到 0.244；D087 有新的路线回归）
 - T04 旧环束 → 膜面候选：`evidence/d086/t04/`（`audit` 对照在 `evidence/d086/audit/pos-14_5.png`）
 - 2D 关系图：`prototypes/membrane/prototype-2d.png`
 - 3D 原型：`prototypes/membrane/index.html`（本地服务 `?t=`，默认 0.78）

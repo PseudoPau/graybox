@@ -29,5 +29,5 @@ Branch: `dsh/d086-world-art` (from integration content baseline `2580c8e`; see D
 ## Known open
 
 - Paper works still float beside the membrane; route near 15.4 has large blank membrane surfaces. Not final art.
-- T02 morph not yet implemented.
-- B-004 studio visibility needs visual check (find button available around 17.0–17.5).
+- T02 `morph` is implemented as a layered parameter (default 0 / pure line); grid-level interpolation was not done.
+- B-004 is the desk coil model at studio; collectible button at 17.0–17.5; D087 keeps it as the fibreworld comparison.

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1320" viewBox="0 0 1800 1320">
+<style>
+text{font-family:"Songti SC","PingFang SC",serif;fill:#24221d}.small{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.5px;fill:#766e5e}.head{font-size:30px}.label{font-size:17px}.tiny{font-size:13px;fill:#5e574a}.bank{fill:#e2d5b6;stroke:#bbaa85}.water{fill:#5c8f8c;opacity:.45}.field{fill:none;stroke:#c06a45;stroke-width:2;stroke-dasharray:4 5}.observer{fill:#bf4228}.works{fill:#2f3b45}.membrane{fill:none;stroke:#7a422f;stroke-width:5;stroke-linecap:round}.membrane2{fill:none;stroke:#a86b4d;stroke-width:2}.tunnel{fill:none;stroke:#7a422f;stroke-width:5}.arrow{fill:none;stroke:#4f4a40;stroke-width:2;marker-end:url(#arr)}.axis{stroke:#a69c87;stroke-width:1}.box{fill:none;stroke:#d1c7b3}
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#4f4a40"/></marker><pattern id="wet" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8 L8,0" stroke="#cc8b52" stroke-width="1" opacity=".5"/></pattern></defs>
+<rect width="1800" height="1320" fill="#f4f2ec"/>
+<text x="36" y="42" class="small">GRAYBOX · D087 · DSH CANDIDATE STUDIES · 2026-12-15</text>
+<text x="36" y="88" class="head">T03 / T04 · 三种空间组织候选</text>
+<text x="36" y="120" class="tiny">同一条候选航程：黑方块切口 9–11.7 → 湿岸场 11.7–12.5 → 纤维萌发 12.5–13.5 → 膜面 13.5–15.8 → 工作室 16–17.86。所有图均为关系示意，不是最终单体造型。</text>
+<!-- candidate columns -->
+<g transform="translate(36,145)">
+ <!-- A -->
+ <rect class="box" x="0" y="0" width="552" height="500"/>
+ <text x="18" y="32" class="label">A · 地形的连续延伸</text>
+ <text x="18" y="54" class="small">PLAN</text>
+ <text x="18" y="78" class="tiny">来源</text>
+ <line x1="60" y1="180" x2="520" y2="180" class="axis"/>
+ <path d="M60,140 Q200,110 360,155 T520,150 L520,210 Q360,205 210,238 T60,230 Z" class="bank"/>
+ <path d="M180,190 Q310,150 460,172 L500,190" class="field"/>
+ <path d="M230,168 C320,110 430,130 500,176" class="membrane"/>
+ <path d="M260,185 C350,150 430,160 490,192" class="membrane2"/>
+ <circle cx="350" cy="180" r="6" class="observer"/><path d="M300,180 L392,180" class="arrow"/>
+ <circle cx="390" cy="166" r="3" class="works"/><circle cx="440" cy="172" r="3" class="works"/>
+ <text x="18" y="262" class="small">SECTION</text>
+ <path d="M18,390 Q100,330 250,350 T534,360 L534,420 L18,420 Z" class="bank"/>
+ <path d="M18,390 Q180,380 300,386 T534,386" stroke="#4a7a78" stroke-width="2" fill="none" opacity=".6"/>
+ <path d="M18,420 L534,420" class="axis"/>
+ <path d="M130,368 C180,300 360,290 500,338" class="membrane"/>
+ <circle cx="300" cy="366" r="5" class="observer"/>
+ <text x="18" y="456" class="tiny">膜面贴着岸坡抬起、翻回地形；观察者大多在外侧。</text>
+ <text x="18" y="480" class="tiny">生成依据：地形 + 河床场；成本中，包裹感弱。</text>
+ <!-- B -->
+ <rect class="box" x="592" y="0" width="552" height="500"/>
+ <text x="610" y="32" class="label">B · 具有内外关系的包裹空间</text>
+ <text x="610" y="54" class="small">PLAN</text>
+ <text x="610" y="78" class="tiny">来源</text>
+ <line x1="650" y1="180" x2="1110" y2="180" class="axis"/>
+ <ellipse cx="888" cy="180" rx="190" ry="62" fill="#ede2cc" stroke="#7a422f" stroke-width="5"/>
+ <ellipse cx="888" cy="180" rx="178" ry="50" fill="none" stroke="#a86b4d" stroke-width="2"/>
+ <circle cx="888" cy="180" r="6" class="observer"/><path d="M750,180 L860,180" class="arrow"/>
+ <circle cx="850" cy="166" r="3" class="works"/><circle cx="920" cy="168" r="3" class="works"/><circle cx="940" cy="195" r="3" class="works"/>
+ <text x="610" y="262" class="small">SECTION</text>
+ <path d="M610,380 Q700,330 850,350 T1120,360 L1120,420 L610,420 Z" class="bank"/>
+ <path d="M610,418 Q760,405 880,405 T1120,410" stroke="#4a7a78" stroke-width="2" fill="none" opacity=".6"/>
+ <path d="M670,368 C700,270 1020,255 1100,360" class="tunnel"/>
+ <path d="M700,370 C770,310 980,310 1060,366" class="membrane2"/>
+ <circle cx="888" cy="366" r="5" class="observer"/>
+ <circle cx="830" cy="330" r="3" class="works"/><circle cx="940" cy="330" r="3" class="works"/>
+ <text x="610" y="456" class="tiny">膜面离开河床，围成半包裹空间；作品被关在里面，但仍是悬浮物。</text>
+ <text x="610" y="480" class="tiny">生成依据：空间包裹；成本中高，与 T03 场关系弱。</text>
+ <!-- C -->
+ <rect class="box" x="1184" y="0" width="552" height="500"/>
+ <text x="1202" y="32" class="label">C · 沉积场共生的层（选择）</text>
+ <text x="1202" y="54" class="small">PLAN</text>
+ <text x="1202" y="78" class="tiny">来源</text>
+ <line x1="1240" y1="180" x2="1700" y2="180" class="axis"/>
+ <path d="M1240,130 Q1400,110 1560,150 T1700,160 L1700,218 Q1560,218 1400,244 T1240,230 Z" class="bank"/>
+ <path d="M1290,184 Q1450,168 1590,190 L1690,200 L1690,230 Q1550,220 1420,229 Z" fill="url(#wet)" stroke="#c06a45" stroke-width="2"/>
+ <path d="M1330,180 C1420,110 1550,120 1665,168" class="membrane"/>
+ <path d="M1390,190 C1480,150 1580,165 1660,196" class="membrane2"/>
+ <path d="M1380,214 C1480,175 1580,180 1670,214" class="membrane"/>
+ <path d="M1340,180 Q1420,150 1510,174" class="field"/>
+ <path d="M1350,180 L1350,145 M1390,183 L1390,140 M1430,175 L1430,132 M1490,170 L1490,126" stroke="#5d3930" stroke-width="1.5"/>
+ <circle cx="1450" cy="182" r="6" class="observer"/><path d="M1360,182 L1450,182" class="arrow"/>
+ <circle cx="1510" cy="164" r="3" class="works"/><circle cx="1580" cy="170" r="3" class="works"/><circle cx="1620" cy="190" r="3" class="works"/>
+ <text x="1202" y="262" class="small">SECTION</text>
+ <path d="M1202,390 Q1300,330 1450,350 T1736,360 L1736,420 L1202,420 Z" class="bank"/>
+ <path d="M1202,418 Q1360,405 1490,405 T1736,410" stroke="#4a7a78" stroke-width="2" fill="none" opacity=".6"/>
+ <path d="M1280,388 C1320,318 1420,285 1560,300 C1640,310 1700,345 1720,390" class="membrane"/>
+ <path d="M1320,390 C1360,345 1420,320 1500,325 C1590,332 1660,360 1670,392" class="membrane2"/>
+ <path d="M1260,398 C1340,350 1400,338 1450,360" class="membrane"/>
+ <circle cx="1450" cy="384" r="5" class="observer"/>
+ <circle cx="1380" cy="342" r="3" class="works"/><circle cx="1560" cy="340" r="3" class="works"/>
+ <text x="1202" y="456" class="tiny">同一沉积场给河床着色、抬升膜面、控制纤维与作品挂接；观察者进入、再向前开口。</text>
+ <text x="1202" y="480" class="tiny">生成依据：density/deposition → thickness → growth；成本中，空间与因果同时成立。</text>
+ <!-- connector / legend -->
+ <text x="0" y="530" class="small">LEGEND</text>
+ <circle cx="90" cy="525" r="5" class="observer"/><text x="102" y="530" class="tiny">observer / current route</text>
+ <circle cx="330" cy="525" r="4" class="works"/><text x="342" y="530" class="tiny">paper work (卷纸/描图纸/蓝晒图/底片/画布)</text>
+ <line x1="690" y1="525" x2="760" y2="525" stroke="#7a422f" stroke-width="5"/><text x="770" y="530" class="tiny">continuous membrane</text>
+ <line x1="1030" y1="525" x2="1100" y2="525" class="field"/><text x="1110" y="530" class="tiny">shared deposition field</text>
+</g>
+<text x="36" y="720" class="label">选择：C</text>
+<text x="36" y="752" class="tiny">A 更像地形，B 恢复包裹却重新变成独立容器；C 让膜面成为河床材料的继续，同时恢复包裹并把作品纳入同一构造。D087 采用 C 进入航线试验，A/B 保留为对照参数。</text>
+<text x="36" y="800" class="small">PLAN RELATION · SELECTED C (pos 11.5 → 16.3)</text>
+<line x1="60" y1="960" x2="1700" y2="960" stroke="#a69c87" stroke-width="1"/>
+<text x="100" y="940" class="tiny">黑方块/切口 11.5</text><text x="430" y="940" class="tiny">湿岸场 12.5</text><text x="780" y="940" class="tiny">膜面从岸床长出 13</text><text x="1120" y="940" class="tiny">包裹 / 进入 14.5</text><text x="1450" y="940" class="tiny">展开 / 工作室 16</text>
+<path d="M70,982 Q300,940 520,990 T900,1010 T1260,970 T1700,990" fill="none" stroke="#c06a45" stroke-width="2"/>
+<path d="M870,990 C1000,920 1180,930 1290,978 C1390,1018 1510,1008 1600,970" class="membrane"/>
+<path d="M980,1000 C1080,960 1200,962 1280,994" class="membrane2"/>
+<path d="M880,960 Q1000,940 1080,964" class="field"/>
+<circle cx="100" cy="988" r="5" class="works"/><circle cx="300" cy="985" r="5" class="works"/><circle cx="1040" cy="990" r="5" class="works"/><circle cx="1320" cy="990" r="5" class="works"/>
+<path d="M680,1020 Q1000,1000 1280,1010 T1670,1000" stroke="#4a7a78" stroke-width="2" fill="none" opacity=".55"/>
+<text x="36" y="1082" class="small">SECTION RELATION · SELECTED C</text>
+<path d="M60,1160 Q300,1100 650,1120 T1100,1130 T1700,1120 L1700,1240 L60,1240 Z" class="bank"/>
+<path d="M60,1238 Q400,1218 850,1222 T1700,1230" stroke="#4a7a78" stroke-width="2" fill="none" opacity=".6"/>
+<path d="M700,1210 C760,1080 1080,1035 1380,1070 C1520,1088 1620,1140 1670,1200" class="membrane"/>
+<path d="M760,1212 C830,1130 1120,1090 1350,1122 C1460,1138 1550,1170 1590,1210" class="membrane2"/>
+<path d="M700,1180 Q850,1120 1040,1150" class="field"/>
+<circle cx="1120" cy="1200" r="7" class="observer"/>
+<circle cx="900" cy="1120" r="4" class="works"/><circle cx="1240" cy="1110" r="4" class="works"/><circle cx="1460" cy="1140" r="4" class="works"/>
+<text x="1260" y="1260" class="tiny">膜面剖面：在沉积最厚处从岸床长出，向河面翻卷；观察者在内侧，作品由纤维挂在内壁。</text>
+</svg>

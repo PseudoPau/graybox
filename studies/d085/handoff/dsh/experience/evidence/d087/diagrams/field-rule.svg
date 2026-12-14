@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<style>
+text{font-family:"Songti SC","PingFang SC",serif;fill:#24221d}.small{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.5px;fill:#766e5e}.head{font-size:30px}.label{font-size:19px}.tiny{font-size:14px;fill:#5e574a}.box{fill:#f8f5ed;stroke:#c9bfab}.arrow{fill:none;stroke:#5e574a;stroke-width:2;marker-end:url(#arr)}.axis{stroke:#a69c87;stroke-width:1}
+</style>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5e574a"/></marker></defs>
+<rect width="1600" height="900" fill="#f4f2ec"/>
+<text x="36" y="42" class="small">GRAYBOX · D087 · SHARED FIELD / GENERATION RULE</text>
+<text x="36" y="88" class="head">一条场，四个现象</text>
+<text x="36" y="118" class="tiny">d(pos) 是沿航程的沉积/湿度标量；不是流体模拟，也不是新的全局事件系统。Codex 仍拥有全局时间与事件；DSH 只提供空间采样规则。</text>
+<!-- source curve -->
+<rect class="box" x="36" y="155" width="460" height="270"/>
+<text x="56" y="188" class="label">depositionAtPos(pos)</text>
+<text x="56" y="216" class="tiny">rise = smooth((pos − 10.9) / .9)</text>
+<text x="56" y="240" class="tiny">fall  = 1 − smooth((pos − 15.55) / 1.0)</text>
+<text x="56" y="264" class="tiny">d = clamp(rise × fall × (1 + .16·disc + .10·|imprint|))</text>
+<path d="M90,380 L138,380 C220,380 220,300 300,300 C390,300 390,360 470,360" fill="none" stroke="#c06a45" stroke-width="3"/>
+<line x1="90" y1="380" x2="470" y2="380" class="axis"/>
+<text x="90" y="405" class="tiny">9.3</text><text x="180" y="405" class="tiny">11.5</text><text x="286" y="405" class="tiny">13</text><text x="386" y="405" class="tiny">15.5</text><text x="452" y="405" class="tiny">16.3</text>
+<text x="56" y="350" class="tiny">shared field d</text>
+<!-- fan out -->
+<path d="M496,250 C580,250 580,205 670,205" class="arrow"/>
+<path d="M496,270 C580,270 580,340 670,340" class="arrow"/>
+<path d="M496,300 C580,300 580,480 670,480" class="arrow"/>
+<path d="M496,330 C580,330 580,620 670,620" class="arrow"/>
+<rect class="box" x="670" y="155" width="400" height="115"/>
+<text x="690" y="182" class="label">T03 · wet bed colour</text><text x="690" y="205" class="tiny">inside.js 河床顶点色 + 湿度/woodcut</text><text x="690" y="228" class="tiny">d 加深 rust/deep；切口→湿岸→河床</text><text x="690" y="250" class="tiny">不改变收藏状态机</text>
+<rect class="box" x="670" y="290" width="400" height="115"/>
+<text x="690" y="317" class="label">T04 · stream geometry</text><text x="690" y="340" class="tiny">radius / wrap / rise 受 d 调制</text><text x="690" y="363" class="tiny">d 同时给膜面底色（同一 palette）</text><text x="690" y="386" class="tiny">membrane 从岸床长出，进入、包裹、开口</text>
+<rect class="box" x="670" y="430" width="400" height="115"/>
+<text x="690" y="457" class="label">fibres · growth</text><text x="690" y="480" class="tiny">surface fibres + roots；d 改变粗细/颜色</text><text x="690" y="503" class="tiny">从材料场而非随机点起</text><text x="690" y="526" class="tiny">根在岸床，面在膜面</text>
+<rect class="box" x="670" y="570" width="400" height="115"/>
+<text x="690" y="597" class="label">paper works · mounting</text><text x="690" y="620" class="tiny">卷纸/描图纸/蓝晒图/底片/画布</text><text x="690" y="643" class="tiny">保留 ID、收藏与原始呈现；纤维系到内壁</text><text x="690" y="666" class="tiny">不修改任何作品数据契约</text>
+<!-- result panel -->
+<path d="M1070,210 C1160,210 1160,320 1250,320" class="arrow"/>
+<path d="M1070,340 C1160,340 1160,320 1200,320" class="arrow"/>
+<rect class="box" x="1180" y="215" width="360" height="250"/>
+<text x="1200" y="245" class="label">航程中的读法</text>
+<text x="1200" y="275" class="tiny">11.5 暗切口/湿岸出现颜色与湿度</text>
+<text x="1200" y="303" class="tiny">12.5 细根从色场生出，材料开始立起</text>
+<text x="1200" y="331" class="tiny">13.0 膜面在岸床内长出，颜色延续河床</text>
+<text x="1200" y="359" class="tiny">14.5 观察者进入，纸质作品被膜内纤维挂住</text>
+<text x="1200" y="387" class="tiny">15.8–16.0 开口，工作室出现在同一张面后面</text>
+<text x="1200" y="415" class="tiny">17.86 纸质残留与书桌，场淡出</text>
+<text x="1200" y="445" class="tiny">不是五个独立系统：一个 d 改变多个可见量</text>
+<!-- Codex inputs -->
+<rect class="box" x="36" y="510" width="465" height="230"/>
+<text x="56" y="542" class="label">与 Codex 的连接（建议，不是全局实现）</text>
+<text x="56" y="572" class="tiny">Codex D086 的 imprint（桥侧视）与 discFrame（A-010）</text>
+<text x="56" y="598" class="tiny">可相乘进入 d，或作为 stage/参数驱动重建。</text>
+<text x="56" y="626" class="tiny">现有静态布局等价 disc=0, imprint=0。</text>
+<text x="56" y="654" class="tiny">DSH 不读取/写入 db.found；不建立全局事件时间。</text>
+<text x="56" y="682" class="tiny">接口：depositionAtPos(pos, inputs?)、streamParams(overrides)。</text>
+<text x="56" y="710" class="tiny">重建时使用 createStreamMembrane / buildStreamGeometry。</text>
+<text x="36" y="800" class="small">RANGE: pos 10.9–16.55 · membrane 12.65–16.02 · T03/T04 join at 12.65–13.0 · study 16.0</text>
+<text x="36" y="835" class="tiny">未采用：完整流体模拟、粒子沉积、第二张独立膜面、把场写成全局事件状态机。</text>
+</svg>
