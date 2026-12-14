@@ -73,6 +73,7 @@ function fragment(id){
  return {holder,x,y,span:Math.max(w,h),pitch,roll:0,motion:key,instance:{dispose(){holder.geometry.dispose();holder.material.dispose()}}}
 }
 function paperMotion(){
+ tidePassage(pos,clock)
  valley.visible=cam.position.z<1&&cam.position.z> -101
  for(const {object,t,key,x,y} of banks){
    const dist=t+cam.position.z
@@ -184,3 +185,101 @@ function maquette(id){
  root=parent
  return {root:node,update(){},dispose(){node.children.forEach(o=>o.geometry.dispose())}}
 }
+
+// One tide across the three reaches. The wheel phase depends on distance so
+// backing up retraces the silhouettes. Only the bob and light use elapsed time.
+const tidePassage=(()=>{
+ const parent=root,park=new T.Group(),cars=[]
+ scene.add(park)
+ // Replace the generic wheel and scattered bubbles. Rebuild the twin rails.
+ sections[8].clear()
+ const ox=0x814535,ink=0x27474a,bone=0xd9c29a
+ function ride(x,t,radius,lean){
+   const frame=new T.Group(),rim=new T.Group()
+   frame.position.set(x,waterline(t)+radius*.44,-t)
+   frame.rotation.y=lean;park.add(frame)
+   root=frame
+   for(const side of [-1,1]){
+     rod(ink,[0,0,side*.24],[side*radius*.55,-radius*1.28,side*.42],.085)
+     rod(ox,[0,0,side*.24],[-side*radius*.55,-radius*1.28,side*.42],.052)
+   }
+   rod(ox,[0,0,-.5],[0,0,.5],.19)
+   batch();frame.add(rim)
+   root=rim
+   for(const z of [-.145,.145]){
+     hoop(ox,0,0,z,radius,.055)
+     hoop(bone,0,0,z,radius*.91,.021)
+   }
+   const cabins=[]
+   for(let i=0;i<12;i++){
+     const a=tau*i/12,u=radius*cos(a),v=radius*sin(a)
+     rod(ink,[0,0,0],[u,v,.145],.022)
+     rod(ox,[u,v,-.19],[u,v,.19],.033)
+     if(i===3||i===8)continue
+     const cage=new T.Group();cage.position.set(u,v,0);root=cage
+     box(i%4===0?0xaf3922:bone,0,-.37,0,.46,.21,.36)
+     for(const s of [-1,1])rod(ink,[0,0,0],[s*.2,-.3,0],.017)
+     batch();cabins.push(cage);root=rim
+   }
+   batch();rim.add(...cabins)
+   cars.push({rim,cabins,radius})
+ }
+ ride(-3.6,98,2.6,.42);ride(4.45,111,3.52,-.48);ride(-5,116,2.92,.31)
+ // The old double rails must dip under the same banks as the wheels.
+ sections[7].clear()
+ root=park
+ for(const side of [-1,1]){
+   const track=[]
+   for(let i=0;i<=44;i++){
+     const t=91+i*.5
+     track.push([side*.7,waterline(t)+.055+.095*sin((t-91)*.49),-t])
+   }
+   cable(0xa78047,track,.042)
+ }
+ // Water casts narrow ochre streaks up the cut. Use the actual wall profile.
+ const reflections=[]
+ for(const wall of cleft.children.filter(o=>o.material?.map===scarTex)){
+   const v=wall.geometry.attributes.position
+   for(let i=2;i<v.count-4;i+=2){
+     const pts=[]
+     for(let j=0;j<=12;j++){
+       const p=j/12,base=new T.Vector3().fromBufferAttribute(v,i).lerp(new T.Vector3().fromBufferAttribute(v,i+2),p)
+       const cap=new T.Vector3().fromBufferAttribute(v,i+1).lerp(new T.Vector3().fromBufferAttribute(v,i+3),p)
+       const y=waterline(-base.z)+.42+.06*sin(p*5+i)
+       base.lerp(cap,(y-base.y)/(cap.y-base.y))
+       base.x-=Math.sign(base.x)*.12;pts.push(base)
+     }
+     const line=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xe1a464,transparent:true,depthWrite:false}))
+     cleft.add(line);reflections.push(line)
+   }
+ }
+ // Find the model's real water elevation rather than assuming the desk origin.
+ const rings=[]
+ if(water&&boat.length){
+   water.geometry.computeBoundingBox()
+   const y=water.geometry.boundingBox.max.y*water.scale.y+.005
+   for(let i=0;i<3;i++){
+     const mark=new T.Mesh(new T.RingGeometry(.986,1,84),new T.MeshBasicMaterial({transparent:true,depthWrite:false,color:0xffe9c2,side:T.DoubleSide}))
+     mark.rotation.x=-Math.PI/2;mark.position.set(-.47,y,.51);room.add(mark);rings.push(mark)
+   }
+ }
+ root=parent
+ return (s,time)=>{
+   park.visible=s>4.6&&s<10.6
+   for(const {rim,cabins,radius} of cars){
+     rim.rotation.z=(s-7)*.49/radius
+     for(const c of cabins)c.rotation.z=-rim.rotation.z+.035*sin(time*1.3+c.position.x)
+   }
+   const light=.5+.5*sin(time*1.16)
+   wick.intensity=19+6*light;skylight.intensity=15-2*light
+   reflections.forEach((line,i)=>{
+     line.material.opacity=.26+.2*sin(time*1.9+i*.52)
+     line.position.y=.045*sin(time*1.3+i*.39)
+   })
+   rings.forEach((mark,i)=>{
+     const phase=(time*.318+i/3)%1
+     mark.scale.set(.22+.37*phase,.094+.23*phase,1)
+     mark.material.opacity=.43*sin(Math.PI*phase)
+   })
+ }
+})()
