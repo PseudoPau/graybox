@@ -381,6 +381,7 @@ function frame(t){
  scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=29+15*(1-smooth((pos-1.12)/.8))
  approach()
  sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-(n===10?1.4:1.04)&&n<pos+2.48)
+ if(portalEvent.visible&&pos>5.55&&pos<6.55)sections[6].visible=false
  car.position.x=((clock*2.43+14)%32)-16;thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
  sections[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
  let z=8-14*pos,y=railHeight(pos)

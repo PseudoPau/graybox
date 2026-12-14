@@ -353,13 +353,14 @@ const tidePassage=(()=>{
 // into one arcade; sideways or fore/aft they separate. No invented 3D geometry.
 const portalEvent=new T.Group();scene.add(portalEvent)
 const portalPlanes=[]
-const portalTex=paints.bridge.clone();portalTex.needsUpdate=true
-portalTex.repeat.set(.16,.50);portalTex.offset.set(.42,.10)
+const portalCanvas=document.createElement('canvas');portalCanvas.width=300;portalCanvas.height=495
+const portalTex=new T.CanvasTexture(portalCanvas)
+const portalImg=document.createElement('img');portalImg.onload=()=>{portalCanvas.getContext('2d').drawImage(portalImg,24,132,300,495,0,0,300,495);portalTex.needsUpdate=true};portalImg.src=works.bridge.url
 for(let i=0;i<3;i++){
  const s=i+1
  const mat=new T.MeshBasicMaterial({map:portalTex,transparent:true,alphaTest:.06,depthWrite:false,side:T.DoubleSide,toneMapped:false,opacity:.94})
- const p=new T.Mesh(new T.PlaneGeometry(3.5*s,3.5*s),mat)
- p.position.set(.30,1.15,-80-4*i);p.renderOrder=12+i
+ const p=new T.Mesh(new T.PlaneGeometry(3.0*s,4.95*s),mat)
+ p.position.set(.30,1.0,-80-4*i);p.renderOrder=12+i
  portalEvent.add(p);portalPlanes.push(p)
 }
 portalEvent.visible=false
