@@ -6,7 +6,7 @@ fs.readFileSync=function(path,...args){
  globalThis.probe={
   at(p){pos=p;run=pause=true;turn=p===5.84?-.5:0;speed=0},
   collect(){take(items.find(i=>i[0]==='A-010'))},
-  state(){return [imprint,discFrame,fiberRoot.scale.y,underdrawing().length]},
+  state(){return [imprint,discFrame,membraneStep,underdrawing().length]},
   finish(){ended=true;openBook();$('seal').click();strokes=[[[.1,.2],[.5,.4]]];$('seal').click()}
  }
  function frame(t){`):s
@@ -24,11 +24,11 @@ assert(probe.state()[0]>.8)
 probe.at(11);probe.collect();tick(15)
 init();probe.at(14);tick(20)
 const s=probe.state()
-assert(s[0]>.75&&s[2]>1.5&&s[3]===3)
+assert(s[0]>.75&&s[2]===79&&s[3]===3)
 probe.at(5.84);tick(2);probe.at(14);tick(2)
 probe.finish();click('library');click('reset');click('confirmReset')
 init();tick(2)
-assert.deepEqual(probe.state(),[0,0,1,0])
+assert.deepEqual(probe.state(),[0,0,-1,0])
 assert.equal(JSON.parse(data['graybooks.archive.1']).drawings[0].lines.length,4)
 console.log('PASS reload, return, projection, reset and sealed lines',s)
 `)(require,html)

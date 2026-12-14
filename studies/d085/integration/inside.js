@@ -44,7 +44,7 @@ box(0xc3ac79,0,-4.1,.27,2,.68,.03)
 for(let i=0;i<12;i++)box(0x483e35,-.79+i*.14,-4.29,.29,.025,i%3?.1:.23,.02)
 batch()
 const planImg=document.createElement('img')
-planImg.src=plates.plan
+planImg.src=plates.plan||globalThis.grayboxPlan
 const wash=new T.ShaderMaterial({
  uniforms:{drawing:{value:null},forest:{value:null},t:{value:0}},
  transparent:true,depthWrite:false,

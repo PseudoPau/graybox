@@ -3,6 +3,8 @@
 // replacement for the older worlds.
 
 export const scenes = [
+  {id: 'd086-world-art', title: 'D086 · 空间与美术生产', entry: 'studies/d086/index.html',
+   group: 'current', contract: false, note: '连续膜面原型 + T01/A-001/T03 继承；进行中，不是集成验收'},
   {id: 'unified-preview', title: 'D085 · 统一预览（临时集成）', entry: 'studies/integration-preview/index.html',
    group: 'current', contract: false, note: 'Codex 9aa061e + DSH 4b3266c；临时集成，不是发布'},
   {id: 'letter', title: '沿折边进入湿信', entry: 'studies/production-recollection/letter-entry.html',

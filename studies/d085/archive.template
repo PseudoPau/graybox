@@ -39,7 +39,7 @@ const catalogue=[
 ['A-003','黑方块','卡济米尔·马列维奇 · 1924 · 俄罗斯国家博物馆。航行中的纵向切口来自 Graybox。',10],
 ['C-004','轴测分解','保持投影方向，让叠在一起的构件分离。',11.12],
 ['A-004','螺旋形防波堤','Robert Smithson 用岩石把一条线伸进盐湖。水位会改写它。',12.33],
-['B-004','无尽之屋','Frederick Kiesler。地板向上弯曲，墙壁与顶棚之间失去了接缝。',14.6],
+['B-004','无尽之屋','Frederick Kiesler。地板向上弯曲，墙壁与顶棚之间失去了接缝。',17.25],
 ['A-005','韦克拜迪尔斯泰德的风车','雅各布·范·雷斯达尔 · 约 1670 · 阿姆斯特丹国立博物馆。工作室窗外的天空借自这幅画。',17.68],
 ['A-006','林地','亨利·卢梭 · 1909 · 美国国家美术馆。右侧的白色花序从暗绿阔叶之间探出来。',12.52/14],
 ['A-007','麦田与丝柏','文森特·梵高 · 1889 · 大都会艺术博物馆。右侧的丝柏向天空卷起，树冠也带着风的方向。',16.45/14],
@@ -121,12 +121,12 @@ const berths={
  
  'C-004':[.78,.22,11.12,.65,-.18,-.15],
  'A-004':[-2.62,-1.59,12.22,1.72,-1.49,.3],
- 'B-004':[1.55,.75,14.6,.66,.45,.39,'leaf'],
+ 'B-004':[2.2,1.75,17.25,.62,.45,.39,'leaf'],
  'D-001':[-2,1.74,1.99,1.58,0,0],
  'D-002':[1.94,.22,2.02,1.45,0,-.22],
  'D-003':[1.84,-1.51,3.32,2,-.45,.46],
- 'D-004':[-2.45,-.78,4.45,.92,0,.25],
- 'D-005':[2.38,-1.32,5.72,.92,-.14,.12],
+ 'D-004':[-2.5,-1.28,4.45,.82,0,.25],
+ 'D-005':[2.4,-1.52,5.72,.82,-.14,.12],
  'D-006':[-1.94,-.56,6.045,1.68,0,1.56],
  'D-007':[-1.02,-1.35,7.52,1.53,-.33,.75,'tide'],
  'D-008':[1.08,-1.6,8.35,2.5,-.36,-.13],
@@ -387,11 +387,19 @@ function inheritView(dt){
   db.imprint=imprint
   save()
  }
- portalLines.forEach((line,i)=>line.position.x=.30+imprint*.52*i)
- // Rotate the fan about the riverbed, preserving the bank contacts approximately.
- fiberRoot.scale.y=1+.65*discFrame
- fiberRoot.rotation.z=imprint*.19
- sections[15].scale.x*=1+.18*discFrame
+ const offset=i=>imprint*.52*i
+ portalLines.forEach((line,i)=>{
+  line.position.x=portalBands[i].position.x=portalProjections[i].position.x=portalInners[i].position.x=.30+offset(i)
+ })
+ portalBlocks.forEach(({b,x,depth})=>b.position.x=x+offset(depth))
+ const mode=artRules.t02.mode
+ if(mode==='route')artRules.t02.morph=smooth(1-Math.abs(pos-5.75)/.78)
+ else if(mode!=='manual')artRules.t02.morph=mode==='line'?0:Math.abs(imprint)
+ if(pos>=12.55&&pos<=16.05){
+  const u=smooth((pos-12.65)/2.7)
+  setStage(u+.16*discFrame*4*u*(1-u))
+ }
+ membraneRoute.group.rotation.z=imprint*.19
 }
 function underdrawing(){
  const spread=db.found['A-010']?1:0
@@ -425,7 +433,7 @@ function frame(t){
  scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=29+15*(1-smooth((pos-1.12)/.8))
  approach()
  sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-(n===10?1.4:1.04)&&n<pos+2.48)
- if(portalEvent.visible&&pos>5.55&&pos<6.55)sections[6].visible=false
+ if(pos>5.55&&pos<6.55)sections[6].visible=false
  car.position.x=((clock*2.43+14)%32)-16;thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
  sections[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
  let z=8-14*pos,y=railHeight(pos)
@@ -456,8 +464,8 @@ function frame(t){
  cam.position.x+=dx
  cam.rotation.y-=Math.atan((bend(pos+.44)-dx)/6.16)
  paperMotion()
- artEvents(dt)
  inheritView(dt)
+ artEvents(dt)
  const shade=smooth((pos-9.33)/1.09)*(1-smooth((pos-11.15)/1.24))
  scene.fog.color.lerp(new T.Color(0x30272a),shade)
  scene.background.lerp(new T.Color(0x554344),shade)
@@ -473,7 +481,7 @@ function frame(t){
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=pause?'继续':'悬停';$('speed').textContent=Math.abs(cruise)>=2.95?'巡航':'加速';$('reverse').textContent=cruise<0?'正航':'倒航'
 
 }
-if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,end:ended,pause,speed,found:Object.keys(db.found)}},groups(){return scene.children.map((o,i)=>({i,k:o.children.length,vis:o.visible,z:Math.round(o.position.z),type:o.type,first:o.children.slice(0,2).map(c=>c.geometry?.type)}))},probe(){const a=[];scene.traverse(o=>{if(o.isMesh&&o.visible){const p=new T.Vector3();o.getWorldPosition(p);if(p.z<-170&&p.z>-235&&['TubeGeometry','TorusGeometry','CylinderGeometry'].includes(o.geometry.type)){a.push({g:o.geometry.type,c:o.material.color?.getHex?.(),z:Math.round(p.z),k:o.parent?.children.length})}}});return a.slice(0,12)},info(){return sections.map((o,i)=>({i,visible:o.visible,kids:o.children.length,names:o.children.slice(0,3).map(c=>c.name||c.type)}))},rule(k,v){const [a,b]=k.split('.');if(!artRules[a])return;if(b)artRules[a][b]=v;else artRules[a]=v;return artRules[a]},rules(){return artRules},hideRoom(v){room.scale.setScalar(v?0:4);return room.scale.x},mute(name){const m={fiber:fiberRoot,veins,cleft,valley,room}[name];if(m)m.scale.setScalar(0);return !!m}}
+if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,imprint,membraneStep,end:ended,pause,speed,found:Object.keys(db.found)}},groups(){return scene.children.map((o,i)=>({i,k:o.children.length,vis:o.visible,z:Math.round(o.position.z),type:o.type,first:o.children.slice(0,2).map(c=>c.geometry?.type)}))},probe(){const a=[];scene.traverse(o=>{if(o.isMesh&&o.visible){const p=new T.Vector3();o.getWorldPosition(p);if(p.z<-170&&p.z>-235&&['TubeGeometry','TorusGeometry','CylinderGeometry'].includes(o.geometry.type)){a.push({g:o.geometry.type,c:o.material.color?.getHex?.(),z:Math.round(p.z),k:o.parent?.children.length})}}});return a.slice(0,12)},info(){return sections.map((o,i)=>({i,visible:o.visible,kids:o.children.length,names:o.children.slice(0,3).map(c=>c.name||c.type)}))},rule(k,v){const [a,b]=k.split('.');if(!artRules[a])return;if(k==="t02.morph")artRules.t02.mode="manual";if(b)artRules[a][b]=v;else artRules[a]=v;return artRules[a]},rules(){return artRules},hideRoom(v){room.scale.setScalar(v?0:4);return room.scale.x},mute(name){const m={fiber:membraneRoute.group,veins,cleft,valley,room}[name];if(m)m.scale.setScalar(0);return !!m}}
 requestAnimationFrame(frame)
 })()
 </script></html>

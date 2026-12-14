@@ -2,6 +2,7 @@ const vm=require('vm'),assert=require('assert')
 let prints=0,data={},els={},frame,time=0
 function el(){return {naturalWidth:1536,setAttribute(){},style:{},children:[],getContext:()=>new Proxy({},{get:(_,k)=>(s)=>{if(k==="fillText"&&s==="Nº 01")prints++}}),append(...children){this.children.push(...children)},replaceChildren(...children){this.children=children},prepend(){},showModal(){this.open=true},close(){this.open=false;this.onclose?.()},setPointerCapture(){},getBoundingClientRect(){return {x:0,y:0,width:500,height:250}},click(){this.onclick()}}}
 const get=id=>els[id]??=el()
+require('./plan-data.js')
 const original=require('fs').readFileSync('LivingArchive.html','utf8');function init(){
 els={}
 let src=original.split('<script>')[1].split('</script>')[0].replace(/new \w+\(\{canvas:\w+,antialias:!0\}\)/,'({setSize(){},setPixelRatio(){},render(s,c){c.updateMatrixWorld();}})')

@@ -1,0 +1,22 @@
+{
+  "forwardMs": 46119,
+  "arrived": {
+    "pos": 17.86,
+    "end": true,
+    "pause": true,
+    "speed": 0,
+    "found": []
+  },
+  "reverseMs": 44513,
+  "reversed": {
+    "pos": 0.17182350661407544,
+    "end": false,
+    "pause": false,
+    "speed": -2.9999999999999996,
+    "found": []
+  },
+  "errors": [
+    "console:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "notes": "3x cruise; reverse stopped below 0.25; favicon 404 only"
+}
