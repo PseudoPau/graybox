@@ -1,5 +1,5 @@
 // Plates share textures between archive and scenery. Deform the cut edges in depth.
-const artRules={t01:{mist:1},t02:{structure:0,recursive:0},t03:{field:1},t04:{density:1}}
+const artRules={t01:{mist:1},t02:{structure:0,recursive:0},t03:{field:0,bedfield:1,rays:1}}
 const paints={}
 for(const [key,w] of Object.entries(works)){
  const im=document.createElement('img'),tex=new T.Texture(im)
@@ -164,6 +164,50 @@ bank('cloud',-.6,4.4,67,38,9.6,.02,1.7,.14)
 bank('cloud',-2.1,1.05,41,24,2.6,.015,.85,.17)
 bank('cloud',1.9,1.2,50,26,2.8,-.02,1.0,.15)
 bank('cloud',-1.3,1.35,59,28,3.0,.03,1.1,.13)
+
+// T01: erosion/deposition rocks and shore contact. Same shoreline datum; no new assets.
+root=valley
+function boulder(col,x,y,z,sx,sy,sz,ry=0){
+ const o=mesh(new T.IcosahedronGeometry(1,1),col,x,y,z)
+ o.scale.set(sx,sy,sz);o.rotation.set(.18*sin(x*3+z*.2),ry,.22*cos(z*.4+x))
+ return o
+}
+for(let n=0;n<54;n++){
+ const side=n%2?1:-1,t=33+n*.69+sin(n*2.3)*.34
+ if(t>70)break
+ const edge=shoreEdge(t,side),x=side*(edge+.16+.73*(.5+.5*sin(n*4.1))),y=waterline(t)-.40+.18*(.5+.5*cos(n*1.7))
+ boulder([0x4f5144,0x71644e,0x5d624d,0x8e7b5c][n%4],x,y,-t,.22+.24*(.5+.5*sin(n*1.9)),.15+.18*(.5+.5*cos(n*2.7)),.28+.24*(.5+.5*sin(n*3.3)),n*.41)
+ if(n%7===0)boulder(0x3f4639,x+side*.35,waterline(t)+.02,-t-.22,.19,.13,.22,n*.3)
+}
+// Talus at the feet of four ridge banks and around the two low tools.
+for(const [t,side,x,y,count] of [[36,-1,3.15,.05,7],[43,1,3.1,.12,6],[55,-1,3.7,.1,9],[57,1,3.65,.14,8],[62.3,-1,2.42,-.4,7],[80.1,1,2.35,-.55,6]]){
+ for(let k=0;k<count;k++){
+  const a=k*1.7+t*.2
+  boulder(0x514f42,side*(x+.24*sin(a)),waterline(t)-.30+.08*sin(a), -t+(.4*cos(a)),.18+.22*(.5+.5*sin(a*2)),.12+.15*(.5+.5*cos(a*2)),.2+.18*(.5+.5*sin(a)),a)
+ }
+}
+// A-001: a shore-anchored cantilever, counterweight and wind ribbons. The sculpture
+// keeps hanging, but tension/support and wind are now part of the same construction.
+const aZ=-14*5.14,aX=-1.85,aY=2.55
+const aSupport=new T.Group();scene.add(aSupport);const keepRoot=root;root=aSupport
+const bankY=waterline(72)+.88
+rod(0x3a3026,[-3.35,bankY,-72.05],[-3.12,3.08,-72.0],.085)
+rod(0x4a3b2c,[-3.12,3.08,-72.0],[-1.84,2.62,-71.98],.072)
+rod(0x3a3026,[-3.18,2.05,-72.0],[-2.32,2.98,-72.0],.038)
+rod(0x4a3b2c,[-3.38,1.2,-71.85],[-2.95,2.72,-71.95],.032)
+cable(0xd4c29a,[[-1.85,2.62,-71.98],[-1.85,2.43,-71.98]],.012)
+// counterweight boulder and two tension lines back to the bank
+boulder(0x5c5546,-3.42,bankY+.15,-71.88,.65,.34,.86,.3)
+cable(0xbcb09a,[[-1.92,2.59,-71.98],[-2.85,bankY+.18,-71.56]],.009)
+cable(0xbcb09a,[[-1.92,2.59,-71.98],[-2.9,bankY+.18,-72.5]],.009)
+const windRig=new T.Group();windRig.position.set(-2.0,2.5,-71.97);aSupport.add(windRig)
+const windRibbons=[]
+for(let k=0;k<3;k++){
+ const g=new T.Group();g.position.set(-k*.075,0,.02)
+ const m=new T.Mesh(new T.PlaneGeometry(.075,.56,1,5),new T.MeshBasicMaterial({color:[0xe4d5b8,0xb93c20,0x5b8b84][k],side:T.DoubleSide,transparent:true,opacity:.72}))
+ m.position.y=-.28;g.add(m);windRig.add(g);windRibbons.push(g)
+}
+root=keepRoot
 
 // Hand-built interpretations for the four drawing studies in this reach.
 const studies=new Set(catalogue.slice(0,12).map(item=>item[0]).filter(id=>id!=='A-003'))
@@ -411,41 +455,16 @@ for(let i=0;i<5;i++){
  const o=new T.Mesh(g,m);o.position.z=.02+i*.015;o.rotation.z=i*.33
  discEvent.add(o);discArcs.push(o)
 }
-// T04: seeded fiber fans from the same shore/cleft datum. A/B by artRules.t04.density.
-const fiberRoot=new T.Group();scene.add(fiberRoot)
-const fiberBranches=[]
-function fiberLine(col,pts,width=.018,level=0){
- if(pts.length<2)return
- const l=new T.Line(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:col,transparent:true,opacity:.5,depthWrite:false}))
- l.userData={level,base:.34+.16*(1-level/3)};fiberRoot.add(l);fiberBranches.push(l)
-}
-function branchFiber(x,y,z,dx,dy,dz,len,level,col,seed){
- const n=5,pts=[]
- for(let j=0;j<=n;j++){
-  const u=j/n
-  pts.push(new T.Vector3(x+dx*len*u+Math.sin(seed+u*4)*.12*u,y+dy*len*u+Math.sin(seed*1.7+u*5)*.09*u,z+dz*len*u))
- }
- fiberLine(col,pts,.018,level)
- if(level<2){
-  for(let k=0;k<2;k++){
-   const q=pts[2+k],a=seed+k*1.4+level
-   branchFiber(q.x,q.y,q.z,dx+Math.cos(a)*.26,dy+Math.abs(Math.sin(a))*.18,dz+Math.sin(a)*.16,len*.52,level+1,col,seed+.7+k)
-  }
- }
-}
-// Replace the inherited loop tangles at stations 14–15 with the controlled T04 fan.
+// D086 T04 route candidate: one continuous membrane replaces the old loop bundles at 14–15.
+// Codex can replace this placement/stage with its continuous event timing.
 sections[14].clear();sections[15].clear()
-{
- const seeds=[];
- for(let side of [-1,1])for(let j=0;j<5;j++){
-  const t=188+j*5.2+side*1.4,x=side*(shoreEdge(t,side)-.10),y=waterline(t)+.16,z=-t
-  seeds.push([t,side,x,y,z])
- }
- for(const [t,side,x,y,z] of seeds){
-  const col=[0xe4d5b8,0x9e7d58,0xb93c20,0x5b8b84,0xd9c29a][Math.round(t)%5]
-  branchFiber(x,y,z,side*(.65+.2*Math.sin(t)),.55+.2*Math.sin(t*.7),.1,.80+ .3*Math.sin(t*.3),0,col,t*.37)
- }
-}
+const membraneRoute=createMembrane(T, stageParams(.82), {fibers:14})
+membraneRoute.group.scale.setScalar(1.05)
+membraneRoute.group.position.set(6.15,-1.25,-14*15.1)
+membraneRoute.group.rotation.y=.28
+scene.add(membraneRoute.group)
+// Local interface for review; Codex owns global timing.
+if(typeof window!=='undefined')window.__dshMembrane={get:()=>membraneRoute.params,set(t){membraneRoute.rebuild(stageParams(t));return membraneRoute.params}}
 let portalFrame=0,discFrame=0
 function artEvents(dt){
  portalEvent.visible=pos>4.9&&pos<7.3
@@ -458,8 +477,10 @@ function artEvents(dt){
   portalBlocks.forEach(({b,depth,inner})=>{b.visible=!!artRules.t02.structure&&(artRules.t02.recursive||!inner);b.material.opacity=.58+.22*smooth(1-Math.abs(pos-6)/1.1);b.rotation.x=.06*Math.sin(clock*.28+depth)})
   portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
  }
- fiberRoot.visible=pos>12.35&&pos<16.15
- fiberBranches.forEach(b=>{b.visible=artRules.t04.density<.45?b.userData.level===0:true;b.material.opacity=b.userData.base*(artRules.t04.density<.45?1.25:1)})
+ windRibbons.forEach((g,i)=>{g.rotation.x=.22*sin(clock*.92+i*.7);g.rotation.z=.16*sin(clock*.71+i*.9)})
+ membraneRoute.group.visible=pos>12.55&&pos<16.05
+ membraneRoute.group.rotation.y=.28+.025*Math.sin(clock*.22)
+ membraneRoute.group.position.y=-.55+.06*Math.sin(clock*.31)
  const found=!!db.found['A-010']
  const want=found?1:0
  discFrame+=(want-discFrame)*(1-Math.exp(-3.4*dt))

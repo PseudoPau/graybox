@@ -20,6 +20,13 @@ Graybox 是我的 World Building 实验地，一个持续长大的开放世界�
 
 *连续尺度的视觉试画，作为后续空间构建的艺术方向，并非实时渲染。*
 
+## D086 · 空间与美术生产 · 2026-12-14
+
+- 分支：`dsh/d086-world-art`；从 D085 集成候选继续，不是发布版本
+- 当前入口：[D086 空间与美术](graybox-mvp/public/final/studies/d086/index.html) · [T04 连续膜面原型](graybox-mvp/public/final/studies/d086/membrane/index.html) · [LivingArchive](studies/d085/LivingArchive.html)
+- 现有入口：[所有场景](graybox-mvp/public/final/scenes.html) 已加入 D086 条目
+- 记录：`studies/d085/handoff/dsh/experience/D086-AUDIT.md`、`D086-WORLD-ART.md`；Codex 交接在 `studies/d085/handoff/codex/D086-WORLD-ART.md`。
+
 ## 临时集成预览 · 2026-12-14
 
 - 分支：`integration/graybox-unified-preview`（临时，不是发布版本）
