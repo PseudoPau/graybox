@@ -1,4 +1,4 @@
-// The case, meridian and shell expand together about the landing point.
+// Hinged drafting case with a reversible wet-on-paper transition.
 toolbox.visible=sky.visible=false
 sections[1].clear()
 const caseWorld=new T.Group(),lid=new T.Group(),jungle=new T.Group()
@@ -6,82 +6,74 @@ scene.add(caseWorld,jungle);caseWorld.add(lid)
 caseWorld.position.z=-6
 root=caseWorld
 // Local +Z is the open top. The eye travels from the front edge to the lid normal.
-box(0x777772,0,0,-7.25,12,9,.42)
+const tray=new T.Group();caseWorld.add(tray);root=tray
+box(0x686967,0,0,-1.13,12,8.2,.24)
 for(const side of [-1,1]){
- box(0x8b8c89,side*5.85,0,-3.22,.3,9,7.66)
- box(0xd0cbc1,side*5.85,0,.63,.3,9,.06)
- box(0x8e918f,0,side*4.35,-3.22,11.4,.3,7.66)
- box(0xcdc8bd,0,side*4.35,.63,11.4,.30,.06)
- box(0x4c504e,0,side*4.35,.48,11.4,.31,.06)
- for(let j=0;j<5;j++)box(0xb5afa4,side*(4.5+.19*j),0,-3.5-j*.14,.16,8.35,2.46)
+ box(0x777b7b,side*5.86,0,-.36,.28,8.2,1.52)
+ box(0xbabbb8,side*5.86,0,.42,.28,8.2,.045)
+ box(0x737879,0,side*3.98,-.36,11.5,.24,1.52)
+ box(0xbabbb8,0,side*3.98,.42,11.5,.24,.045)
+ for(let i=0;i<4;i++)rod([0x8a312c,0xca923f,0x263945,0xb69768][i],[side*5.53,-3.51+i*.07,.15],[side*5.53,2.8+i*.18,.15],.09)
 }
-box(0x505457,0,0,-6.97,11.4,8.4,.14)
-box(0x948171,0,0,-7.56,140,140,.2)
-for(let i=-16;i<=16;i++)box(0x807065,0,i*3.35,-7.45,115,.026,.01)
-for(let i=0;i<4;i++){
- const page=box(i%2?0xe5e0d6:0xd2d0c9,-6.8,2,-7.41+.024*i,8.3,12,.022)
- page.rotation.z=.13+i*.06
-}
-rod(0x984234,[7,-4,-7.32],[8,3,-7.32],.105)
-rod(0xf6d6ab,[8,3,-7.32],[8.08,3.55,-7.32],.067)
+box(0x393932,0,0,-.08,11.5,7.75,.16)
+for(let i=0;i<4;i++)box(0xcebd9f,0,0,.035+.048*i,10.78,7.23,.044).rotation.z=.006*(i-2)
+box(0x948171,0,0,-1.36,140,140,.2)
+for(let i=-16;i<=16;i++)box(0x807065,0,i*3.35,-1.25,115,.026,.01)
+for(let i=0;i<4;i++)box(i%2?0xe5e0d6:0xd2d0c9,-7,2,-1.22+.024*i,8.3,12,.022).rotation.z=.13+i*.06
+rod(0x984234,[7,-4,-1.13],[8,3,-1.13],.105)
+rod(0xf6d6ab,[8,3,-1.13],[8.08,3.55,-1.13],.067)
 for(const x of [-3.75,3.75]){
- rod(0xba8c52,[x-.62,4.4,.74],[x+.62,4.4,.74],.14)
- box(0xa67d43,x,-4.54,.25,.75,.12,1.02)
- box(0x58442b,x,-4.63,.23,.37,.08,.41)
+ rod(0xba8c52,[x-.62,4.07,.45],[x+.62,4.07,.45],.14)
+ box(0xa67d43,x,-4.15,.04,.75,.12,.88)
+ box(0x58442b,x,-4.24,.02,.37,.08,.41)
+ box(0x393938,x*.4,-4.47,-.34,.25,.87,.24)
 }
-lid.position.set(0,4.5,.88);root=lid
-box(0x979997,0,-4.5,0,12.16,9.1,.42)
-box(0xb8bab7,0,-4.5,.22,12.12,9.04,.036)
-box(0x686e6b,0,-4.5,-.23,11.6,8.64,.03)
-for(let i=0;i<3;i++)hoop(0x51565a,0,-4.5,.25,1.44+i*.15,.014)
-for(let i=0;i<36;i++){
- const a=tau*i/36
- rod(0x514e49,[cos(a)*1.82,-4.5+sin(a)*1.82,.25],[cos(a)*1.94,-4.5+sin(a)*1.94,.25],.013)
+rod(0x302c29,[-1.61,-4.88,-.34],[1.61,-4.88,-.34],.165)
+batch()
+lid.position.set(0,4.1,.65);root=lid
+box(0x848989,0,-4.1,0,12.12,8.22,.38)
+box(0x999d9c,0,-4.1,.2,12,8.14,.04)
+box(0x535958,0,-4.1,-.2,11.65,7.84,.03)
+for(let side of [-1,1]){
+ box(0x797f80,0,-4.1+side*3.42,.24,11.25,.09,.065)
+ box(0x797f80,side*5.58,-4.1,.24,.09,6.86,.065)
+ box(0xa67d43,side*3.75,-8.25,.04,.75,.1,.34)
 }
-rod(0x8a312c,[-.83,-6.31,.26],[.83,-2.69,.26],.026)
-ball(0xae3c2a,0,-4.5,.27,.11)
-root=caseWorld
-const earth=mesh(new T.SphereGeometry(3.25,96,52,0,tau,.235,Math.PI-.235),0x287981,0,0,-3.25)
-earth.rotation.x=Math.PI/2
-// Paint continuous shorelines around the shell, with latitude and longitude ruling.
-const atlas=document.createElement('canvas');atlas.width=1024;atlas.height=512
-const ink=atlas.getContext('2d')
-for(let j=0;j<512;j+=2)for(let i=0;i<1024;i+=2){
- const a=i*tau/1024,b=.235+(Math.PI-.235)*j/512
- const x=sin(b)*cos(a),y=sin(b)*sin(a),z=cos(b)
- const h=sin(5*x+3*z)+cos(6*y-x)+.45*sin(11*z)+.21*cos(19*y+12*z)+.12*sin(41*x-52*y)+.055*sin(133*x+77*z)
- ink.fillStyle=h>1.42?'#c3b375':h>.76?'#769360':h>.34?'#477b58':h>.22?'#dfca8c':h>.08?'#65aca1':'#2c7b8a'
- ink.fillRect(i,j,2,2)
-}
-ink.fillStyle='#ffedba59'
-for(let i=0;i<24;i++)ink.fillRect(i*1024/24,0,1,512)
-for(let i=0;i<12;i++)ink.fillRect(0,i*512/12,1024,1)
-const skin=new T.CanvasTexture(atlas);skin.colorSpace=T.SRGBColorSpace
-earth.material=new T.MeshStandardMaterial({map:skin,roughness:.62})
-root=caseWorld
-hoop(G,0,0,-3.25,3.61,.053)
-hoop(0xf6dda6,0,0,-3.25,3.49,.022).rotation.y=.84
-rod(G,[0,-4,-3.25],[0,-3.22,-3.25],.14)
-const clouds=new T.Group();caseWorld.add(clouds);root=clouds
-const cloudMat=new T.ShaderMaterial({
- transparent:true,depthWrite:false,side:T.DoubleSide,
+box(0x484d4e,0,-4.1,.24,2.2,.88,.04)
+box(0xc3ac79,0,-4.1,.27,2,.68,.03)
+for(let i=0;i<12;i++)box(0x483e35,-.79+i*.14,-4.29,.29,.025,i%3?.1:.23,.02)
+batch()
+const planImg=document.createElement('img'),planMap=new T.Texture(planImg)
+planMap.colorSpace=T.SRGBColorSpace
+planImg.onload=()=>planMap.needsUpdate=true;planImg.src=plates.plan
+const wash=new T.ShaderMaterial({
+ uniforms:{drawing:{value:planMap},forest:{value:null},t:{value:0}},
+ transparent:true,depthWrite:false,
  vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`varying vec2 q;
+ fragmentShader:`varying vec2 q;uniform sampler2D drawing,forest;uniform float t;
  float hash(vec2 p){return fract(sin(dot(p,vec2(34.19,71.97)))*4258.4);}
  float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
- void main(){vec2 p=q*vec2(6.,12.);float f=.55*noise(p)+.27*noise(p*2.2)+.13*noise(p*5.)+.05*noise(p*12.);
- float alpha=(1.-smoothstep(.28,.49,distance(q,vec2(.5))))*smoothstep(.22,.75,f);
- gl_FragColor=vec4(mix(vec3(.55,.74,.76),vec3(1.,.99,.9),f),alpha);
+
+ void main(){
+ vec2 p=(q-vec2(.481,.531))*vec2(1.5,1.);
+ float d=max(abs(p.x),abs(p.y))-.077;
+ float f=.48*noise(p*11.)+.28*noise(p*33.)+.16*noise(p*96.)+.08*noise(p*260.);
+ float bank=abs(p.y-.022*sin(27.*p.x));
+ float dist=length(max(abs(p)-.077,0.))+.18*(f-.5)-.094*exp(-bank*24.);
+ float seed=(1.-smoothstep(-.002,.001,d))*smoothstep(.31,.44,t);
+ float reach=smoothstep(.45,.84,t)*1.19-.19;
+ float ink=max(seed,1.-smoothstep(reach-.045,reach+.014,dist));
+ vec3 paper=texture2D(drawing,q).rgb;
+ vec3 trees=texture2D(forest,vec2(.5)+p*vec2(.66,.83)+.002*sin(20.*p.yx+t*15.)).rgb;
+ vec3 pigment=mix(paper*vec3(.24,.62,.41),trees*(.58+paper*.65),smoothstep(.39,.68,t));
+ float lift=smoothstep(.797,1.03,t);
+ float alpha=1.-smoothstep(.0,.53,lift-.64*length(p)-.16*(f-.5)-.08);
+ gl_FragColor=vec4(mix(paper,mix(pigment,trees,smoothstep(.69,.82,t)),ink),alpha);
+ #include <colorspace_fragment>
  }`})
-for(let k=0;k<7;k++){
- const o=new T.Mesh(new T.PlaneGeometry(3.95,2.8),cloudMat)
- o.rotation.z=k*.59;o.position.set(.29*sin(k),.19*cos(k),.06+k*.155);clouds.add(o)
-}
-const landing=new T.CircleGeometry(.79,96,0,tau)
-const mist=new T.Mesh(landing,new T.MeshBasicMaterial({transparent:true,depthWrite:false,side:T.DoubleSide}))
-mist.renderOrder=-1
-mist.position.z=-.01;caseWorld.add(mist)
+const chart=new T.Mesh(new T.PlaneGeometry(10.74,7.16),wash)
+chart.position.z=.215;chart.renderOrder=50;caseWorld.add(chart)
 function blade(col,x,y,z,w,h,angle){
  const g=new T.PlaneGeometry(2,2,4,9),v=g.attributes.position
  for(let i=0;i<v.count;i++){
@@ -109,7 +101,7 @@ for(let j=0;j<110;j++){
 }
 batch()
 const wildImg=document.createElement('img'),wildMap=new T.Texture(wildImg)
-wildMap.colorSpace=T.SRGBColorSpace;mist.material.map=wildMap
+wildMap.colorSpace=T.SRGBColorSpace;wash.uniforms.forest.value=wildMap
 wildImg.onload=()=>wildMap.needsUpdate=true;wildImg.src=plates.jungle
 for(const side of [-1,1]){
  const panel=new T.Mesh(new T.PlaneGeometry(14,15.2,32,18),new T.MeshBasicMaterial({map:wildMap,side:T.DoubleSide,color:0xbad4ba}))
@@ -156,15 +148,12 @@ for(let k=0;k<12;k++){
 }
 batch()
 function approach(){
- const open=smooth(pos/.3),pull=smooth((pos-.57)/.52)
- lid.rotation.x=-1.88*open
- caseWorld.visible=pos<1.34;caseWorld.scale.setScalar(1+7*pull**3)
- clouds.rotation.z=clock*.026
- clouds.position.x=1.38*smooth((pos-.43)/.48)
- clouds.position.y=.68*smooth((pos-.46)/.4)
- clouds.scale.y=.47
- clouds.visible=pos<.99
- mist.material.opacity=1-smooth((pos-.78)/.20)
+ lid.rotation.x=-1.98*smooth(pos/.255)
+ caseWorld.visible=pos<1
+ const cover=1+Math.max(1,cam.aspect*.96,1.4/cam.aspect)*smooth((pos-.675)/.123)
+ caseWorld.scale.set(cover,cover,1)
+ tray.visible=lid.visible=pos<.798
+ wash.uniforms.t.value=pos
  jungle.visible=stream.visible=pos>.45&&pos<2.53
  river.visible=pos>3.3&&pos<10.55
  marsh.visible=veins.visible=pos>10.5&&pos<16.25
