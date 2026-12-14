@@ -1,0 +1,44 @@
+{
+  "workId": "arched-vestibule-page",
+  "title": "Architectural Perspective of an Arched Vestibule",
+  "artist": "Anonymous, British, 18th century",
+  "date": "18th century",
+  "source": "https://www.metmuseum.org/art/collection/search/363294",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Anonymous, British, 18th century, Architectural Perspective of an Arched Vestibule, 18th century, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "arched-vestibule-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}

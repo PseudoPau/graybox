@@ -1,0 +1,44 @@
+{
+  "workId": "serlio-third-book-page",
+  "title": "Il terzo libro di Sebastiano Serlio (Bolognese)",
+  "artist": "Sebastiano Serlio",
+  "date": "1540",
+  "source": "https://www.metmuseum.org/art/collection/search/356957",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Sebastiano Serlio, Il terzo libro di Sebastiano Serlio (Bolognese), 1540, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "serlio-third-book-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页，保留图框",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}
