@@ -131,9 +131,9 @@ for(let j=2;j<=5;j++)for(const o of sections[j].children){
 const pulse={value:0}
 const satin=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.65})
 satin.onBeforeCompile=shader=>{
- shader.uniforms.tideTime=pulse
+ shader.uniforms.tideTime=pulse;shader.uniforms.wavePrint={value:paints.wave}
  shader.vertexShader='varying vec3 bed;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nbed=position;')
- shader.fragmentShader='uniform float tideTime; varying vec3 bed;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+ shader.fragmentShader='uniform sampler2D wavePrint; uniform float tideTime; varying vec3 bed;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
  #include <roughnessmap_fragment>
  float s=-bed.z,x=bed.x;
  float shore=abs(x+.64*sin(s*.5)+.19*sin(s*.88))-1.78-.58*cos(s*.44);
@@ -144,6 +144,10 @@ satin.onBeforeCompile=shader=>{
  float paper=smoothstep(173.,205.,s);
  float thread=sin(x*117.+sin(s*1.5+x*4.)*3.);
  diffuseColor.rgb*=.93+.13*fleck+.05*thread*paper;
+ vec2 plateUV=vec2(x*.105+.52+.005*b,s*.093-.012*tideTime);
+ vec4 woodcut=texture2D(wavePrint,1.-abs(mod(plateUV,2.)-1.));
+ float layer=smoothstep(61.,84.,s)*(1.-smoothstep(111.,126.,s))*wet;
+ diffuseColor.rgb=mix(diffuseColor.rgb,woodcut.rgb,.74*layer*woodcut.a);
  float glint=smoothstep(.97,1.34,b)*wet*smoothstep(-.65,.87,sin(x*5.+s)+.46*sin(x*19.-s));
  diffuseColor.rgb+=vec3(.19,.165,.103)*glint*(1.-paper);
  roughnessFactor=mix(.91,.29+.085*b,wet*(1.-paper*.88));
@@ -190,9 +194,9 @@ function approach(){
  jungle.visible=pos>.45&&pos<2.53
  river.visible=pos>.69&&pos<17.83; pulse.value=clock
  veins.visible=pos>10.5&&pos<16.25
- if(pos<1.55){
+ if(pos<1.92){
    const haze=smooth((pos-.68)/.27)*(1-smooth((pos-.98)/.51))
-   scene.fog.near=10-8*haze;scene.fog.far=56-41*haze
+   scene.fog.near=10-8*haze;scene.fog.far=56-41*haze-27*smooth((pos-1.35)/.57)
    scene.fog.color.lerp(new T.Color(0xcbe6da),haze)
  }
 }

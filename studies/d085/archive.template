@@ -10,7 +10,7 @@ dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);borde
 <canvas id="flight"></canvas><canvas id="scope" hidden></canvas><div id="shade"></div><div id="finds"></div>
 <header><b>GRAY BOOKS</b><span id="grow"></span><small id="counter"></small><button id="library">收藏册　B</button></header>
 <small id="stats"></small><div id="notices"></div>
-<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击物件入册 · 拖动环顾 · 空格悬停</div></section>
+<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">滚轮调速 · 拖动环顾 · 点击收藏 · 空格悬停</div></section>
 <button id="reverse">倒航</button><button id="hold">悬停</button><button id="speed">加速</button><button id="begin">掀开盒盖 ↗</button></footer>
 <div id="rail"><div id="progress"></div></div>
 <dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav></dialog>
@@ -51,6 +51,7 @@ function notice(str){$('notices').textContent=str;clearTimeout(timer);timer=setT
 function trace(g,lines,w,h){g.strokeStyle='#bf4228';g.lineWidth=w/250;g.lineCap='round';g.lineJoin='round';for(const line of lines){g.beginPath();for(const [x,y] of line)g.lineTo(x*w,y*h);g.stroke()}}
 /*GROVE*/
 function art(item){
+ if(motifs[item[0]]){const img=document.createElement('img');img.src=works[motifs[item[0]][0]].url;img.alt=item[1];return img}
  if(plates[item[0]]||grove[item[0]]){const img=document.createElement('img');img.src=plates[grove[item[0]]?.file||item[0]];img.alt=item[1];return img}
  let c=document.createElement('canvas');c.width=400;c.height=288;let g=c.getContext('2d'),id=catalogue.indexOf(item)
  g.fillStyle=id===6?'#b9dacf':'#fff1d2';g.fillRect(0,0,400,288);g.fillStyle='#183e44';g.font='16px monospace';g.fillText(item[0],18,26)
@@ -145,6 +146,7 @@ const berths={
  'F-006':[.87,-1.22,16.22,1.85,-1.13,-.33,'tide']
 }
 function berth(item,k){
+ if(motifs[item[0]])return fragment(item[0])
  if(grove[item[0]])return specimen(item,grove[item[0]])
  if(plates[item[0]]){
    const windowView=item[0]==='A-005'
@@ -171,6 +173,10 @@ function updateObjects(){
    holder.position.set(x,y,z??-14*at)
    holder.rotation.set(pitch,0,roll)
    if(objects[k].cut){wind(objects[k],el);return}
+   if(motifs[id]){
+     if(motion==='pool'){holder.position.y+=.017*wave;holder.rotation.x+=.025*cos(t)}
+     else{holder.rotation.z+=.14*wave;holder.rotation.y=.32*cos(t);holder.position.y+=.14*wave}
+   }
    if(motion==='orbit'){holder.position.x+=.85*wave;holder.position.y+=.33*cos(t);holder.rotation.z+=.28*wave}
    if(motion==='leaf'){holder.position.x+=.19*wave;holder.position.y+=.24*cos(t);holder.rotation.y=.65*wave;holder.rotation.z+=.21*cos(t)}
    if(motion==='tide'){holder.position.y+=.09*wave;holder.rotation.x+=.09*cos(t)}
@@ -188,8 +194,8 @@ function updateObjects(){
    }
    if(p.z>1||p.z< -1||Math.abs(p.x)>.97||Math.abs(p.y)>.8||d>.69||d<-.42||db.found[items[k][0]])return
    el.hidden=false;el.style.left=(1+p.x)*.5*innerWidth+'px';el.style.top=(1-p.y)*.5*innerHeight+'px'
-   const size=Math.min(175,Math.max(44,span*innerHeight*cam.projectionMatrix.elements[5]/(2*Math.max(1,8+14*d))))
-   el.style.width=size+'px';el.style.height=size+'px';el.style.transform='translate(-50%,-50%)'
+   const size=Math.min(motifs[id]?innerWidth:175,Math.max(44,span*innerHeight*cam.projectionMatrix.elements[5]/(2*Math.max(1,8+14*d))))
+   el.style.width=size+'px';el.style.height=(motion==='pool'?Math.max(44,size*.22):size)+'px';el.style.transform='translate(-50%,-50%)'
  })
 }
 function inspect(item){
@@ -214,7 +220,7 @@ function inspect(item){
 
 function populate(){
  for(const o of objects){scene.remove(o.holder);o.instance.dispose()}
- $('finds').replaceChildren();items=[...catalogue,...instruments,...db.drawings.map(d=>[d.id,'第 '+d.run+' 航的手稿','这是你在第 '+d.run+' 次抵达工作室时画下的线。',d.at,d.lines])]
+ $('finds').replaceChildren();items=[...catalogue,...instruments,...fragments,...db.drawings.map(d=>[d.id,'第 '+d.run+' 航的手稿','这是你在第 '+d.run+' 次抵达工作室时画下的线。',d.at,d.lines])]
  objects=items.map(berth);objects.forEach((o,k)=>{o.holder.visible=!db.found[items[k][0]];scene.add(o.holder)})
  cards=items.map((item,j)=>{let b=document.createElement('button');b.setAttribute("aria-label",item[1]);b.className=db.found[item[0]]?'got':'';b.hidden=true
  let moved=false
@@ -222,12 +228,12 @@ function populate(){
  b.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>6)moved=true;moveLook(e)}
  b.onpointerup=b.onpointercancel=()=>drag=null
  b.onpointerenter=()=>b.hot=true;b.onpointerleave=()=>b.hot=false
- b.onclick=e=>{if((moved&&e?.detail)||!touches(objects[j],e))return;take(item);objects[j].holder.visible=false;b.hidden=true;b.className='got'};$('finds').append(b);return b});count()
+ b.onclick=e=>{if((moved&&e?.detail)||!touches(objects[j],e)||!onInk(item[0],objects[j].holder,e))return;take(item);objects[j].holder.visible=false;b.hidden=true;b.className='got'};$('finds').append(b);return b});count()
 }
 function index(){
  $('head').textContent='航行收藏册';$('folio').textContent='THE LIVING ARCHIVE　/　'+String(db.run).padStart(2,'0')
  $('story').textContent='A 艺术　 B 建筑绘图　 C 方法　 D 工具　 F 载体　 H 航行者手稿。馆藏图像与绘图研究。'
- $('story').append(document.createElement('br'),jungleCredit);$('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
+ $('story').append(document.createElement('br'),jungleCredit,sources());$('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
  $('seal').hidden=!ended;$('seal').textContent='翻到末页 →'
  for(const item of items){let b=document.createElement('button'),got=db.found[item[0]]
  if(got&&!factories[item[0]]){let thumb=art(item);thumb.alt='';b.append(thumb)}b.append(got?item[1]:item[0]+'　·　'+names[Math.round(item[3])])
@@ -249,7 +255,7 @@ $('seal').onclick=()=>{
  if(paper.hidden){$('grid').replaceChildren();$('story').textContent='画一笔，下一航在世界里找回它。';$('head').textContent='从0开始但不要从0开始';$('returnBook').hidden=paper.hidden=$('erase').hidden=false;$('seal').textContent='封存并再次启航';repaint();return}
  if(!strokes.some(l=>l.length>1)){$('story').textContent='请在纸上拖动，留下至少一条线。';return}
  db.drawings.push({id:'H-'+String(db.run).padStart(3,'0'),run:db.run,at:2.39+((db.run-1)*3.71)%13,lines:strokes})
- db.run++;overprint();strokes=[];ended=false;book.close();populate();save();pos=0;rate=1;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
+ db.run++;overprint();strokes=[];ended=false;book.close();populate();save();pos=0;cruise=rate=1;boostKey='';coasting=false;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
 }
 // The desk is in the same coordinate system as the retreating water.
 let room=new T.Group;scene.add(room);room.position.set(0,-1.62,-245);room.scale.setScalar(4)
@@ -300,18 +306,36 @@ names[10]='穿过颜料';names[11]='黑色峡谷';names[12]='潮湿的颜料';na
 const jungleCredit=document.createElement('small')
 jungleCredit.textContent='林中拾到的植物，可以在原画里找到它生长的位置。'
 let limit=17.86
-function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}rate=v;ended=false;$('begin').hidden=true}
-$('begin').onclick=()=>{if(ended)openBook();else fly(1)}
-$('reverse').onclick=()=>fly(-2)
-$('speed').onclick=()=>fly(rate>=3?1:3)
-$('hold').onclick=()=>{if(ended){openBook();return}if(!run||pause)fly(1);else {pause=true;speed=0}}
-onkeydown=e=>{if(book.open||e.repeat)return;let k=e.key.toLowerCase();if(k==='b'){openBook();return}
+function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}if(ended)speed=0;rate=v;ended=false;$('begin').hidden=true}
+$('begin').onclick=()=>{if(ended)openBook();else setCruise(1)}
+let cruise=1,boostKey='',coasting=false
+function setCruise(v){boostKey='';coasting=false;cruise=v;fly(v)}
+$('reverse').onclick=()=>setCruise(cruise<0?1:-1)
+$('speed').onclick=()=>setCruise(Math.sign(cruise)*(Math.abs(cruise)>=2.95?1:3))
+$('hold').onclick=()=>{
+ if(ended){openBook();return}
+ if(!run||pause||coasting)setCruise(pos===0?1:cruise)
+ else{boostKey='';coasting=true;rate=0}
+}
+onkeydown=e=>{
+ if(book.open||e.repeat)return
+ const k=e.key.toLowerCase()
+ if(k==='b'){openBook();return}
  if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()
- if(k===' '&&!e.repeat)$('hold').click()
- if(['arrowdown','arrowleft','s'].includes(k))fly(-3)
- if(['arrowup','arrowright','w'].includes(k))fly(4)}
-onkeyup=e=>{if(['arrowup','arrowdown','arrowleft','arrowright','w','s'].includes(e.key.toLowerCase()))rate=1}
-canvas.onwheel=e=>{e.preventDefault();fly(Math.min(5,Math.max(-4,rate+Math.sign(e.deltaY)*.65)))}
+ if(k===' '){$('hold').click();return}
+ const dir=['arrowdown','arrowleft','s'].includes(k)?-1:['arrowup','arrowright','w'].includes(k)?1:0
+ if(dir){boostKey=k;coasting=false;fly(dir*3)}
+}
+function release(){if(boostKey){boostKey='';rate=cruise}}
+onblur=release
+onkeyup=e=>{if(e.key.toLowerCase()===boostKey)release()}
+canvas.onwheel=e=>{
+ e.preventDefault()
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)
+ if(Math.abs(delta)<.5)return
+ const v=Math.max(-4,Math.min(4,cruise+Math.max(-.8,Math.min(.8,delta*.004))))
+ setCruise(Math.abs(v)<.04?.04*Math.sign(delta):v)
+}
 function startLook(e){e.currentTarget.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,turn,tilt]}
 canvas.onpointerdown=startLook
 canvas.onpointermove=moveLook
@@ -329,15 +353,15 @@ function frame(t){
  requestAnimationFrame(frame)
  let dt=Math.min(.09,(t-last)/1000);last=t;if(book.open||document.hidden)return;clock+=dt
  if(run&&!pause){
- speed+=(rate-speed)*(1-Math.exp(-3*dt));pos=Math.max(0,Math.min(limit,pos+dt*speed*.135*(.73+.27*smooth((pos-.72)/.28))))
- if(pos===0&&speed<0){speed=0;pause=true}
+ speed+=(rate-speed)*(1-Math.exp(-(coasting?9:4.5)*dt));if(coasting&&Math.abs(speed)<.025){pause=true;speed=0;coasting=false}pos=Math.max(0,Math.min(limit,pos+dt*speed*.135*(.73+.27*smooth((pos-.72)/.28))))
+ if(pos===0&&speed<0&&rate<=0){speed=0;pause=true;coasting=false;cruise=rate=1;boostKey=''}
  if(pos===limit&&speed>0){ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册';openBook()}}
  let j=Math.floor(pos),f=pos-j
  scene.background.setHex(colors[j]).lerp(new T.Color(colors[j+1]),f)
- scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=pos<1.4?44:29
+ scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=29+15*(1-smooth((pos-1.12)/.8))
  approach()
  sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-(n===10?1.4:1.04)&&n<pos+2.48)
- car.position.x=6*sin(clock*.7);thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
+ car.position.x=((clock*2.43+14)%32)-16;thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
  sections[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
  let z=8-14*pos,y=railHeight(pos)
  let climb=smooth((pos-17.35)/.51)
@@ -357,6 +381,15 @@ function frame(t){
    cam.rotation.x=tilt+angle-.032*smooth((pos-.84)/.16)*(1-smooth(pos))
  }
  cleft.visible=pos>8.1&&pos<13.55
+ // Eye and tangent depend on location only, including while reversing.
+ function bend(a){
+   const gate=smooth((a-1.15)/.86)*(1-smooth((a-8.2)/.97))+.62*smooth((a-10.75)/.85)*(1-smooth((a-14.1)/.88))
+   return gate*(.36*sin(a*2.64)+.11*cos(a*5.1))
+ }
+ const dx=bend(pos)
+ cam.position.x+=dx
+ cam.rotation.y-=Math.atan((bend(pos+.44)-dx)/6.16)
+ paperMotion()
  const shade=smooth((pos-9.33)/1.09)*(1-smooth((pos-11.15)/1.24))
  scene.fog.color.lerp(new T.Color(0x30272a),shade)
  scene.background.lerp(new T.Color(0x554344),shade)
@@ -367,7 +400,7 @@ function frame(t){
  let idx=pos<.86?0:Math.round(pos)
  $('address').textContent='N° '+String(db.run).padStart(2,'0')+'　/　'+(idx===0?'原点':'10 ^ '+(10-idx))
  $('place').textContent=names[idx];$('stats').textContent=pause?'Ⅱ　悬停':run?(speed<0?'◀ ':'▶ ')+Math.abs(speed).toFixed(1)+' ×':'D085　/　INSIDE'
- $('progress').style.width=pos/limit*100+'%';$('hold').textContent=ended?'翻阅':pause?'继续':'悬停';$('speed').textContent=rate>=3?'巡航':'加速'
+ $('progress').style.width=pos/limit*100+'%';$('hold').textContent=ended?'翻阅':pause?'继续':'悬停';$('speed').textContent=Math.abs(cruise)>=2.95?'巡航':'加速';$('reverse').textContent=cruise<0?'正航':'倒航'
 
 }
 requestAnimationFrame(frame)
