@@ -1,0 +1,1042 @@
+{
+  "generatedAt": "2026-12-13T17:08:53.980Z",
+  "localDate": "2026-12-14",
+  "renderer": "WebKit WebGL",
+  "note": "Headless Chrome WebGL2 / ANGLE SwiftShader (CPU rasteriser). Not a GPU benchmark.",
+  "shots": [
+    {
+      "name": "D-001-archive-hero",
+      "file": "handoff/dsh/evidence/B01/D-001-archive-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-001",
+        "name": "圆规",
+        "variant": "archive",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 31,
+        "triangles": 6672,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 31,
+        "sceneDrawCalls": 33,
+        "glTriangles": 6676,
+        "bbox": {
+          "min": [
+            -0.08036,
+            0,
+            -0.0161
+          ],
+          "max": [
+            0.08036,
+            0.15634,
+            0.0161
+          ]
+        },
+        "size": [
+          0.16071,
+          0.15634,
+          0.0322
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-001-world-closed",
+      "file": "handoff/dsh/evidence/B01/D-001-world-closed.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-001",
+        "name": "圆规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 31,
+        "triangles": 6672,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 31,
+        "sceneDrawCalls": 33,
+        "glTriangles": 6676,
+        "bbox": {
+          "min": [
+            -0.04797,
+            0,
+            -0.0161
+          ],
+          "max": [
+            0.04797,
+            0.17105,
+            0.0161
+          ]
+        },
+        "size": [
+          0.09595,
+          0.17105,
+          0.0322
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-001-world-hero",
+      "file": "handoff/dsh/evidence/B01/D-001-world-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-001",
+        "name": "圆规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 31,
+        "triangles": 6672,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 31,
+        "sceneDrawCalls": 33,
+        "glTriangles": 6676,
+        "bbox": {
+          "min": [
+            -0.04797,
+            0,
+            -0.0161
+          ],
+          "max": [
+            0.04797,
+            0.17105,
+            0.0161
+          ]
+        },
+        "size": [
+          0.09595,
+          0.17105,
+          0.0322
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-001-world-hinge",
+      "file": "handoff/dsh/evidence/B01/D-001-world-hinge.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-001",
+        "name": "圆规",
+        "variant": "world",
+        "view": "joint",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 31,
+        "triangles": 6672,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 31,
+        "sceneDrawCalls": 21,
+        "glTriangles": 3568,
+        "bbox": {
+          "min": [
+            -0.04797,
+            0,
+            -0.0161
+          ],
+          "max": [
+            0.04797,
+            0.17105,
+            0.0161
+          ]
+        },
+        "size": [
+          0.09595,
+          0.17105,
+          0.0322
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-001-world-tip",
+      "file": "handoff/dsh/evidence/B01/D-001-world-tip.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-001",
+        "name": "圆规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 31,
+        "triangles": 6672,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 31,
+        "sceneDrawCalls": 33,
+        "glTriangles": 6676,
+        "bbox": {
+          "min": [
+            -0.04797,
+            0,
+            -0.0161
+          ],
+          "max": [
+            0.04797,
+            0.17105,
+            0.0161
+          ]
+        },
+        "size": [
+          0.09595,
+          0.17105,
+          0.0322
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-001-world-wide",
+      "file": "handoff/dsh/evidence/B01/D-001-world-wide.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-001",
+        "name": "圆规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 31,
+        "triangles": 6672,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 31,
+        "sceneDrawCalls": 33,
+        "glTriangles": 6676,
+        "bbox": {
+          "min": [
+            -0.04797,
+            0,
+            -0.0161
+          ],
+          "max": [
+            0.04797,
+            0.17105,
+            0.0161
+          ]
+        },
+        "size": [
+          0.09595,
+          0.17105,
+          0.0322
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-002-archive-hero",
+      "file": "handoff/dsh/evidence/B01/D-002-archive-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-002",
+        "name": "分规",
+        "variant": "archive",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 21,
+        "triangles": 4656,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 21,
+        "sceneDrawCalls": 23,
+        "glTriangles": 4660,
+        "bbox": {
+          "min": [
+            -0.05147,
+            0,
+            -0.00595
+          ],
+          "max": [
+            0.05147,
+            0.19069,
+            0.00595
+          ]
+        },
+        "size": [
+          0.10293,
+          0.19069,
+          0.0119
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-002-world-bow",
+      "file": "handoff/dsh/evidence/B01/D-002-world-bow.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-002",
+        "name": "分规",
+        "variant": "world",
+        "view": "joint",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 21,
+        "triangles": 4656,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 21,
+        "sceneDrawCalls": 17,
+        "glTriangles": 3028,
+        "bbox": {
+          "min": [
+            -0.03556,
+            0,
+            -0.00595
+          ],
+          "max": [
+            0.03556,
+            0.19332,
+            0.00595
+          ]
+        },
+        "size": [
+          0.07111,
+          0.19332,
+          0.0119
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-002-world-closed",
+      "file": "handoff/dsh/evidence/B01/D-002-world-closed.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-002",
+        "name": "分规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 21,
+        "triangles": 4656,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 21,
+        "sceneDrawCalls": 23,
+        "glTriangles": 4660,
+        "bbox": {
+          "min": [
+            -0.03556,
+            0,
+            -0.00595
+          ],
+          "max": [
+            0.03556,
+            0.19332,
+            0.00595
+          ]
+        },
+        "size": [
+          0.07111,
+          0.19332,
+          0.0119
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-002-world-hero",
+      "file": "handoff/dsh/evidence/B01/D-002-world-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-002",
+        "name": "分规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 21,
+        "triangles": 4656,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 21,
+        "sceneDrawCalls": 23,
+        "glTriangles": 4660,
+        "bbox": {
+          "min": [
+            -0.03556,
+            0,
+            -0.00595
+          ],
+          "max": [
+            0.03556,
+            0.19332,
+            0.00595
+          ]
+        },
+        "size": [
+          0.07111,
+          0.19332,
+          0.0119
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-002-world-tip",
+      "file": "handoff/dsh/evidence/B01/D-002-world-tip.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-002",
+        "name": "分规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 21,
+        "triangles": 4656,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 21,
+        "sceneDrawCalls": 23,
+        "glTriangles": 4660,
+        "bbox": {
+          "min": [
+            -0.03556,
+            0,
+            -0.00595
+          ],
+          "max": [
+            0.03556,
+            0.19332,
+            0.00595
+          ]
+        },
+        "size": [
+          0.07111,
+          0.19332,
+          0.0119
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-002-world-wide",
+      "file": "handoff/dsh/evidence/B01/D-002-world-wide.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-002",
+        "name": "分规",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 21,
+        "triangles": 4656,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 21,
+        "sceneDrawCalls": 23,
+        "glTriangles": 4660,
+        "bbox": {
+          "min": [
+            -0.03556,
+            0,
+            -0.00595
+          ],
+          "max": [
+            0.03556,
+            0.19332,
+            0.00595
+          ]
+        },
+        "size": [
+          0.07111,
+          0.19332,
+          0.0119
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-003-archive-hero",
+      "file": "handoff/dsh/evidence/B01/D-003-archive-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-003",
+        "name": "透明三角尺",
+        "variant": "archive",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 17,
+        "meshes": 18,
+        "triangles": 5292,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 18,
+        "sceneDrawCalls": 40,
+        "glTriangles": 12646,
+        "bbox": {
+          "min": [
+            -0.14976,
+            0,
+            -0.00205
+          ],
+          "max": [
+            0.14976,
+            0.17313,
+            0.00205
+          ]
+        },
+        "size": [
+          0.29952,
+          0.17313,
+          0.0041
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-003-world-corner",
+      "file": "handoff/dsh/evidence/B01/D-003-world-corner.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-003",
+        "name": "透明三角尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 17,
+        "meshes": 18,
+        "triangles": 5292,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 18,
+        "sceneDrawCalls": 40,
+        "glTriangles": 12646,
+        "bbox": {
+          "min": [
+            -0.14976,
+            0,
+            -0.00205
+          ],
+          "max": [
+            0.14976,
+            0.17313,
+            0.00205
+          ]
+        },
+        "size": [
+          0.29952,
+          0.17313,
+          0.0041
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-003-world-hero",
+      "file": "handoff/dsh/evidence/B01/D-003-world-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-003",
+        "name": "透明三角尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 17,
+        "meshes": 18,
+        "triangles": 5292,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 18,
+        "sceneDrawCalls": 40,
+        "glTriangles": 12646,
+        "bbox": {
+          "min": [
+            -0.14976,
+            0,
+            -0.00205
+          ],
+          "max": [
+            0.14976,
+            0.17313,
+            0.00205
+          ]
+        },
+        "size": [
+          0.29952,
+          0.17313,
+          0.0041
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-003-world-scale",
+      "file": "handoff/dsh/evidence/B01/D-003-world-scale.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-003",
+        "name": "透明三角尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 17,
+        "meshes": 18,
+        "triangles": 5292,
+        "materials": 5,
+        "textures": 1,
+        "drawCalls": 18,
+        "sceneDrawCalls": 40,
+        "glTriangles": 12646,
+        "bbox": {
+          "min": [
+            -0.14976,
+            0,
+            -0.00205
+          ],
+          "max": [
+            0.14976,
+            0.17313,
+            0.00205
+          ]
+        },
+        "size": [
+          0.29952,
+          0.17313,
+          0.0041
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-004-archive-hero",
+      "file": "handoff/dsh/evidence/B01/D-004-archive-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-004",
+        "name": "比例尺",
+        "variant": "archive",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 26,
+        "triangles": 2390,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 26,
+        "sceneDrawCalls": 28,
+        "glTriangles": 2394,
+        "bbox": {
+          "min": [
+            -0.15064,
+            0,
+            -0.01523
+          ],
+          "max": [
+            0.15064,
+            0.02707,
+            0.01523
+          ]
+        },
+        "size": [
+          0.30128,
+          0.02707,
+          0.03045
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-004-world-back",
+      "file": "handoff/dsh/evidence/B01/D-004-world-back.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-004",
+        "name": "比例尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 26,
+        "triangles": 2390,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 26,
+        "sceneDrawCalls": 28,
+        "glTriangles": 2394,
+        "bbox": {
+          "min": [
+            -0.15064,
+            0,
+            -0.01523
+          ],
+          "max": [
+            0.15064,
+            0.02707,
+            0.01523
+          ]
+        },
+        "size": [
+          0.30128,
+          0.02707,
+          0.03045
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-004-world-end",
+      "file": "handoff/dsh/evidence/B01/D-004-world-end.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-004",
+        "name": "比例尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 26,
+        "triangles": 2390,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 26,
+        "sceneDrawCalls": 28,
+        "glTriangles": 2394,
+        "bbox": {
+          "min": [
+            -0.15064,
+            0,
+            -0.01523
+          ],
+          "max": [
+            0.15064,
+            0.02707,
+            0.01523
+          ]
+        },
+        "size": [
+          0.30128,
+          0.02707,
+          0.03045
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-004-world-hero",
+      "file": "handoff/dsh/evidence/B01/D-004-world-hero.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-004",
+        "name": "比例尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 26,
+        "triangles": 2390,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 26,
+        "sceneDrawCalls": 28,
+        "glTriangles": 2394,
+        "bbox": {
+          "min": [
+            -0.15064,
+            0,
+            -0.01523
+          ],
+          "max": [
+            0.15064,
+            0.02707,
+            0.01523
+          ]
+        },
+        "size": [
+          0.30128,
+          0.02707,
+          0.03045
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-004-world-scale",
+      "file": "handoff/dsh/evidence/B01/D-004-world-scale.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-004",
+        "name": "比例尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 26,
+        "triangles": 2390,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 26,
+        "sceneDrawCalls": 28,
+        "glTriangles": 2394,
+        "bbox": {
+          "min": [
+            -0.15064,
+            0,
+            -0.01523
+          ],
+          "max": [
+            0.15064,
+            0.02707,
+            0.01523
+          ]
+        },
+        "size": [
+          0.30128,
+          0.02707,
+          0.03045
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    },
+    {
+      "name": "D-004-world-top",
+      "file": "handoff/dsh/evidence/B01/D-004-world-top.png",
+      "ok": true,
+      "metrics": {
+        "ok": true,
+        "id": "D-004",
+        "name": "比例尺",
+        "variant": "world",
+        "view": "hero",
+        "mode": "asset",
+        "seed": 83,
+        "open": null,
+        "time": 1.25,
+        "rootChildren": 2,
+        "meshes": 26,
+        "triangles": 2390,
+        "materials": 7,
+        "textures": 2,
+        "drawCalls": 26,
+        "sceneDrawCalls": 28,
+        "glTriangles": 2394,
+        "bbox": {
+          "min": [
+            -0.15064,
+            0,
+            -0.01523
+          ],
+          "max": [
+            0.15064,
+            0.02707,
+            0.01523
+          ]
+        },
+        "size": [
+          0.30128,
+          0.02707,
+          0.03045
+        ],
+        "renderer": "WebKit WebGL",
+        "softwareMs": 0,
+        "canvas": [
+          1400,
+          867
+        ]
+      }
+    }
+  ]
+}

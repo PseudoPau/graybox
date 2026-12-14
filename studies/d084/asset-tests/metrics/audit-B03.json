@@ -1,0 +1,439 @@
+{
+  "generatedAt": "2026-12-13T18:24:27.781Z",
+  "batch": "B03",
+  "three": "182",
+  "items": [
+    {
+      "id": "F-001",
+      "name": "折页",
+      "entry": "assets/carriers/folded-sheet.mjs",
+      "batch": "B03",
+      "world": {
+        "variant": "world",
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "size": [
+          0.25999999046325684,
+          0.170000002682209,
+          0.034144998468137344
+        ],
+        "min": [
+          -0.12999999523162842,
+          0,
+          -0.017072499234068672
+        ],
+        "max": [
+          0.12999999523162842,
+          0.170000002682209,
+          0.017072499234068676
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "3/3",
+          "materials": "3/3"
+        },
+        "ok": true,
+        "problems": []
+      },
+      "archive": {
+        "variant": "archive",
+        "meshes": 3,
+        "triangles": 10768,
+        "materials": 3,
+        "textures": 1,
+        "size": [
+          0.25999999046325684,
+          0.170000002682209,
+          0.034144998468137344
+        ],
+        "min": [
+          -0.12999999523162842,
+          0,
+          -0.017072499234068672
+        ],
+        "max": [
+          0.12999999523162842,
+          0.170000002682209,
+          0.017072499234068676
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "3/3",
+          "materials": "3/3"
+        },
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "id": "F-002",
+      "name": "卷纸",
+      "entry": "assets/carriers/scroll.mjs",
+      "batch": "B03",
+      "world": {
+        "variant": "world",
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "size": [
+          0.2700000000521541,
+          0.3367000061869622,
+          0.04320000079274178
+        ],
+        "min": [
+          -0.13500000002607704,
+          0,
+          -0.02160000039637089
+        ],
+        "max": [
+          0.13500000002607704,
+          0.3367000061869622,
+          0.02160000039637089
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "10/10",
+          "materials": "6/6"
+        },
+        "ok": true,
+        "problems": []
+      },
+      "archive": {
+        "variant": "archive",
+        "meshes": 12,
+        "triangles": 22376,
+        "materials": 6,
+        "textures": 3,
+        "size": [
+          0.2700000000521541,
+          0.3367000061869622,
+          0.04320000079274178
+        ],
+        "min": [
+          -0.13500000002607704,
+          0,
+          -0.02160000039637089
+        ],
+        "max": [
+          0.13500000002607704,
+          0.3367000061869622,
+          0.02160000039637089
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "10/10",
+          "materials": "6/6"
+        },
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "id": "F-003",
+      "name": "描图纸",
+      "entry": "assets/carriers/tracing-paper.mjs",
+      "batch": "B03",
+      "world": {
+        "variant": "world",
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "size": [
+          0.2199999988079071,
+          0.28000000178813933,
+          0.009200000216066838
+        ],
+        "min": [
+          -0.10999999940395355,
+          0,
+          -0.004600000108033419
+        ],
+        "max": [
+          0.10999999940395355,
+          0.28000000178813933,
+          0.004600000108033419
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "12/12",
+          "materials": "7/7"
+        },
+        "ok": true,
+        "problems": []
+      },
+      "archive": {
+        "variant": "archive",
+        "meshes": 12,
+        "triangles": 16952,
+        "materials": 7,
+        "textures": 1,
+        "size": [
+          0.2199999988079071,
+          0.28000000178813933,
+          0.009200000216066838
+        ],
+        "min": [
+          -0.10999999940395355,
+          0,
+          -0.004600000108033419
+        ],
+        "max": [
+          0.10999999940395355,
+          0.28000000178813933,
+          0.004600000108033419
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "12/12",
+          "materials": "7/7"
+        },
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "id": "F-004",
+      "name": "蓝晒图",
+      "entry": "assets/carriers/cyanotype.mjs",
+      "batch": "B03",
+      "world": {
+        "variant": "world",
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "size": [
+          0.25,
+          0.31000000774860403,
+          0.005017777777777777
+        ],
+        "min": [
+          -0.125,
+          0,
+          -0.0025088888888888886
+        ],
+        "max": [
+          0.125,
+          0.31000000774860403,
+          0.002508888888888889
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "6/6",
+          "materials": "5/5"
+        },
+        "ok": true,
+        "problems": []
+      },
+      "archive": {
+        "variant": "archive",
+        "meshes": 6,
+        "triangles": 14460,
+        "materials": 5,
+        "textures": 2,
+        "size": [
+          0.25,
+          0.31000000774860403,
+          0.005017777777777777
+        ],
+        "min": [
+          -0.125,
+          0,
+          -0.0025088888888888886
+        ],
+        "max": [
+          0.125,
+          0.31000000774860403,
+          0.002508888888888889
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "6/6",
+          "materials": "5/5"
+        },
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "id": "F-005",
+      "name": "底片",
+      "entry": "assets/carriers/negative.mjs",
+      "batch": "B03",
+      "world": {
+        "variant": "world",
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "size": [
+          0.30008000135421753,
+          0.09008000046014786,
+          0.0007650000049266964
+        ],
+        "min": [
+          -0.15004000067710876,
+          0,
+          -0.0003825000024633482
+        ],
+        "max": [
+          0.15004000067710876,
+          0.09008000046014786,
+          0.0003825000024633482
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "12/12",
+          "materials": "5/5"
+        },
+        "ok": true,
+        "problems": []
+      },
+      "archive": {
+        "variant": "archive",
+        "meshes": 12,
+        "triangles": 6896,
+        "materials": 5,
+        "textures": 1,
+        "size": [
+          0.30008000135421753,
+          0.09008000046014786,
+          0.0007650000049266964
+        ],
+        "min": [
+          -0.15004000067710876,
+          0,
+          -0.0003825000024633482
+        ],
+        "max": [
+          0.15004000067710876,
+          0.09008000046014786,
+          0.0003825000024633482
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "12/12",
+          "materials": "5/5"
+        },
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "id": "F-006",
+      "name": "画布",
+      "entry": "assets/carriers/canvas.mjs",
+      "batch": "B03",
+      "world": {
+        "variant": "world",
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "size": [
+          0.30399999022483826,
+          0.2199999998807907,
+          0.032007007190026346
+        ],
+        "min": [
+          -0.15199999511241913,
+          0,
+          -0.016003503595013173
+        ],
+        "max": [
+          0.15199999511241913,
+          0.2199999998807907,
+          0.016003503595013173
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "11/11",
+          "materials": "5/5"
+        },
+        "ok": true,
+        "problems": []
+      },
+      "archive": {
+        "variant": "archive",
+        "meshes": 11,
+        "triangles": 14874,
+        "materials": 5,
+        "textures": 2,
+        "size": [
+          0.30399999022483826,
+          0.2199999998807907,
+          0.032007007190026346
+        ],
+        "min": [
+          -0.15199999511241913,
+          0,
+          -0.016003503595013173
+        ],
+        "max": [
+          0.15199999511241913,
+          0.2199999998807907,
+          0.016003503595013173
+        ],
+        "origin": {
+          "bottom": 0,
+          "centerX": 0,
+          "centerZ": 0
+        },
+        "dispose": {
+          "geometries": "11/11",
+          "materials": "5/5"
+        },
+        "ok": true,
+        "problems": []
+      }
+    }
+  ]
+}

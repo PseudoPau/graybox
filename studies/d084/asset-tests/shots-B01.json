@@ -1,0 +1,212 @@
+{
+  "batch": "B01",
+  "shots": [
+    {
+      "name": "D-001-world-hero",
+      "id": "D-001",
+      "variant": "world",
+      "view": "hero"
+    },
+    {
+      "name": "D-001-archive-hero",
+      "id": "D-001",
+      "variant": "archive",
+      "view": "hero"
+    },
+    {
+      "name": "D-001-world-hinge",
+      "id": "D-001",
+      "variant": "world",
+      "view": "joint",
+      "anchor": "hinge",
+      "detailFit": 2.0
+    },
+    {
+      "name": "D-001-world-tip",
+      "id": "D-001",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "graphiteTip",
+      "detailFit": 2.4
+    },
+    {
+      "name": "D-001-world-closed",
+      "id": "D-001",
+      "variant": "world",
+      "view": "front",
+      "open": 0
+    },
+    {
+      "name": "D-001-world-wide",
+      "id": "D-001",
+      "variant": "world",
+      "view": "front",
+      "open": 1
+    },
+    {
+      "name": "D-002-world-hero",
+      "id": "D-002",
+      "variant": "world",
+      "view": "hero"
+    },
+    {
+      "name": "D-002-archive-hero",
+      "id": "D-002",
+      "variant": "archive",
+      "view": "hero"
+    },
+    {
+      "name": "D-002-world-bow",
+      "id": "D-002",
+      "variant": "world",
+      "view": "joint",
+      "anchor": "bow",
+      "detailFit": 2.2
+    },
+    {
+      "name": "D-002-world-tip",
+      "id": "D-002",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "needleLeft",
+      "detailFit": 2.0
+    },
+    {
+      "name": "D-002-world-closed",
+      "id": "D-002",
+      "variant": "world",
+      "view": "front",
+      "open": 0
+    },
+    {
+      "name": "D-002-world-wide",
+      "id": "D-002",
+      "variant": "world",
+      "view": "front",
+      "open": 1
+    },
+    {
+      "name": "D-003-world-hero",
+      "id": "D-003",
+      "variant": "world",
+      "view": "hero"
+    },
+    {
+      "name": "D-003-archive-hero",
+      "id": "D-003",
+      "variant": "archive",
+      "view": "hero"
+    },
+    {
+      "name": "D-003-world-scale",
+      "id": "D-003",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0.11,
+        0.018,
+        0
+      ],
+      "cam": [
+        0.14,
+        0.075,
+        0.19
+      ],
+      "fov": 26,
+      "detailFit": 1
+    },
+    {
+      "name": "D-003-world-corner",
+      "id": "D-003",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0.012,
+        0.012,
+        0
+      ],
+      "cam": [
+        0.06,
+        0.05,
+        0.13
+      ],
+      "fov": 28,
+      "detailFit": 1
+    },
+    {
+      "name": "D-004-world-hero",
+      "id": "D-004",
+      "variant": "world",
+      "view": "hero"
+    },
+    {
+      "name": "D-004-archive-hero",
+      "id": "D-004",
+      "variant": "archive",
+      "view": "hero"
+    },
+    {
+      "name": "D-004-world-top",
+      "id": "D-004",
+      "variant": "world",
+      "view": "top"
+    },
+    {
+      "name": "D-004-world-scale",
+      "id": "D-004",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0.05,
+        0.012,
+        0
+      ],
+      "cam": [
+        0.09,
+        0.055,
+        0.075
+      ],
+      "fov": 30,
+      "detailFit": 1
+    },
+    {
+      "name": "D-004-world-back",
+      "id": "D-004",
+      "variant": "world",
+      "view": "hero",
+      "cam": [
+        -0.12,
+        0.07,
+        -0.16
+      ],
+      "target": [
+        0,
+        0.012,
+        0
+      ],
+      "fov": 30
+    },
+    {
+      "name": "D-004-world-end",
+      "id": "D-004",
+      "variant": "world",
+      "view": "detail",
+      "anchor": "focus",
+      "target": [
+        0.12,
+        0.014,
+        0
+      ],
+      "cam": [
+        0.3,
+        0.07,
+        0.12
+      ],
+      "fov": 26,
+      "detailFit": 1
+    }
+  ]
+}

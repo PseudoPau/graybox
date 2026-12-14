@@ -1,1 +1,149 @@
-{"version":1,"items":[]}
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "D-001",
+      "name": "圆规",
+      "entry": "assets/tools/compass.mjs",
+      "source": "原创程序建模（DSH/D084），参照现实弹簧圆规与制图圆规构造",
+      "rights": "original",
+      "batch": "B01"
+    },
+    {
+      "id": "D-002",
+      "name": "分规",
+      "entry": "assets/tools/dividers.mjs",
+      "source": "原创程序建模（DSH/D084），参照弹簧分规构造",
+      "rights": "original",
+      "batch": "B01"
+    },
+    {
+      "id": "D-003",
+      "name": "透明三角尺",
+      "entry": "assets/tools/set-square.mjs",
+      "source": "原创程序建模（DSH/D084），30-60-90 亚克力三角尺，毫米刻度与黄铜挂孔",
+      "rights": "original",
+      "batch": "B01"
+    },
+    {
+      "id": "D-004",
+      "name": "比例尺",
+      "entry": "assets/tools/scale-ruler.mjs",
+      "source": "原创程序建模（DSH/D084），三棱六刻度比例尺，黄铜端板与嵌色槽",
+      "rights": "original",
+      "batch": "B01"
+    },
+    {
+      "id": "D-005",
+      "name": "丁字尺",
+      "entry": "assets/tools/t-square.mjs",
+      "source": "原创程序建模（DSH/D084），600mm 榉木丁字尺，透明刃边与黄铜螺钉",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-006",
+      "name": "量角器",
+      "entry": "assets/tools/protractor.mjs",
+      "source": "原创程序建模（DSH/D084），180° 亚克力量角器，1° 刻度与中心十字",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-007",
+      "name": "曲线板",
+      "entry": "assets/tools/french-curve.mjs",
+      "source": "原创程序建模（DSH/D084），变曲率亚克力曲线板，三处真实开孔",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-008",
+      "name": "平行尺",
+      "entry": "assets/tools/parallel-ruler.mjs",
+      "source": "原创程序建模（DSH/D084），双木条黄铜连杆平行尺，平行四边形行程",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-009",
+      "name": "针管笔",
+      "entry": "assets/tools/technical-pen.mjs",
+      "source": "原创程序建模（DSH/D084），0.6mm 针管笔，笔帽反套、滚花握位",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-010",
+      "name": "放大镜",
+      "entry": "assets/tools/magnifier.mjs",
+      "source": "原创程序建模（DSH/D084），黄铜镜圈、木柄与玻璃镜片",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-011",
+      "name": "卷尺",
+      "entry": "assets/tools/tape-measure.mjs",
+      "source": "原创程序建模（DSH/D084），3m 卷尺，分段伸缩尺带与真实刻度",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "D-012",
+      "name": "取景器",
+      "entry": "assets/tools/viewfinder.mjs",
+      "source": "原创程序建模（DSH/D084），黄铜折叠取景框、十字准线与木柄",
+      "rights": "original",
+      "batch": "B02"
+    },
+    {
+      "id": "F-001",
+      "name": "折页",
+      "entry": "assets/carriers/folded-sheet.mjs",
+      "source": "原创程序建模（DSH/D084），V 形折页纸张，0..1 UV 笔迹载体",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-002",
+      "name": "卷纸",
+      "entry": "assets/carriers/scroll.mjs",
+      "source": "原创程序建模（DSH/D084），卷轴纸与木轴，0..1 UV 笔迹载体",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-003",
+      "name": "描图纸",
+      "entry": "assets/carriers/tracing-paper.mjs",
+      "source": "原创程序建模（DSH/D084），半透明描图纸与底层蓝色构造图",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-004",
+      "name": "蓝晒图",
+      "entry": "assets/carriers/cyanotype.mjs",
+      "source": "原创程序建模（DSH/D084），蓝晒蓝纸与程序生成港湾图像（非照片）",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-005",
+      "name": "底片",
+      "entry": "assets/carriers/negative.mjs",
+      "source": "原创程序建模（DSH/D084），35mm 齿孔底片与程序生成负像，非外部照片",
+      "rights": "original",
+      "batch": "B03"
+    },
+    {
+      "id": "F-006",
+      "name": "画布",
+      "entry": "assets/carriers/canvas.mjs",
+      "source": "原创程序建模（DSH/D084），木框绷布与亚麻织纹，笔迹转厚涂",
+      "rights": "original",
+      "batch": "B03"
+    }
+  ]
+}
