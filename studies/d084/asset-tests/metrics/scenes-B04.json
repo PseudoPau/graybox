@@ -1,0 +1,237 @@
+{
+  "generatedAt": "2026-12-14T01:59:21.957Z",
+  "note": "Clearance sampled every 0.25 m along the standard corridor; ground below 0.15 m and ceiling above 2.0 m excluded.",
+  "results": [
+    {
+      "id": "S-009",
+      "name": "黑色颜料表面 · 方块远景",
+      "triangles": 27982,
+      "rootBounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          6.54,
+          13
+        ]
+      },
+      "registryBounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          7,
+          13
+        ]
+      },
+      "boundsCovered": true,
+      "corridor": {
+        "radius": 0.65,
+        "z": [
+          7,
+          -7
+        ],
+        "samples": 57
+      },
+      "violations": 0,
+      "worstSample": {
+        "z": -3.5,
+        "minAbsX": 0.783,
+        "bad": null
+      },
+      "badMeshes": {},
+      "section": "handoff/dsh/evidence/B04/sections/S-009-section.png",
+      "ok": true
+    },
+    {
+      "id": "S-010",
+      "name": "黑方块近景 · 裂缝通道",
+      "triangles": 27636,
+      "rootBounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          6.54,
+          13
+        ]
+      },
+      "registryBounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          7,
+          13
+        ]
+      },
+      "boundsCovered": true,
+      "corridor": {
+        "radius": 0.65,
+        "z": [
+          7,
+          -7
+        ],
+        "samples": 57
+      },
+      "violations": 0,
+      "worstSample": {
+        "z": -0.75,
+        "minAbsX": 0.774,
+        "bad": null
+      },
+      "badMeshes": {},
+      "section": "handoff/dsh/evidence/B04/sections/S-010-section.png",
+      "ok": true
+    },
+    {
+      "id": "S-011",
+      "name": "翘边与厚度 · 颜料峡谷",
+      "triangles": 27988,
+      "rootBounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          2.94,
+          13
+        ]
+      },
+      "registryBounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          4,
+          13
+        ]
+      },
+      "boundsCovered": true,
+      "corridor": {
+        "radius": 0.65,
+        "z": [
+          7,
+          -7
+        ],
+        "samples": 57
+      },
+      "violations": 0,
+      "worstSample": {
+        "z": -4,
+        "minAbsX": 0.801,
+        "bad": null
+      },
+      "badMeshes": {},
+      "section": "handoff/dsh/evidence/B04/sections/S-011-section.png",
+      "ok": true
+    },
+    {
+      "id": "S-012",
+      "name": "彩色沼泽与沙丘",
+      "triangles": 62764,
+      "rootBounds": {
+        "min": [
+          -12,
+          -0.41,
+          -12.5
+        ],
+        "max": [
+          10,
+          1.81,
+          12.5
+        ]
+      },
+      "registryBounds": {
+        "min": [
+          -12,
+          -0.5,
+          -12.5
+        ],
+        "max": [
+          12,
+          2,
+          12.5
+        ]
+      },
+      "boundsCovered": true,
+      "corridor": {
+        "radius": 0.65,
+        "z": [
+          7,
+          -7
+        ],
+        "samples": 57
+      },
+      "violations": 0,
+      "worstSample": {
+        "z": 1,
+        "minAbsX": 1.891,
+        "bad": null
+      },
+      "badMeshes": {},
+      "section": "handoff/dsh/evidence/B04/sections/S-012-section.png",
+      "ok": true
+    },
+    {
+      "id": "S-013",
+      "name": "毛细湿地",
+      "triangles": 53808,
+      "rootBounds": {
+        "min": [
+          -8,
+          -0.05,
+          -10.5
+        ],
+        "max": [
+          8,
+          0.46,
+          10.5
+        ]
+      },
+      "registryBounds": {
+        "min": [
+          -8,
+          -0.1,
+          -10.5
+        ],
+        "max": [
+          8,
+          0.6,
+          10.5
+        ]
+      },
+      "boundsCovered": true,
+      "corridor": {
+        "radius": 0.65,
+        "z": [
+          7,
+          -7
+        ],
+        "samples": 57
+      },
+      "violations": 0,
+      "worstSample": null,
+      "badMeshes": {},
+      "section": "handoff/dsh/evidence/B04/sections/S-013-section.png",
+      "ok": true
+    }
+  ]
+}

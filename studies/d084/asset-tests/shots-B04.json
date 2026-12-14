@@ -1,0 +1,245 @@
+{
+  "batch": "B04",
+  "shots": [
+    {
+      "name": "S-009-hero",
+      "id": "S-009",
+      "mode": "scene",
+      "view": "hero"
+    },
+    {
+      "name": "S-009-approach",
+      "id": "S-009",
+      "mode": "scene",
+      "view": "front",
+      "cam": [
+        0,
+        1.7,
+        7
+      ],
+      "target": [
+        0,
+        2.2,
+        -2.4
+      ],
+      "fov": 40
+    },
+    {
+      "name": "S-009-section",
+      "id": "S-009",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        12,
+        2.6,
+        -3.0
+      ],
+      "target": [
+        0,
+        2.2,
+        -3.0
+      ],
+      "fov": 45,
+      "clip": "x",
+      "clipAt": 0
+    },
+    {
+      "name": "S-010-hero",
+      "id": "S-010",
+      "mode": "scene",
+      "view": "hero"
+    },
+    {
+      "name": "S-010-crack",
+      "id": "S-010",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        0.7,
+        1.6,
+        2.7
+      ],
+      "target": [
+        0,
+        1.4,
+        -1.2
+      ],
+      "fov": 62
+    },
+    {
+      "name": "S-010-section",
+      "id": "S-010",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        12,
+        2.6,
+        -0.5
+      ],
+      "target": [
+        0,
+        2.2,
+        -0.5
+      ],
+      "fov": 45,
+      "clip": "x",
+      "clipAt": 0
+    },
+    {
+      "name": "S-011-hero",
+      "id": "S-011",
+      "mode": "scene",
+      "view": "hero"
+    },
+    {
+      "name": "S-011-passage",
+      "id": "S-011",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        0,
+        1.6,
+        4.2
+      ],
+      "target": [
+        0,
+        1.3,
+        -2
+      ],
+      "fov": 64
+    },
+    {
+      "name": "S-011-section",
+      "id": "S-011",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        7,
+        2.2,
+        0
+      ],
+      "target": [
+        0,
+        1.5,
+        0
+      ],
+      "fov": 40,
+      "clip": "x",
+      "clipAt": 0
+    },
+    {
+      "name": "S-012-hero",
+      "id": "S-012",
+      "mode": "scene",
+      "view": "hero"
+    },
+    {
+      "name": "S-012-path",
+      "id": "S-012",
+      "mode": "scene",
+      "view": "front",
+      "cam": [
+        0,
+        1.35,
+        6.5
+      ],
+      "target": [
+        0,
+        0.25,
+        -2
+      ],
+      "fov": 48
+    },
+    {
+      "name": "S-012-dunes",
+      "id": "S-012",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        5.2,
+        1.6,
+        2.2
+      ],
+      "target": [
+        3.0,
+        0.5,
+        -1
+      ],
+      "fov": 44
+    },
+    {
+      "name": "S-012-swamp",
+      "id": "S-012",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        -4.2,
+        1.3,
+        2.0
+      ],
+      "target": [
+        -3.2,
+        0.0,
+        -1
+      ],
+      "fov": 46
+    },
+    {
+      "name": "S-013-hero",
+      "id": "S-013",
+      "mode": "scene",
+      "view": "hero"
+    },
+    {
+      "name": "S-013-path",
+      "id": "S-013",
+      "mode": "scene",
+      "view": "front",
+      "cam": [
+        0,
+        1.3,
+        6.8
+      ],
+      "target": [
+        0,
+        0.15,
+        -2
+      ],
+      "fov": 50
+    },
+    {
+      "name": "S-013-channel",
+      "id": "S-013",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        2.4,
+        0.75,
+        1.5
+      ],
+      "target": [
+        2.2,
+        0.04,
+        -0.8
+      ],
+      "fov": 52
+    },
+    {
+      "name": "S-013-paper",
+      "id": "S-013",
+      "mode": "scene",
+      "view": "detail",
+      "cam": [
+        2.8,
+        0.7,
+        -3.6
+      ],
+      "target": [
+        3.55,
+        0.08,
+        -5.1
+      ],
+      "fov": 44
+    }
+  ]
+}

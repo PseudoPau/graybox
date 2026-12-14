@@ -64,7 +64,7 @@ try {
   renderer.setSize(window.innerWidth, window.innerHeight - 46, false)
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = variant === 'archive' ? 1.02 : 1.1
+  renderer.toneMappingExposure = mode === 'scene' ? 1.0 : (variant === 'archive' ? 1.02 : 1.1)
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
 
@@ -88,7 +88,7 @@ try {
   const fill = new THREE.DirectionalLight(0xe2ecef, 0.85)
   fill.position.set(-1.1, 0.55, 0.5)
   scene.add(fill)
-  const rim = new THREE.DirectionalLight(0xfff8ec, 1.5)
+  const rim = new THREE.DirectionalLight(0xfff8ec, mode === 'scene' ? 2.6 : 1.5)
   rim.position.set(-0.5, 0.8, -1.4)
   scene.add(rim)
 
@@ -182,14 +182,15 @@ try {
   }
   let dist = fitDistance(dir, target, fit)
   if (view === 'joint' || view === 'detail') dist = sphere.radius * (Number(q.get('detailFit') || 1.05))
-  if (mode === 'scene' && item.preview) {
+  if (camParam) {
+    camera.position.fromArray(camParam.split(',').map(Number))
+    if (q.get('fov')) camera.fov = Number(q.get('fov'))
+  } else if (mode === 'scene' && item.preview) {
     camera.fov = item.preview.fov || 55
     camera.updateProjectionMatrix()
     if (item.preview.position) camera.position.fromArray(item.preview.position)
     target.fromArray(item.preview.target || [0, 1.2, 0])
     if (item.preview.fov) camera.fov = item.preview.fov
-  } else if (camParam) {
-    camera.position.fromArray(camParam.split(',').map(Number))
   } else {
     camera.position.copy(target).addScaledVector(dir, dist)
   }
@@ -234,6 +235,15 @@ try {
     contact.scale.set(Math.max(0.05, foot * 2.2), Math.max(0.05, foot * 2.6), 1)
     contact.renderOrder = -1
     scene.add(contact)
+  }
+
+  // Section cut, used to prove corridor clearance.
+  const clipAxis = q.get('clip')
+  if (clipAxis) {
+    renderer.localClippingEnabled = true
+    const at = Number(q.get('clipAt') || 0)
+    const normal = clipAxis === 'x' ? new THREE.Vector3(1, 0, 0) : clipAxis === 'y' ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1)
+    renderer.clippingPlanes = [new THREE.Plane(normal, -at)]
   }
 
   // Detail: hide the floor if it would intersect the near plane awkwardly.

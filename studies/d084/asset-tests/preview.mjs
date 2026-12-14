@@ -105,6 +105,8 @@ function shotUrl(base, shot) {
   if (shot.stage) q.set('stage', shot.stage)
   if (shot.strokes) q.set('strokes', '1')
   if (shot.raking) q.set('raking', '1')
+  if (shot.clip) q.set('clip', shot.clip)
+  if (shot.clipAt !== undefined) q.set('clipAt', String(shot.clipAt))
   if (shot.cam) q.set('cam', shot.cam.join(','))
   if (shot.target) q.set('target', shot.target.join(','))
   if (shot.metrics) q.set('metrics', '1')

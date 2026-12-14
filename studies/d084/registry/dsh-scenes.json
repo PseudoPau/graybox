@@ -1,0 +1,260 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "id": "S-009",
+      "name": "黑色颜料表面 · 方块远景",
+      "entry": "environments/black-pigment.mjs",
+      "source": "原创程序建模（DSH/D084），黑颜料地面、完整黑方块与真实裂缝",
+      "rights": "original",
+      "batch": "B04",
+      "bounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          7,
+          13
+        ]
+      },
+      "entryPoint": [
+        0,
+        0,
+        7
+      ],
+      "exitPoint": [
+        0,
+        0,
+        -7
+      ],
+      "corridor": {
+        "x": 0,
+        "z": [
+          7,
+          -7
+        ],
+        "radius": 0.65
+      },
+      "preview": {
+        "position": [
+          4.6,
+          2.9,
+          7.4
+        ],
+        "target": [
+          0,
+          3.0,
+          -3.4
+        ],
+        "fov": 46
+      }
+    },
+    {
+      "id": "S-010",
+      "name": "黑方块近景 · 裂缝通道",
+      "entry": "environments/black-pigment.mjs",
+      "source": "原创程序建模（DSH/D084），厚颜料层中的可穿行裂缝与层间剖面",
+      "rights": "original",
+      "batch": "B04",
+      "bounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          7,
+          13
+        ]
+      },
+      "entryPoint": [
+        0,
+        0,
+        7
+      ],
+      "exitPoint": [
+        0,
+        0,
+        -7
+      ],
+      "corridor": {
+        "x": 0,
+        "z": [
+          7,
+          -7
+        ],
+        "radius": 0.65
+      },
+      "preview": {
+        "position": [
+          0.35,
+          1.6,
+          1.35
+        ],
+        "target": [
+          0,
+          1.5,
+          -2.2
+        ],
+        "fov": 64
+      }
+    },
+    {
+      "id": "S-011",
+      "name": "翘边与厚度 · 颜料峡谷",
+      "entry": "environments/black-pigment.mjs",
+      "source": "原创程序建模（DSH/D084），翘边颜料板、红色底层与可穿行峡谷",
+      "rights": "original",
+      "batch": "B04",
+      "bounds": {
+        "min": [
+          -9,
+          0,
+          -13
+        ],
+        "max": [
+          9,
+          4,
+          13
+        ]
+      },
+      "entryPoint": [
+        0,
+        0,
+        7
+      ],
+      "exitPoint": [
+        0,
+        0,
+        -7
+      ],
+      "corridor": {
+        "x": 0,
+        "z": [
+          7,
+          -7
+        ],
+        "radius": 0.65
+      },
+      "preview": {
+        "position": [
+          0,
+          1.75,
+          5.6
+        ],
+        "target": [
+          0,
+          1.4,
+          -1.5
+        ],
+        "fov": 62
+      }
+    },
+    {
+      "id": "S-012",
+      "name": "彩色沼泽与沙丘",
+      "entry": "environments/color-strata.mjs",
+      "source": "原创程序建模（DSH/D084），彩色地层沙丘、低饱和水体与芦苇",
+      "rights": "original",
+      "batch": "B04",
+      "bounds": {
+        "min": [
+          -12,
+          -0.5,
+          -12.5
+        ],
+        "max": [
+          12,
+          2.0,
+          12.5
+        ]
+      },
+      "entryPoint": [
+        0,
+        0,
+        7
+      ],
+      "exitPoint": [
+        0,
+        0,
+        -7
+      ],
+      "corridor": {
+        "x": 0,
+        "z": [
+          7,
+          -7
+        ],
+        "radius": 0.65
+      },
+      "preview": {
+        "position": [
+          4.6,
+          3.0,
+          8.0
+        ],
+        "target": [
+          0,
+          0.2,
+          -2.0
+        ],
+        "fov": 50
+      }
+    },
+    {
+      "id": "S-013",
+      "name": "毛细湿地",
+      "entry": "environments/capillary-wetland.mjs",
+      "source": "原创程序建模（DSH/D084），水膜、纤维与毛细输运通道、纸层湿边",
+      "rights": "original",
+      "batch": "B04",
+      "bounds": {
+        "min": [
+          -8,
+          -0.1,
+          -10.5
+        ],
+        "max": [
+          8,
+          0.6,
+          10.5
+        ]
+      },
+      "entryPoint": [
+        0,
+        0,
+        7
+      ],
+      "exitPoint": [
+        0,
+        0,
+        -7
+      ],
+      "corridor": {
+        "x": 0,
+        "z": [
+          7,
+          -7
+        ],
+        "radius": 0.65
+      },
+      "preview": {
+        "position": [
+          3.4,
+          2.0,
+          7.6
+        ],
+        "target": [
+          0,
+          0.2,
+          -2.0
+        ],
+        "fov": 52
+      }
+    }
+  ]
+}
