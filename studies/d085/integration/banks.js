@@ -200,6 +200,9 @@ cable(0xd4c29a,[[-1.85,2.62,-71.98],[-1.85,2.43,-71.98]],.012)
 boulder(0x5c5546,-3.42,bankY+.15,-71.88,.65,.34,.86,.3)
 cable(0xbcb09a,[[-1.92,2.59,-71.98],[-2.85,bankY+.18,-71.56]],.009)
 cable(0xbcb09a,[[-1.92,2.59,-71.98],[-2.9,bankY+.18,-72.5]],.009)
+// A longer stay to a second bank anchor spreads the tension into the landscape.
+cable(0xbcb09a,[[-1.92,2.59,-71.98],[-6.25,bankY+.10,-70.7]],.008)
+cable(0x8f836f,[[-6.25,bankY+.10,-70.7],[-6.55,bankY+.75,-70.35]],.012)
 const windRig=new T.Group();windRig.position.set(-2.0,2.5,-71.97);aSupport.add(windRig)
 const windRibbons=[]
 for(let k=0;k<3;k++){
@@ -479,12 +482,20 @@ for(const id of ['F-001','F-002','F-003','F-004','F-005','F-006']){
  const spec=berths[id];if(!spec)continue
  const at=spec[2],target=new T.Vector3(spec[0],spec[1],-14*at)
  const attach=nearestStreamPoint(T,streamRoute.params,target);if(!attach)continue
- const mid=target.clone().lerp(attach.pos,.52);mid.y+=.12
- const curve=new T.CatmullRomCurve3([target,mid,attach.pos])
- const mesh=new T.Mesh(new T.TubeGeometry(curve,18,.0085,5,false),new T.MeshBasicMaterial({color:0x4b3b2e,transparent:true,opacity:.78}))
- scene.add(mesh);paperThreads.push({id,at,mesh})
+ const span=spec[3]||1.4
+ for(const [dx,dy,opacity] of [[0,0,.78],[0,span*.28,.62],[0,-span*.28,.62]]){
+  const start=new T.Vector3(target.x+dx,target.y+dy,target.z)
+  const a=nearestStreamPoint(T,streamRoute.params,start)||attach
+  const mid=start.clone().lerp(a.pos,.52);mid.y+=.12
+  const curve=new T.CatmullRomCurve3([start,mid,a.pos])
+  const mesh=new T.Mesh(new T.TubeGeometry(curve,18,.0085,5,false),new T.MeshBasicMaterial({color:0x4b3b2e,transparent:true,opacity}))
+  scene.add(mesh);paperThreads.push({id,at,mesh})
+ }
 }
 if(typeof window!=='undefined')window.__dshStream={get:()=>streamRoute.params,depositionAtPos}
+const underwaterWorks=createUnderwaterWorks(T);scene.add(underwaterWorks)
+const paperFlocks=createPaperFlocks(T);scene.add(paperFlocks)
+if(typeof window!=='undefined'){window.__dshUnderwater=underwaterWorks;window.__dshBirds=paperFlocks}
 let portalFrame=0,discFrame=0
 function artEvents(dt){
  portalEvent.visible=pos>4.9&&pos<7.3
@@ -501,6 +512,9 @@ function artEvents(dt){
  }
  windRibbons.forEach((g,i)=>{g.rotation.x=.22*sin(clock*.92+i*.7);g.rotation.z=.16*sin(clock*.71+i*.9)})
  streamRoute.group.visible=pos>12.45&&pos<16.12
+ underwaterWorks.visible=pos>6.35&&pos<9.55
+ paperFlocks.visible=pos>2.3&&pos<4.35
+ paperFlocks.children.forEach((b,i)=>{const q=clock*.32+i*1.7;b.position.x=b.userData.x+.42*Math.sin(q);b.position.y=b.userData.y+.16*Math.sin(q*1.3);b.rotation.y=b.userData.rot+.32*Math.sin(q*.7);b.rotation.z=.08+.14*Math.sin(q*1.1)})
  paperThreads.forEach(t=>{t.mesh.visible=streamRoute.group.visible&&!db.found[t.id]&&pos>t.at-1.85&&pos<t.at+.8})
  const found=!!db.found['A-010']
  const want=found?1:0
