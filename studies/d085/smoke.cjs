@@ -51,3 +51,17 @@ assert.equal(input.rate,3)
 input.onblur()
 assert.equal(input.rate,1)
 console.log('PASS overlapping directions and blur')
+
+const motion=template.slice(template.indexOf('const damping=coasting'),template.indexOf('if(pos===0&&speed'))
+const advance=new Function('state','dt','smooth','let {pos,speed,rate,coasting}=state,limit=18,pause=false;'+motion+';return {pos,speed,rate,coasting,pause}')
+function simulate(hz,rate){
+ let state={pos:5,speed:3,rate,coasting:rate===0}
+ for(let i=0;i<hz&&!state.pause;i++)state=advance(state,1/hz,()=>1)
+ return state
+}
+for(const rate of [0,-3]){
+ const reference=simulate(120,rate)
+ assert(rate===0?reference.pause&&reference.pos>5:reference.pos<5)
+ for(const hz of [12,30,60])assert(Math.abs(simulate(hz,rate).pos-reference.pos)<.0002)
+}
+console.log('PASS braking and reversal at 12/30/60/120 Hz')

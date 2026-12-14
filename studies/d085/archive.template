@@ -370,7 +370,15 @@ function frame(t){
  requestAnimationFrame(frame)
  let dt=Math.min(.09,(t-last)/1000);last=t;if(book.open||document.hidden)return;clock+=dt
  if(run&&!pause){
- speed+=(rate-speed)*(1-Math.exp(-(coasting?9:4.5)*dt));if(coasting&&Math.abs(speed)<.025){pause=true;speed=0;coasting=false}pos=Math.max(0,Math.min(limit,pos+dt*speed*.135*(.73+.27*smooth((pos-.72)/.28))))
+ // Integrate exponential velocity over the frame, including direction changes.
+ const damping=coasting?9:4.5
+ const dv=(rate-speed)*-Math.expm1(-damping*dt)
+ const travel=(rate*dt-dv/damping)*.135
+ speed+=dv
+ if(coasting&&Math.abs(speed)<.025){pause=true;speed=0;coasting=false}
+ const scaleAt=x=>.73+.27*smooth((x-.72)/.28)
+ const midpoint=pos+.5*travel*scaleAt(pos)
+ pos=Math.max(0,Math.min(limit,pos+travel*scaleAt(midpoint)))
  if(pos===0&&speed<0&&rate<=0){speed=0;pause=true;coasting=false;cruise=rate=1;heldDirections.clear()}
  if(pos===limit&&speed>0){cruise=rate=1;coasting=false;heldDirections.clear();ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'}}
  let j=Math.floor(pos),f=pos-j
