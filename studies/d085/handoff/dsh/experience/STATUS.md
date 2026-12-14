@@ -33,7 +33,7 @@
 - E02 now has a single-arch crop and ink line-arches; the 6.0 view reads as nested arch frames, but the original procedural bridge still dominates. Could go further with a pure line event.
 - E03 before/after, refresh, reset, and next-voyage persistence are tested: run 2 still shows A-010 found and the arcs open (`E03-next-voyage.png`).
 - `ruskin/serlio/vitruvius` remain loaded but unused; `camera/claude` now placed in the studio. Four page scans remain in the library but are out of runtime.
-- HTML is ~17.1 MB after runtime texture downsample; headless SwiftShader load ~6.2 s and ~3.5 fps (software, not a GPU baseline).
+- HTML is ~17.1 MB. Hardware ANGLE Metal: load ~4.2 s, ~58.5 fps. SwiftShader fallback was ~6.2 s / 3.5 fps.
 - Reverse is functional but headless SwiftShader is slow; real browser reverse test needs longer/again.
 - Browser console only favicon 404; no JS errors in captured run.
 
