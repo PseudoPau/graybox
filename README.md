@@ -1,45 +1,59 @@
 # Graybox
 
-**An ongoing world-building experiment and a personal toolkit for 3D creation.**
+**A world in the making.**
 
-Graybox 是我的 World Building 实验地，一个持续长大的开放世界，也是我长期从事三维空间创作与工具设计过程中不断积累、发展的一套重要 Toolkit。
+通过创造世界来认识和表达世界。Graybox 始于 2022 年的空间与表征实验，2026 年引入程序化生成、实时三维交互与 AI 辅助制作。空间、物质、关系、尺度、时间和观看构成持续发展的创作方法。
 
-我在这里尝试创造一种可以被进入、观察和逐渐认识的世界。文字、图像、材料、空间和规则彼此联系；当观察的尺度发生变化，一张图可以成为一处地貌，一道折痕可以成为一个房间，物质的内部又可能显露出生成它的关系和规则。
+[在线作品与制作档案](https://pseudopau.github.io/graybox/) · [Atlas](https://pseudopau.github.io/Atlas/)
 
-世界的生长也包含创造它的过程。新的空间、材料、算法和创作工具不断进入 Graybox，曾经的实验、失败与设计判断也作为创作的地层留在其中。它既是作品，也是我研究观看、表达、生成与工具如何共同塑造世界的场所。
+![Continuous World — 航行分镜](https://pseudopau.github.io/graybox/assets/editorial/flight-square.jpg)
 
-## The World
+*航行视觉研究，非运行截图。*
 
-当前开发中的世界沿一条可逆的尺度轴展开，从 +9 到 −9，在十九个尺度点之间前进、停留与折返。相邻空间通过真实的构造、材料、表征或生成关系延续。黑方块是其中的原初物质，而不是通向另一张地图的传送门。
+## 01 / 作品与研究
 
-世界持续生长是项目的长期方向；当前实现仍处于实验阶段。“开放”指创作与世界的演化保持开放，不代表已实现自由漫游或完整的自主生成。
+| 作品 | 入口 | 当前开发或研究来源 |
+| --- | --- | --- |
+| Continuous World | [作品与制作](https://pseudopau.github.io/graybox/continuous-world.html) | [三维世界研究基线](https://github.com/PseudoPau/graybox/tree/codex/world-building-system) |
+| Gray Books | [故事工作稿](https://github.com/PseudoPau/graybox/blob/codex/d085-integration/studies/d083/baseline-v1/D083.md) | [D085 集成](https://github.com/PseudoPau/graybox/tree/codex/d085-integration/studies/d085) |
+| Morphogenesis | [形态发生独立体验](https://pseudopau.github.io/Atlas/morphogenesis/) · [八组算法实验](https://pseudopau.github.io/graybox/final/studies/morphogenesis/index.html) | [独立作品仓库](https://github.com/PseudoPau/morphogenesis) · [算法研究](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/evidence/morphogenesis/MORPHOGENESIS-LAB.md) |
+| Paper Geology | [可调参数实验](https://pseudopau.github.io/graybox/final/studies/visual-lab/index.html) | [地层与材料研究](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/STUDY-001-PAPER-GEOLOGY.md) |
 
-[连续长卷](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/graybox-mvp/public/final/studies/continuous-scroll/continuous-scroll.html) · [航行分镜](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/graybox-mvp/public/final/studies/continuous-scroll/flight-storyboard.html) · [场景参考](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/SCENE-REFERENCES.md)
+三维世界候选及 Gray Books 开发原型尚不等同于正式发布版本。
 
-![Graybox continuous world — visual study](https://raw.githubusercontent.com/PseudoPau/graybox/2322c8cf71550bc7be09e0411941bf3a548ccdac/graybox-mvp/public/final/studies/continuous-scroll/continuous-scroll.jpg)
+## 02 / 创作资料索引
 
-*连续尺度的视觉试画，作为后续空间构建的艺术方向，并非实时渲染。*
+本 README 是项目导航。按材料用途查找，不必在历史分支中搜索同名文件。
 
-## Building the World
+| 内容 | 主要入口 |
+| --- | --- |
+| 创作目的、七条原则、五种创作语言 | [Creative Framework](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/CREATIVE-FRAMEWORK.md) |
+| 2022 年原始截图与来源 | [Origin archive](https://github.com/PseudoPau/graybox/tree/gh-pages/assets/origin) |
+| 艺术与建筑制图研究 | [Scene References](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/SCENE-REFERENCES.md) |
+| Gray Books 故事与镜头工作稿 | [D083 制作基准](https://github.com/PseudoPau/graybox/blob/codex/d085-integration/studies/d083/baseline-v1/D083.md) |
+| Continuous World 视觉分镜与逐帧脚本研究 | [航行分镜](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/graybox-mvp/public/final/studies/continuous-scroll/flight-storyboard.html) · [分镜设计档案](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/D055-CONTINUOUS-STORYBOARD-DESIGN-ARCHIVE.md) |
+| 空间构造、材质、生成工具与生产方法 | [Spatial Production Method](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/SPATIAL-PRODUCTION-METHOD.md) · [World Building System](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/WORLD-BUILDING-SYSTEM.md) |
+| 资产登记与来源 | [三维资产登记](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/ASSET-INVENTORY.md) · [D085 图像资产库](https://github.com/PseudoPau/graybox/tree/dsh/d085-library/studies/d085/library) |
+| 制作、失败与测试证据 | [三维研究档案](https://github.com/PseudoPau/graybox/tree/codex/world-building-system/docs/final/evidence) · [历史探索](explorations/README.md) |
 
-Graybox 以网页为运行环境，探索程序化构造、精制资产与艺术编排的协作方式。生成器、算法、材质和可执行 Skill 从实际创作需求中产生；必要时借助 Blender 等 DCC 或 AI 生产资产，再进入网页中的世界。这些能力既服务于当前世界，也逐渐成为我在其他 3D 创作、空间设计与工具研发中可以复用的个人技术资产。Graybox 是它们的试验场：在真实的创作问题中发现、构建、验证工具，再用新的工具打开下一轮创作。
+## 03 / 当前开发地图
 
-创作过程中的图稿、实验、失败与判断通过 Evidence Map 和 Reference Book 保留。旧版本和分支作为历史材料存在，不要求所有实验都进入当前世界。
+2026-12-14 快照。下表区分发布、研究基线、当前集成与分工。分支中的目标、交接与实际交付记录决定执行范围；本索引不改变任务授权。
 
-## Explore
+| 分支 | 角色 | 入口 |
+| --- | --- | --- |
+| `main` | 项目总入口；保留原主线历史实现 | 本页 |
+| `gh-pages` | 已发布的项目主页与公开实验 | [在线页面](https://pseudopau.github.io/graybox/) |
+| `codex/world-building-system` | Continuous World 三维生产研究、生成工具、创作纲领所在基线 | [状态](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/STATUS.md) · [README](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/README.md) |
+| `codex/d085-integration` | Gray Books D085 集成 | [目标](https://github.com/PseudoPau/graybox/blob/codex/d085-integration/studies/d085/GOALS.md) · [Codex 交接](https://github.com/PseudoPau/graybox/tree/codex/d085-integration/studies/d085/handoff/codex) |
+| `dsh/d085-experience` | D085 体验工作分支，待集成审查 | [分支](https://github.com/PseudoPau/graybox/tree/dsh/d085-experience) |
+| `dsh/d085-library` | D085 图像资产生产、出处与许可 | [开工范围](https://github.com/PseudoPau/graybox/blob/dsh/d085-library/studies/d085/DSH_START.md) |
 
-[在线展览（早期版本）](https://pseudopau.github.io/graybox/) · [当前开发分支](https://github.com/PseudoPau/graybox/tree/codex/world-building-system) · [Spark](https://github.com/PseudoPau/Spark) · [Atlas](https://pseudopau.github.io/Atlas/)
+D082–D084 分支保留各阶段叙事、空间和体验成果。Genesis、Explore、Spark 相关旧分支及四个 study/g0* 生成器分支保留历史研究。是否归档、合并或删除，必须先核对未合并提交、资产、当前任务及回滚需求；本次未做分支处置。
 
-目前正在研究纸质地貌、材料与构造生成，将程序化几何、材质、精制资产和空间编排沉淀为可复用的 Toolkit。首个研究是 Paper Geology；新几何内核已经提交，视觉实验与验收仍在进行。
+## 04 / 本地运行
 
-- [World Building System · 生产计划、架构与协作协议](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/WORLD-BUILDING-SYSTEM.md)
-- [Study 001 · Paper Geology](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/STUDY-001-PAPER-GEOLOGY.md)
-- [当前开发状态](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/STATUS.md)
-- [开发版本 README](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/README.md)
-
-## Run locally
-
-当前研究版本位于 `codex/world-building-system`。如需在独立目录体验：
+Continuous World 三维研究：
 
 ```sh
 git clone --branch codex/world-building-system https://github.com/PseudoPau/graybox.git graybox-study
@@ -47,10 +61,10 @@ cd graybox-study
 node scripts/preview-final.mjs
 ```
 
-需要 Node。打开 [http://127.0.0.1:4350/](http://127.0.0.1:4350/)。更多研究入口、测试与限制见[开发版本 README](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/README.md)。新版本尚未正式发布；线上展览仍为早期作品。
+打开 http://127.0.0.1:4350/ 。详细入口与限制见[开发 README](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/README.md)。Gray Books D085 使用对应分支中的独立入口与交接文件；不要将两个研究版本混同。
 
-## Archive
+## 05 / 历史
 
-历史展厅、尺度试航、Studio 探索与写作同步流程仍然保留。main 的既有实现可用 `node graybox-mvp/server.mjs` 在本地 4320 端口运行。此前的项目定位与完整操作说明见[历史 README（2026-12-09 更新前）](https://github.com/PseudoPau/graybox/blob/d7148a4988e356c547ffdfd6b66fd8065f44d88b/README.md)及[探索索引](explorations/README.md)。
+[本次整理前的 README](https://github.com/PseudoPau/graybox/blob/36ecb6c10ad77e4f90f1fbbb27d5a055e8587cc7/README.md) · [2026-12-09 以前的 README](https://github.com/PseudoPau/graybox/blob/d7148a4988e356c547ffdfd6b66fd8065f44d88b/README.md) · [历史探索目录](explorations/README.md)
 
-Graybox 的创作仍在继续。
+旧主线仍可用 `node graybox-mvp/server.mjs` 在 4320 端口查看。此索引没有修改运行代码、合并开发分支或替代各作品的验收。
