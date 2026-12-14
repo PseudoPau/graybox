@@ -4,13 +4,13 @@
 #shade{pointer-events:none;background:linear-gradient(#081f31a3,transparent 22%,transparent 66%,#102636e8)}
 header,footer{position:fixed;left:4%;right:4%;display:flex;gap:10px;align-items:center}header{top:4%}footer{bottom:5%;align-items:end}b{letter-spacing:3px;font:600 14px monospace;letter-spacing:3px}#grow,footer section{flex:1}small{font:12px monospace;letter-spacing:2px}h1,h2{font:normal clamp(24px,3vw,42px) Georgia,serif;margin:.25em 0}#help{opacity:.87;font-size:13px}#rail{position:fixed;bottom:2%;height:2px;background:#ffffff40;left:4%;right:4%}#progress{height:100%;background:#ffbe80}#counter{color:#ffd8a0}
 #notices{position:fixed;top:16%;width:100%;text-align:center;pointer-events:none;text-shadow:0 1px 5px #000}#finds{position:fixed;inset:0;pointer-events:none}#finds button{touch-action:none;position:absolute;pointer-events:auto;padding:0;background:none;border:0;border-radius:0;filter:drop-shadow(3px 7px 5px #0b22294d);transition:filter .2s}#finds button:hover{filter:drop-shadow(0 0 8px white)}#finds canvas{width:100%;display:block}#finds button:after{content:'';position:absolute;top:8%;right:8%;width:6px;height:6px;border-radius:50%;background:#fff7c8;box-shadow:0 0 8px #fff9bf;animation:glint 4s infinite} @keyframes glint{0%,60%,100%{opacity:0;transform:scale(.2)}78%{opacity:.96;transform:scale(1)}}#finds button:is(:hover,:focus-visible):after{animation:none;background:#ef5534;outline:1px solid white;outline-offset:4px}
-dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);border:none;background:#f4ecdb;color:#253d40;box-shadow:5px 6px #bbac94,10px 12px #983924}dialog::backdrop{background:#09243099;backdrop-filter:blur(6px)}dialog button{background:none;border-color:#485e5e77}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:13px;margin:20px 0}#grid button{padding:10px;border-radius:2px;text-align:left;font-size:12px}#grid canvas{display:block;width:100%;margin-bottom:9px}#paper{width:100%;aspect-ratio:2;background:repeating-linear-gradient(#fff8e7 0 25px,#dedcc9 26px);touch-action:none;cursor:crosshair}#story{line-height:1.8}#detail{max-width:390px;width:100%;display:block;margin:auto}#begin,#seal{background:#fce6b9;color:#243438}#seal{background:#ae3a20;color:white}#stats{position:fixed;left:4%;top:12%}[hidden]{display:none!important}
+dialog{width:min(900px,94vw);max-height:87dvh;padding:clamp(17px,4vw,46px);border:none;background:#f4ecdb;color:#253d40;box-shadow:5px 6px #bbac94,10px 12px #983924}dialog::backdrop{background:#09243099;backdrop-filter:blur(6px)}dialog button{background:none;border-color:#485e5e77}nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:13px;margin:20px 0}#grid button{padding:10px;border-radius:2px;text-align:left;font-size:12px}#grid canvas,#grid img{display:block;width:100%;margin-bottom:9px}#paper{width:100%;aspect-ratio:2;background:repeating-linear-gradient(#fff8e7 0 25px,#dedcc9 26px);touch-action:none;cursor:crosshair}#story{line-height:1.8}#detail{max-width:390px;width:100%;display:block;margin:auto}#begin,#seal{background:#fce6b9;color:#243438}#seal{background:#ae3a20;color:white}#stats{position:fixed;left:4%;top:12%}[hidden]{display:none!important}
 @media(max-width:650px){footer{flex-wrap:wrap}footer section{flex-basis:100%}button{padding:8px 12px;font-size:12px}b{font-size:11px;letter-spacing:1px}#help{font-size:11px}#stats{top:13%}header{gap:5px}}
 </style>
 <canvas id="flight"></canvas><canvas id="scope" hidden></canvas><div id="shade"></div><div id="finds"></div>
 <header><b>GRAY BOOKS</b><span id="grow"></span><small id="counter"></small><button id="library">收藏册　B</button></header>
 <small id="stats"></small><div id="notices"></div>
-<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击物件拓印 · 拖动环顾 · 空格悬停</div></section>
+<footer><section><small id="address"></small><h1 id="place"></h1><div id="help">自动巡航 · 点击物件入册 · 拖动环顾 · 空格悬停</div></section>
 <button id="reverse">倒航</button><button id="hold">悬停</button><button id="speed">加速</button><button id="begin">打开工具箱 ↗</button></footer>
 <div id="rail"><div id="progress"></div></div>
 <dialog id="log"><nav><small id="folio"></small><button id="closeBook">回到航线</button></nav><h2 id="head"></h2><div id="story"></div><div id="grid"></div><canvas id="paper" width="1000" height="500" hidden></canvas><nav><button id="returnBook">全部藏品</button><button id="erase">撤销一笔</button><button id="seal"></button></nav></dialog>
@@ -28,10 +28,11 @@ const catalogue=[
 ['B-003','想象的监狱','Piranesi 让楼梯、桥梁和视线在同一张版画里迷路。',6.07],
 ['C-003','剖面','沿一条假想的切线，看看水下还剩下什么。',7.18],
 ['A-002','自行车轮','Duchamp 把车轮放到凳子上。还剩下什么运动？',8.05],
-['A-003','黑方块','Malevich。远看是一个形，靠近才看见颜料与底布。',9.16],
+['A-003','黑方块','卡济米尔·马列维奇 · 1924 · 俄罗斯国家博物馆。航行中的纵向切口来自 Graybox。',10],
 ['C-004','轴测分解','保持投影方向，让叠在一起的构件分离。',11.12],
 ['A-004','螺旋形防波堤','Robert Smithson 用岩石把一条线伸进盐湖。水位会改写它。',12.33],
-['B-004','无尽之屋','Frederick Kiesler。地板向上弯曲，墙壁与顶棚之间失去了接缝。',14.6]
+['B-004','无尽之屋','Frederick Kiesler。地板向上弯曲，墙壁与顶棚之间失去了接缝。',14.6],
+['A-005','韦克拜迪尔斯泰德的风车','雅各布·范·雷斯达尔 · 约 1670 · 阿姆斯特丹国立博物馆。工作室窗外的天空借自这幅画。',17.68]
 ]
 const key='graybooks.archive.1'
 let db={run:1,found:{},drawings:[]},memory=false
@@ -42,31 +43,58 @@ let items=[],cards=[],strokes=[],active=null,ended=false,clock=0,last=0,run=fals
 function notice(str){$('notices').textContent=str;clearTimeout(timer);timer=setTimeout(()=>$('notices').textContent='',2500)}
 function trace(g,lines,w,h){g.strokeStyle='#bf4228';g.lineWidth=w/250;g.lineCap='round';g.lineJoin='round';for(const line of lines){g.beginPath();for(const [x,y] of line)g.lineTo(x*w,y*h);g.stroke()}}
 function art(item){
+ if(plates[item[0]]){const img=document.createElement('img');img.src=plates[item[0]];img.alt=item[1];return img}
  let c=document.createElement('canvas');c.width=400;c.height=288;let g=c.getContext('2d'),id=catalogue.indexOf(item)
  g.fillStyle=id===6?'#b9dacf':'#fff1d2';g.fillRect(0,0,400,288);g.fillStyle='#183e44';g.font='16px monospace';g.fillText(item[0],18,26)
  if(item[4]){g.translate(0,44);trace(g,item[4],400,200);return c}
  g.translate(200,146);g.lineWidth=2.5;g.strokeStyle='#19484e'
  function line(a,b,x,y){g.beginPath();g.moveTo(a,b);g.lineTo(x,y);g.stroke()}
  function oval(x,y,w,h){g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.stroke()}
- if(id===8){g.rotate(.029);g.fillStyle='#1a2120';g.fillRect(-102,-99,204,198)}
- else if(id===3){g.fillRect(-110,-55,220,83);for(let j=-3;j<4;j++){line(j*28,28,j*43,99);g.clearRect(j*28-4,-42,10,16)}}
+ if(id===3){g.fillRect(-110,-55,220,83);for(let j=-3;j<4;j++){line(j*28,28,j*43,99);g.clearRect(j*28-4,-42,10,16)}}
  else if(id===4){for(let j=0;j<5;j++){let y=j*33-85;line(-102+j*25,y,118-j*9,y);line(0,y,0,y-33);oval(-100+j*25,y+14,21,12);oval(110-j*9,y+12,13,8)}}
  else if(id===5||id===6||id===9){for(let j=0;j<9;j++){let y=84-j*20,x=id===5?j*19-74:0;line(x-76,y,x,y-28);line(x,y-28,x+76,y);line(x+76,y,x,y+28);line(x,y+28,x-76,y)}if(id===6)g.fillRect(-144,-5,288,7)}
  else if([2,10,11].includes(id)){g.beginPath();for(let j=0;j<1200;j++){let t=j*.054,d=j*.082;g.lineTo(d*(1.15+.19*sin(t*3))*cos(t),d*sin(t*(id===11?2:1)))}g.stroke()}
  else {for(let j=1;j<=8;j++){let r=j*13;if(id===1)oval(0,0,r,104);else if(id===7){oval(0,0,100,100);line(100*cos(j*.39),100*sin(j*.39),-100*cos(j*.39),-100*sin(j*.39))}else oval(0,0,r,r)}}
  g.strokeStyle='#bf4126';g.lineWidth=4;line(-165,94,164,-62);return c
 }
-function take(item){if(!db.found[item[0]]){db.found[item[0]]=db.run;save();notice('已拓印　 ·　'+item[1])}else notice('已在第 '+db.found[item[0]]+' 航收藏')}
+function take(item){if(!db.found[item[0]]){db.found[item[0]]=db.run;save();notice('已入册　 ·　'+item[1])}else notice('已在第 '+db.found[item[0]]+' 航收藏')}
 const stops=[1.58,2.23,3.32,4.58,5.64,6.61,7.58,8.51,9.45,10.83,11.73,12.84,13.32,13.83,14.23,15.23,15.84,16.57]
 const instruments=registry.map((v,i)=>[v.id,v.name,v.source,stops[i]])
+function plateObject(item){
+ const holder=new T.Group(),image=art(item),map=new T.Texture(image)
+ image.onload=()=>map.needsUpdate=true
+ if(image.complete)map.needsUpdate=true
+ map.colorSpace=T.SRGBColorSpace
+ const mat=new T.MeshBasicMaterial({map,fog:false,side:T.DoubleSide,toneMapped:false})
+ if(item[0]==='A-003'){
+   // One scan on two banks. Match the cut in the underlying pigment.
+   for(const side of [-1,1]){
+     const g=new T.PlaneGeometry(1,1,1,112),{position:p,uv}=g.attributes
+     for(let i=0;i<p.count;i++){
+       const y=p.getY(i)*6.28,j=(y+3.14)/.056
+       const gap=.075+.028*sin(j*.47)+.012*cos(j*1.59)
+       const x=side*p.getX(i)>0?side*3.12:side*gap
+       p.setXYZ(i,x,y,0);uv.setXY(i,.5+x/6.24,.5+y/6.28)
+     }
+     holder.add(new T.Mesh(g,mat))
+   }
+ }else holder.add(new T.Mesh(new T.PlaneGeometry(9.4,7.755),mat))
+ return {holder,instance:{dispose(){holder.children.forEach(m=>m.geometry.dispose());map.dispose();mat.dispose()}}}
+}
 function objectFor(item,variant){
  const id=item[0],vendor=factories[id]
  let instance
  if(vendor){
    instance=vendor({THREE:T,id,variant,seed:83})
  }else{
-   const tex=new T.CanvasTexture(art(item));tex.colorSpace=T.SRGBColorSpace
-   const page=new T.Mesh(new T.PlaneGeometry(1,.72,16,8),new T.MeshStandardMaterial({map:tex,side:T.DoubleSide}))
+   const sheetArt=art(item)
+   if(!item[4]&&[1,3,5,9].includes(catalogue.indexOf(item))){
+     const ctx=sheetArt.getContext('2d')
+     ctx.globalCompositeOperation='destination-out';ctx.beginPath()
+     ctx.moveTo(400,0);ctx.lineTo(314,0);ctx.lineTo(335,18);ctx.lineTo(334,25);ctx.lineTo(359,38);ctx.lineTo(373,56);ctx.lineTo(400,66);ctx.fill()
+   }
+   const tex=new T.CanvasTexture(sheetArt);tex.colorSpace=T.SRGBColorSpace
+   const page=new T.Mesh(new T.PlaneGeometry(1,.72,16,8),new T.MeshStandardMaterial({map:tex,alphaTest:.48,side:T.DoubleSide}))
    const p=page.geometry.attributes.position
    for(let i=0;i<p.count;i++)p.setZ(i,.04*Math.sin(p.getX(i)*6+p.getY(i)))
    page.geometry.computeVertexNormals()
@@ -91,7 +119,7 @@ const berths={
  'B-003':[2,-.27,5.955,.94,0,-.08],
  'C-003':[-1.23,-1.79,7.1,1.1,-.5,.5,'tide'],
  'A-002':[1.89,.05,7.98,.95,0,0,'spin'],
- 'A-003':[-1.75,.75,9.99,1.64,0,-.06],
+ 
  'C-004':[1.27,.22,11.12,1.15,-.18,-.15,'leaf'],
  'A-004':[-1.42,-1.18,12.22,1.72,-1.23,.3],
  'B-004':[.98,1.21,14.6,1.34,.45,.39,'leaf'],
@@ -103,7 +131,7 @@ const berths={
  'D-006':[-1.94,-.56,6.045,1.68,0,1.56],
  'D-007':[-1.02,-1.35,7.52,1.53,-.33,.75,'tide'],
  'D-008':[1.08,-1.6,8.35,2.5,-.36,-.13],
- 'D-009':[.72,-.42,9.96,2.14,0,-.59],
+ 'D-009':[-1.84,-.91,9.05,1.72,0,-.59],
  'D-010':[-1.07,.49,10.86,1.22,.2,.47],
  'D-011':[1.24,-1.09,11.86,1.42,-.47,-.2],
  'D-012':[-1.43,.91,12.87,1.67,.4,-.35,'leaf'],
@@ -115,6 +143,10 @@ const berths={
  'F-006':[.87,-1.22,16.22,1.85,-1.13,-.33,'tide']
 }
 function berth(item,k){
+ if(plates[item[0]]){
+   const windowView=item[0]==='A-005'
+   return {...plateObject(item),x:windowView?-3.02:0,y:windowView?4.64:0,span:windowView?9.4:6.24,pitch:0,roll:0,z:windowView?-249.92:-139.91}
+ }
  const [x,y,at,span,pitch,roll,motion]=berths[item[0]]||[(k%2?1:-1)*1.04,railHeight(item[3])+.35*sin(k),item[3],1.22,-.18,.26,'leaf']
  item[3]=at
  const obj=objectFor(item,'world')
@@ -122,13 +154,14 @@ function berth(item,k){
  return {...obj,x,y,span,pitch,roll,motion}
 }
 function updateObjects(){
- objects.forEach(({holder,x,y,span,pitch,roll,motion},k)=>{
+ objects.forEach(({holder,x,y,span,pitch,roll,motion,z},k)=>{
    const at=items[k][3],d=at-pos,el=cards[k]
-   holder.visible=d<1.85&&d>-.8
+   const id=items[k][0],isView=id==='A-005'
+   holder.visible=!db.found[id]&&d<1.85&&d>-.8
    el.hidden=true
    if(!holder.visible)return
    const t=clock*.64+k,wave=sin(t)
-   holder.position.set(x,y,-14*at)
+   holder.position.set(x,y,z??-14*at)
    holder.rotation.set(pitch,0,roll)
    if(motion==='orbit'){holder.position.x+=.85*wave;holder.position.y+=.33*cos(t);holder.rotation.z+=.28*wave}
    if(motion==='leaf'){holder.position.x+=.19*wave;holder.position.y+=.24*cos(t);holder.rotation.y=.65*wave;holder.rotation.z+=.21*cos(t)}
@@ -136,6 +169,15 @@ function updateObjects(){
    if(motion==='spin')holder.rotation.z=clock*.47
    if(motion==='hang')holder.rotation.y=.76*wave
    const p=holder.position.clone().project(cam)
+   if(plates[id]){
+     const half=span/2
+     const project=(a,b)=>new T.Vector3(x+a*half,y+b*(isView?3.46:3.14),z).project(cam)
+     const lo=project(-1,-1),hi=project(1,1)
+     if(p.z>1||p.z< -1||d>(isView?.85:.69)||hi.x< -1||lo.x>1||hi.y< -1||lo.y>1)return
+     el.hidden=false
+     Object.assign(el.style,{left:(1+lo.x)*innerWidth/2+'px',top:(1-hi.y)*innerHeight/2+'px',width:(hi.x-lo.x)*innerWidth/2+'px',height:(hi.y-lo.y)*innerHeight/2+'px'})
+     return
+   }
    if(p.z>1||p.z< -1||Math.abs(p.x)>.97||Math.abs(p.y)>.8||d>.69||d<-.42||db.found[items[k][0]])return
    el.hidden=false;el.style.left=(1+p.x)*.5*innerWidth+'px';el.style.top=(1-p.y)*.5*innerHeight+'px'
    const size=Math.min(175,Math.max(44,span*innerHeight*cam.projectionMatrix.elements[5]/(2*Math.max(1,8+14*d))))
@@ -165,17 +207,17 @@ function inspect(item){
 function populate(){
  for(const o of objects){scene.remove(o.holder);o.instance.dispose()}
  $('finds').replaceChildren();items=[...catalogue,...instruments,...db.drawings.map(d=>[d.id,'第 '+d.run+' 航的手稿','这是你在第 '+d.run+' 次抵达工作室时画下的线。',d.at,d.lines])]
- objects=items.map(berth);objects.forEach(o=>scene.add(o.holder))
+ objects=items.map(berth);objects.forEach((o,k)=>{o.holder.visible=!db.found[items[k][0]];scene.add(o.holder)})
  cards=items.map((item,j)=>{let b=document.createElement('button');b.setAttribute("aria-label",item[1]);b.className=db.found[item[0]]?'got':'';b.hidden=true
  let moved=false
  b.onpointerdown=e=>{moved=false;startLook(e)}
  b.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>6)moved=true;moveLook(e)}
  b.onpointerup=b.onpointercancel=()=>drag=null
- b.onclick=e=>{if(moved&&e?.detail)return;take(item);b.className='got'};$('finds').append(b);return b});count()
+ b.onclick=e=>{if(moved&&e?.detail)return;take(item);objects[j].holder.visible=false;b.hidden=true;b.className='got'};$('finds').append(b);return b});count()
 }
 function index(){
  $('head').textContent='航行收藏册';$('folio').textContent='THE LIVING ARCHIVE　/　'+String(db.run).padStart(2,'0')
- $('story').textContent='A 艺术　 B 建筑绘图　 C 方法　 D 工具　 F 载体　 H 航行者手稿。图版为原创示意。'
+ $('story').textContent='A 艺术　 B 建筑绘图　 C 方法　 D 工具　 F 载体　 H 航行者手稿。馆藏图像与绘图研究。'
  $('grid').replaceChildren();paper.hidden=$('erase').hidden=$('returnBook').hidden=true
  $('seal').hidden=!ended;$('seal').textContent='翻到末页 →'
  for(const item of items){let b=document.createElement('button'),got=db.found[item[0]]
@@ -223,7 +265,7 @@ box(0x7d4941,0,-1.34,0,20,.1,14);batch()
 black.visible=false;sections[10].clear();root=sections[10];box(P,0,-3.3,0,29,.23,26)
 for(let side of [-1,1])for(let j=0;j<112;j++){
  let y=j*.056-3.14,w=.06+.028*sin(j*.47)+.012*cos(j*1.59)
- box([0x08080b,0x09090b,0x08090a][j%3],side*(3.12+w)/2,y,u(-.009,.009),3.12-w,.058,.12)}
+ box([0xc5ad8e,0xc7af91,0xc6ae90][j%3],side*(3.12+w)/2,y,u(-.009,.009),3.12-w,.058,.12)}
 batch()
 let limit=17.86
 function fly(v){run=true;pause=false;if(ended&&v>=0){openBook();return}rate=v;ended=false;$('begin').hidden=true}

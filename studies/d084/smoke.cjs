@@ -10,6 +10,6 @@ vm.runInNewContext(src,ctx)
 }
 function tick(n){while(n--)frame(time+=88)}
 function click(id){get(id).click()}
-init();click('begin');tick(1550);assert(get('log').open);assert.equal(get('counter').textContent,'0 / 30')
+init();click('begin');tick(1550);assert(get('log').open);assert.equal(get('counter').textContent,'0 / 31')
 click('seal');let p=get('paper');p.onpointerdown({clientX:25,clientY:50});p.onpointermove({clientX:125,clientY:100});p.onpointerup();click('seal')
-tick(199);let a=get('finds').children[30];assert(!a.hidden);a.click();assert.equal(get('counter').textContent,'1 / 31');click('hold');tick(20);click('reverse');tick(15);console.log(get('stats').textContent);init();assert.equal(get('counter').textContent,'1 / 31');console.log('PASS',JSON.stringify(data).slice(0,220))
+tick(199);let a=get('finds').children[31];assert(!a.hidden);a.click();assert(a.hidden);tick(2);assert(a.hidden);assert.equal(get('counter').textContent,'1 / 32');click('hold');tick(20);click('reverse');tick(15);console.log(get('stats').textContent);init();assert.equal(get('counter').textContent,'1 / 32');console.log('PASS',JSON.stringify(data).slice(0,220))
