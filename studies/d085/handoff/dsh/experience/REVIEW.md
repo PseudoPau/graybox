@@ -22,9 +22,10 @@
 ## Evidence
 - `evidence/A0-baseline/`: baseline 0/1/3/4.5/6/7.5/9.5/10/11/13/15/17.86.
 - `evidence/B-events/`: voyage sequence, E01 variants, E02 side, E03 before/after, reset/reverse, `regression.json`.
-- `storyboard/storyboard-v2.png`, `ASSET-MAP.md`, `STATUS.md`.
+- `storyboard/storyboard-v4.png`, `ASSET-MAP.md`, `STATUS.md`.
 
 ## Acceptance position
 - Keep the studio tabletop cards; they read as objects on the desk at arrival.
+- B-003 “想象的监狱” was removed after review: the black scaffold read as shelving, not a prison. Runtime collection is 36 slots in run 1 (37 with a manuscript); E02 is cleaner.
 - E01/E02/E03 are all present on the continuous route; E02 is a pure line-portal event, E03 persists through refresh/reset/next voyage.
 - Remaining polish: E01 collectible maquettes, final route-wide color grade, and a real-GPU user session (current hardware numbers are headless ANGLE Metal).

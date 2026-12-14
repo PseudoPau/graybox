@@ -30,6 +30,9 @@
 - New evidence: `evidence/B-events/voyage-*.png`, `E02-side-v2.png`, `E03-before-v2.png`, `E03-after-v2.png`, `reverse-v2.png`, `regression.json`.
 
 ## Final acceptance snapshot
+- Removed B-003 “想象的监狱” (black scaffold maquette at 5.955) after review: it read as a shelving rack and cluttered E02. First-run collection is now 36 slots (37 after a new manuscript).
+- Evidence: `evidence/B-events/E02-no-prison.png`.
+
 - Full forward flight reaches 17.86; reverse reaches 0.18; no console errors; video 13.9 MB.
 - Hardware ANGLE Metal: load 4.2 s, 58.5 fps.
 - P03/P04 merged; 68 works / 71 parts.
