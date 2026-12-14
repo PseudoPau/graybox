@@ -1,0 +1,110 @@
+{
+  "workId": "constable-cloud",
+  "title": "Cloud study",
+  "artist": "John Constable",
+  "date": "1830–35",
+  "source": "https://www.metmuseum.org/art/collection/search/727706",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "John Constable, Cloud study, 1830–35, The Metropolitan Museum of Art; image CC0; paper border and open sky removed, cloud mass retained.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "constable-cloud-mass",
+      "kind": "cloud",
+      "color": "#c6c0b4",
+      "anchor": [
+        0.5,
+        0.55
+      ],
+      "motion": "云团沿风向缓慢舒展",
+      "outline": [
+        [
+          1.0,
+          0.6695
+        ],
+        [
+          0.9969,
+          0.7145
+        ],
+        [
+          0.963,
+          0.7663
+        ],
+        [
+          0.9323,
+          0.8025
+        ],
+        [
+          0.9022,
+          0.832
+        ],
+        [
+          0.8699,
+          0.859
+        ],
+        [
+          0.8299,
+          0.887
+        ],
+        [
+          0.7583,
+          0.9253
+        ],
+        [
+          0.6782,
+          0.9547
+        ],
+        [
+          0.5912,
+          0.9734
+        ],
+        [
+          0.5089,
+          0.9797
+        ],
+        [
+          0.4134,
+          0.974
+        ],
+        [
+          0.3337,
+          0.958
+        ],
+        [
+          0.2463,
+          0.9273
+        ],
+        [
+          0.1701,
+          0.887
+        ],
+        [
+          0.1301,
+          0.859
+        ],
+        [
+          0.0978,
+          0.832
+        ],
+        [
+          0.0677,
+          0.8025
+        ],
+        [
+          0.037,
+          0.7663
+        ],
+        [
+          0.0031,
+          0.7145
+        ],
+        [
+          0.0,
+          0.6695
+        ]
+      ],
+      "file": "cloud.png"
+    }
+  ]
+}

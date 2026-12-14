@@ -1,0 +1,94 @@
+{
+  "workId": "helena-water",
+  "title": "Water Lilies",
+  "artist": "Helena de Kay",
+  "date": "ca. 1870–77",
+  "source": "https://www.metmuseum.org/art/collection/search/899646",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Helena de Kay, Water Lilies, ca. 1870–77, The Metropolitan Museum of Art; image CC0; water/lily detail cropped with an organic transparent edge.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "helena-water-surface",
+      "kind": "water",
+      "color": "#4f6d5e",
+      "anchor": [
+        0.5,
+        0.9
+      ],
+      "motion": "水面缓慢漂移，睡莲随波轻摆",
+      "outline": [
+        [
+          0.0,
+          0.316
+        ],
+        [
+          0.0014,
+          0.2832
+        ],
+        [
+          0.0479,
+          0.2244
+        ],
+        [
+          0.1115,
+          0.1662
+        ],
+        [
+          0.183,
+          0.1191
+        ],
+        [
+          0.2588,
+          0.0835
+        ],
+        [
+          0.3374,
+          0.0585
+        ],
+        [
+          0.4146,
+          0.0441
+        ],
+        [
+          0.4939,
+          0.0388
+        ],
+        [
+          0.5754,
+          0.043
+        ],
+        [
+          0.6626,
+          0.0585
+        ],
+        [
+          0.7334,
+          0.0804
+        ],
+        [
+          0.8106,
+          0.1155
+        ],
+        [
+          0.8885,
+          0.1662
+        ],
+        [
+          0.9521,
+          0.2244
+        ],
+        [
+          0.9986,
+          0.2832
+        ],
+        [
+          1.0,
+          0.316
+        ]
+      ],
+      "file": "water.png"
+    }
+  ]
+}

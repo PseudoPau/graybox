@@ -1,0 +1,106 @@
+{
+  "workId": "hiroshige-fuji",
+  "title": "Hara: Mount Fuji in the Morning",
+  "artist": "Utagawa Hiroshige",
+  "date": "ca. 1833–34",
+  "source": "https://www.metmuseum.org/art/collection/search/36935",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Utagawa Hiroshige, Hara: Mount Fuji in the Morning, ca. 1833–34, The Metropolitan Museum of Art; image CC0; Fuji cone cut from the print, sky and foreground removed.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "hiroshige-fuji-peak",
+      "kind": "mountain",
+      "color": "#8e8a82",
+      "anchor": [
+        0.5,
+        0.95
+      ],
+      "motion": "远峰静止，随视点轻微视差",
+      "outline": [
+        [
+          0.7173,
+          0.9597
+        ],
+        [
+          0.5071,
+          0.8785
+        ],
+        [
+          0.2502,
+          0.9596
+        ],
+        [
+          0.0292,
+          0.9293
+        ],
+        [
+          0.0217,
+          0.9248
+        ],
+        [
+          0.0188,
+          0.913
+        ],
+        [
+          0.0275,
+          0.8737
+        ],
+        [
+          0.1108,
+          0.5732
+        ],
+        [
+          0.1193,
+          0.55
+        ],
+        [
+          0.3011,
+          0.2206
+        ],
+        [
+          0.4337,
+          0.0497
+        ],
+        [
+          0.4437,
+          0.042
+        ],
+        [
+          0.4564,
+          0.0552
+        ],
+        [
+          0.5571,
+          0.2206
+        ],
+        [
+          0.7148,
+          0.5269
+        ],
+        [
+          0.965,
+          0.892
+        ],
+        [
+          0.9763,
+          0.9172
+        ],
+        [
+          0.9733,
+          0.9262
+        ],
+        [
+          0.9625,
+          0.9303
+        ],
+        [
+          0.7173,
+          0.9597
+        ]
+      ],
+      "file": "fuji.png"
+    }
+  ]
+}
