@@ -1,0 +1,44 @@
+{
+  "workId": "durer-perspective-page",
+  "title": "Draughtsman Making a Perspective Drawing of a Reclining Woman",
+  "artist": "Albrecht Dürer",
+  "date": "ca. 1600",
+  "source": "https://www.metmuseum.org/art/collection/search/366555",
+  "license": "CC0",
+  "rights": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+  "credit": "Albrecht Dürer, Draughtsman Making a Perspective Drawing of a Reclining Woman, ca. 1600, The Metropolitan Museum of Art; image CC0; full page preserved as a material panel.",
+  "image": "plate.jpg",
+  "parts": [
+    {
+      "id": "durer-perspective-page-page",
+      "kind": "architecture",
+      "file": "page.png",
+      "color": "#8d877a",
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "outline": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "motion": "整页作为漂浮书页，轻微摆动",
+      "usage": "material",
+      "material": "full page, no cutout"
+    }
+  ]
+}
