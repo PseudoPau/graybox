@@ -1,0 +1,406 @@
+{
+  "A": {
+    "12.4": {
+      "state": {
+        "pos": 12.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      },
+      "uniforms": {
+        "disc": 0,
+        "imprint": 0
+      }
+    },
+    "13.7": {
+      "state": {
+        "pos": 13.7,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      },
+      "uniforms": {
+        "disc": 0,
+        "imprint": 0
+      }
+    },
+    "14.7": {
+      "state": {
+        "pos": 14.7,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      },
+      "uniforms": {
+        "disc": 0,
+        "imprint": 0
+      }
+    },
+    "15.4": {
+      "state": {
+        "pos": 15.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      },
+      "uniforms": {
+        "disc": 0,
+        "imprint": 0
+      }
+    },
+    "15.9": {
+      "state": {
+        "pos": 15.9,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      },
+      "uniforms": {
+        "disc": 0,
+        "imprint": 0
+      }
+    },
+    "errors": [
+      "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+    ]
+  },
+  "B": {
+    "12.4": {
+      "state": {
+        "pos": 12.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 1,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0
+      }
+    },
+    "13.7": {
+      "state": {
+        "pos": 13.7,
+        "imprint": 0,
+        "stream": {
+          "disc": 1,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0
+      }
+    },
+    "14.7": {
+      "state": {
+        "pos": 14.7,
+        "imprint": 0,
+        "stream": {
+          "disc": 1,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0
+      }
+    },
+    "15.4": {
+      "state": {
+        "pos": 15.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 1,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0
+      }
+    },
+    "15.9": {
+      "state": {
+        "pos": 15.9,
+        "imprint": 0,
+        "stream": {
+          "disc": 1,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0
+      }
+    },
+    "errors": []
+  },
+  "C": {
+    "12.4": {
+      "state": {
+        "pos": 12.4,
+        "imprint": -0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": -0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": -0.85
+      }
+    },
+    "13.7": {
+      "state": {
+        "pos": 13.7,
+        "imprint": -0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": -0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": -0.85
+      }
+    },
+    "14.7": {
+      "state": {
+        "pos": 14.7,
+        "imprint": -0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": -0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": -0.85
+      }
+    },
+    "15.4": {
+      "state": {
+        "pos": 15.4,
+        "imprint": -0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": -0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": -0.85
+      }
+    },
+    "15.9": {
+      "state": {
+        "pos": 15.9,
+        "imprint": -0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": -0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": -0.85
+      }
+    },
+    "errors": []
+  },
+  "D": {
+    "12.4": {
+      "state": {
+        "pos": 12.4,
+        "imprint": 0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": 0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0.85
+      }
+    },
+    "13.7": {
+      "state": {
+        "pos": 13.7,
+        "imprint": 0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": 0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0.85
+      }
+    },
+    "14.7": {
+      "state": {
+        "pos": 14.7,
+        "imprint": 0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": 0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0.85
+      }
+    },
+    "15.4": {
+      "state": {
+        "pos": 15.4,
+        "imprint": 0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": 0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0.85
+      }
+    },
+    "15.9": {
+      "state": {
+        "pos": 15.9,
+        "imprint": 0.85,
+        "stream": {
+          "disc": 1,
+          "imprint": 0.85
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": [
+          "A-010"
+        ]
+      },
+      "uniforms": {
+        "disc": 1,
+        "imprint": 0.85
+      }
+    },
+    "errors": []
+  }
+}
