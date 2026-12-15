@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>D088 · 整体体验收束</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#24221d;font:15px/1.65 Georgia,"Songti SC",serif}.wrap{max-width:1320px;margin:0 auto;padding:36px 58px 80px}small,.meta{font:11px/1.6 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#7c7567}h1{font-size:42px;line-height:1.08;font-weight:400;margin:10px 0 12px}h2{font-size:27px;font-weight:400;margin:42px 0 12px;border-top:1px solid #d9d3c4;padding-top:22px}h3{font-size:18px;margin:24px 0 8px}.lead{font-size:18px;max-width:1000px;color:#4f4a3f}.tag{display:inline-block;border:1px solid #b56c4d;border-radius:18px;padding:2px 12px;color:#a95538;font-size:12px;margin-right:8px}.note{background:#ede8dc;border-left:3px solid #b56c4d;padding:13px 16px;margin:20px 0}.warn{background:#f5eadf;border-left:3px solid #b04b2d;padding:13px 16px;margin:20px 0}.links a{color:#9b5034;margin-right:18px}iframe{width:100%;height:650px;border:1px solid #c9c0ae;background:#1b2022}img{max-width:100%;display:block;border:1px solid #d6cebd}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}figcaption{font:11px ui-monospace,monospace;color:#81796a;margin-top:5px}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font:10px ui-monospace,monospace;letter-spacing:.06em;color:#7a7263;border-bottom:1px solid #cfc6b4;padding:8px 10px 6px}td{vertical-align:top;border-bottom:1px solid #e0d9ca;padding:10px}td:first-child{font-family:ui-monospace,monospace;font-size:12px;color:#675f51;width:12%}.code{font:12px ui-monospace,monospace;background:#eae4d7;padding:2px 5px;border-radius:2px}ul,ol{padding-left:20px}.ok{color:#315e45}.todo{color:#9b5034}@media(max-width:900px){.wrap{padding:26px 22px 60px}.grid2,.grid3{grid-template-columns:1fr}iframe{height:440px}}
+</style></head><body><div class="wrap">
+<small>GRAYBOX · D088 · EXPERIENCE FINISH · RELEASE CANDIDATE, NOT YET ACCEPTED</small>
+<h1>整体体验收束</h1>
+<p class="lead"><span class="tag">工程候选</span>陌生访客可以从盒中启程、改变桥与材料、收集全部作品、抵达工作室、留下手稿、进入下一航，并在刷新后看见自己留下的作品。D088 不扩世界规模，只解决关系、反馈与体验完成度。</p>
+<p class="links"><a href="LivingArchive.html">打开完整双文件体验 ↗</a><a href="LivingArchive.standalone.html">离线单文件 ↗</a><a href="forward.webm">正航录像</a><a href="reverse.webm">倒航录像</a><a href="contact-sheet.jpg">31 点 contact sheet ↗</a><a href="#known">已知问题 ↗</a><a href="docs/D088-CODEX-HANDOFF.md">Codex 独立验收交接 ↗</a></p>
+<p class="meta">分支 dsh/d088-experience-finish · 运行时基线 integration/d087-source-candidate 6365164 · three 0.187.0 / esbuild 0.28.2 · 未合并 main，未发布 Pages</p>
+<div class="note"><b>当前结论：</b>工程链路与主要体验已闭合，适合进入独立验收；不是美术验收，也不是公开发布。需要作者确认桥的透明溶入、T03 观察方向强度、手稿 C 构图的留白，以及 14.4–15.4 内部偏暗和 SwiftShader 性能。</div>
+<iframe src="LivingArchive.html" title="D088 LivingArchive"></iframe>
+<p class="meta">上方为可交互构建；如果只做离线查看，请下载单文件 <a href="LivingArchive.standalone.html">LivingArchive.standalone.html</a>。双文件版需要同目录的 <code>plan-data.js</code>。</p>
+
+<h2>本轮解决的四件事</h2>
+<ul>
+<li><b>T02 桥不再硬切</b>：石桥保留，5.9–6.55 溶入既有线骨架；桥洞中的轮、水、工业构造持续可见。观察参数与模式保留。</li>
+<li><b>T03/T04 场有留量、有方向</b>：场不再从 11.8 起恒 1；A-010 与观察符号进入膜面、纤维、河床；同一位置的 C/D 不是同一张画。</li>
+<li><b>纸作挂接跟随真实位置</b>：18 根挂接每帧重算纸作端；F-001 静置，其余移动纸作端约 0.17 单位跟随。</li>
+<li><b>手稿成为航程结果</b>：三张构图实验；选择 C（trace）；底层/笔迹分层，旧存档 lines 兼容。</li>
+</ul>
+<div class="grid2">
+<figure><img src="bridge-5_84.png" alt="D088 bridge at 5.84"><figcaption>5.84：石桥仍在，线骨架开始叠入；桥洞中的轮与后续空间保持可见。</figcaption></figure>
+<figure><img src="manuscript-trace.png" alt="D088 manuscript trace"><figcaption>手稿 C（trace）：桥/轮/黑方块、地形/沉积场、工作室窗、收集符号与用户笔迹。</figcaption></figure>
+</div>
+
+<h2>事件与观察</h2>
+<div class="grid2">
+<figure><img src="field-compare.jpg" alt="A/B/C/D field comparison"><figcaption>A（未收 A-010）/ B（收 A-010）/ C（−观察）/ D（+观察）；R=−0.85，D=+0.85。C/D 密度相同，方向不同。</figcaption></figure>
+<figure><img src="t02-side-after.png" alt="T02 side observation"><figcaption>侧看后回正；桥、线骨架与后续空间仍在同一场景里。</figcaption></figure>
+</div>
+<table><thead><tr><th>项</th><th>D088 变动的实际结果</th><th>证据</th></tr></thead><tbody>
+<tr><td>T02</td><td>桥从 5.9 起透明溶入，到 6.55 完全交给线骨架；默认 observe，侧看值 .71–.99 可跨倒航与刷新保留</td><td><a href="bridge-5_84.png">桥 5.84</a> · <a href="bridge-6_3.png">桥 6.3</a> · <a href="t02-side-after.png">侧看</a></td></tr>
+<tr><td>T03/T04</td><td>基础场 .72、A-010 .92、A-010+观察 .988（15.9 时 .52–.71）；符号进入几何与河床叠层</td><td><a href="field-compare.jpg">A/B/C/D</a> · <a href="docs/D088-EVENT-AUDIT.md">事件审计</a></td></tr>
+<tr><td>挂接</td><td>18 根；9 根随移动纸作；输入不变时连续进入 12.4–16.15 只重建一次</td><td><a href="docs/D088-EVENT-AUDIT.md">事件审计</a></td></tr>
+<tr><td>收藏</td><td>36 件全部实际按钮收集；B-004 在 17.25 中心点击通过；计数 36/36</td><td><a href="all-36.png">全收集</a> · <a href="docs/D088-JOURNEY-REVIEW.md">旅程</a></td></tr>
+</tbody></table>
+
+<h2>工作室接近</h2>
+<div class="grid2">
+<figure><img src="studio-15_8.png" alt="Studio at 15.8"><figcaption>15.8：关闭雾衰减并透明淡入后，墙、窗、桌、书架形成一个远处可见的室内。</figcaption></figure>
+<figure><img src="studio-16_2.png" alt="Studio at 16.2"><figcaption>16.2：不再是漂浮的窗与桌架；但内部 14.4–15.4 仍偏暗，留待作者判断。</figcaption></figure>
+</div>
+
+<h2>手稿：三种构图与选择</h2>
+<div class="grid3">
+<figure><img src="manuscript-architecture.png" alt="Architecture manuscript"><figcaption>A · 建筑：桥/轮/黑方块/工作室窗</figcaption></figure>
+<figure><img src="manuscript-terrain.png" alt="Terrain manuscript"><figcaption>B · 地形：等高线/沉积场/黑方块</figcaption></figure>
+<figure><img src="manuscript-trace.png" alt="Trace manuscript"><figcaption>C · 航程痕迹：A+B+收集标记（选择）</figcaption></figure>
+</div>
+<p>底层构图与用户笔迹分层保存：<span class="code">base</span>、<span class="code">strokes</span>、并保留旧字段 <span class="code">lines = base + strokes</span>；旧存档和旧 H 手稿继续显示。封存至少一笔的仪式、清空只清 found/imprint 的语义不变。</p>
+<figure><img src="journey-h-001.png" alt="H-001 in next voyage"><figcaption>A 的第二航：H-001 以铜线进入世界；A 正航录像从游戏内 canvas 直接录制，不 seek。</figcaption></figure>
+
+<h2>五条旅程与重复验证</h2>
+<table><thead><tr><th>旅程</th><th>实际路径</th><th>结果</th></tr></thead><tbody>
+<tr><td>A · 初次抵达</td><td>真实正航到终点；到达不自动开册；翻册、拖一笔、封存；进入下一航；刷新</td><td><span class="ok">通过</span>：H-001 base 60 + stroke 1；第二航 2.39 处 H-001 出现；刷新保留。轨迹见 <a href="forward.webm">正航录像</a>、<a href="journey-h-001.png">H-001</a>。</td></tr>
+<tr><td>B · 侧看与影响</td><td>5.84 侧看回正；收 A-010/A-004/B-004；封存</td><td><span class="ok">通过</span>：imprint≈.83；A-010 使 base 70（无收集 60）。</td></tr>
+<tr><td>C · 倒航与再穿过</td><td>5.84 侧看后倒航至 5.35，再正航至 6.27</td><td><span class="ok">通过</span>：imprint 保持，桥不硬切。</td></tr>
+<tr><td>D · 再次进入</td><td>两次抵达两张手稿；刷新；看两张 H；重置再刷新</td><td><span class="ok">通过</span>：run 3，H-001/H-002 分层；重置清 found、留 H。</td></tr>
+<tr><td>E · 全然收集</td><td>32 个停靠点的真实 #finds 按钮逐个收集</td><td><span class="ok">通过</span>：36/36，无遗漏；结合 D 验证重置/手稿。</td></tr>
+</tbody></table>
+<p class="meta">详细记录：<a href="docs/D088-JOURNEY-REVIEW.md">D088-JOURNEY-REVIEW.md</a>。B–E 使用 seek 做可重复站点验证；A 使用不 seek 的真实正航录像。</p>
+
+<h2>性能与稳定性</h2>
+<table><thead><tr><th>pos</th><th>D088 硬件</th><th>D086 硬件</th><th>D088 SwiftShader</th></tr></thead><tbody>
+<tr><td>0.5</td><td>39 fps</td><td>39 fps</td><td>2.7 fps</td></tr>
+<tr><td>3.0</td><td>33 fps</td><td>34 fps</td><td>&lt;1 fps</td></tr>
+<tr><td>5.84</td><td>37 fps</td><td>43 fps</td><td>2.7 fps</td></tr>
+<tr><td>8.5</td><td>59 fps</td><td>59 fps</td><td>&lt;1 fps</td></tr>
+<tr><td>11.6</td><td>31 fps</td><td>29 fps</td><td>1.3 fps</td></tr>
+<tr><td>13.6 / 14.9 / 15.8</td><td>59 fps</td><td>59 fps</td><td>&lt;1–4 fps</td></tr>
+<tr><td>17.0</td><td>59 fps</td><td>59 fps</td><td>2.0 fps</td></tr>
+</tbody></table>
+<p>硬件环境：Mac headless Chrome，ANGLE Metal，Intel UHD Graphics 630，1440×900；加载 D088 2.85s / D086 2.87s。软件路径不可玩。完整方法、帧间隔与原始 JSON：<a href="docs/D088-PERFORMANCE.md">性能报告</a> · <a href="performance.json">perf.json</a>。</p>
+
+<h2>构建与离线</h2>
+<ul>
+<li>双文件：<span class="code">LivingArchive.html</span> 12,343,897 bytes + <span class="code">plan-data.js</span> 4,827,956 bytes；<span class="code">file://</span> 离线测试通过（2.85s→4.35s 级别加载差异因环境）。</li>
+<li>单文件：<span class="code">LivingArchive.standalone.html</span> 17,171,801 bytes；<span class="code">file://</span> 通过；无 network 请求（favicon 除外）。</li>
+<li>测试：<span class="code">contracts/check.cjs</span> 68 works / 71 parts；<span class="code">smoke.cjs</span> 6 项 PASS；<span class="code">d086-check.cjs</span> PASS（含旧的 3 条底稿断言更新为 baseline ≥20、A-010 后 67 条、base/strokes/lines 分层检查）。</li>
+</ul>
+<p class="meta">离线实测：<a href="offline.json">offline.json</a> · 集成说明：<a href="docs/D088-INTEGRATION.md">D088-INTEGRATION.md</a></p>
+
+<h2 id="known">已知问题与公开发布前阻断项</h2>
+<ol>
+<li><b>等待作者美术确认</b>：桥的透明溶入、T03 C/D 方向强度、手稿 C 的留白、工作室进入时机。</li>
+<li><b>内部 14.4–15.4 仍偏暗</b>，F 纸作仍为纤维挂接，不是完全嵌入；未用新平面填充。</li>
+<li><b>性能带条件</b>：Intel UHD 630 上 0.5/3.0/5.84/11.6 约 31–39fps；SwiftShader 全部不可玩；真实 MacBook、Safari/iOS 未测。</li>
+<li><b>探索边界</b>：36 件作品都可发现，但探索仍是沿唯一航线接近并点击，不是分支路径。</li>
+<li><b>尚未完成的交付条件</b>：Codex 独立验收；远端 source-candidate 父线的严格 git 重建；发布审批。</li>
+</ol>
+<div class="warn"><b>不能宣称：</b>已通过独立验收、已可公开发布、所有空间断裂已解决、性能在所有硬件上达标。当前交付是一个可供 Codex 独立验收的工程候选。</div>
+
+<h2>管理入口与文件</h2>
+<p>本页即 D088 管理入口。核心文档：</p>
+<ul>
+<li><a href="docs/D088-INTEGRATION.md">D088-INTEGRATION.md</a> · 构建、测试、基线、未完成项</li>
+<li><a href="docs/D088-EVENT-AUDIT.md">D088-EVENT-AUDIT.md</a> · T02/T03/T04、挂接、收藏</li>
+<li><a href="docs/D088-JOURNEY-REVIEW.md">D088-JOURNEY-REVIEW.md</a> · 五条旅程与重复验证</li>
+<li><a href="docs/D088-PERFORMANCE.md">D088-PERFORMANCE.md</a> · 硬件/SwiftShader/D086</li>
+<li><a href="docs/D088-AUTHOR-DECISIONS.md">D088-AUTHOR-DECISIONS.md</a> · 待作者判断</li>
+<li><a href="docs/D088-CODEX-HANDOFF.md">D088-CODEX-HANDOFF.md</a> · 独立验收交接</li>
+</ul>
+<p class="meta">D088 · 2026-12-15 · 工程候选，等待作者与 Codex 的独立验收。未合并 main，未发布 Pages。</p>
+</div></body></html>
