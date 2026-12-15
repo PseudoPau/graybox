@@ -155,7 +155,7 @@ satin.onBeforeCompile=shader=>{
 }
 const bedGeo=new T.PlaneGeometry(38,232,120,980),bedV=bedGeo.attributes.position,bedColors=[]
 bedGeo.rotateX(-Math.PI/2)
-const pigmentPalette=[0x275856,0x86b5a6,0xe4bf81,0x657348,0x191c23,0xb85232,0xb69661,0x488b89,0xe9d4af].map(c=>new T.Color(c))
+const pigmentPalette=DEPOSIT_PALETTE.map(c=>new T.Color(c))
 for(let i=0;i<bedV.count;i++){
  const x=bedV.getX(i),t=122-bedV.getZ(i)
  const shore=Math.abs(x+.64*sin(t*.5)+.19*sin(t*.88))-1.78-.58*cos(t*.44)
@@ -168,7 +168,9 @@ for(let i=0;i<bedV.count;i++){
  col.lerp(bank,smooth((shore+.48)/.91)).lerp(moss,ridge)
  col.lerp(coal,black*.97).lerp(rust,black*.34*smooth((shore+.8)/.54)*(1-ridge))
  const dye=sin(x*3.3+t*.32+sin(t*.65+x))+.6*cos(x*2-t*.46)+f*5
+ const deposit=depositionAtPos(t/14)
  col.lerp(jade,sand*.45).lerp(ochre,sand*smooth((dye+.41)/1.3)).lerp(rust,sand*smooth((dye-.68)/.9)).lerp(linen,fiber*.89)
+ col.lerp(deep,.12*deposit).lerp(rust,.12*deposit*smooth((dye-.45)/.9))
  bedColors.push(col.r,col.g,col.b)
 }
 bedGeo.setAttribute('color',new T.Float32BufferAttribute(bedColors,3));bedGeo.computeVertexNormals()

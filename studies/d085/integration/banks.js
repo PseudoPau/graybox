@@ -200,6 +200,9 @@ cable(0xd4c29a,[[-1.85,2.62,-71.98],[-1.85,2.43,-71.98]],.012)
 boulder(0x5c5546,-3.42,bankY+.15,-71.88,.65,.34,.86,.3)
 cable(0xbcb09a,[[-1.92,2.59,-71.98],[-2.85,bankY+.18,-71.56]],.009)
 cable(0xbcb09a,[[-1.92,2.59,-71.98],[-2.9,bankY+.18,-72.5]],.009)
+// A longer stay to a second bank anchor spreads the tension into the landscape.
+cable(0xbcb09a,[[-1.92,2.59,-71.98],[-6.25,bankY+.10,-70.7]],.008)
+cable(0x8f836f,[[-6.25,bankY+.10,-70.7],[-6.55,bankY+.75,-70.35]],.012)
 const windRig=new T.Group();windRig.position.set(-2.0,2.5,-71.97);aSupport.add(windRig)
 const windRibbons=[]
 for(let k=0;k<3;k++){
@@ -466,22 +469,48 @@ for(let i=0;i<5;i++){
  const o=new T.Mesh(g,m);o.position.z=.02+i*.015;o.rotation.z=i*.33
  discEvent.add(o);discArcs.push(o)
 }
-// D086 T04 route candidate: one continuous membrane replaces the old loop bundles at 14–15.
-// Codex can replace this placement/stage with its continuous event timing.
+// D087: T03/T04 joint experiment. One continuous stream sheet starts in the wet bed
+// (12.65), lets the observer enter, wraps around the paper works and opens before studio.
+// Codex owns the global field/time inputs; this is the DSH local placement candidate.
 sections[14].clear();sections[15].clear()
-const membraneRoute=createMembrane(T, stageParams(.82), {fibers:14})
-membraneRoute.group.scale.setScalar(.86)
-membraneRoute.group.position.set(4.75,-1.05,-14*15.02)
-membraneRoute.group.rotation.y=.28
-scene.add(membraneRoute.group)
-// Local interface for review; Codex owns global timing.
-let membraneStep=-1
-function setStage(t){
- const step=Math.round(clip(t)*120)
- if(step!==membraneStep){membraneRoute.rebuild(stageParams(step/120));membraneStep=step}
- return membraneRoute.params
+const streamRoute=createStreamMembrane(T,{},{fibers:30,roots:12})
+scene.add(streamRoute.group)
+// D087: the six paper works stay in their original collection slots; fibres tether
+// them to the stream surface so they belong to the membrane rather than float beside it.
+const paperThreads=[]
+function anchorThreads(){
+ for(const {mesh} of paperThreads){
+  scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose()
+ }
+ paperThreads.length=0
+for(const id of ['F-001','F-002','F-003','F-004','F-005','F-006']){
+ const spec=berths[id];if(!spec)continue
+ const at=spec[2],target=new T.Vector3(spec[0],spec[1],-14*at)
+ const attach=nearestStreamPoint(T,streamRoute.params,target);if(!attach)continue
+ const span=spec[3]||1.4
+ for(const [dx,dy,opacity] of [[0,0,.78],[0,span*.28,.62],[0,-span*.28,.62]]){
+  const start=new T.Vector3(target.x+dx,target.y+dy,target.z)
+  const a=nearestStreamPoint(T,streamRoute.params,start)||attach
+  const mid=start.clone().lerp(a.pos,.52);mid.y+=.12
+  const curve=new T.CatmullRomCurve3([start,mid,a.pos])
+  const mesh=new T.Mesh(new T.TubeGeometry(curve,18,.0085,5,false),new T.MeshBasicMaterial({color:0x4b3b2e,transparent:true,opacity}))
+  scene.add(mesh);paperThreads.push({id,at,mesh})
+ }
 }
-if(typeof window!=='undefined')window.__dshMembrane={get:()=>membraneRoute.params,set(t){membraneStep=-1;return membraneRoute.rebuild(stageParams(t))}}
+}
+anchorThreads()
+function syncStream(){
+ const inputs=streamRoute.params.inputs
+ const disc=db.found['A-010']?1:0
+ const side=db.imprint||0
+ if(inputs.disc===disc&&inputs.imprint===side)return
+ streamRoute.rebuild({inputs:{disc,imprint:side}})
+ anchorThreads()
+}
+if(typeof window!=='undefined')window.__dshStream={get:()=>streamRoute.params,depositionAtPos}
+const underwaterWorks=createUnderwaterWorks(T);scene.add(underwaterWorks)
+const paperFlocks=createPaperFlocks(T);scene.add(paperFlocks)
+if(typeof window!=='undefined'){window.__dshUnderwater=underwaterWorks;window.__dshBirds=paperFlocks}
 let portalFrame=0,discFrame=0
 function artEvents(dt){
  portalEvent.visible=pos>4.9&&pos<7.3
@@ -497,9 +526,11 @@ function artEvents(dt){
   portalPlanes.forEach((p,i)=>{p.material.opacity=.55+.4*smooth(1-Math.abs(pos-6.0)/1.1);p.rotation.y=.012*(i-1)*(1-target)})
  }
  windRibbons.forEach((g,i)=>{g.rotation.x=.22*sin(clock*.92+i*.7);g.rotation.z=.16*sin(clock*.71+i*.9)})
- membraneRoute.group.visible=pos>12.55&&pos<16.05
- membraneRoute.group.rotation.y=.28+.025*Math.sin(clock*.22)
- membraneRoute.group.position.y=-.55+.06*Math.sin(clock*.31)
+ streamRoute.group.visible=pos>12.45&&pos<16.12
+ underwaterWorks.visible=pos>6.35&&pos<9.55
+ paperFlocks.visible=pos>2.3&&pos<4.35
+ paperFlocks.children.forEach((b,i)=>{const q=clock*.32+i*1.7;b.position.x=b.userData.x+.42*Math.sin(q);b.position.y=b.userData.y+.16*Math.sin(q*1.3);b.rotation.y=b.userData.rot+.32*Math.sin(q*.7);b.rotation.z=.08+.14*Math.sin(q*1.1)})
+ paperThreads.forEach(t=>{t.mesh.visible=streamRoute.group.visible&&!db.found[t.id]&&pos>t.at-1.85&&pos<t.at+.8})
  const found=!!db.found['A-010']
  const want=found?1:0
  discFrame+=(want-discFrame)*(1-Math.exp(-3.4*dt))

@@ -245,7 +245,7 @@ $('confirmReset').onclick=()=>{
  const clean={...db,found:{},imprint:0}
  try{localStorage.setItem(key,JSON.stringify(clean))}
  catch{if(!memory){$('confirmReset').textContent='保存失败，点击重试';return}}
- db=clean;imprint=discFrame=0;strokes=[];active=drag=null
+ db=clean;imprint=discFrame=0;syncStream();strokes=[];active=drag=null
  run=pause=ended=coasting=false;speed=pos=turn=tilt=clock=0;rate=cruise=1;heldDirections.clear()
  $('verify').close();book.close();populate()
  $('begin').textContent='掀开盒盖 ↗';$('begin').hidden=false
@@ -395,11 +395,7 @@ function inheritView(dt){
  const mode=artRules.t02.mode
  if(mode==='route')artRules.t02.morph=smooth(1-Math.abs(pos-5.75)/.78)
  else if(mode!=='manual')artRules.t02.morph=mode==='line'?0:Math.abs(imprint)
- if(pos>=12.55&&pos<=16.05){
-  const u=smooth((pos-12.65)/2.7)
-  setStage(u+.16*discFrame*4*u*(1-u))
- }
- membraneRoute.group.rotation.z=imprint*.19
+ if(pos>=12.4&&pos<=16.15)syncStream()
 }
 function underdrawing(){
  const spread=db.found['A-010']?1:0
@@ -481,7 +477,7 @@ function frame(t){
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=pause?'继续':'悬停';$('speed').textContent=Math.abs(cruise)>=2.95?'巡航':'加速';$('reverse').textContent=cruise<0?'正航':'倒航'
 
 }
-if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,imprint,membraneStep,end:ended,pause,speed,found:Object.keys(db.found)}},groups(){return scene.children.map((o,i)=>({i,k:o.children.length,vis:o.visible,z:Math.round(o.position.z),type:o.type,first:o.children.slice(0,2).map(c=>c.geometry?.type)}))},probe(){const a=[];scene.traverse(o=>{if(o.isMesh&&o.visible){const p=new T.Vector3();o.getWorldPosition(p);if(p.z<-170&&p.z>-235&&['TubeGeometry','TorusGeometry','CylinderGeometry'].includes(o.geometry.type)){a.push({g:o.geometry.type,c:o.material.color?.getHex?.(),z:Math.round(p.z),k:o.parent?.children.length})}}});return a.slice(0,12)},info(){return sections.map((o,i)=>({i,visible:o.visible,kids:o.children.length,names:o.children.slice(0,3).map(c=>c.name||c.type)}))},rule(k,v){const [a,b]=k.split('.');if(!artRules[a])return;if(k==="t02.morph")artRules.t02.mode="manual";if(b)artRules[a][b]=v;else artRules[a]=v;return artRules[a]},rules(){return artRules},hideRoom(v){room.scale.setScalar(v?0:4);return room.scale.x},mute(name){const m={fiber:membraneRoute.group,veins,cleft,valley,room}[name];if(m)m.scale.setScalar(0);return !!m}}
+if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,imprint,stream:streamRoute.params.inputs,end:ended,pause,speed,found:Object.keys(db.found)}},groups(){return scene.children.map((o,i)=>({i,k:o.children.length,vis:o.visible,z:Math.round(o.position.z),type:o.type,first:o.children.slice(0,2).map(c=>c.geometry?.type)}))},probe(){const a=[];scene.traverse(o=>{if(o.isMesh&&o.visible){const p=new T.Vector3();o.getWorldPosition(p);if(p.z<-170&&p.z>-235&&['TubeGeometry','TorusGeometry','CylinderGeometry'].includes(o.geometry.type)){a.push({g:o.geometry.type,c:o.material.color?.getHex?.(),z:Math.round(p.z),k:o.parent?.children.length})}}});return a.slice(0,12)},info(){return sections.map((o,i)=>({i,visible:o.visible,kids:o.children.length,names:o.children.slice(0,3).map(c=>c.name||c.type)}))},rule(k,v){const [a,b]=k.split('.');if(!artRules[a])return;if(k==="t02.morph")artRules.t02.mode="manual";if(b)artRules[a][b]=v;else artRules[a]=v;return artRules[a]},rules(){return artRules},hideRoom(v){room.scale.setScalar(v?0:4);return room.scale.x},mute(name){const m={fiber:streamRoute.group,veins,cleft,valley,room}[name];if(m)m.scale.setScalar(0);return !!m}}
 requestAnimationFrame(frame)
 })()
 </script></html>
