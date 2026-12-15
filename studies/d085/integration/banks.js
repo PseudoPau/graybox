@@ -1,5 +1,5 @@
 // Plates share textures between archive and scenery. Deform the cut edges in depth.
-const artRules={t01:{mist:1},t02:{structure:0,recursive:0,morph:0},t03:{field:0,bedfield:1,rays:1}}
+const artRules={t01:{mist:1},t02:{structure:0,recursive:0,morph:0,mode:'observe'},t03:{field:0,bedfield:1,rays:1}}
 const paints={}
 for(const [key,w] of Object.entries(works)){
  const im=document.createElement('img'),tex=new T.Texture(im)
@@ -405,6 +405,17 @@ const tidePassage=(()=>{
 
 // E02: three loggia planes at different depths. At the bridge view they overlap
 // into one arcade; sideways or fore/aft they separate. No invented 3D geometry.
+// D088: keep the stone bridge and let it dissolve into the same T02 skeleton instead of
+// cutting it off at 5.55. Materials are cloned so other sections keep their opacity.
+const bridgeFade={materials:[],meshes:[]}
+sections[6].traverse(o=>{
+ if(!o.isMesh)return
+ const list=Array.isArray(o.material)?o.material:[o.material]
+ o.material=Array.isArray(o.material)?list.map(m=>m.clone()):list[0].clone()
+ const cloned=Array.isArray(o.material)?o.material:[o.material]
+ for(const m of cloned){if(m){m.transparent=true;m.opacity=1;bridgeFade.materials.push(m)}}
+ bridgeFade.meshes.push(o)
+})
 const portalEvent=new T.Group();scene.add(portalEvent)
 const portalPlanes=[]
 // Ink arches: three scaled line-arches that only read as one at the bridge view.
@@ -478,41 +489,59 @@ scene.add(streamRoute.group)
 // D087: the six paper works stay in their original collection slots; fibres tether
 // them to the stream surface so they belong to the membrane rather than float beside it.
 const paperThreads=[]
+function placePaperThread(t,start,end){
+ const dir=end.clone().sub(start);const len=Math.max(.001,dir.length())
+ t.mesh.position.copy(start).addScaledVector(dir,.5)
+ t.mesh.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize())
+ t.mesh.scale.set(1,len,1)
+}
 function anchorThreads(){
- for(const {mesh} of paperThreads){
-  scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose()
- }
+ for(const {mesh} of paperThreads){scene.remove(mesh);mesh.geometry.dispose();mesh.material.dispose()}
  paperThreads.length=0
-for(const id of ['F-001','F-002','F-003','F-004','F-005','F-006']){
- const spec=berths[id];if(!spec)continue
- const at=spec[2],target=new T.Vector3(spec[0],spec[1],-14*at)
- const attach=nearestStreamPoint(T,streamRoute.params,target);if(!attach)continue
- const span=spec[3]||1.4
- for(const [dx,dy,opacity] of [[0,0,.78],[0,span*.28,.62],[0,-span*.28,.62]]){
-  const start=new T.Vector3(target.x+dx,target.y+dy,target.z)
-  const a=nearestStreamPoint(T,streamRoute.params,start)||attach
-  const mid=start.clone().lerp(a.pos,.52);mid.y+=.12
-  const curve=new T.CatmullRomCurve3([start,mid,a.pos])
-  const mesh=new T.Mesh(new T.TubeGeometry(curve,18,.0085,5,false),new T.MeshBasicMaterial({color:0x4b3b2e,transparent:true,opacity}))
-  scene.add(mesh);paperThreads.push({id,at,mesh})
+ for(const id of ['F-001','F-002','F-003','F-004','F-005','F-006']){
+  const spec=berths[id];if(!spec)continue
+  const at=spec[2],target=new T.Vector3(spec[0],spec[1],-14*at),span=spec[3]||1.4
+  const centerAttach=nearestStreamPoint(T,streamRoute.params,target)
+  if(!centerAttach)continue
+  for(const [dx,dy,opacity] of [[0,0,.78],[0,span*.28,.62],[0,-span*.28,.62]]){
+   const start=target.clone();start.x+=dx;start.y+=dy
+   const a=nearestStreamPoint(T,streamRoute.params,start)||centerAttach
+   const mesh=new T.Mesh(new T.CylinderGeometry(.0085,.0085,1,5),new T.MeshBasicMaterial({color:0x4b3b2e,transparent:true,opacity}))
+   scene.add(mesh);paperThreads.push({id,at,mesh,dx,dy,attach:a.pos.clone()})
+   placePaperThread(paperThreads[paperThreads.length-1],start,a.pos)
+  }
  }
 }
+function updatePaperThreads(){
+ for(const t of paperThreads){
+  const k=items.findIndex(it=>it[0]===t.id)
+  const holder=k>=0?objects[k]?.holder:null
+  if(!holder){t.mesh.visible=false;continue}
+  const start=holder.position.clone();start.x+=t.dx;start.y+=t.dy;t.start=start
+  placePaperThread(t,start,t.attach)
+  t.mesh.visible=streamRoute.group.visible&&!db.found[t.id]&&pos>t.at-1.85&&pos<t.at+.8
+ }
 }
 anchorThreads()
+let streamBuilds=0
 function syncStream(){
  const inputs=streamRoute.params.inputs
  const disc=db.found['A-010']?1:0
  const side=db.imprint||0
  if(inputs.disc===disc&&inputs.imprint===side)return
  streamRoute.rebuild({inputs:{disc,imprint:side}})
+ streamBuilds++
  anchorThreads()
 }
-if(typeof window!=='undefined')window.__dshStream={get:()=>streamRoute.params,depositionAtPos}
+if(typeof window!=='undefined')window.__dshStream={get:()=>streamRoute.params,depositionAtPos,builds:()=>streamBuilds}
 const underwaterWorks=createUnderwaterWorks(T);scene.add(underwaterWorks)
 const paperFlocks=createPaperFlocks(T);scene.add(paperFlocks)
 if(typeof window!=='undefined'){window.__dshUnderwater=underwaterWorks;window.__dshBirds=paperFlocks}
 let portalFrame=0,discFrame=0
 function artEvents(dt){
+ const bridgeFadeValue=1-smooth((pos-5.9)/.65)
+ for(const m of bridgeFade.materials){m.opacity=bridgeFadeValue;m.depthWrite=bridgeFadeValue>.985}
+ sections[6].visible=bridgeFadeValue>.002
  portalEvent.visible=pos>4.9&&pos<7.3
  if(portalEvent.visible){
   const target=Math.max(0,1-Math.abs(pos-6.0)/.9)
@@ -531,6 +560,7 @@ function artEvents(dt){
  paperFlocks.visible=pos>2.3&&pos<4.35
  paperFlocks.children.forEach((b,i)=>{const q=clock*.32+i*1.7;b.position.x=b.userData.x+.42*Math.sin(q);b.position.y=b.userData.y+.16*Math.sin(q*1.3);b.rotation.y=b.userData.rot+.32*Math.sin(q*.7);b.rotation.z=.08+.14*Math.sin(q*1.1)})
  paperThreads.forEach(t=>{t.mesh.visible=streamRoute.group.visible&&!db.found[t.id]&&pos>t.at-1.85&&pos<t.at+.8})
+ if(typeof window!=='undefined'&&window.__dshDeposit){window.__dshDeposit.disc.value=db.found['A-010']?1:0;window.__dshDeposit.imprint.value=db.imprint||0}
  const found=!!db.found['A-010']
  const want=found?1:0
  discFrame+=(want-discFrame)*(1-Math.exp(-3.4*dt))

@@ -21,14 +21,16 @@ fs.readFileSync=read;fs.writeFileSync=write
 
 const header=read('smoke.cjs','utf8').split("init();click('begin')")[0].replace("require('fs').readFileSync('LivingArchive.html','utf8')","html")
 new Function('require','html',header+`
-init();probe.at(5.84);tick(24)
+init();const base0=probe.state()[3]
+assert(base0>=20,'baseline manuscript needs composition without collection')
+probe.at(5.84);tick(24)
 assert(probe.state()[0]>.8)
 probe.at(11);probe.collect();tick(15)
 init();probe.at(14);tick(20)
 const s=probe.state()
 assert(probe.anchors()[0]>.75)
 assert.equal(probe.anchors()[1],18)
-assert(s[0]>.75&&s[2]===1&&s[3]===3)
+assert(s[0]>.75&&s[2]===1&&s[3]>base0,'collected voyage must enrich the manuscript')
 probe.at(5.84);tick(2);probe.at(14);tick(2)
 tick(18)
 assert.equal(probe.state()[2],s[2])
@@ -44,7 +46,14 @@ click('hold');click('speed');tick(620)
 assert.equal(probe.pos(),17.86)
 probe.finish();click('library');click('reset');click('confirmReset')
 init();tick(2)
-assert.deepEqual(probe.state(),[0,0,0,0])
-assert.equal(JSON.parse(data['graybooks.archive.1']).drawings[0].lines.length,4)
+assert.deepEqual(probe.state().slice(0,3),[0,0,0])
+assert.equal(probe.state()[3],base0,'reset returns the baseline manuscript')
+{
+ const d=JSON.parse(data['graybooks.archive.1']).drawings[0]
+ assert.equal(d.profile,'trace')
+ assert(d.base.length>=20)
+ assert.equal(d.lines.length,d.base.length+d.strokes.length)
+ assert.equal(d.lines.length,s[3]+1)
+}
 console.log('PASS reload, return, projection, reset and sealed lines',s)
 `)(require,html)

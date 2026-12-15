@@ -147,5 +147,5 @@ export function createMembrane(T, params, opts = {}) {
     if (rim) { group.remove(rim); rim.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); const rg = new T.Group(); for (const v of [0, 1]) { const pts = []; for (let i = 0; i <= 72; i++) pts.push(sampleMembrane(i / 72, v, params, T).pos); rg.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: 0xeadcc2, transparent: true, opacity: .7 }))); } rim = rg; group.add(rim); }
     return params;
   }
-  return { group, mesh, get fibers(){return fibers}, get rim(){return rim}, get params(){return params}, rebuild };
+  return { group, mesh, fibers, rim, params, rebuild };
 }

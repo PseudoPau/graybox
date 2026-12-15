@@ -263,7 +263,8 @@ $('erase').onclick=()=>{strokes.pop();repaint()}
 $('seal').onclick=()=>{
  if(paper.hidden){$('grid').replaceChildren();$('story').textContent='画一笔，下一航在世界里找回它。';$('head').textContent='从0开始但不要从0开始';$('returnBook').hidden=paper.hidden=$('erase').hidden=false;$('seal').textContent='封存并再次启航';repaint();return}
  if(!strokes.some(l=>l.length>1)){$('story').textContent='请在纸上拖动，留下至少一条线。';return}
- db.drawings.push({id:'H-'+String(db.run).padStart(3,'0'),run:db.run,at:2.39+((db.run-1)*3.71)%13,lines:[...underdrawing(),...strokes]})
+ const base=underdrawing()
+ db.drawings.push({id:'H-'+String(db.run).padStart(3,'0'),run:db.run,at:2.39+((db.run-1)*3.71)%13,lines:[...base,...strokes],base,strokes:strokes.map(l=>l.map(p=>[...p])),profile:underMode})
  db.run++;overprint();strokes=[];ended=false;book.close();populate();save();pos=0;cruise=rate=1;heldDirections.clear();coasting=false;speed=0;pause=false;turn=tilt=0;run=true;notice('上一航的手稿已经进入世界')
 }
 // The desk is in the same coordinate system as the retreating water.
@@ -278,6 +279,8 @@ for(let [id,c,v,f] of model){
  let m=new T.MeshStandardMaterial({color:new T.Color(...c),side:T.DoubleSide,roughness:.61});if(id.startsWith('Light'))m.emissive.copy(m.color)
  let o=new T.Mesh(g,m);room.add(o);if(j)boat.push(o);if(id==='Water'){water=o;o.scale.set(6,1,5)}})
 }
+const roomMats=[]
+room.traverse(o=>{if(o.material){for(const m of (Array.isArray(o.material)?o.material:[o.material])){m.fog=false;m.transparent=true;m.opacity=0;roomMats.push(m)}}})
 sections[16].visible=false
 // B04 review. One continuous slab, no second chamber at station 9.
 sections[9].clear();sections[11].clear()
@@ -368,6 +371,7 @@ const studioCards=new T.Group();scene.add(studioCards)
  const claudeCard=paperRelief('claude',1.2,1.55,.035,.94)
  claudeCard.position.set(3.1,2.2,-243.2);claudeCard.rotation.y=-.22;studioCards.add(claudeCard)
 }
+studioCards.traverse(o=>{if(o.material)o.material.fog=false})
 populate()
 colors[1]=0xc1d8ca
 names[0]='盒中总图';names[1]='林地'
@@ -397,17 +401,9 @@ function inheritView(dt){
  else if(mode!=='manual')artRules.t02.morph=mode==='line'?0:Math.abs(imprint)
  if(pos>=12.4&&pos<=16.15)syncStream()
 }
+let underMode='trace'
 function underdrawing(){
- const spread=db.found['A-010']?1:0
- if(!spread&&Math.abs(imprint)<.025)return []
- return portalLines.map((line,i)=>{
-  const a=line.geometry.attributes.position,out=[]
-  for(let n=0;n<a.count;n++){
-   const y=a.getY(n)
-   out.push([.5+.092*(a.getX(n)+line.position.x-.30)+imprint*y*.018,.68-y*(.088+.055*spread)])
-  }
-  return out
- })
+ return underdrawingLines({mode:underMode,imprint,spread:db.found['A-010']?1:0,found:db.found,items,portalLines})
 }
 function frame(t){
  requestAnimationFrame(frame)
@@ -429,13 +425,14 @@ function frame(t){
  scene.fog.color.copy(scene.background);scene.fog.near=10;scene.fog.far=29+15*(1-smooth((pos-1.12)/.8))
  approach()
  sections.forEach((o,n)=>o.visible=n!==16&&n>=pos-(n===10?1.4:1.04)&&n<pos+2.48)
- if(pos>5.55&&pos<6.55)sections[6].visible=false
  car.position.x=((clock*2.43+14)%32)-16;thread.visible=false;flow.position.set(.6*sin(clock),.5*cos(clock),7-clock*3%14)
  sections[15].scale.x=1+.42*Math.max(0,1-Math.abs(pos-15))
  let z=8-14*pos,y=railHeight(pos)
  let climb=smooth((pos-17.35)/.51)
  if(pos>16)z=-216-14*(pos-16)+2.5*climb
  room.visible=pos>14.85
+ const roomFade=smooth((pos-14.85)/.85)
+ for(const m of roomMats){m.opacity=roomFade;m.depthWrite=roomFade>.985}
  studioCards.visible=pos>16.15
  for(let b of boat)b.position.y=.006*sin(clock*2)
  cam.position.set(-.78*smooth(pos-16),y+climb*4.35+.018*sin(clock),z)
@@ -468,7 +465,7 @@ function frame(t){
  scene.fog.near-=6*shade;scene.fog.far-=7*shade
  sun.intensity=3-2.12*shade
  slab.material.color.setHex(db.found['A-003']?0xbfa580:0x100e11)
- cam.updateMatrixWorld();updateObjects();r.render(scene,cam)
+ cam.updateMatrixWorld();updateObjects();updatePaperThreads();r.render(scene,cam)
  let idx=pos<.86?0:Math.round(pos)
  $('address').textContent='N° '+String(db.run).padStart(2,'0')+'　/　'+(idx===0?'原点':'10 ^ '+(10-idx))
  $('place').textContent=names[idx];$('stats').textContent=pause?'Ⅱ　悬停':run?(speed<0?'◀ ':'▶ ')+Math.abs(speed).toFixed(1)+' ×':'D085　/　INSIDE'
@@ -477,7 +474,7 @@ function frame(t){
  $('progress').style.width=pos/limit*100+'%';$('hold').textContent=pause?'继续':'悬停';$('speed').textContent=Math.abs(cruise)>=2.95?'巡航':'加速';$('reverse').textContent=cruise<0?'正航':'倒航'
 
 }
-if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,imprint,stream:streamRoute.params.inputs,end:ended,pause,speed,found:Object.keys(db.found)}},groups(){return scene.children.map((o,i)=>({i,k:o.children.length,vis:o.visible,z:Math.round(o.position.z),type:o.type,first:o.children.slice(0,2).map(c=>c.geometry?.type)}))},probe(){const a=[];scene.traverse(o=>{if(o.isMesh&&o.visible){const p=new T.Vector3();o.getWorldPosition(p);if(p.z<-170&&p.z>-235&&['TubeGeometry','TorusGeometry','CylinderGeometry'].includes(o.geometry.type)){a.push({g:o.geometry.type,c:o.material.color?.getHex?.(),z:Math.round(p.z),k:o.parent?.children.length})}}});return a.slice(0,12)},info(){return sections.map((o,i)=>({i,visible:o.visible,kids:o.children.length,names:o.children.slice(0,3).map(c=>c.name||c.type)}))},rule(k,v){const [a,b]=k.split('.');if(!artRules[a])return;if(k==="t02.morph")artRules.t02.mode="manual";if(b)artRules[a][b]=v;else artRules[a]=v;return artRules[a]},rules(){return artRules},hideRoom(v){room.scale.setScalar(v?0:4);return room.scale.x},mute(name){const m={fiber:streamRoute.group,veins,cleft,valley,room}[name];if(m)m.scale.setScalar(0);return !!m}}
+if(typeof location!=='undefined'&&/debug=1/.test(location.search))window.__dsh={seek(v){pos=Math.max(0,Math.min(limit,v));pause=true;speed=0;run=true;ended=false;coasting=false;$('begin').hidden=true},end(){pos=limit;ended=true;pause=true;speed=0;$('begin').hidden=false;$('begin').textContent='翻开收藏册'},state(){return{pos,imprint,stream:streamRoute.params.inputs,end:ended,pause,speed,found:Object.keys(db.found)}},groups(){return scene.children.map((o,i)=>({i,k:o.children.length,vis:o.visible,z:Math.round(o.position.z),type:o.type,first:o.children.slice(0,2).map(c=>c.geometry?.type)}))},under(mode){underMode=mode;repaint();return underMode},threads(){return paperThreads.map(t=>({id:t.id,start:t.start?[t.start.x,t.start.y,t.start.z]:null,attach:[t.attach.x,t.attach.y,t.attach.z],vis:t.mesh.visible}))},probe(){const a=[];scene.traverse(o=>{if(o.isMesh&&o.visible){const p=new T.Vector3();o.getWorldPosition(p);if(p.z<-170&&p.z>-235&&['TubeGeometry','TorusGeometry','CylinderGeometry'].includes(o.geometry.type)){a.push({g:o.geometry.type,c:o.material.color?.getHex?.(),z:Math.round(p.z),k:o.parent?.children.length})}}});return a.slice(0,12)},info(){return sections.map((o,i)=>({i,visible:o.visible,kids:o.children.length,names:o.children.slice(0,3).map(c=>c.name||c.type)}))},rule(k,v){const [a,b]=k.split('.');if(!artRules[a])return;if(k==="t02.morph")artRules.t02.mode="manual";if(b)artRules[a][b]=v;else artRules[a]=v;return artRules[a]},rules(){return artRules},hideRoom(v){room.scale.setScalar(v?0:4);return room.scale.x},mute(name){const m={fiber:streamRoute.group,veins,cleft,valley,room}[name];if(m)m.scale.setScalar(0);return !!m}}
 requestAnimationFrame(frame)
 })()
 </script></html>

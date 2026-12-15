@@ -129,11 +129,13 @@ for(let j=2;j<=5;j++)for(const o of sections[j].children){
  if(o.geometry?.attributes.position.count===50*36*6)o.visible=false
 }
 const pulse={value:0}
+const depositField={disc:{value:0},imprint:{value:0}}
+if(typeof window!=='undefined')window.__dshDeposit=depositField
 const satin=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.65})
 satin.onBeforeCompile=shader=>{
- shader.uniforms.tideTime=pulse;shader.uniforms.wavePrint={value:paints.wave}
+ shader.uniforms.tideTime=pulse;shader.uniforms.wavePrint={value:paints.wave};shader.uniforms.depositDisc=depositField.disc;shader.uniforms.depositImprint=depositField.imprint
  shader.vertexShader='varying vec3 bed;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nbed=position;')
- shader.fragmentShader='uniform sampler2D wavePrint; uniform float tideTime; varying vec3 bed;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
+ shader.fragmentShader='uniform sampler2D wavePrint; uniform float tideTime; uniform float depositDisc; uniform float depositImprint; varying vec3 bed;\n'+shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
  #include <roughnessmap_fragment>
  float s=-bed.z,x=bed.x;
  float shore=abs(x+.64*sin(s*.5)+.19*sin(s*.88))-1.78-.58*cos(s*.44);
@@ -148,6 +150,13 @@ satin.onBeforeCompile=shader=>{
  vec4 woodcut=texture2D(wavePrint,1.-abs(mod(plateUV,2.)-1.));
  float layer=smoothstep(61.,84.,s)*(1.-smoothstep(111.,126.,s))*wet;
  diffuseColor.rgb=mix(diffuseColor.rgb,woodcut.rgb,.74*layer*woodcut.a);
+ float depMask=smoothstep(152.,170.,s)*(1.-smoothstep(206.,226.,s))*wet;
+ float dir=clamp(depositImprint,-1.,1.);
+ float depWave=sin(s*7.2+x*2.15+dir*1.8+tideTime*.55);
+ float depBands=smoothstep(-.25,1.,depWave+dir*.22*sin(x*1.3+s*.18));
+ float depStroke=smoothstep(.55,.92,sin(x*3.1+s*.75+dir*1.4));
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.72,.32,.17),depMask*depositDisc*(.24+.16*dir)*depBands);
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.15,.33,.34),depMask*depositDisc*(.16-.08*dir)*(1.-depBands)*depStroke);
  float glint=smoothstep(.97,1.34,b)*wet*smoothstep(-.65,.87,sin(x*5.+s)+.46*sin(x*19.-s));
  diffuseColor.rgb+=vec3(.19,.165,.103)*glint*(1.-paper);
  roughnessFactor=mix(.91,.29+.085*b,wet*(1.-paper*.88));

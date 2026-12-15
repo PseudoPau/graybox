@@ -34,10 +34,11 @@ function frameAt(u,p,T){
 export function sampleStream(u,v,p,T){
  const {c,side,vert}=frameAt(u,p,T)
  const pos=streamPos(u,p),dep=depositionAtPos(pos,p.inputs)
+ const disc=clamp(p.inputs?.disc ?? 0),sign=clamp(p.inputs?.imprint ?? 0,-1,1)
  const emerge=smooth((u-.12)/.38),fade=1-smooth((pos-15.55)/.7)
- const rad=mix(p.radiusStart,p.radiusBase,emerge)*(1+.10*fade)*(.78+.22*dep)
- const wrap=mix(p.wrapStart,p.wrapBase,smooth((u-.10)/.38))*(1+.16*smooth((pos-15.4)/.6))*(.86+.14*dep)
- const theta=p.thetaMid + p.twist*Math.sin(u*Math.PI) + (v-.5)*wrap*Math.PI
+ const rad=mix(p.radiusStart,p.radiusBase,emerge)*(1+.10*fade)*(.86+.19*dep)*(1+.16*disc+.07*Math.abs(sign))
+ const wrap=mix(p.wrapStart,p.wrapBase,smooth((u-.10)/.38))*(1+.16*smooth((pos-15.4)/.6))*(.88+.17*dep)*(1+.07*disc-.05*sign)
+ const theta=p.thetaMid + sign*.20 + p.twist*Math.sin(u*Math.PI) + (v-.5)*wrap*Math.PI
  const fold=1+p.fold*(.18*Math.cos(3*theta+u*7.2)+.09*Math.sin(5*theta-u*3.8))*emerge
  const r=rad*fold
  const pos0=c.clone().addScaledVector(side,Math.cos(theta)*r).addScaledVector(vert,Math.sin(theta)*r)

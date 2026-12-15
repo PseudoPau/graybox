@@ -9,9 +9,11 @@ export const DEPOSIT_PALETTE=[0x275856,0x86b5a6,0xe4bf81,0x657348,0x191c23,0xb85
 export function depositionAtPos(pos, inputs = {}){
  const rise=smooth((pos-10.9)/.9)
  const fall=1-smooth((pos-15.55)/1.0)
+ const base=rise*fall
  const disc=clamp(inputs.disc ?? 0)
  const imprint=Math.abs(clamp(inputs.imprint ?? 0, -1, 1))
- return clamp(rise*fall*(1+.16*disc+.10*imprint))
+ // Keep headroom: the field is a carrier for event changes, never a hard 1 by 11.8.
+ return clamp(base*(.72+.20*disc+.08*imprint))
 }
 export function depositionAtZ(z){return depositionAtPos(-z/14)}
 export function depositThickness(pos){return .16+.95*depositionAtPos(pos)}
