@@ -1,0 +1,15 @@
+{
+  "method": "ordinary-speed forward pass (1x); stills paused at the stated target positions; no seek/debug",
+  "baseline": {
+    "firstNoScaleReference": {"target": 14.4, "note": "the inner membrane wall fills most of the frame and has no readable scale; only a residual shore at the left edge"},
+    "firstStudioRecognizable": {"target": 15.0, "note": "the window/bookshelf silhouette is first identifiable as a studio, but still a faint ghost"},
+    "firstClearStudio": {"target": 15.4, "note": "window, table and bookshelf read together; still faded"}
+  },
+  "candidate": {
+    "firstStudioLine": {"target": 14.4, "note": "the tear reveals window/desk fragments and the first studio edge; its hem is visible"},
+    "firstCoherentStudio": {"target": 14.9, "note": "window, table and bookshelf are readable through the membrane opening; not a full room fade yet"},
+    "firstFullStudio": {"target": 15.4, "note": "studio is full and framed by the opening; F-005 is sewn to the tear lip"},
+    "paperRelation": {"id": "F-005", "target": 15.6, "note": "底片 is moved to pos 15.6; its three threads terminate on the tear lip; real click passes"},
+    "studioClearOfF005": {"target": 16.2, "note": "F-005 has passed behind the camera; the giant filmstrip no longer floats in the studio; A-005 window image is readable"}
+  }
+}

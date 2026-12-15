@@ -15,6 +15,18 @@ export const STREAM_DEFAULTS={
 }
 
 export function streamParams(overrides={}){return {inputs:{disc:0,imprint:0},...STREAM_DEFAULTS,...overrides}}
+// D089 · one longitudinal tear aligned with the studio window line.
+// The studio window centre sightline meets the near shell around (u .40, v .51);
+// the window-left line meets the distal shell near (u .88–.99, v .64).
+// F-005 is moved to pos 15.6 and its three threads are sewn into the far lip of
+// this same tear (banks.js: nearestTearPoint). No second aperture is introduced.
+export const D089_TEAR={u0:.395,u1:.43,uRise1:.88,vFar:.64,half:.0028};
+export function tearV(u){
+ if(u<D089_TEAR.u0||u>0.995)return null
+ if(u<=D089_TEAR.u1)return clamp(.51+(u-.40)*1.5,.50,.56)
+ if(u<D089_TEAR.uRise1){const t=clamp((u-D089_TEAR.u1)/(D089_TEAR.uRise1-D089_TEAR.u1));return mix(.555,D089_TEAR.vFar,smooth(t))}
+ return D089_TEAR.vFar
+}
 
 export function streamPos(u,p){return mix(p.posStart,p.posEnd,clamp(u))}
 export function streamCenter(u,p,T){
@@ -121,21 +133,72 @@ export function nearestStreamPoint(T,p,target){
  for(let j=0;j<=80;j++){const v=j/80,s=sampleStream(u,v,p,T);const d=s.pos.distanceToSquared(target);if(d<bd){bd=d;best={pos:s.pos.clone().addScaledVector(s.normal,.02),normal:s.normal.clone(),u,v}}}
  return best
 }
+export function buildTearFibers(T,p){
+ const group=new T.Group()
+ const add=(points,color,radius,opacity=.9)=>{
+  if(points.length<2)return
+  const g=new T.TubeGeometry(new T.CatmullRomCurve3(points),Math.min(48,points.length*2),radius,5,false)
+  group.add(new T.Mesh(g,new T.MeshBasicMaterial({color,transparent:true,opacity})))
+ }
+ for(const side of [-1,1]){
+  const pts=[]
+  for(let i=0;i<=52;i++){
+   const u=.402+(.588*i)/52,v=tearV(u);if(v===null)continue
+   const s=sampleStream(u,clamp(v+side*.0044),p,T)
+   pts.push(s.pos.clone().addScaledVector(s.normal,.026))
+  }
+  add(pts,side<0?0xf3dfb5:0xd8b16b,.0052,.86)
+ }
+ for(let k=0;k<18;k++){
+  const u=.414+k*.0315,v=tearV(u);if(v===null)continue
+  const side=k%2?1:-1,pts=[]
+  for(let i=0;i<=4;i++){
+   const uu=clamp(u+i*.0035),vv=tearV(uu);if(vv===null)break
+   const s=sampleStream(uu,clamp(vv+side*(.005+.003*Math.sin(i*1.7+k))),p,T)
+   pts.push(s.pos.clone().addScaledVector(s.normal,.055+.018*i))
+  }
+  add(pts,k%3?0xf7e9c8:0xc9a15f,.0034,.72)
+ }
+ return group
+}
+export function nearestTearPoint(T,p,target,side=-1){
+ const u=clamp((-target.z/14-p.posStart)/(p.posEnd-p.posStart))
+ const v=tearV(u);if(v===null)return null
+ const s=sampleStream(u,clamp(v+side*.0044),p,T)
+ return {pos:s.pos.clone().addScaledVector(s.normal,.02),normal:s.normal.clone(),u,v}
+}
+function tearShader(material){
+ const tearWidth=D089_TEAR.half.toFixed(4)
+ material.onBeforeCompile=shader=>{
+  shader.vertexShader='varying vec2 vTearUv;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvTearUv=uv;')
+  shader.fragmentShader='varying vec2 vTearUv;\n'+shader.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+   float tu=vTearUv.x,tv=vTearUv.y,path;
+   if(tu<.43){path=.51+(tu-.40)*1.5;}
+   else if(tu<.88){float t=clamp((tu-.43)/.45,0.,1.);t=t*t*(3.-2.*t);path=.555+(.64-.555)*t;}
+   else {path=.64;}
+   if(tu>.395&&tu<.995&&abs(tv-path)<${tearWidth})discard;
+  `)
+ }
+ material.customProgramCacheKey=()=> 'd089-tear-v2'
+}
 export function createStreamMembrane(T,params,opts={}){
  const group=new T.Group()
  let p=streamParams(params)
  const material=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.5,metalness:.05})
+ tearShader(material)
  const mesh=new T.Mesh(buildStreamGeometry(T,p,opts.segmentsU,opts.segmentsV),material)
  group.add(mesh)
  let fibers=buildStreamFibers(T,p,opts.fibers||p.fibers);group.add(fibers)
  let roots=buildStreamRoots(T,p,opts.roots??9);group.add(roots)
+ let hem=buildTearFibers(T,p);group.add(hem)
  function rebuild(next = {}) {
   p = streamParams({...p, ...next, inputs: {...p.inputs, ...(next.inputs || {})}})
   const old = mesh.geometry; mesh.geometry = buildStreamGeometry(T, p, opts.segmentsU, opts.segmentsV); old.dispose()
-  for (const g of [fibers, roots]) { group.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose() }) }
+  for (const g of [fibers, roots, hem]) { group.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose() }) }
   fibers = buildStreamFibers(T, p, opts.fibers || p.fibers)
   roots = buildStreamRoots(T, p, opts.roots ?? 9)
-  group.add(fibers, roots)
+  hem = buildTearFibers(T, p)
+  group.add(fibers, roots, hem)
   return p
  }
  return {group,mesh,get fibers(){return fibers},get roots(){return roots},get params(){return p},rebuild}

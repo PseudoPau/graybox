@@ -1,0 +1,39 @@
+{
+  "viewport": "1440x900",
+  "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "mode": "ordinary route; progress UI only; no debug/seek",
+  "targets": [
+    13.5,
+    14.2,
+    14.4,
+    14.6,
+    14.9,
+    15,
+    15.2,
+    15.4,
+    15.6,
+    15.8,
+    16,
+    16.2,
+    16.4
+  ],
+  "actual": {
+    "15": 15.01531278,
+    "16": 16.0163122,
+    "13.5": 13.515394259999999,
+    "14.2": 14.216399260000001,
+    "14.4": 14.415699,
+    "14.6": 14.616338239999997,
+    "14.9": 14.91913668,
+    "15.2": 15.216862879999999,
+    "15.4": 15.418412980000001,
+    "15.6": 15.615462359999999,
+    "15.8": 15.814762100000001,
+    "16.2": 16.2156298,
+    "16.4": 16.41492954
+  },
+  "errors": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}

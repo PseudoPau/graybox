@@ -1,0 +1,20 @@
+{
+  "viewport": "1440x900",
+  "renderer": "ANGLE Metal, Intel UHD Graphics 630",
+  "speed": "1x default",
+  "mode": "ordinary route; progress UI only; no debug/seek",
+  "forward": {
+    "targetStart": 13.5,
+    "targetEnd": 16.4,
+    "actualStart": 13.502999419999998,
+    "actualEnd": 16.40403494
+  },
+  "reverse": {
+    "actualStart": 16.43668302,
+    "actualEnd": 13.496801999999999
+  },
+  "errors": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "finishedAt": "2026-12-15T11:48:06.613Z"
+}

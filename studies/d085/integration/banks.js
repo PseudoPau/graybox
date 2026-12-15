@@ -505,7 +505,9 @@ function anchorThreads(){
   if(!centerAttach)continue
   for(const [dx,dy,opacity] of [[0,0,.78],[0,span*.28,.62],[0,-span*.28,.62]]){
    const start=target.clone();start.x+=dx;start.y+=dy
-   const a=nearestStreamPoint(T,streamRoute.params,start)||centerAttach
+   // D089 · F-005's three threads end on the tear lip instead of inside the opening.
+   const tearAttach=id==='F-005'?nearestTearPoint(T,streamRoute.params,start,dy>0?1:-1):null
+   const a=tearAttach||nearestStreamPoint(T,streamRoute.params,start)||centerAttach
    const mesh=new T.Mesh(new T.CylinderGeometry(.0085,.0085,1,5),new T.MeshBasicMaterial({color:0x4b3b2e,transparent:true,opacity}))
    scene.add(mesh);paperThreads.push({id,at,mesh,dx,dy,attach:a.pos.clone()})
    placePaperThread(paperThreads[paperThreads.length-1],start,a.pos)
