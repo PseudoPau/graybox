@@ -20,11 +20,7 @@ Graybox 2.0 将持续的艺术创作转化为可执行的空间生产任务。�
 
 成果是面向奇观场景的设计与建模自动化生产管线，以及由此构建的多尺度交互世界原型。自动化指生产执行，不替代作者的方向定义与艺术验收。
 
-| 阶段记录 | 实际成果 |
-| --- | --- |
-| [Continuous World / D071](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/STATUS.md) | +9 至 −9 共 19 个尺度状态的实机捕获与往返测试；记录中位帧率 59.88 fps（该次测试环境） |
-| [D086 空间审计](https://github.com/PseudoPau/graybox/blob/65f11de9/studies/d085/handoff/dsh/experience/D086-AUDIT.md) | 38 个停点的全航程空间审计及连续正反航检查 |
-| [D087 空间生产](https://github.com/PseudoPau/graybox/blob/66d1c5ea/studies/d085/handoff/codex/D087-CODEX-HANDOFF.md) | 共享沉积场与连续膜面生成；该分支数据契约检查记录 68 件作品、71 个部件 |
+生产方法的价值在于将专业空间设计知识转化为可复用的生产能力，使作者能够从直接制作转向系统设计、创作决策与质量控制。具体场景、运行性能与审计记录保留在各阶段的工程档案中。
 
 [空间生产方法](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/SPATIAL-PRODUCTION-METHOD.md) · [World Building System](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/WORLD-BUILDING-SYSTEM.md) · [D087 集成候选审查](https://github.com/PseudoPau/graybox/blob/integration/d087-source-candidate/studies/d085/handoff/codex/D087-REVIEW.md)
 
