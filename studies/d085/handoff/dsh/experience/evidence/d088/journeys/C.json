@@ -1,0 +1,39 @@
+{
+  "observed": {
+    "pos": 5.84,
+    "imprint": 0.7913703225500922,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": []
+  },
+  "reversing": {
+    "pos": 5.3538679989876155,
+    "imprint": 0.7913703225500922,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": false,
+    "speed": -0.9999999662538669,
+    "found": []
+  },
+  "forward": {
+    "pos": 6.271659500000002,
+    "imprint": 0.7913703225500922,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": false,
+    "speed": 0.9999999999999983,
+    "found": []
+  },
+  "errs": []
+}
