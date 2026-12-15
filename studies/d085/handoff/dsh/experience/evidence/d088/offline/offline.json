@@ -1,0 +1,58 @@
+{
+  "dual": {
+    "load": 4355,
+    "init": {
+      "pos": 0,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0,
+      "found": []
+    },
+    "run": {
+      "pos": 0.09711626040068856,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0.9956175616123941,
+      "found": []
+    },
+    "errs": []
+  },
+  "standalone": {
+    "load": 4582,
+    "init": {
+      "pos": 0,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0,
+      "found": []
+    },
+    "run": {
+      "pos": 0.10463720712677858,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0.9968953366767779,
+      "found": []
+    },
+    "errs": []
+  }
+}
