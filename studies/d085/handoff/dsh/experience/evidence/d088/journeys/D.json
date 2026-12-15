@@ -1,0 +1,101 @@
+{
+  "afterTwo": {
+    "run": 3,
+    "found": {
+      "A-010": 2
+    },
+    "drawings": [
+      {
+        "id": "H-001",
+        "run": 1,
+        "base": 60,
+        "strokes": 1,
+        "profile": "trace"
+      },
+      {
+        "id": "H-002",
+        "run": 2,
+        "base": 67,
+        "strokes": 1,
+        "profile": "trace"
+      }
+    ]
+  },
+  "reloadState": {
+    "pos": 0,
+    "imprint": 0,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": false,
+    "speed": 0,
+    "found": [
+      "A-010"
+    ]
+  },
+  "book": {
+    "open": true,
+    "story": "A 艺术　 B 建筑绘图　 C 方法　 D 工具　 F 载体　 H 航行者手稿。馆藏图像与绘图研究。林中拾到的植物，可以在原画里找到它生长的位置。沿途图源 · ",
+    "h": [
+      "H-001　·　两张大陆",
+      "H-002　·　红车经过"
+    ]
+  },
+  "beforeReset": {
+    "pos": 10.4,
+    "imprint": 0,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": [
+      "A-010"
+    ]
+  },
+  "afterReset": {
+    "run": 3,
+    "found": {},
+    "drawings": [
+      "H-001",
+      "H-002"
+    ]
+  },
+  "afterReload": {
+    "run": 3,
+    "found": [],
+    "drawings": [
+      {
+        "id": "H-001",
+        "run": 1,
+        "base": 60,
+        "strokes": 1,
+        "profile": "trace"
+      },
+      {
+        "id": "H-002",
+        "run": 2,
+        "base": 67,
+        "strokes": 1,
+        "profile": "trace"
+      }
+    ],
+    "state": {
+      "pos": 0,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0,
+      "found": []
+    }
+  },
+  "errs": []
+}
