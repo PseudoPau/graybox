@@ -1,0 +1,163 @@
+{
+  "rec": {
+    "defaultCruise": {
+      "pos": 0.13415184129666788,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0.9991951462708702,
+      "found": []
+    },
+    "wDown": {
+      "pos": 0.3287104741936328,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 2.944489306226814,
+      "found": []
+    },
+    "wUp": {
+      "pos": 0.45069090901500786,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 1.0493064376708792,
+      "found": []
+    },
+    "wS": {
+      "pos": 0.5055470869772528,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": -2.4018918711074417,
+      "found": []
+    },
+    "sUp": {
+      "pos": 0.59924283974559,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 2.7684132536260453,
+      "found": []
+    },
+    "pause": {
+      "pos": 0.6457432631096672,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": true,
+      "speed": 0,
+      "found": []
+    },
+    "pauseHeld": {
+      "pos": 0.6457432631096672,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": true,
+      "speed": 0,
+      "found": []
+    },
+    "resume": {
+      "pos": 0.6859750563466841,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0.9376318156613123,
+      "found": []
+    },
+    "reverse": {
+      "pos": 0.6529293623200321,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": -0.9725323840349388,
+      "found": []
+    },
+    "book": {
+      "beforeBook": {
+        "pos": 0.6465120525720656,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": false,
+        "speed": -0.9796545416620431,
+        "found": []
+      },
+      "duringBook": {
+        "pos": 0.6465120525720656,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": false,
+        "speed": -0.9796545416620431,
+        "found": []
+      }
+    },
+    "afterBook": {
+      "pos": 0.6074639666216715,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": -0.9966369183563771,
+      "found": []
+    },
+    "afterBlur": {
+      "pos": 0.5599000344448951,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": -0.999617869188501,
+      "found": []
+    }
+  },
+  "errs": []
+}
