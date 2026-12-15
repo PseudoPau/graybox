@@ -10,6 +10,24 @@
 
 *航行视觉研究，非运行截图。*
 
+## Graybox 2.0 / AI + PCG 空间生产
+
+Graybox 2.0 将持续的艺术创作转化为可执行的空间生产任务。作者负责系统架构、创作方向、体验与产品定义、审美判断及验收；Agent 与程序承担场景设计深化、建模、资产制作、运行时实现、集成与技术检查。作者以一组生产 Package（Skill + Reference）传递专业知识与设计意图。
+
+- **Reference**：艺术与建筑制图参考、视觉分镜、空间关系、构造和材料依据，定义需要达到的效果。
+- **Skill**：空间构造与生成方法、可执行算法、参数与约束、资产接口及检查方法，定义如何生产。
+- **生产闭环**：创作意图 → Package → Agent 任务分工 → 几何与资产生成 → 实时场景集成 → 运行检查 → 作者验收与下一轮迭代。
+
+成果是面向奇观场景的设计与建模自动化生产管线，以及由此构建的多尺度交互世界原型。自动化指生产执行，不替代作者的方向定义与艺术验收。
+
+| 阶段记录 | 实际成果 |
+| --- | --- |
+| [Continuous World / D071](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/STATUS.md) | +9 至 −9 共 19 个尺度状态的实机捕获与往返测试；记录中位帧率 59.88 fps（该次测试环境） |
+| [D086 空间审计](https://github.com/PseudoPau/graybox/blob/65f11de9/studies/d085/handoff/dsh/experience/D086-AUDIT.md) | 38 个停点的全航程空间审计及连续正反航检查 |
+| [D087 空间生产](https://github.com/PseudoPau/graybox/blob/66d1c5ea/studies/d085/handoff/codex/D087-CODEX-HANDOFF.md) | 共享沉积场与连续膜面生成；该分支数据契约检查记录 68 件作品、71 个部件 |
+
+[空间生产方法](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/SPATIAL-PRODUCTION-METHOD.md) · [World Building System](https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/WORLD-BUILDING-SYSTEM.md) · [D087 集成候选审查](https://github.com/PseudoPau/graybox/blob/integration/d087-source-candidate/studies/d085/handoff/codex/D087-REVIEW.md)
+
 ## 01 / 作品与研究
 
 | 作品 | 入口 | 当前开发或研究来源 |
