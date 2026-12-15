@@ -1,6 +1,6 @@
 # D088 · Phase 1 集成与运行验证
 
-**工作分支**：`dsh/d088-experience-finish`。本地以 D087 最终证据提交 `c0e3f63`（内容对应远端 D087 head `66d1c5e`）为祖先，叠加源码候选 `63651643042d3b7580069e73261f8a286e0ff3bc` 的运行时/集成源码（`archive.template`、`integration/{build,banks,inside,deposition,stream-membrane,manuscript}.js`、`smoke.cjs`、`d086-check.cjs`、`capture-voyage.cjs`）；D087 的页面/证据保留作为历史，D088 以源码候选为运行时基线。远端 fetch 在多次尝试后仍因仓库传输过大失败；最终远程分支需要由候选基线走 API/git 重建，源码文件本身已与此前读取的候选版本核对。
+**工作分支**：`dsh/d088-experience-finish`。本地以 D087 最终证据提交 `c0e3f63`（内容对应远端 D087 head `66d1c5e`）为祖先，叠加源码候选 `63651643042d3b7580069e73261f8a286e0ff3bc` 的运行时/集成源码（`archive.template`、`integration/{build,banks,inside,deposition,stream-membrane,manuscript}.js`、`smoke.cjs`、`d086-check.cjs`、`capture-voyage.cjs`）；D087 的页面/证据保留作为历史，D088 以源码候选为运行时基线。远端 `dsh/d088-experience-finish` 已从候选 `6365164` 建立父线；git pack 多次因传输/体积失败，故最终用 GitHub Git Data/Contents API 将源码、重建 HTML、公开页面与视频写入该分支。远端分支只有候选基线和 D088 相关文件，不包含本地 D087 私有证据；完整原始证据仍在本地 worktree。
 
 **依赖**：最终构建改用 **three 0.187.0 + esbuild 0.28.2**（与源码候选报告一致）；本地 node_modules 通过 `/tmp/d088-deps` 安装。构建命令：
 
@@ -47,3 +47,9 @@ NODE_PATH=/tmp/d088-deps/node_modules:/Users/zhwei/Documents/dev/spatial-canvas/
 - 触控板/真实 MacBook 尚未和 Safari/iOS 同测。
 - 作者尚需确认 T02 桥的透明溶入是否作为最终美术；以及 C 稿保留大量留白的尺度。
 - Codex 独立验收尚未开始；本轮不能自称 release。
+
+## 远端交付
+
+- 远端分支父线：`integration/d087-source-candidate` `6365164`；首批源码 commit `54eb220`，重建 HTML `eef4d5a`，随后公开页面/构建/视频通过 Contents API 写入（head 见交付消息）。
+- 本地完整候选：分支 `dsh/d088-experience-finish`（HEAD 见交付消息，含完整 `evidence/d088/`）；远端公开页面与本地页面内容一致，但本地的原始逐点证据目录未全部复制到远端。
+- 未合并 main、未发布 Pages；等待 Codex 独立验收和作者美术判断。
