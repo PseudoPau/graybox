@@ -1,0 +1,58 @@
+{
+  "arrival": {
+    "state": {
+      "pos": 17.86,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": true,
+      "pause": true,
+      "speed": 0,
+      "found": []
+    },
+    "bookOpen": false,
+    "beginText": "翻开收藏册",
+    "beginHidden": false
+  },
+  "paperVisible": true,
+  "afterSeal": {
+    "state": {
+      "pos": 0.06943478535742728,
+      "imprint": 0,
+      "stream": {
+        "disc": 0,
+        "imprint": 0
+      },
+      "end": false,
+      "pause": false,
+      "speed": 0.9843118558252355,
+      "found": []
+    },
+    "logOpen": false,
+    "run": 2,
+    "drawings": [
+      {
+        "id": "H-001",
+        "run": 1,
+        "baseLen": 60,
+        "strokesLen": 1,
+        "linesLen": 61,
+        "profile": "trace"
+      }
+    ]
+  },
+  "reloadRun": 2,
+  "reloadDrawings": [
+    {
+      "id": "H-001",
+      "base": 60,
+      "strokes": 1
+    }
+  ],
+  "hEntriesInBook": [
+    "H-001　·　两张大陆"
+  ],
+  "errs": []
+}
