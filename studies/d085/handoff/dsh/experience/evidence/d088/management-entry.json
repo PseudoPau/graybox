@@ -1,0 +1,41 @@
+{
+  "head": "整体体验收束",
+  "frame": {
+    "src": "http://127.0.0.1:8030/studies/d088/LivingArchive.html",
+    "ready": false,
+    "title": "GRAY BOOKS　／　潮汐档案"
+  },
+  "links": [
+    "LivingArchive.html",
+    "LivingArchive.standalone.html",
+    "forward.webm",
+    "reverse.webm",
+    "contact-sheet.jpg",
+    "docs/D088-CODEX-HANDOFF.md",
+    "LivingArchive.standalone.html",
+    "bridge-5_84.png",
+    "bridge-6_3.png",
+    "t02-side-after.png",
+    "field-compare.jpg",
+    "docs/D088-EVENT-AUDIT.md",
+    "docs/D088-EVENT-AUDIT.md",
+    "all-36.png",
+    "docs/D088-JOURNEY-REVIEW.md",
+    "forward.webm",
+    "journey-h-001.png",
+    "docs/D088-JOURNEY-REVIEW.md",
+    "docs/D088-PERFORMANCE.md",
+    "performance.json",
+    "offline.json",
+    "docs/D088-INTEGRATION.md",
+    "docs/D088-INTEGRATION.md",
+    "docs/D088-EVENT-AUDIT.md",
+    "docs/D088-JOURNEY-REVIEW.md",
+    "docs/D088-PERFORMANCE.md",
+    "docs/D088-AUTHOR-DECISIONS.md",
+    "docs/D088-CODEX-HANDOFF.md"
+  ],
+  "errs": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}
