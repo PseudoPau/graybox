@@ -1,0 +1,63 @@
+{
+  "observation": {
+    "pos": 5.84,
+    "imprint": 0.826725651852047,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": []
+  },
+  "afterA010": {
+    "pos": 11.6,
+    "imprint": 0.826725651852047,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": [
+      "A-010",
+      "A-004"
+    ]
+  },
+  "afterB004": {
+    "pos": 17.25,
+    "imprint": 0.826725651852047,
+    "stream": {
+      "disc": 0,
+      "imprint": 0
+    },
+    "end": false,
+    "pause": true,
+    "speed": 0,
+    "found": [
+      "A-010",
+      "A-004",
+      "B-004"
+    ]
+  },
+  "sealed": {
+    "run": 2,
+    "found": {
+      "A-010": 1,
+      "A-004": 1,
+      "B-004": 1
+    },
+    "imprint": 0.817619575630669,
+    "drawing": [
+      {
+        "id": "H-001",
+        "baseLen": 70,
+        "strokesLen": 1,
+        "profile": "trace"
+      }
+    ]
+  },
+  "errs": []
+}
