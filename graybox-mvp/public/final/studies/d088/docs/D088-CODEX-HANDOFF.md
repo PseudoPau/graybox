@@ -4,10 +4,11 @@
 
 ## 入口与构建
 
-- 分支：`dsh/d088-experience-finish`（最终 commit 见交付消息；源码子集来自 `integration/d087-source-candidate` `6365164`；由于仓库传输失败，远端父线需与 D088 交付消息核对）。
+- 分支：`dsh/d088-experience-finish`。远端父线是 `integration/d087-source-candidate` `6365164`（Git/Contents API 建立；首批源码 commit `54eb220`）；本地完整候选同分支，包含完整原始证据。最终 head 见交付消息。
 - 本地完整构装：`studies/d085/LivingArchive.html + plan-data.js`；单文件离线版在交付目录。
 - 依赖：`three 0.187.0`、`esbuild 0.28.2`；命令见 `D088-INTEGRATION.md`。
-- 站点入口：`graybox-mvp/public/final/studies/d088/index.html`（交付后生成）。
+- 站点入口：`graybox-mvp/public/final/studies/d088/index.html`（本地与远端分支均已生成，含双/单文件、视频、contact sheet 与文档）。
+- 完整原始证据只在本地 worktree；远端分支包含公开页面、关键图像、视频、性能 JSON 与六份文档。
 
 ## 必须先独立复跑的项
 
