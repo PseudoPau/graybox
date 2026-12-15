@@ -1,0 +1,13 @@
+{
+  "machine": "macOS 15.8.3, x86_64",
+  "browser": "Google Chrome 159 headless, Playwright",
+  "launchArgs": ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"],
+  "viewport": "1440x900 (stills/performance), 960x540 (full voyage recordings)",
+  "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+  "speed": "1x default",
+  "input": "ordinary UI: #begin / #hold / #reverse and real mouse clicks; no debug parameter and no seek for recorded routes",
+  "baseline": "D089 candidate dsh/d089-membrane-arrival@655c21c598f5336e224c7ea9f297907056be9c3d",
+  "baselinePage": "D089 655c source rebuilt locally for D090 regression; served at http://127.0.0.1:8034/LivingArchive.html",
+  "finalPage": "D090 final build; served at http://127.0.0.1:8031/LivingArchive.html",
+  "softwareRenderer": "not measured for D090; D089 recorded SwiftShader below 5fps in T04. Software rendering cannot substitute for this hardware evidence."
+}

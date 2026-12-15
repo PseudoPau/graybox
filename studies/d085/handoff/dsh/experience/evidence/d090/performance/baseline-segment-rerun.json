@@ -1,0 +1,18 @@
+{
+  "url": "http://127.0.0.1:8034/LivingArchive.html",
+  "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "viewport": "1440x900",
+  "mode": "ordinary route; no debug/seek; rAF intervals inside 13.5–16.4",
+  "first": 13.503838839999998,
+  "lastPos": 16.400373639999998,
+  "frames": 1278,
+  "medianMs": 16.7,
+  "p95Ms": 16.8,
+  "maxMs": 116.7,
+  "meanMs": 16.809,
+  "errors": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "finishedAt": "2026-12-15T15:36:24.961Z"
+}

@@ -1,0 +1,16 @@
+{
+  "viewport": "960x540",
+  "mode": "ordinary speed; UI buttons only; no debug/seek",
+  "forward": {
+    "sec": 135.28,
+    "pos": 17.85967852
+  },
+  "reverse": {
+    "sec": 134.75,
+    "pos": 0.008131658
+  },
+  "errors": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "finishedAt": "2026-12-15T15:25:53.206Z"
+}

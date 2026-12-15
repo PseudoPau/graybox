@@ -541,7 +541,8 @@ const paperFlocks=createPaperFlocks(T);scene.add(paperFlocks)
 if(typeof window!=='undefined'){window.__dshUnderwater=underwaterWorks;window.__dshBirds=paperFlocks}
 let portalFrame=0,discFrame=0
 function artEvents(dt){
- const bridgeFadeValue=1-smooth((pos-5.9)/.65)
+ // D090 · finish the stone dissolve before the 6.2 pass-through; the T02 line skeleton remains.
+ const bridgeFadeValue=1-smooth((pos-5.95)/.24)
  for(const m of bridgeFade.materials){m.opacity=bridgeFadeValue;m.depthWrite=bridgeFadeValue>.985}
  sections[6].visible=bridgeFadeValue>.002
  portalEvent.visible=pos>4.9&&pos<7.3
