@@ -1,5 +1,6 @@
 Final D090 build:
-- node contracts/check.cjs -> 68 works 71 parts
-- node smoke.cjs -> PASS valley finds; PASS manual ending and reset; PASS overlapping directions and blur; PASS braking and reversal at 12/30/60/120 Hz; PASS paused observation and retracing
+- node contracts/check.cjs -> 68 works 71 parts (full worktree)
+- node smoke.cjs -> PASS preserved manuscript; PASS valley finds; PASS manual ending and reset; PASS overlapping directions and blur; PASS braking and reversal at 12/30/60/120 Hz; PASS paused observation and retracing
 - node d086-check.cjs -> PASS reload, return, projection, reset and sealed lines [ 0.977664992759482, 0.9974983380800791, 1, 67 ]
 - browser verification: F-003 14.248, F-004 15.248, F-005 15.618, B-004 17.269 all real clicks; seal run 2; H-001 base=67 strokes=1; second voyage H-001 world button + book entry; errors only favicon 404
+- clean build: reproduced committed HTML/plan-data byte-for-byte from remote code commit 644ce40 with fresh three@0.187.0 + esbuild@0.28.2; see ../build-repro.txt

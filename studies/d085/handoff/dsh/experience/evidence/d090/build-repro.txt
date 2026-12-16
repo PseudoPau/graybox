@@ -1,0 +1,15 @@
+D090 clean build reproduction — 2026-12-16
+Environment: macOS 15.8.3 x86_64, Node v24.15.0, npm 12.0.1
+Remote code: dsh/d090-experience-refinement @ 644ce408d929ad5e2b758e939959f206e27c5f93
+Dependencies (fresh install): three@0.187.0, esbuild@0.28.2
+Clean checkout: partial clone HEAD 644ce40, only build inputs checked out
+Command: cd studies/d085 && NODE_PATH=/tmp/d090-deps-clean/node_modules node integration/build.cjs
+Result: exit 0
+LivingArchive.html 12345837 bytes SHA256 2acfd4f2d215581db551000f55618370b11de84ceb630581da23f1df46be08f0
+plan-data.js     4827956 bytes SHA256 1d653821c8b653baac772d55e9f9c63eb260baf7ade286436681882d7aa9b1fc
+Committed outputs matched exactly.
+Smoke clean checkout: 6 labelled PASS (preserved manuscript; valley finds; manual ending and reset; overlapping directions and blur; braking and reversal at 12/30/60/120 Hz; paused observation and retracing)
+d086-check clean checkout: PASS reload, return, projection, reset and sealed lines
+Full worktree contracts: 68 works 71 parts
+Build input parity: 313 files match remote Git blob hashes (0 missing, 0 mismatched)
+Full commands and notes: ../D090-BUILD.md

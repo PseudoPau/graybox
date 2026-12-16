@@ -1,7 +1,7 @@
 # D090 · Experience Refinement · DSH 交付
 
 **基线**：`dsh/d089-membrane-arrival@655c21c598f5336e224c7ea9f297907056be9c3d`。
-**分支**：`dsh/d090-experience-refinement`（从上述基线建立；本轮停在候选，待 Dot/作者验收；不合并 main、不发布 Pages）。
+**分支**：`dsh/d090-experience-refinement`（从上述基线建立；作者已原则上接受，作为下一轮集成基线；分支在确认后冻结，等待 Codex / Dot 集成及作者整体验收；不合并 main、不发布 Pages）。
 **范围**：完整 0–17.86 正航/倒航走查 + 三项完成度修复。没有新增玩法、场景、藏品或交互方式；没有改材料场/全局架构、手稿、收藏、封存或全局事件接口。
 
 ## 1. 全程走查与前三项
@@ -39,7 +39,7 @@
 ## 3. 验证
 
 - **构建**：`studies/d085/LivingArchive.html` 由 `integration/build.cjs` 重建（12,345,837 B）；`plan-data.js` 未变（4,827,956 B）。
-- **契约/回归**：最终构建上重跑 `contracts/check.cjs` → `68 works 71 parts`；`smoke.cjs` 五项通过；`d086-check.cjs` → `PASS reload, return, projection, reset and sealed lines`。
+- **契约/回归**：完整工作树上重跑 `contracts/check.cjs` → `68 works 71 parts`；`smoke.cjs` 六项通过（preserved manuscript / valley finds / manual ending and reset / overlapping directions and blur / braking and reversal / paused observation and retracing）；`d086-check.cjs` → `PASS reload, return, projection, reset and sealed lines`。
 - **真实点击**（1440×900，普通路线，无 debug/seek）：F-003（描图纸）14.248、F-004（蓝晒图）15.248、F-005（底片）15.618、B-004（无尽之屋）17.268 全部可见且点击成功；计数 1/36→4/36。到 17.86 后打开收藏册、实际拖一笔、封存：run 2，`found` 含 F-003/F-004/F-005/B-004，`H-001` 的 `base=67`、`strokes=1`；第二航 2.39 处出现 `第 1 航的手稿` 按钮和 H-001 铜线，收藏册中有 `H-001 · 两张大陆`。原始记录：`evidence/d090/verify/verify.json` 及截图。
 - **完整航行**：两边各录 960×540、无 debug/无 seek 的完整正航+倒航；D089 基线 135.282s/134.755s，D090 候选 135.280s/134.750s。两侧控制台只有 favicon 404。倒航另有 `baseline/full/reverse-contact-sheet.png`、`final/full/reverse-contact-sheet.png`。
 - **性能**：见 `D090-PERFORMANCE.md`；1440×900 普通整程 D089/D090 中位数均为 16.7ms、p95 均为 33.4ms（D089 5511、D090 5707 个间隔，均值 24.716/23.841ms；完整数据在两个 `*-full.json`）。13.5–16.4 同法重测：D089 16.7/16.8ms，D090 16.7/16.8ms；D089 已交付文件里的旧 33.3ms 在本轮没有复现，报告里单独列出。没有把 fps 目标当作测量。
@@ -55,17 +55,19 @@
 
 ## 5. 复现
 
-在 `studies/d085`：
+在仓库的 `studies/d085`：
 
 ```bash
-NODE_PATH=/tmp/d088-deps/node_modules:/Users/zhwei/Documents/dev/spatial-canvas/node_modules:/Users/zhwei/Documents/dev/graybox/eyes/node_modules \
-  node integration/build.cjs
+# 一次性的干净依赖目录（精确版本；不依赖 /tmp/d088-deps）
+npm install --prefix /tmp/graybox-d090-deps --no-audit --no-fund \
+  --no-package-lock --save-exact three@0.187.0 esbuild@0.28.2
+NODE_PATH=/tmp/graybox-d090-deps/node_modules node integration/build.cjs
 python3 -m http.server 8031 --bind 127.0.0.1
 # http://127.0.0.1:8031/LivingArchive.html
 ```
 
-证据：`evidence/d090/{baseline,final,compare,verify,performance,scripts}`。两边的完整视频是 `baseline/full/{forward,reverse}.webm`、`final/full/{forward,reverse}.webm`；五点上下的对照是 `compare/top3-before-after.png`。
+干净复现与依赖细节见 `D090-BUILD.md`；冻结确认与遗留分诊见 `D090-RELEASE-CHECK.md`。证据：`evidence/d090/{baseline,final,compare,verify,performance,scripts}`。两边的完整视频是 `baseline/full/{forward,reverse}.webm`、`final/full/{forward,reverse}.webm`；五点上下的对照是 `compare/top3-before-after.png`。
 
 ## 6. 交付状态
 
-停在 `dsh/d090-experience-refinement` 候选分支，等待 Dot/作者独立验收；不合并 main、不发布 Pages。上方三项修复的“效果”与桥消退速度需要真实播放器再判断；在作者验收前不宣称完成。
+`dsh/d090-experience-refinement` 已按作者 2026-12-16 的“原则上接受”冻结为下一轮集成基线；本轮确认（石桥普通速度、干净构建、遗留分诊）见 `D090-RELEASE-CHECK.md`，构建细节见 `D090-BUILD.md`。不改产品代码，不合并 main、不发布 Pages；等待 Codex / Dot 集成及作者整体验收。
