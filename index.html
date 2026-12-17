@@ -89,7 +89,7 @@
 #ws-tape{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .ws-question{position:absolute;left:0;right:0;box-sizing:border-box;padding:12px 16px 15px;font-size:clamp(13px,1.04vw,16px);line-height:1.7;font-weight:400;letter-spacing:.01em;white-space:pre-line;overflow-wrap:anywhere;will-change:transform}
 #ws-cutline{position:absolute;left:0;right:0;border-top:1px dashed #eee;display:none;pointer-events:none;z-index:3}
-#ws-paper:hover #ws-cutline{display:block}
+#ws-paper:hover #ws-cutline,#ws-paper.ws-cutting #ws-cutline{display:block}#ws-paper.ws-cutting #ws-cutline{border-top:2px solid #eee;right:auto}#ws-paper.ws-cutting #ws-cutline::after{content:'✂';position:absolute;right:-10px;top:-10px;font-size:16px;color:#fff}
 #ws-floor{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .ws-fragment{position:absolute;overflow:hidden;background:#181818;color:#f5f4ee;box-shadow:1px 2px 5px #0002;transform-origin:50% 100%;pointer-events:none}
 .ws-fragment>.ws-fragment-inner{position:absolute;left:0;right:0;pointer-events:none}
@@ -356,8 +356,8 @@ const $=s=>document.getElementById(s),root=$('ws-root'),device=$('ws-device'),pa
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let active=true,paused=reduced,fed=0,tail=0,next=0,seq=0,blocks=[],speedBoost=0,last=0,raf=0,pieces=[],count=0;
 const gap=10;
-let autoRead=null;
-const naturalSpeed=12, cutMargin=8;
+let autoRead=null, autoCut=null;
+const naturalSpeed=6, cutMargin=8, cutDuration=2.8;
 function makeBlock(){
   const el=document.createElement('div');el.className='ws-question';el.textContent=q[seq%q.length];el.style.visibility='hidden';tape.appendChild(el);
   const h=Math.max(50,el.offsetHeight+gap);const b={a:next,b:next+h,el,seq};next+=h;seq++;blocks.push(b);return b;
@@ -385,19 +385,23 @@ function tick(now){
   raf=0;if(!active)return;
   const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
   if(!document.hidden && (!paused || speedBoost>0)){
-    if(speedBoost>0){
+    if(autoCut){
+      autoCut.elapsed+=dt;
+      line.style.width=(Math.min(1,autoCut.elapsed/cutDuration)*100)+'%';
+      if(autoCut.elapsed>=cutDuration){const y=autoCut.y;autoCut=null;paper.classList.remove('ws-cutting');line.style.width='';cut(y,true);}
+    }else if(speedBoost>0){
       autoRead=null;
       fed+=((paused?0:naturalSpeed)+speedBoost)*dt;
       speedBoost*=Math.exp(-dt*3.4);if(speedBoost<.1)speedBoost=0;
       render();
     }else if(autoRead){
       autoRead.remaining-=dt;
-      if(autoRead.remaining<=0){const y=fed-autoRead.boundary;autoRead=null;cut(y);}
+      if(autoRead.remaining<=0){const y=Math.max(0,fed-autoRead.boundary);autoRead=null;if(reduced){cut(y,true);}else{autoCut={y,elapsed:0};line.style.top=y+'px';line.style.width='0%';paper.classList.add('ws-cutting');}}
     }else{
       const nextFeed=fed+naturalSpeed*dt;
-      const boundary=blocks.find(b=>b.b>tail && b.b+cutMargin>fed && b.b+cutMargin<=nextFeed);
+      const boundary=blocks.find(b=>b.b>tail && b.b+cutMargin<=nextFeed);
       if(boundary){
-        fed=boundary.b+cutMargin;
+        fed=Math.max(fed,boundary.b+cutMargin);
         autoRead={boundary:boundary.b,remaining:Math.min(7,Math.max(3.8,2.5+boundary.el.textContent.length*.085))};
       }else fed=nextFeed;
       render();
@@ -413,7 +417,7 @@ function feed(e){
   else{speedBoost=0;paused=true;syncPause();}
 }
 function syncPause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'继续出纸':'暂停出纸');pause.setAttribute('aria-pressed',String(paused));}
-function cut(y){autoRead=null;
+function cut(y,automatic=false){autoRead=null;autoCut=null;paper.classList.remove('ws-cutting');line.style.width='';
   const rect=paper.getBoundingClientRect(),h=rect.height;
   if(h<18)return;
   y=Math.max(0,Math.min(h-7,y));
@@ -433,11 +437,11 @@ function cut(y){autoRead=null;
   const dx=targetLeft-rect.left,dy=Math.max(0,targetTop-(rect.top+y));
   const dest='translate('+dx+'px,'+dy+'px) rotate('+rotation+'deg) scaleY(.34)';
   fragment.style.transform=dest;
-  if(!reduced&&fragment.animate){fragment.animate([{transform:'none'},{transform:'translate('+(dx*.24+9)+'px,'+dy*.22+'px) rotate(5deg)',offset:.34},{transform:'translate('+(dx*.78-6)+'px,'+dy*.73+'px) rotate('+rotation*.8+'deg)',offset:.76},{transform:dest}],{duration:1900+Math.min(1100,Math.abs(dy)*1.4),easing:'cubic-bezier(.3,.12,.45,1)',fill:'none'});}
+  if(!reduced&&fragment.animate){fragment.animate([{transform:'none'},{transform:'translate('+(dx*.24+9)+'px,'+dy*.22+'px) rotate(5deg)',offset:.34},{transform:'translate('+(dx*.78-6)+'px,'+dy*.73+'px) rotate('+rotation*.8+'deg)',offset:.76},{transform:dest}],{duration:automatic?4500+Math.min(1800,Math.abs(dy)*3):1900+Math.min(1100,Math.abs(dy)*1.4),easing:'cubic-bezier(.3,.12,.45,1)',fill:'none'});}
   // Coordinate measured from the fixed slot: only the part below the cut is discarded.
   tail=Math.max(tail,fed-y);render();updateCount();
 }
-paper.addEventListener('pointermove',e=>{line.style.top=Math.max(0,e.clientY-paper.getBoundingClientRect().top)+'px';});
+paper.addEventListener('pointermove',e=>{if(autoCut)return;line.style.top=Math.max(0,e.clientY-paper.getBoundingClientRect().top)+'px';});
 paper.addEventListener('click',e=>{cut(e.detail===0?paper.clientHeight/2:e.clientY-paper.getBoundingClientRect().top);});
 paper.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cut(paper.clientHeight/2);}});
 device.addEventListener('wheel',feed,{passive:false});
