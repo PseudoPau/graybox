@@ -2,7 +2,7 @@
 
 ## Acceptance record and execution
 
-On 2026-12-17 the author accepted the full experience and performance threshold and authorized public release. Under that authorization the public entry and homepage were published to `gh-pages`, the `main` README/STATUS were updated, and the scene catalogue candidate was applied to the RC1 source. The full `studies/d085` source, build and handoff/evidence remain on `release/living-archive-rc1` and are not merged wholesale into `main`. The preconditions below are retained as the pre-release plan; Codex/Dot source integration remains a separate follow-up.
+On 2026-12-17 the author accepted the full experience and performance threshold and authorized public release. Under that authorization the public entry and homepage were published to `gh-pages`, the `main` README/STATUS were updated, and the scene catalogue candidate was applied to the RC1 source. The same day the author set the final naming baseline: Graybox is the practice; Gray Books: Living Archive is the full work title; Living Archive is its current chapter; RC1/D090 are engineering records. The public work title, experience entry, runtime document title and current navigation were revised accordingly. The full `studies/d085` source, build and handoff/evidence remain on `release/living-archive-rc1` and are not merged wholesale into `main`. The preconditions below are retained as the pre-release plan; Codex/Dot source integration remains a separate follow-up.
 
 ## Preconditions
 

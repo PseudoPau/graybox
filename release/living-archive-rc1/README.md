@@ -1,9 +1,9 @@
-# Gray Books / Living Archive — RC1
+# Gray Books: Living Archive — RC1
 
 This directory is the RC1 integration and acceptance package. It is not a new D091 content round.
 
 - **Branch**: `release/living-archive-rc1` (created from frozen D090 `2f170948…`, product code `644ce408…`).
-- **Public entry**: [Gray Books / Living Archive](https://pseudopau.github.io/graybox/final/studies/living-archive/index.html) — direct two-file experience `LivingArchive.html`; offline `LivingArchive.standalone.html`; sources and licences in `credits.html`.
+- **Public entry**: [Gray Books: Living Archive](https://pseudopau.github.io/graybox/final/studies/living-archive/index.html) — direct two-file experience `LivingArchive.html`; offline `LivingArchive.standalone.html`; sources and licences in `credits.html`.
 - **Release state**: accepted by the author and published 2026-12-17; full source remains on this branch; `main` carries the project navigation; no wholesale source merge into `main`.
 
 ## Documents
@@ -17,8 +17,8 @@ This directory is the RC1 integration and acceptance package. It is not a new D0
 | `RC1-CREDITS-REVIEW.md` | source/licence audit (68 works; CC BY attribution; runtime/public credits) |
 | `RC1-AUTHOR-ACCEPTANCE.md` | author decision sheet; explicitly unsigned |
 | `RC1-RELEASE-AND-ROLLBACK.md` | deployment sequence and rollback points |
-| `candidates/APPLY.md` | mapping of README/STATUS/scene-index/gh-pages candidates; do not overwrite main/gh-pages automatically |
-| `candidates/` | candidate README, STATUS, scene index, gh-pages homepage, and diffs; based on the current main/gh-pages |
+| `candidates/APPLY.md` | release application record: what was published/applied and what stayed on the source branch |
+| `candidates/` | final README/STATUS, gh-pages homepage, source scene index and diffs against the pre-release heads |
 | `evidence/` | voyage metadata, interaction JSON/screenshots, walkthrough stills/sheets, performance and compatibility records |
 | `tools/` | scripts and click fixtures used for the independent checks |
 
@@ -34,4 +34,4 @@ This directory is the RC1 integration and acceptance package. It is not a new D0
 
 ## Guarantees and limits
 
-Only the licence-link fix changes the runtime relative to D090; no route, collection, manuscript, event or geometry behavior was redesigned. No test result is copied from the earlier D090 summaries: the collection, manuscript, route, event, performance and compatibility checks were executed on this branch. The report marks environments that were not available rather than substituting a claim. Main and gh-pages remain untouched.
+Relative to D090, the behavioural runtime change is the licence-link fix; the later final-naming change edits only the generated document title. No route, collection, manuscript, event or geometry behavior was redesigned. No test result is copied from the earlier D090 summaries: the collection, manuscript, route, event, performance and compatibility checks were executed on this branch. The report marks environments that were not available rather than substituting a claim. The author accepted and authorized public release; the public entry and homepage were published and main README/STATUS were updated. Full source is not merged wholesale into main.

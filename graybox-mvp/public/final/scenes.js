@@ -3,7 +3,7 @@
 // replacement for the older worlds.
 
 export const scenes = [
-  {id: 'living-archive', title: 'Gray Books · Living Archive · RC1', entry: 'studies/living-archive/index.html',
+  {id: 'living-archive', title: 'Gray Books: Living Archive', entry: 'studies/living-archive/index.html',
    group: 'current', contract: false, note: '当前 Living Archive 默认体验；D086–D088 为研究档案'},
   {id: 'd087-spatial-continuity', title: 'D087 · 连续空间与材料因果', entry: 'studies/d087/index.html',
    group: 'archive', contract: false, note: '研究档案 · T03/T04 共享沉积场；已由 Living Archive RC1 继承'},

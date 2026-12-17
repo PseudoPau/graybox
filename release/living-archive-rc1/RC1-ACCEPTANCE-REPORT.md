@@ -1,9 +1,9 @@
-# Graybox · Gray Books / Living Archive · RC1 independent acceptance report
+# Graybox · Gray Books: Living Archive · RC1 independent acceptance report
 
 **Date**: 2026-12-17  
 **Branch**: `release/living-archive-rc1`, created from frozen D090 `2f170948414914ed821d2c5a29e465778d8a85ee`  
 **Product baseline**: D090 `644ce408d929ad5e2b758e939959f206e27c5f93`  
-**State**: author-accepted 2026-12-17 for public release; the measurements and boundaries below are unchanged. Main carries the project navigation; the public experience is on gh-pages; full source remains on this branch.
+**State**: author-accepted 2026-12-17 for public release; the measurements and boundaries below are unchanged. Final naming baseline recorded 2026-12-17: Gray Books: Living Archive is the full title; Living Archive is the current chapter. Main carries the project navigation; the public experience is on gh-pages; full source remains on this branch.
 
 ## 1. Scope of this acceptance
 
@@ -13,12 +13,12 @@ This report records checks actually run on the RC1 source/build, not a restateme
 
 - D090 already contains the inherited development: `65f11de` (D086) is 70 commits behind D090, `2690e6` (D088) 4 behind, `057fab` 3 behind, D089 `655c21c` 2 behind, product `644ce40` 1 behind; `2f170948` is identical. No duplicate merge was made.
 - RC1 adds to D090: a pinned `package.json`/`package-lock.json`, `build:rc1`/credits generation, the `release/living-archive-rc1` delivery package and public-entry files.
-- **Runtime change**: the book's source panel now prints a direct “许可 ↗” link next to each image credit, because the previous list showed the licence text and source URL but no licence URL. This is the only runtime code change; it does not touch route, geometry, collection, manuscript, observation or event state. Two-file HTML changes from D090's `…acfd4…` to RC1's `…ec748…`; plan-data is unchanged.
+- **Runtime change**: the book's source panel now prints a direct “许可 ↗” link next to each image credit, because the previous list showed the licence text and source URL but no licence URL. This is the only behavioural runtime change; it does not touch route, geometry, collection, manuscript, observation or event state. After acceptance, the 2026-12-17 final naming baseline also changed the generated document `<title>` to `Gray Books: Living Archive`; the acceptance build was `…ec748…`, the current naming build is `…db664…`, and plan-data is unchanged.
 - D086–D088 snapshots remain research archives; D090 is the frozen integration fallback. No new collection, scene, gameplay, free-roam, generation system or art experiment was added.
 
 ## 3. Clean build and contracts
 
-- Clean source copy without node_modules, existing package installs or generated HTML. `npm ci` installed only locked `three@0.187.0` and `esbuild@0.28.2`. With the original D090 attribution block restored, `integration/build.cjs` reproduced D090's HTML SHA-256 `2acfd4f2d215581db551000f55618370b11de84ceb630581da23f1df46be08f0`; after the licence-link fix it reproduced RC1's `ec7484b72fdf245d7ba422e196c3ea4edd5ddc0abb6ba7b644aba92cc2c9d457` (12,345,989 B). `plan-data.js` stayed `1d653821…` (4,827,956 B). The standalone build is `e7f5010…` (17,173,891 B).
+- Clean source copy without node_modules, existing package installs or generated HTML. `npm ci` installed only locked `three@0.187.0` and `esbuild@0.28.2`. With the original D090 attribution block restored, `integration/build.cjs` reproduced D090's HTML SHA-256 `2acfd4f2d215581db551000f55618370b11de84ceb630581da23f1df46be08f0`; after the licence-link fix it reproduced the acceptance RC1 build `ec7484b7…` (12,345,989 B). After the 2026-12-17 naming-baseline title change, the current build is `db66406c…` (12,345,984 B). `plan-data.js` stayed `1d653821…` (4,827,956 B). The current standalone build is `1663d2ba…` (17,173,886 B); the acceptance standalone was `e7f5010…` (17,173,891 B).
 - `contracts/check.cjs` → **68 works / 71 parts**. `npm test` ran `smoke.cjs` (six labelled checks: preserved manuscript, valley finds, manual ending/reset, overlapping directions/blur, braking/reversal at 12/30/60/120 Hz, paused observation/retracing) and `d086-check.cjs` (reload/return/projection/reset/sealed lines) successfully.
 - Two-file, standalone and public `build:rc1` outputs were built from the same source; manifest and credit counts match. Full detail: `RC1-BUILD-REPRODUCTION.md`.
 
@@ -76,7 +76,7 @@ Chrome 159 headless on this MacBook (UHD 630), 1× ordinary route, rAF intervals
 1. **Author acceptance** (`RC1-AUTHOR-ACCEPTANCE.md`), including whether the untested Safari/physical-trackpad environment is acceptable or must be added.
 2. **Performance target decision**: do not describe the median as “stable 60 fps”; if 60fps or 1100×700/60fps is a public requirement, the measured p95/slow bins are not a guarantee.
 3. **Safari/physical device and long-session testing** if the public audience requires them; rc1 evidence records exactly what was or was not available.
-4. **Codex/Dot integration and publication**: main and gh-pages remain untouched in RC1; candidates preserve main's latest narrative and editorial design and require explicit publication authorization.
+4. **Integration and publication**: after author acceptance and publication authorization, the public entry and homepage were published to `gh-pages`, main README/STATUS were updated, and the scene catalogue was applied on the source branch. Full `studies/d085` source was not merged wholesale into main; Codex/Dot source integration remains a follow-up.
 
 ## 11. Evidence and deliverables
 

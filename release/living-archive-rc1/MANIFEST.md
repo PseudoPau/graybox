@@ -3,7 +3,7 @@
 - **Branch base**: `dsh/d090-experience-refinement@2f170948414914ed821d2c5a29e465778d8a85ee` (product `644ce408…` plus docs).
 - **Runtime source**: `studies/d085` (npm `three@0.187.0`, `esbuild@0.28.2`).
 - **Public entry**: `graybox-mvp/public/final/studies/living-archive/index.html`; direct `LivingArchive.html`; offline `LivingArchive.standalone.html`.
-- **Runtime hashes**: two-file `ec7484b7…` 12,345,989 B; plan-data `1d653821…` 4,827,956 B; standalone `e7f5010e…` 17,173,891 B.
+- **Runtime hashes (current naming build)**: two-file `db66406c…` 12,345,984 B; plan-data `1d653821…` 4,827,956 B; standalone `1663d2ba…` 17,173,886 B. Acceptance build before the title change was `ec7484b7…` / `e7f5010e…`.
 - **Full voyage**: public `forward.webm` (135.22 s) and `reverse.webm` (134.749 s), 960×540, ordinary speed.
 - **Independent checks**: see `RC1-ACCEPTANCE-REPORT.md`; `evidence/` contains JSON/screenshots; `tools/` contains scripts.
 - **Compatibility**: Chrome headless full + headful start/input; two-file/standalone HTTP and file, iframe entry, old/new save checks. Safari/trackpad not validated (see reports).

@@ -1,7 +1,9 @@
-# Gray Books / Living Archive · source
+# Gray Books: Living Archive · source
 
-This directory is the **sole source** for the Living Archive experience. The
-browser entry files are generated; do not hand-edit generated HTML.
+This directory is the **sole source** for the current Gray Books chapter,
+**Living Archive**. The browser entry files are generated; do not hand-edit
+generated HTML. The chapter title is literary; `RC1` and `D090` are engineering
+records, not part of the work title.
 
 ## Build
 
@@ -24,6 +26,8 @@ npm test               # contracts 68/71, smoke, d086-check
 - `.../build-manifest.json`
 
 The authored public entry is `graybox-mvp/public/final/studies/living-archive/index.html`.
+The current chapter is **Gray Books: Living Archive**; historical D083/D084
+labels such as “潮汐档案” are kept in those snapshots, not in this current entry.
 The two-file runtime needs `plan-data.js` in the same directory. The standalone
 runtime embeds the plan data and can be opened without a server; it is intended
 for offline review, not as the default hosted entry.
@@ -42,4 +46,4 @@ uses macOS `sips` or ImageMagick `convert` when rebuilding.
 The release-candidate integration and independent acceptance records are under
 `release/living-archive-rc1/` at the repository root. D086–D088 public snapshots
 remain under `graybox-mvp/public/final/studies/` as research archives; they are
-not the default Living Archive entry.
+not the default Gray Books: Living Archive entry.

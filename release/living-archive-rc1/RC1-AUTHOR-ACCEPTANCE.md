@@ -9,7 +9,7 @@ This is a session-recorded acceptance, not a handwritten signature. The public e
 ## What was accepted
 
 - **Branch**: `release/living-archive-rc1`, based on frozen D090 `2f170948…` with product code `644ce408…` plus the RC1 delivery/licence changes.
-- **Experience**: Gray Books / Living Archive, continuous 0–17.86 route, 36 collectible source works, manuscript → seal → second voyage, refresh/reset. D086–D088 remain research archives.
+- **Experience**: Gray Books: Living Archive — the current chapter of Gray Books — continuous 0–17.86 route, 36 collectible source works, manuscript → seal → second voyage, refresh/reset. D086–D088 remain research archives.
 - **Public entry**: `graybox-mvp/public/final/studies/living-archive/index.html` (iframe entry) and `LivingArchive.html` (direct two-file runtime), plus the standalone file.
 - **Evidence**: `release/living-archive-rc1/RC1-ACCEPTANCE-REPORT.md`, performance/compatibility records, full forward/reverse videos, licence page.
 
@@ -29,5 +29,6 @@ This is a session-recorded acceptance, not a handwritten signature. The public e
 - No promise about unmeasured devices, software rendering or long-running stability.
 - No claim that real Safari or a physical trackpad session was performed.
 
-**Author acceptance recorded from session message**: 2026-12-17
+**Author acceptance recorded from session message**: 2026-12-17  
+**Naming baseline recorded**: 2026-12-17 — Graybox is the long-term personal art-creation and research practice; Gray Books: Living Archive is the full current title; Living Archive is the current chapter, not a version; RC1/D090 are engineering records.
 **Notes**: “当前体验已经基本成型.” Release proceeds with the documented limitations and performance envelope.

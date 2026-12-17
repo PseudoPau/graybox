@@ -2,8 +2,8 @@
   "builtFrom": "studies/d085",
   "twoFile": {
     "file": "LivingArchive.html",
-    "bytes": 12345989,
-    "sha256": "ec7484b72fdf245d7ba422e196c3ea4edd5ddc0abb6ba7b644aba92cc2c9d457"
+    "bytes": 12345984,
+    "sha256": "db66406c11db96bd1e8edaa5589a17b4bd89472a1638d91714101a29aec34af8"
   },
   "planData": {
     "file": "plan-data.js",
@@ -12,7 +12,7 @@
   },
   "standalone": {
     "file": "LivingArchive.standalone.html",
-    "bytes": 17173891,
-    "sha256": "e7f5010ea6effd37de9440619dd9388f4dbf8cb6f3dd7788902e7ca5d8672f01"
+    "bytes": 17173886,
+    "sha256": "1663d2bac3401f80542545c57b0c99409efc3cde960c3ddaddf470e8e7e2f52a"
   }
 }
