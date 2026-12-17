@@ -1,0 +1,144 @@
+{
+  "http_two_file": {
+    "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html",
+    "started": true,
+    "pos": 0.128,
+    "requests": [
+      "LivingArchive.html",
+      "plan-data.js"
+    ],
+    "planDataRequested": true,
+    "errors": [
+      "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+    ],
+    "faviconOnly": true,
+    "bookOpen": false,
+    "bookItems": null,
+    "hInBook": false,
+    "sourceLicenseLinks": null,
+    "standalone": false,
+    "file": false
+  },
+  "public_entry": {
+    "url": "http://127.0.0.1:8050/final/studies/living-archive/index.html",
+    "frames": [
+      "http://127.0.0.1:8050/final/studies/living-archive/index.html",
+      "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html"
+    ],
+    "iframeBeginVisible": true,
+    "errors": []
+  },
+  "http_standalone": {
+    "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.standalone.html",
+    "started": true,
+    "pos": 0.126,
+    "requests": [
+      "LivingArchive.standalone.html"
+    ],
+    "planDataRequested": false,
+    "errors": [],
+    "faviconOnly": true,
+    "bookOpen": false,
+    "bookItems": null,
+    "hInBook": false,
+    "sourceLicenseLinks": null,
+    "standalone": true,
+    "file": false
+  },
+  "file_two_file": {
+    "url": "file:///Users/zhwei/Documents/dev/graybox-d089-membrane-arrival/graybox-mvp/public/final/studies/living-archive/LivingArchive.html",
+    "started": true,
+    "pos": 0.138,
+    "requests": [
+      "LivingArchive.html",
+      "plan-data.js"
+    ],
+    "planDataRequested": true,
+    "errors": [],
+    "faviconOnly": true,
+    "bookOpen": false,
+    "bookItems": null,
+    "hInBook": false,
+    "sourceLicenseLinks": null,
+    "standalone": false,
+    "file": true
+  },
+  "file_standalone": {
+    "url": "file:///Users/zhwei/Documents/dev/graybox-d089-membrane-arrival/graybox-mvp/public/final/studies/living-archive/LivingArchive.standalone.html",
+    "started": true,
+    "pos": 0.137,
+    "requests": [
+      "LivingArchive.standalone.html"
+    ],
+    "planDataRequested": false,
+    "errors": [],
+    "faviconOnly": true,
+    "bookOpen": false,
+    "bookItems": null,
+    "hInBook": false,
+    "sourceLicenseLinks": null,
+    "standalone": true,
+    "file": true
+  },
+  "legacy_save_only_lines": {
+    "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html",
+    "started": true,
+    "pos": 0.128,
+    "requests": [
+      "LivingArchive.html",
+      "plan-data.js",
+      "LivingArchive.html",
+      "plan-data.js"
+    ],
+    "planDataRequested": true,
+    "errors": [],
+    "faviconOnly": true,
+    "bookOpen": true,
+    "bookItems": 37,
+    "hInBook": true,
+    "sourceLicenseLinks": 34,
+    "standalone": false,
+    "file": false
+  },
+  "d088_save_in_rc1": {
+    "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html",
+    "started": true,
+    "pos": 0.137,
+    "requests": [
+      "LivingArchive.html",
+      "plan-data.js",
+      "LivingArchive.html",
+      "plan-data.js"
+    ],
+    "planDataRequested": true,
+    "errors": [],
+    "faviconOnly": true,
+    "bookOpen": true,
+    "bookItems": 37,
+    "hInBook": true,
+    "sourceLicenseLinks": 34,
+    "standalone": false,
+    "file": false
+  },
+  "rc1_save_in_d088": {
+    "url": "http://127.0.0.1:8050/final/studies/d088/LivingArchive.html",
+    "started": true,
+    "pos": 0.136,
+    "requests": [
+      "LivingArchive.html",
+      "plan-data.js",
+      "LivingArchive.html",
+      "plan-data.js"
+    ],
+    "planDataRequested": true,
+    "errors": [],
+    "faviconOnly": true,
+    "bookOpen": true,
+    "bookItems": 37,
+    "hInBook": true,
+    "sourceLicenseLinks": 17,
+    "standalone": false,
+    "file": false
+  },
+  "finishedAt": "2026-12-17T08:00:36.852Z"
+}

@@ -91,9 +91,10 @@ function sources(){
  const list=document.createElement('details'),heading=document.createElement('summary')
  heading.textContent='沿途图源 · '+Object.keys(works).length+' 件';list.append(heading)
  for(const w of Object.values(works)){
-   const p=document.createElement('p'),a=document.createElement('a')
+   const p=document.createElement('p'),a=document.createElement('a'),l=document.createElement('a')
    a.href=w.source;a.target='_blank';a.rel='noopener';a.textContent=w.credit+' ↗';a.style.color='#87462d'
-   p.append(a);list.append(p)
+   l.href=w.rights;l.target='_blank';l.rel='noopener';l.textContent='许可 ↗';l.style.color='#87462d'
+   p.append(a,' · ',l);list.append(p)
  }
  return list
 }

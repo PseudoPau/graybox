@@ -1,0 +1,15 @@
+{
+  "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html?headful=1797494508853",
+  "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "headless": false,
+  "posAfter2s": 0.16924136,
+  "posAfterWheel": 0.223371448,
+  "requests": [
+    "LivingArchive.html?headful=1797494508853",
+    "plan-data.js"
+  ],
+  "errors": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}

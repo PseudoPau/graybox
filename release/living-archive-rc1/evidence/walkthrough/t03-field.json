@@ -1,0 +1,864 @@
+{
+  "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html",
+  "method": "debug seek for repeatable stations; real A-010 #finds click; real mouse drag over the scene at 5.84 to create signed observation imprint; no localStorage injection",
+  "conditions": {
+    "A": {
+      "disc": false,
+      "side": 0,
+      "states": [
+        {
+          "pos": 12.4,
+          "state": {
+            "pos": 12.4,
+            "imprint": 0,
+            "stream": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": []
+          },
+          "deposit": {
+            "disc": 0,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 13.7,
+          "state": {
+            "pos": 13.7,
+            "imprint": 0,
+            "stream": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": []
+          },
+          "deposit": {
+            "disc": 0,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 14.7,
+          "state": {
+            "pos": 14.7,
+            "imprint": 0,
+            "stream": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": []
+          },
+          "deposit": {
+            "disc": 0,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.4,
+          "state": {
+            "pos": 15.4,
+            "imprint": 0,
+            "stream": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": []
+          },
+          "deposit": {
+            "disc": 0,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.9,
+          "state": {
+            "pos": 15.9,
+            "imprint": 0,
+            "stream": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": []
+          },
+          "deposit": {
+            "disc": 0,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 0,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        }
+      ]
+    },
+    "B": {
+      "disc": true,
+      "side": 0,
+      "states": [
+        {
+          "pos": 12.4,
+          "state": {
+            "pos": 12.4,
+            "imprint": 0,
+            "stream": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 13.7,
+          "state": {
+            "pos": 13.7,
+            "imprint": 0,
+            "stream": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 14.7,
+          "state": {
+            "pos": 14.7,
+            "imprint": 0,
+            "stream": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.4,
+          "state": {
+            "pos": 15.4,
+            "imprint": 0,
+            "stream": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.9,
+          "state": {
+            "pos": 15.9,
+            "imprint": 0,
+            "stream": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        }
+      ]
+    },
+    "C": {
+      "disc": true,
+      "side": -1,
+      "states": [
+        {
+          "pos": 12.4,
+          "state": {
+            "pos": 12.4,
+            "imprint": -0.9641903667429009,
+            "stream": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": -0.9571280852975768
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 13.7,
+          "state": {
+            "pos": 13.7,
+            "imprint": -0.9641903667429009,
+            "stream": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": -0.9571280852975768
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 14.7,
+          "state": {
+            "pos": 14.7,
+            "imprint": -0.9641903667429009,
+            "stream": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": -0.9571280852975768
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.4,
+          "state": {
+            "pos": 15.4,
+            "imprint": -0.9641903667429009,
+            "stream": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": -0.9571280852975768
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.9,
+          "state": {
+            "pos": 15.9,
+            "imprint": -0.9641903667429009,
+            "stream": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": -0.9571280852975768
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": -0.9571280852975768
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        }
+      ]
+    },
+    "D": {
+      "disc": true,
+      "side": 1,
+      "states": [
+        {
+          "pos": 12.4,
+          "state": {
+            "pos": 12.4,
+            "imprint": 0.9594234136384734,
+            "stream": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0.9418508530141061
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 13.7,
+          "state": {
+            "pos": 13.7,
+            "imprint": 0.9594234136384734,
+            "stream": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0.9418508530141061
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 14.7,
+          "state": {
+            "pos": 14.7,
+            "imprint": 0.9594234136384734,
+            "stream": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0.9418508530141061
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.4,
+          "state": {
+            "pos": 15.4,
+            "imprint": 0.9594234136384734,
+            "stream": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0.9418508530141061
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        },
+        {
+          "pos": 15.9,
+          "state": {
+            "pos": 15.9,
+            "imprint": 0.9594234136384734,
+            "stream": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "end": false,
+            "pause": true,
+            "speed": 0,
+            "found": [
+              "A-010"
+            ]
+          },
+          "deposit": {
+            "disc": 1,
+            "imprint": 0.9418508530141061
+          },
+          "stream": {
+            "inputs": {
+              "disc": 1,
+              "imprint": 0.9418508530141061
+            },
+            "posStart": 12.65,
+            "posEnd": 16.02,
+            "radiusBase": 3.65,
+            "radiusStart": 0.95,
+            "centerXStart": 3.9,
+            "centerYStart": -1.28,
+            "centerYEnd": -0.12,
+            "wrapStart": 0.45,
+            "wrapBase": 1.42,
+            "thetaMid": -0.13,
+            "twist": 0.16,
+            "fold": 0.25,
+            "fibers": 30,
+            "segmentsU": 132,
+            "segmentsV": 36
+          }
+        }
+      ]
+    }
+  },
+  "errors": [
+    "A:C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "finishedAt": "2026-12-17T07:34:32.567Z"
+}

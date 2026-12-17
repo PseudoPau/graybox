@@ -1,0 +1,427 @@
+{
+  "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html",
+  "method": "debug seek for stills; ordinary-speed motion evidence is separate full-route video",
+  "viewport": "1440x900",
+  "shots": [
+    {
+      "pos": 5.84,
+      "file": "pos-5_84.png",
+      "state": {
+        "pos": 5.84,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 5.95,
+      "file": "pos-5_95.png",
+      "state": {
+        "pos": 5.95,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 6,
+      "file": "pos-6.png",
+      "state": {
+        "pos": 6,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 6.05,
+      "file": "pos-6_05.png",
+      "state": {
+        "pos": 6.05,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 6.1,
+      "file": "pos-6_1.png",
+      "state": {
+        "pos": 6.1,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 6.15,
+      "file": "pos-6_15.png",
+      "state": {
+        "pos": 6.15,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 6.2,
+      "file": "pos-6_2.png",
+      "state": {
+        "pos": 6.2,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 6.3,
+      "file": "pos-6_3.png",
+      "state": {
+        "pos": 6.3,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 6.5,
+      "file": "pos-6_5.png",
+      "state": {
+        "pos": 6.5,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 9.4,
+      "file": "pos-9_4.png",
+      "state": {
+        "pos": 9.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 10,
+      "file": "pos-10.png",
+      "state": {
+        "pos": 10,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 10.4,
+      "file": "pos-10_4.png",
+      "state": {
+        "pos": 10.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 10.89,
+      "file": "pos-10_89.png",
+      "state": {
+        "pos": 10.89,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 11.4,
+      "file": "pos-11_4.png",
+      "state": {
+        "pos": 11.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 11.49,
+      "file": "pos-11_49.png",
+      "state": {
+        "pos": 11.49,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 13.5,
+      "file": "pos-13_5.png",
+      "state": {
+        "pos": 13.5,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 14.2,
+      "file": "pos-14_2.png",
+      "state": {
+        "pos": 14.2,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 14.4,
+      "file": "pos-14_4.png",
+      "state": {
+        "pos": 14.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 14.6,
+      "file": "pos-14_6.png",
+      "state": {
+        "pos": 14.6,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 14.9,
+      "file": "pos-14_9.png",
+      "state": {
+        "pos": 14.9,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 15.2,
+      "file": "pos-15_2.png",
+      "state": {
+        "pos": 15.2,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 15.4,
+      "file": "pos-15_4.png",
+      "state": {
+        "pos": 15.4,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 15.6,
+      "file": "pos-15_6.png",
+      "state": {
+        "pos": 15.6,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 15.8,
+      "file": "pos-15_8.png",
+      "state": {
+        "pos": 15.8,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 16.2,
+      "file": "pos-16_2.png",
+      "state": {
+        "pos": 16.2,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    },
+    {
+      "pos": 17.25,
+      "file": "pos-17_25.png",
+      "state": {
+        "pos": 17.25,
+        "imprint": 0,
+        "stream": {
+          "disc": 0,
+          "imprint": 0
+        },
+        "end": false,
+        "pause": true,
+        "speed": 0,
+        "found": []
+      }
+    }
+  ],
+  "errors": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "finishedAt": "2026-12-17T07:36:10.029Z"
+}

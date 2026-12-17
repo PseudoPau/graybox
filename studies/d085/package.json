@@ -1,0 +1,19 @@
+{
+  "name": "graybox-living-archive",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gray Books / Living Archive source and build",
+  "scripts": {
+    "build": "node integration/build.cjs",
+    "build:standalone": "node integration/build.cjs --standalone",
+    "build:rc1": "node integration/build-rc1.cjs",
+    "test": "node contracts/check.cjs && node smoke.cjs && node d086-check.cjs",
+    "credits": "node integration/credits.cjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

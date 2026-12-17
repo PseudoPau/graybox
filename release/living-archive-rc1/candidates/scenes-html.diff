@@ -1,0 +1,11 @@
+--- graybox-mvp/public/final/scenes.html	2026-12-15 19:41:19
++++ release/living-archive-rc1/candidates/scenes.html	2026-12-17 15:38:07
+@@ -33,7 +33,7 @@
+ <header>
+   <p class="eyebrow">GRAYBOX · SCENE CATALOGUE</p>
+   <h1>所有场景</h1>
+-  <p>项目里每一个可打开的条目都在这里，按状态分组。新契约的场景只是同一张表里的三行，不替代旧的。</p>
++  <p>项目里每一个可打开的条目都在这里，按状态分组。Living Archive RC1 是当前默认体验；D086–D088 与更早的版本保留为研究档案。</p>
+ </header>
+ <main id="catalogue"></main>
+ <script type="module">

@@ -1,0 +1,10 @@
+{
+  "browser": "Safari 26.3 (installed on MacBookPro15,3)",
+  "automation": "safaridriver W3C WebDriver session attempt",
+  "result": "HTTP 500; no session established",
+  "systemPreferencesChanged": false,
+  "realSafariValidated": false,
+  "physicalTrackpadTested": false,
+  "softwareRendererTested": false,
+  "note": "A manual Safari GUI session was not performed; no claim of Safari compatibility is made."
+}

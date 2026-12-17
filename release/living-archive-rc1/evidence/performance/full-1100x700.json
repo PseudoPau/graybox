@@ -1,0 +1,671 @@
+{
+  "url": "http://127.0.0.1:8050/final/studies/living-archive/LivingArchive.html",
+  "viewport": "1100x700",
+  "renderer": "ANGLE (Intel, ANGLE Metal Renderer: Intel(R) UHD Graphics 630, Unspecified Version)",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "mode": "ordinary 1x full route; no debug/seek; rAF intervals; first two frames dropped",
+  "loadMs": 4008,
+  "first": 0.00089476814,
+  "lastPos": 17.852016579999997,
+  "frames": 6644,
+  "totalFramesWithIntervals": 6643,
+  "startedAt": "2026-12-17T07:48:10.497Z",
+  "summary": {
+    "n": 6641,
+    "medianMs": 16.7,
+    "p95Ms": 33.4,
+    "meanMs": 20.541,
+    "maxMs": 400.1
+  },
+  "over50Ms": 44,
+  "over100Ms": 16,
+  "longFrames": [
+    {
+      "pos": 9.02,
+      "ms": 400.1
+    },
+    {
+      "pos": 8.11,
+      "ms": 349.9
+    },
+    {
+      "pos": 1.48,
+      "ms": 250
+    },
+    {
+      "pos": 13.56,
+      "ms": 233.3
+    },
+    {
+      "pos": 0.8,
+      "ms": 216.7
+    },
+    {
+      "pos": 9.53,
+      "ms": 200
+    },
+    {
+      "pos": 10.53,
+      "ms": 200
+    },
+    {
+      "pos": 1.02,
+      "ms": 183.3
+    },
+    {
+      "pos": 7.53,
+      "ms": 183.3
+    },
+    {
+      "pos": 12.46,
+      "ms": 166.7
+    },
+    {
+      "pos": 11.22,
+      "ms": 166.6
+    },
+    {
+      "pos": 2.61,
+      "ms": 150
+    },
+    {
+      "pos": 12.39,
+      "ms": 150
+    },
+    {
+      "pos": 2.31,
+      "ms": 116.7
+    },
+    {
+      "pos": 4.91,
+      "ms": 100
+    },
+    {
+      "pos": 10.36,
+      "ms": 100
+    },
+    {
+      "pos": 15.84,
+      "ms": 83.3
+    },
+    {
+      "pos": 16.16,
+      "ms": 83.2
+    },
+    {
+      "pos": 14.2,
+      "ms": 66.7
+    },
+    {
+      "pos": 0.45,
+      "ms": 66.6
+    }
+  ],
+  "slowBins": [
+    {
+      "pos": [
+        1.5,
+        2
+      ],
+      "frames": 170,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        2,
+        2.5
+      ],
+      "frames": 172,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 116.7
+    },
+    {
+      "pos": [
+        2.5,
+        3
+      ],
+      "frames": 174,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 150
+    },
+    {
+      "pos": [
+        3,
+        3.5
+      ],
+      "frames": 161,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        3.5,
+        4
+      ],
+      "frames": 165,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        4,
+        4.5
+      ],
+      "frames": 140,
+      "medianMs": 33.3,
+      "p95Ms": 33.4,
+      "maxMs": 50.1
+    },
+    {
+      "pos": [
+        4.5,
+        5
+      ],
+      "frames": 167,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 100
+    },
+    {
+      "pos": [
+        5,
+        5.5
+      ],
+      "frames": 163,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 50.1
+    },
+    {
+      "pos": [
+        5.5,
+        6
+      ],
+      "frames": 193,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        6,
+        6.5
+      ],
+      "frames": 185,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        6.5,
+        7
+      ],
+      "frames": 186,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 50
+    },
+    {
+      "pos": [
+        7,
+        7.5
+      ],
+      "frames": 179,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 66.6
+    },
+    {
+      "pos": [
+        7.5,
+        8
+      ],
+      "frames": 178,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 183.3
+    },
+    {
+      "pos": [
+        9,
+        9.5
+      ],
+      "frames": 173,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 400.1
+    },
+    {
+      "pos": [
+        9.5,
+        10
+      ],
+      "frames": 162,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 200
+    },
+    {
+      "pos": [
+        10,
+        10.5
+      ],
+      "frames": 146,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 100
+    },
+    {
+      "pos": [
+        10.5,
+        11
+      ],
+      "frames": 154,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 200
+    },
+    {
+      "pos": [
+        11,
+        11.5
+      ],
+      "frames": 146,
+      "medianMs": 16.8,
+      "p95Ms": 33.4,
+      "maxMs": 166.6
+    },
+    {
+      "pos": [
+        11.5,
+        12
+      ],
+      "frames": 151,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 50
+    },
+    {
+      "pos": [
+        12,
+        12.5
+      ],
+      "frames": 156,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 166.7
+    }
+  ],
+  "bins": [
+    {
+      "pos": [
+        0,
+        0.5
+      ],
+      "frames": 307,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 66.6
+    },
+    {
+      "pos": [
+        0.5,
+        1
+      ],
+      "frames": 269,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 216.7
+    },
+    {
+      "pos": [
+        1,
+        1.5
+      ],
+      "frames": 208,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 250
+    },
+    {
+      "pos": [
+        1.5,
+        2
+      ],
+      "frames": 170,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        2,
+        2.5
+      ],
+      "frames": 172,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 116.7
+    },
+    {
+      "pos": [
+        2.5,
+        3
+      ],
+      "frames": 174,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 150
+    },
+    {
+      "pos": [
+        3,
+        3.5
+      ],
+      "frames": 161,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        3.5,
+        4
+      ],
+      "frames": 165,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        4,
+        4.5
+      ],
+      "frames": 140,
+      "medianMs": 33.3,
+      "p95Ms": 33.4,
+      "maxMs": 50.1
+    },
+    {
+      "pos": [
+        4.5,
+        5
+      ],
+      "frames": 167,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 100
+    },
+    {
+      "pos": [
+        5,
+        5.5
+      ],
+      "frames": 163,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 50.1
+    },
+    {
+      "pos": [
+        5.5,
+        6
+      ],
+      "frames": 193,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        6,
+        6.5
+      ],
+      "frames": 185,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        6.5,
+        7
+      ],
+      "frames": 186,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 50
+    },
+    {
+      "pos": [
+        7,
+        7.5
+      ],
+      "frames": 179,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 66.6
+    },
+    {
+      "pos": [
+        7.5,
+        8
+      ],
+      "frames": 178,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 183.3
+    },
+    {
+      "pos": [
+        8,
+        8.5
+      ],
+      "frames": 216,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 349.9
+    },
+    {
+      "pos": [
+        8.5,
+        9
+      ],
+      "frames": 222,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8
+    },
+    {
+      "pos": [
+        9,
+        9.5
+      ],
+      "frames": 173,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 400.1
+    },
+    {
+      "pos": [
+        9.5,
+        10
+      ],
+      "frames": 162,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 200
+    },
+    {
+      "pos": [
+        10,
+        10.5
+      ],
+      "frames": 146,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 100
+    },
+    {
+      "pos": [
+        10.5,
+        11
+      ],
+      "frames": 154,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 200
+    },
+    {
+      "pos": [
+        11,
+        11.5
+      ],
+      "frames": 146,
+      "medianMs": 16.8,
+      "p95Ms": 33.4,
+      "maxMs": 166.6
+    },
+    {
+      "pos": [
+        11.5,
+        12
+      ],
+      "frames": 151,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 50
+    },
+    {
+      "pos": [
+        12,
+        12.5
+      ],
+      "frames": 156,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 166.7
+    },
+    {
+      "pos": [
+        12.5,
+        13
+      ],
+      "frames": 151,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        13,
+        13.5
+      ],
+      "frames": 148,
+      "medianMs": 16.8,
+      "p95Ms": 33.4,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        13.5,
+        14
+      ],
+      "frames": 218,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 233.3
+    },
+    {
+      "pos": [
+        14,
+        14.5
+      ],
+      "frames": 219,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 66.7
+    },
+    {
+      "pos": [
+        14.5,
+        15
+      ],
+      "frames": 222,
+      "medianMs": 16.7,
+      "p95Ms": 16.7,
+      "maxMs": 16.8
+    },
+    {
+      "pos": [
+        15,
+        15.5
+      ],
+      "frames": 217,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 33.4
+    },
+    {
+      "pos": [
+        15.5,
+        16
+      ],
+      "frames": 211,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 83.3
+    },
+    {
+      "pos": [
+        16,
+        16.5
+      ],
+      "frames": 212,
+      "medianMs": 16.7,
+      "p95Ms": 16.8,
+      "maxMs": 83.2
+    },
+    {
+      "pos": [
+        16.5,
+        17
+      ],
+      "frames": 192,
+      "medianMs": 16.7,
+      "p95Ms": 33.3,
+      "maxMs": 50
+    },
+    {
+      "pos": [
+        17,
+        17.5
+      ],
+      "frames": 191,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 33.5
+    },
+    {
+      "pos": [
+        17.5,
+        18
+      ],
+      "frames": 117,
+      "medianMs": 16.7,
+      "p95Ms": 33.4,
+      "maxMs": 50.1
+    }
+  ],
+  "errors": [
+    "C:Failed to load resource: the server responded with a status of 404 (File not found)"
+  ]
+}
