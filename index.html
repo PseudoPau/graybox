@@ -68,6 +68,39 @@
 .home .recording video{display:block;width:100%;height:auto;background:#111;border:1px solid var(--line)}
 .home .recording .figcap{font-size:11px;line-height:1.7;color:var(--muted);margin:8px 0 0;max-width:60em}
 @media(max-width:760px){.home .recording{margin-top:28px}}
+</style><style>
+/* White Square: isolated viewport object; no homepage layout changes. */
+#ws-root{--ws-width:clamp(174px,16vw,238px);position:fixed;inset:0;z-index:90;pointer-events:none;font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#171717}
+#ws-root[hidden],#ws-root [hidden]{display:none!important}
+#ws-device{position:absolute;right:clamp(24px,10vw,150px);top:clamp(60px,8vh,84px);width:var(--ws-width);pointer-events:auto}
+#ws-machine{position:relative;z-index:2;width:100%;aspect-ratio:1;background:#f7f7f4;border:1px solid #171717;box-shadow:4px 4px 0 #171717,0 7px 15px #00000012;isolation:isolate;transform:rotate(-1.2deg);transform-origin:50% 100%}
+#ws-machine svg{display:block;width:100%;height:100%;overflow:visible}
+#ws-machine .ws-hanger{position:absolute;top:-100vh;height:100vh;width:1px;background:#222;left:19%;z-index:-1}
+#ws-machine .ws-hanger:nth-child(2){left:81%}
+#ws-machine .ws-name{position:absolute;top:9%;left:9%;font-size:clamp(10px,1vw,13px);line-height:1.25;letter-spacing:-.03em;font-weight:550;pointer-events:none}
+#ws-machine .ws-model{display:block;font:9px/1.5 var(--mono,monospace);letter-spacing:.02em;font-weight:400;margin-top:3px}
+#ws-controls{position:absolute;top:0;left:calc(100% + 10px);display:flex;flex-direction:column;gap:4px}
+#ws-root button{background:white;border:1px solid #ddd;border-radius:0;color:#171717;cursor:pointer;width:30px;height:30px;padding:0;display:grid;place-items:center;font-size:16px;line-height:1}
+#ws-root button:hover{border-color:#171717}#ws-root button:focus-visible,#ws-paper:focus-visible{outline:2px solid #2549f5;outline-offset:3px}
+#ws-root #ws-reopen{position:absolute;top:68px;right:12px;pointer-events:auto;width:34px;height:34px;font-size:20px}
+#ws-citation{position:absolute;right:calc(100% + 12px);top:0;width: min(280px,35vw);background:white;border:1px solid #d0d0d0;padding:13px;font-size:12px;line-height:1.55;z-index:4}
+#ws-citation p{margin:0 0 8px}#ws-citation a{text-decoration:underline}
+#ws-paper{position:relative;z-index:1;margin:-12px auto 0;width:88%;height:0;background:#181818;color:#f5f4ee;overflow:hidden;cursor:crosshair;box-shadow:3px 5px 12px #00000016;outline-offset:2px}
+#ws-tape{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ws-question{position:absolute;left:0;right:0;box-sizing:border-box;padding:12px 16px 15px;font-size:clamp(13px,1.04vw,16px);line-height:1.7;font-weight:400;letter-spacing:.01em;white-space:pre-line;overflow-wrap:anywhere;will-change:transform}
+#ws-cutline{position:absolute;left:0;right:0;border-top:1px dashed #eee;display:none;pointer-events:none;z-index:3}
+#ws-paper:hover #ws-cutline{display:block}
+#ws-floor{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.ws-fragment{position:absolute;overflow:hidden;background:#181818;color:#f5f4ee;box-shadow:1px 2px 5px #0002;transform-origin:50% 100%;pointer-events:none}
+.ws-fragment>.ws-fragment-inner{position:absolute;left:0;right:0;pointer-events:none}
+#ws-broom{position:absolute;right:16px;bottom:14px;pointer-events:auto;display:flex!important;gap:6px;align-items:center;justify-content:center;width:auto!important;padding:0 9px!important;height:34px!important;font-size:13px!important}
+#ws-broom[hidden]{display:none!important}
+#ws-hint{position:absolute;top:100%;left:0;margin-top:8px;font:10px/1.5 var(--mono,monospace);color:#555;background:#fffffff0;padding:2px 4px;pointer-events:none;max-width:100%}
+@media(max-width:760px){#ws-root{--ws-width:174px}#ws-device{right:43px;top:88px}#ws-citation{right:auto;left:0;top:40px;width:190px;max-width:75vw}.ws-question{font-size:13px;padding:10px 13px 14px}#ws-root #ws-reopen{top:96px}}
+@media(prefers-reduced-motion:reduce){#ws-machine{transform:none}.ws-question{will-change:auto}}
+.home #works .work .media:focus-visible{outline:2px solid #2549f5;outline-offset:4px}
+.home #works .work .media:hover .flag{background:#fff}
+.home #works .work .media img{object-position:center}
 </style></head>
 <body class="home"><div class="wrap">
 <header class="mast"><a class="brand" href="./index.html"><span class="mark"></span>GRAYBOX</a><nav class="nav" aria-label="主导航"><a href="#works">Works</a><a href="#about">Origin</a><a href="#language">Language</a><a href="#making">Making</a><a href="#archive">Archive</a><a href="https://pseudopau.github.io/Atlas/">Atlas ↗</a></nav></header>
@@ -76,8 +109,8 @@
 <section id="works"><div class="sectionline"><span class="label">01 / WORKS</span><span class="meta">SELECTED WORKS &amp; STUDIES</span></div>
 <div class="gallery">
 <article class="work feature"><a class="media" href="./continuous-world.html"><img src="./assets/editorial/after-6.png" alt="Continuous World：D081 运行中的层状峡谷与巨型物件" loading="lazy"><span class="flag">01 / CONTINUOUS WORLD</span></a><div class="worktitle"><h2><a href="./continuous-world.html">Continuous World.</a></h2><span class="num">01</span></div><p>从人造宇宙深入纸张、纤维与物质内部。沿一条可逆的尺度轴航行，在同一世界中发现不同层级的关系。</p><div class="links"><a class="textlink" href="./continuous-world.html">作品与制作过程 ↗</a><a class="textlink" href="https://github.com/PseudoPau/graybox/blob/codex/world-building-system/README.md#本地体验">本地体验 ↗</a></div><p class="status">持续创作中的三维世界</p></article>
-<article class="work side"><a class="media" href="./final/studies/morphogenesis/index.html"><img src="https://raw.githubusercontent.com/PseudoPau/graybox/7ee2d05b212500a9502bb3cb482245c3e7360bd7/graybox-mvp/public/final/studies/morphogenesis/evidence/08-coupled/p3-overall.jpg" alt="Morphogenesis Lab：波场、流线与生长网络的耦合实验" loading="lazy"><span class="flag">02 / FORM STUDY</span></a><div class="worktitle"><h2>Morphogenesis.</h2><span class="num">02</span></div><p>流场、波纹、纤维、生长与侵蚀。从规则出发，观察形态如何发生。</p><div class="links"><a class="textlink" href="./final/studies/visual-lab/index.html">实验与生成器 ↗</a><a class="textlink" href="./final/studies/morphogenesis/index.html">8 组形态算法 ↗</a><a class="textlink" href="https://pseudopau.github.io/Atlas/morphogenesis/">独立体验 ↗</a></div></article>
-<article class="work side"><a class="poster books book-cover" href="https://github.com/PseudoPau/graybox/blob/05120168d6930ad90709bac7d599a658f1dcaed8/studies/d084/LivingArchive.html"><span class="meta">03 / A LIVING ARCHIVE</span><strong>Gray<br>Books.</strong><span class="book-note">潮汐档案 / THE TIDAL ARCHIVE</span></a><div class="worktitle"><h2>Gray Books.</h2><span class="num">03</span></div><p>以航行、发现和收藏为线索，让一次经历逐渐形成一部属于观看者的档案。</p><a class="textlink" href="https://github.com/PseudoPau/graybox/blob/05120168d6930ad90709bac7d599a658f1dcaed8/studies/d084/LivingArchive.html">原型源码 ↗</a><p class="status">航行与收藏实验</p></article>
+<article class="work side"><a class="media" href="./final/studies/morphogenesis/index.html"><img src="https://raw.githubusercontent.com/PseudoPau/graybox/7ee2d05b212500a9502bb3cb482245c3e7360bd7/graybox-mvp/public/final/studies/morphogenesis/evidence/08-coupled/p3-overall.jpg" alt="Morphogenesis Lab：波场、流线与生长网络的耦合实验" loading="lazy"><span class="flag">02 / FORM STUDY</span></a><div class="worktitle"><h2><a href="./final/studies/morphogenesis/index.html">Morphogenesis.</a></h2><span class="num">02</span></div><p>流场、波纹、纤维、生长与侵蚀。从规则出发，观察形态如何发生。</p><div class="links"><a class="textlink" href="./final/studies/visual-lab/index.html">实验与生成器 ↗</a><a class="textlink" href="./final/studies/morphogenesis/index.html">体验 8 组形态算法 ↗</a><a class="textlink" href="https://pseudopau.github.io/Atlas/morphogenesis/">独立体验 ↗</a></div></article>
+<article class="work side"><a class="media" href="#recording" aria-label="观看 Gray Books 航行记录"><img src="./assets/recordings/d088-forward-poster.jpg" alt="Gray Books：D088 实际航行录像封面" loading="lazy"><span class="flag">03 / A LIVING ARCHIVE</span></a><div class="worktitle"><h2><a href="#recording">Gray Books.</a></h2><span class="num">03</span></div><p>以航行、发现和收藏为线索，让一次经历逐渐形成一部属于观看者的档案。</p><div class="links"><a class="textlink" href="#recording">观看航行 ↓</a><a class="textlink" href="https://github.com/PseudoPau/graybox/blob/2f170948414914ed821d2c5a29e465778d8a85ee/studies/d085/LivingArchive.html">D090 候选源码 ↗</a></div><p class="status">D088 实机录像 · D090 尚未发布</p></article>
 </div>
 <div class="recording" id="recording">
   <div class="sectionline"><span class="label">D088 / VOYAGE RECORDING</span><span class="meta">GRAY BOOKS · FORWARD · 1× · 02:22</span></div>
@@ -125,4 +158,155 @@
 <article class="archive-card"><a class="archive-preview" href="https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/evidence/morphogenesis/MORPHOGENESIS-LAB.md"><img src="./assets/editorial/paper-pulp.png" alt="纸质地层材料实验界面" loading="lazy"></a><div class="archive-caption"><p class="meta">06 / TOOLKIT</p><h3><a href="https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/final/evidence/morphogenesis/MORPHOGENESIS-LAB.md">生成器与材料实验 ↗</a></h3><p>可调几何、材质、波纹、流场、纤维及生长等规则。</p><small>实际运行记录</small></div></article>
 </div><div class="archive-footer"><a class="textlink" href="https://github.com/PseudoPau/graybox/blob/codex/world-building-system/docs/CREATIVE-FRAMEWORK.md">创作纲领 ↗</a><a class="textlink" href="https://github.com/PseudoPau/graybox/tree/codex/world-building-system/docs/final/evidence/">完整制作证据 ↗</a><a class="textlink" href="./early.html">早期线上展览 ↗</a></div></section>
 </main><footer class="foot"><strong>GRAYBOX<span style="color:var(--blue)">■</span></strong><div class="meta">WEI ZHANG / 2022 — ONGOING<br><a href="https://github.com/PseudoPau/graybox">GITHUB ↗</a> · <a href="https://pseudopau.github.io/Atlas/">ATLAS ↗</a></div></footer></div>
-<script>document.querySelectorAll('img').forEach(img=>{const fail=()=>{const el=document.createElement('div');el.className='media-error';el.textContent=img.alt;img.replaceWith(el)};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail()});</script></body></html>
+<script>document.querySelectorAll('img').forEach(img=>{const fail=()=>{const el=document.createElement('div');el.className='media-error';el.textContent=img.alt;img.replaceWith(el)};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail()});</script>
+<div id="ws-root" aria-label="The White Square (2026)">
+  <div id="ws-floor" aria-hidden="true"></div>
+  <button id="ws-reopen" hidden aria-label="打开 The White Square" title="The White Square (2026)">□</button>
+  <div id="ws-device" aria-label="The White Square 互动记录仪">
+    <div id="ws-machine">
+      <i class="ws-hanger"></i><i class="ws-hanger"></i>
+      <span class="ws-name">The White Square<span class="ws-model">2026 / WEI ZHANG</span></span>
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#171717" stroke-width=".8">
+          <rect x="5" y="5" width="190" height="190"/><path d="M12 52H188 M12 151H188"/>
+          <circle cx="12" cy="12" r="2"/><circle cx="188" cy="12" r="2"/><circle cx="12" cy="188" r="2"/><circle cx="188" cy="188" r="2"/>
+          <path d="M14 64V140M186 64V140M100 69V128M70 100H130" opacity=".45"/>
+          <rect x="17" y="164" width="166" height="15" rx="2" fill="#181818"/>
+          <path d="M20 167H180 M20 176H180" stroke="#d3d3ce"/>
+          <path d="M25 181H175V190H25Z" fill="#181818"/><path d="M25 181H175" stroke="#f6f6f3"/>
+          <g id="ws-crank" transform="rotate(0 193 115)">
+            <circle cx="193" cy="115" r="7" fill="#eaeae5"/><path d="M193 115H214V99" stroke-width="3" stroke-linecap="round"/>
+            <rect x="210" y="92" width="13" height="10" rx="3" fill="#171717"/>
+          </g>
+        </g>
+        <g stroke="#777" stroke-width=".65"><path d="M21 57V60M31 57V60M41 57V60M51 57V60M61 57V60M71 57V60M81 57V60M91 57V60M101 57V60M111 57V60M121 57V60M131 57V60M141 57V60M151 57V60M161 57V60M171 57V60M181 57V60"/></g>
+      </svg>
+    </div>
+    <div id="ws-controls">
+      <button id="ws-close" aria-label="关闭诗篇" title="关闭">×</button>
+      <button id="ws-pause" aria-label="暂停出纸" title="暂停 / 继续">Ⅱ</button>
+      <button id="ws-info" aria-label="作品出处" aria-expanded="false" title="作品出处">i</button>
+    </div>
+    <aside id="ws-citation" hidden>
+      <p>Zhang, Wei. <i>The White Square.</i> 2026. Interactive web installation. Graybox.</p>
+      <p>Conceptual inversion of: Malevich, Kazimir. <i>Black Square.</i> 1915. Oil on canvas. State Tretyakov Gallery, Moscow. <a href="https://shop.tretyakovgallery.ru/items/10210" target="_blank" rel="noopener">Museum publication record</a>.</p>
+      <p>Related work: Malevich, Kazimir. <i>Suprematist Composition: White on White.</i> 1918. Oil on canvas. Museum of Modern Art, New York. <a href="https://www.moma.org/collection/works/80385" target="_blank" rel="noopener">Collection record</a>.</p>
+      <p>白方块为本项目原创转译，非马列维奇作品的复制图。</p>
+    </aside>
+    <div id="ws-paper" role="button" tabindex="0" aria-label="点击纸带裁断；键盘 Enter 裁断中部；在纸带上滚动加速" ><div id="ws-tape"></div><div id="ws-cutline"></div></div>
+    <div id="ws-hint">滚轮加速 · 点击裁纸</div>
+  </div>
+  <button id="ws-broom" hidden aria-label="清扫纸片" title="清扫纸片">🧹 <span id="ws-count">0</span></button>
+</div>
+<script>
+(function(){
+'use strict';
+const q=[
+'黑色之中有什么？',
+'它是一无所有，\n还是覆盖了所有曾经存在的事物？',
+'一张被涂黑的纸，\n是否还记得自己曾经的样子？',
+'如果不断深入一件事物，\n我们最终会抵达它的内部，还是关于它的知识？',
+'一张地图如果足够大，\n我们能否走进它所描绘的世界？',
+'当一根线离开图纸，\n它还能成为什么？',
+'不同的透视方式，\n是否让我们看见了不同的世界？',
+'还有多少事物，因为我们尚未发明观看它们的方式，而从未被我们看见？',
+'当一座建筑从未被建造，\n它存在于哪里？',
+'一个不可能存在的世界，\n为什么能够使人感到真实？',
+'当没有人观看时，\n世界还会发生什么？',
+'如果我沿原路返回，\n我能否再次抵达出发时的那个地方？',
+'过去究竟已经消失了，还是以我们尚未察觉的方式存在于当下？',
+'我们能否创造出超越我们自身想象力的工具？',
+'当工具改变了我们观看世界的方式，\n我们又该如何认识自己？',
+'为什么有时一根线就已经足够？',
+'在无数种可能的形态之中，\n我们凭什么选择这一种？',
+'当另一种智能参与了我的创作，\n哪些认识真正发生在了我的身上？',
+'一件作品何时可以离开它的作者？',
+'当我重新面对一张空白的纸，\n我真的在从零开始吗？'
+];
+const $=s=>document.getElementById(s),root=$('ws-root'),device=$('ws-device'),paper=$('ws-paper'),tape=$('ws-tape'),floor=$('ws-floor'),line=$('ws-cutline'),crank=$('ws-crank'),broom=$('ws-broom'),reopen=$('ws-reopen'),pause=$('ws-pause'),info=$('ws-info'),cite=$('ws-citation');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=true,paused=reduced,fed=0,tail=0,next=0,seq=0,blocks=[],speedBoost=0,last=0,raf=0,pieces=[],count=0;
+const gap=10;
+function makeBlock(){
+  const el=document.createElement('div');el.className='ws-question';el.textContent=q[seq%q.length];el.style.visibility='hidden';tape.appendChild(el);
+  const h=Math.max(50,el.offsetHeight+gap);const b={a:next,b:next+h,el,seq};next+=h;seq++;blocks.push(b);return b;
+}
+function maxHeight(){return Math.max(84,innerHeight-paper.getBoundingClientRect().top-16);}
+function render(){
+  const max=maxHeight(),height=Math.max(0,Math.min(fed-tail,max));
+  paper.style.height=height+'px';
+  while(next<fed+230)makeBlock();
+  for(const b of blocks){
+    const y=fed-b.b;
+    b.el.style.transform='translateY('+y+'px)';
+    // A complete question first becomes readable at the exit. Earlier ones move down.
+    b.el.style.visibility=fed>=b.b && y<height && y+b.b-b.a>0 && b.b>tail?'visible':'hidden';
+  }
+  blocks=blocks.filter(b=>{if(b.b<=tail||fed-b.b>max+1000){b.el.remove();return false;}return true;});
+  crank.setAttribute('transform','rotate('+((fed*2.4)%360)+' 193 115)');
+}
+function start(){
+  if(!blocks.length && seq===0){const first=makeBlock();fed=first.b+5;render();}
+  if(!raf){last=0;raf=requestAnimationFrame(tick);}
+}
+function tick(now){
+  raf=0;if(!active)return;
+  const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+  if(!document.hidden && (!paused || speedBoost>0)){
+    fed+=( (paused?0:17)+speedBoost )*dt;
+    speedBoost*=Math.exp(-dt*3.4);if(speedBoost<.1)speedBoost=0;
+    render();
+  }
+  raf=requestAnimationFrame(tick);
+}
+function updateCount(){ $('ws-count').textContent=count; broom.hidden=!active||!count; }
+function feed(e){
+  if(!active||e.deltaY===0)return;
+  e.preventDefault();
+  if(e.deltaY>0){speedBoost=Math.min(240,speedBoost+Math.min(100,e.deltaY*.62)); if(reduced){fed+=Math.min(120,Math.max(18,e.deltaY));speedBoost=0;render();}}
+  else{speedBoost=0;paused=true;syncPause();}
+}
+function syncPause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'继续出纸':'暂停出纸');pause.setAttribute('aria-pressed',String(paused));}
+function cut(y){
+  const rect=paper.getBoundingClientRect(),h=rect.height;
+  if(h<18)return;
+  y=Math.max(0,Math.min(h-7,y));
+  const dropH=h-y,fragment=document.createElement('div'),inner=document.createElement('div');
+  fragment.className='ws-fragment';inner.className='ws-fragment-inner';
+  fragment.style.cssText='left:'+rect.left+'px;top:'+(rect.top+y)+'px;width:'+rect.width+'px;height:'+dropH+'px';
+  inner.style.height=h+'px';inner.style.transform='translateY('+(-y)+'px)';
+  for(const b of blocks){if(b.el.style.visibility==='visible'){const c=b.el.cloneNode(true);c.style.fontSize=getComputedStyle(b.el).fontSize;inner.appendChild(c);}}
+  fragment.appendChild(inner);floor.appendChild(fragment);pieces.push(fragment);count++;
+  // Keep a bounded pile; very old pieces are compacted rather than accumulating DOM nodes.
+  if(pieces.length>36){const oldest=pieces.shift();oldest.remove();}
+  const n=pieces.length-1,offset=(((count*47)%131)-65),rotation=((count*13)%29)-14;
+  const targetLeft=Math.max(5,Math.min(innerWidth-rect.width-5,rect.left+offset));
+  const targetTop=innerHeight-12-Math.min(n*3,80)-dropH;
+  const dx=targetLeft-rect.left,dy=targetTop-(rect.top+y);
+  const dest='translate('+dx+'px,'+dy+'px) rotate('+rotation+'deg) scaleY(.34)';
+  fragment.style.transform=dest;
+  if(!reduced&&fragment.animate){fragment.animate([{transform:'none'},{transform:'translate('+dx*.45+'px,'+dy*.55+'px) rotate('+rotation*.6+'deg)',offset:.55},{transform:dest}],{duration:650+Math.min(420,Math.abs(dy)*.6),easing:'cubic-bezier(.35,.03,.72,1)',fill:'none'});}
+  // Coordinate measured from the fixed slot: only the part below the cut is discarded.
+  tail=Math.max(tail,fed-y);render();updateCount();
+}
+paper.addEventListener('pointermove',e=>{line.style.top=Math.max(0,e.clientY-paper.getBoundingClientRect().top)+'px';});
+paper.addEventListener('click',e=>{cut(e.detail===0?paper.clientHeight/2:e.clientY-paper.getBoundingClientRect().top);});
+paper.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cut(paper.clientHeight/2);}});
+device.addEventListener('wheel',feed,{passive:false});
+pause.addEventListener('click',()=>{paused=!paused;speedBoost=0;syncPause();});
+info.addEventListener('click',()=>{cite.hidden=!cite.hidden;info.setAttribute('aria-expanded',String(!cite.hidden));});
+function setOpen(value){
+  active=value;device.hidden=!value;floor.hidden=!value;reopen.hidden=value;speedBoost=0;updateCount();
+  if(value){start();try{sessionStorage.removeItem('graybox-white-square-closed');}catch(e){}}
+  else{if(raf)cancelAnimationFrame(raf);raf=0;try{sessionStorage.setItem('graybox-white-square-closed','1');}catch(e){}}
+}
+$('ws-close').addEventListener('click',()=>setOpen(false));
+reopen.addEventListener('click',()=>setOpen(true));
+broom.addEventListener('click',()=>{const old=pieces;pieces=[];count=0;updateCount();old.forEach((el,i)=>{if(!reduced&&el.animate){const t=el.style.transform;const a=el.animate([{transform:t,opacity:1},{transform:t+' translateX(280px)',opacity:0}],{duration:350+i*8,easing:'ease-in',fill:'forwards'});a.finished.then(()=>el.remove(),()=>el.remove());}else el.remove();});});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)setOpen(false);});
+addEventListener('resize',()=>{if(active)render();});
+syncPause();
+let seen=false;try{seen=sessionStorage.getItem('graybox-white-square-closed')==='1';}catch(e){}
+setOpen(!seen);
+})();
+</script></body></html>
