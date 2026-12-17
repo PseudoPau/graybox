@@ -101,6 +101,14 @@
 .home #works .work .media:focus-visible{outline:2px solid #2549f5;outline-offset:4px}
 .home #works .work .media:hover .flag{background:#fff}
 .home #works .work .media img{object-position:center}
+</style><style>
+#ws-root #ws-reopen{position:fixed;top:auto;right:auto;left:16px;bottom:16px;z-index:10;width:auto;height:34px;display:flex;gap:8px;align-items:center;padding:0 11px;font-size:12px;background:#fff;color:#171717;border:1px solid #171717;pointer-events:auto;box-shadow:2px 2px 0 #171717}
+#ws-root #ws-reopen[hidden]{display:none!important}
+#ws-reopen .ws-reopen-mark{display:inline-block;width:13px;height:13px;border:1px solid currentColor;background:#fafafa}
+#ws-machine{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#ws-machine:active{cursor:grabbing}#ws-machine:focus-visible{outline:2px solid #2549f5;outline-offset:4px}
+#ws-root #ws-citation{position:fixed;top:clamp(60px,10vh,88px);left:50%;right:auto;transform:translateX(-50%);width:min(440px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain;box-shadow:0 8px 26px #0002;padding:22px;pointer-events:auto;z-index:8;font-size:13px;line-height:1.75}
+#ws-citation h2{font-size:23px;letter-spacing:-.04em;font-weight:550;margin:0 28px 3px 0;line-height:1.2}#ws-citation .ws-credit{font-size:11px;color:#666;margin-bottom:17px}#ws-citation h3{font-size:11px;letter-spacing:.06em;font-weight:550;margin:16px 0 7px;border-top:1px solid #ddd;padding-top:10px}#ws-citation p{margin:0 0 10px}#ws-citation .ws-ref{font-size:12px;padding-left:12px;text-indent:-12px}#ws-root #ws-info-close{position:absolute;right:10px;top:10px}
 </style></head>
 <body class="home"><div class="wrap">
 <header class="mast"><a class="brand" href="./index.html"><span class="mark"></span>GRAYBOX</a><nav class="nav" aria-label="主导航"><a href="#works">Works</a><a href="#about">Origin</a><a href="#language">Language</a><a href="#making">Making</a><a href="#archive">Archive</a><a href="https://pseudopau.github.io/Atlas/">Atlas ↗</a></nav></header>
@@ -161,9 +169,9 @@
 <script>document.querySelectorAll('img').forEach(img=>{const fail=()=>{const el=document.createElement('div');el.className='media-error';el.textContent=img.alt;img.replaceWith(el)};img.addEventListener('error',fail,{once:true});if(img.complete&&!img.naturalWidth)fail()});</script>
 <div id="ws-root" aria-label="The White Square (2026)">
   <div id="ws-floor" aria-hidden="true"></div>
-  <button id="ws-reopen" hidden aria-label="打开 The White Square" title="The White Square (2026)">□</button>
+  <button id="ws-reopen" hidden aria-label="打开 The White Square" title="重新打开 The White Square (2026)"><span class="ws-reopen-mark" aria-hidden="true"></span>White Square</button>
   <div id="ws-device" aria-label="The White Square 互动记录仪">
-    <div id="ws-machine">
+    <div id="ws-machine" tabindex="0" role="group" aria-label="白方块；拖动或左右方向键横向移动">
       <i class="ws-hanger"></i><i class="ws-hanger"></i>
       <span class="ws-name">The White Square<span class="ws-model">2026 / WEI ZHANG</span></span>
       <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -187,16 +195,23 @@
       <button id="ws-pause" aria-label="暂停出纸" title="暂停 / 继续">Ⅱ</button>
       <button id="ws-info" aria-label="作品出处" aria-expanded="false" title="作品出处">i</button>
     </div>
-    <aside id="ws-citation" hidden>
-      <p>Zhang, Wei. <i>The White Square.</i> 2026. Interactive web installation. Graybox.</p>
-      <p>Conceptual inversion of: Malevich, Kazimir. <i>Black Square.</i> 1915. Oil on canvas. State Tretyakov Gallery, Moscow. <a href="https://shop.tretyakovgallery.ru/items/10210" target="_blank" rel="noopener">Museum publication record</a>.</p>
-      <p>Related work: Malevich, Kazimir. <i>Suprematist Composition: White on White.</i> 1918. Oil on canvas. Museum of Modern Art, New York. <a href="https://www.moma.org/collection/works/80385" target="_blank" rel="noopener">Collection record</a>.</p>
-      <p>白方块为本项目原创转译，非马列维奇作品的复制图。</p>
-    </aside>
+    
     <div id="ws-paper" role="button" tabindex="0" aria-label="点击纸带裁断；键盘 Enter 裁断中部；在纸带上滚动加速" ><div id="ws-tape"></div><div id="ws-cutline"></div></div>
-    <div id="ws-hint">滚轮加速 · 点击裁纸</div>
+    <div id="ws-hint">拖动方块 · 滚轮加速 · 点击裁纸</div>
   </div>
-  <button id="ws-broom" hidden aria-label="清扫纸片" title="清扫纸片">🧹 <span id="ws-count">0</span></button>
+  <aside id="ws-citation" hidden role="dialog" aria-label="The White Square 作品说明">
+<button id="ws-info-close" aria-label="关闭作品说明">×</button>
+<h2>The White Square</h2><p class="ws-credit">Wei Zhang · 2026 · 交互式网页装置 / Graybox</p>
+<p>黑色既可能是一无所有，也可能覆盖了所有曾经存在的事物。白方块反转了马列维奇的黑方块，将一个静止的形象变成一台不断提出问题的记录仪。</p>
+<p>诗句从黑色纸带中吐出。你可以改变它的速度，裁断纸带，让问题落下、堆积，也可以将它们扫去。纸上的痕迹可以消失，提问却仍在继续。我们真的可以重新从零开始吗？</p>
+<p>从 0 开始，但不要从 0 开始。</p>
+<h3>操作 / INTERACTION</h3><p>拖动白方块可横向移动；滚轮加速，点击纸带裁断，扫帚清理纸片。× 关闭装置，左下角 White Square 可重新打开。</p>
+<h3>作品与出处 / REFERENCES</h3>
+<p class="ws-ref">Zhang, Wei. <i>The White Square.</i> 2026. Interactive web installation. Graybox.</p>
+<p class="ws-ref">Malevich, Kazimir. <i>Black Square (Black Suprematist Square).</i> 1915. Oil on canvas. State Tretyakov Gallery, Moscow. <a href="https://museum.tretyakov.ru/publications/istoriya-odnogo-shedevra-chernyy-kvadrat-kazimira-malevicha-chast-1/" target="_blank" rel="noopener noreferrer">Museum research essay</a>.</p>
+<p class="ws-ref">Malevich, Kazimir. <i>Suprematist Composition: White on White.</i> 1918. Oil on canvas. Museum of Modern Art, New York. <a href="https://www.moma.org/collection/works/80385" target="_blank" rel="noopener noreferrer">Collection record</a>.</p>
+<p class="ws-credit">前者为直接创作参照，后者为相关历史作品。本装置是原创转译，不是原作复制。</p></aside>
+<button id="ws-broom" hidden aria-label="清扫纸片" title="清扫纸片">🧹 <span id="ws-count">0</span></button>
 </div>
 <script>
 (function(){
@@ -246,7 +261,8 @@ function render(){
   crank.setAttribute('transform','rotate('+((fed*2.4)%360)+' 193 115)');
 }
 function start(){
-  if(!blocks.length && seq===0){const first=makeBlock();fed=first.b+5;render();}
+  if(!blocks.length && seq===0){const first=makeBlock();fed=first.b+5;}
+  render();
   if(!raf){last=0;raf=requestAnimationFrame(tick);}
 }
 function tick(now){
@@ -294,17 +310,25 @@ paper.addEventListener('click',e=>{cut(e.detail===0?paper.clientHeight/2:e.clien
 paper.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cut(paper.clientHeight/2);}});
 device.addEventListener('wheel',feed,{passive:false});
 pause.addEventListener('click',()=>{paused=!paused;speedBoost=0;syncPause();});
-info.addEventListener('click',()=>{cite.hidden=!cite.hidden;info.setAttribute('aria-expanded',String(!cite.hidden));});
+const machine=$('ws-machine');let drag=null,posX=null;
+function place(x){const w=device.getBoundingClientRect().width;posX=Math.max(8,Math.min(innerWidth-w-48,x));device.style.left=posX+'px';device.style.right='auto';}
+machine.addEventListener('pointerdown',e=>{if(e.button!==0||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX,left:device.getBoundingClientRect().left};machine.setPointerCapture(e.pointerId);e.preventDefault();});
+machine.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)place(drag.left+e.clientX-drag.x);});
+function stopDrag(e){if(drag&&e.pointerId===drag.id){drag=null;if(machine.hasPointerCapture(e.pointerId))machine.releasePointerCapture(e.pointerId);}}
+machine.addEventListener('pointerup',stopDrag);machine.addEventListener('pointercancel',stopDrag);machine.addEventListener('lostpointercapture',()=>drag=null);
+machine.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();place(device.getBoundingClientRect().left+(e.key==='ArrowLeft'?-24:24));}});
+function setInfo(open){cite.hidden=!open;info.setAttribute('aria-expanded',String(open));if(open){$('ws-info-close').focus();}else if(active){info.focus();}}
+info.addEventListener('click',()=>setInfo(cite.hidden));$('ws-info-close').addEventListener('click',()=>setInfo(false));
 function setOpen(value){
-  active=value;device.hidden=!value;floor.hidden=!value;reopen.hidden=value;speedBoost=0;updateCount();
-  if(value){start();try{sessionStorage.removeItem('graybox-white-square-closed');}catch(e){}}
+  active=value;device.hidden=!value;floor.hidden=!value;reopen.hidden=value;speedBoost=0;cite.hidden=true;info.setAttribute('aria-expanded','false');updateCount();
+  if(value){if(posX!==null)place(posX);start();try{sessionStorage.removeItem('graybox-white-square-closed');}catch(e){}}
   else{if(raf)cancelAnimationFrame(raf);raf=0;try{sessionStorage.setItem('graybox-white-square-closed','1');}catch(e){}}
 }
-$('ws-close').addEventListener('click',()=>setOpen(false));
-reopen.addEventListener('click',()=>setOpen(true));
+$('ws-close').addEventListener('click',()=>{setOpen(false);reopen.focus();});
+reopen.addEventListener('click',()=>{setOpen(true);$('ws-close').focus();});
 broom.addEventListener('click',()=>{const old=pieces;pieces=[];count=0;updateCount();old.forEach((el,i)=>{if(!reduced&&el.animate){const t=el.style.transform;const a=el.animate([{transform:t,opacity:1},{transform:t+' translateX(280px)',opacity:0}],{duration:350+i*8,easing:'ease-in',fill:'forwards'});a.finished.then(()=>el.remove(),()=>el.remove());}else el.remove();});});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)setOpen(false);});
-addEventListener('resize',()=>{if(active)render();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active){if(!cite.hidden)setInfo(false);else{setOpen(false);reopen.focus();}}});
+addEventListener('resize',()=>{if(active){if(posX!==null)place(posX);render();}});
 syncPause();
 let seen=false;try{seen=sessionStorage.getItem('graybox-white-square-closed')==='1';}catch(e){}
 setOpen(!seen);
