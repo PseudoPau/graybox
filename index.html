@@ -197,20 +197,9 @@
     </div>
     
     <div id="ws-paper" role="button" tabindex="0" aria-label="点击纸带裁断；键盘 Enter 裁断中部；在纸带上滚动加速" ><div id="ws-tape"></div><div id="ws-cutline"></div></div>
-    <div id="ws-hint">拖动方块 · 滚轮加速 · 点击裁纸</div>
+    
   </div>
-  <aside id="ws-citation" hidden role="dialog" aria-label="The White Square 作品说明">
-<button id="ws-info-close" aria-label="关闭作品说明">×</button>
-<h2>The White Square</h2><p class="ws-credit">Wei Zhang · 2026 · 交互式网页装置 / Graybox</p>
-<p>黑色既可能是一无所有，也可能覆盖了所有曾经存在的事物。白方块反转了马列维奇的黑方块，将一个静止的形象变成一台不断提出问题的记录仪。</p>
-<p>诗句从黑色纸带中吐出。你可以改变它的速度，裁断纸带，让问题落下、堆积，也可以将它们扫去。纸上的痕迹可以消失，提问却仍在继续。我们真的可以重新从零开始吗？</p>
-<p>从 0 开始，但不要从 0 开始。</p>
-<h3>操作 / INTERACTION</h3><p>拖动白方块可横向移动；滚轮加速，点击纸带裁断，扫帚清理纸片。× 关闭装置，左下角 White Square 可重新打开。</p>
-<h3>作品与出处 / REFERENCES</h3>
-<p class="ws-ref">Zhang, Wei. <i>The White Square.</i> 2026. Interactive web installation. Graybox.</p>
-<p class="ws-ref">Malevich, Kazimir. <i>Black Square (Black Suprematist Square).</i> 1915. Oil on canvas. State Tretyakov Gallery, Moscow. <a href="https://museum.tretyakov.ru/publications/istoriya-odnogo-shedevra-chernyy-kvadrat-kazimira-malevicha-chast-1/" target="_blank" rel="noopener noreferrer">Museum research essay</a>.</p>
-<p class="ws-ref">Malevich, Kazimir. <i>Suprematist Composition: White on White.</i> 1918. Oil on canvas. Museum of Modern Art, New York. <a href="https://www.moma.org/collection/works/80385" target="_blank" rel="noopener noreferrer">Collection record</a>.</p>
-<p class="ws-credit">前者为直接创作参照，后者为相关历史作品。本装置是原创转译，不是原作复制。</p></aside>
+  <aside id="ws-citation" hidden role="dialog" aria-label="The White Square 作品说明"><button id="ws-info-close" aria-label="关闭作品说明">×</button><h2>The White Square (2026)</h2><p>马列维奇《黑方块》的戏谑版本。</p><p class="ws-ref">Zhang, Wei. <i>The White Square.</i> 2026. Interactive web installation. Graybox.</p><p class="ws-ref">Malevich, Kazimir. <i>Black Square.</i> 1915. Oil on canvas, 79.5 × 79.5 cm. State Tretyakov Gallery, Moscow. <a href="https://factumfoundation.org/our-projects/digitisation/malevichs-black-square/" target="_blank" rel="noopener noreferrer">Reference ↗</a>.</p></aside>
 <button id="ws-broom" hidden aria-label="清扫纸片" title="清扫纸片">🧹 <span id="ws-count">0</span></button>
 </div>
 <script>
@@ -269,9 +258,14 @@ function tick(now){
   raf=0;if(!active)return;
   const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
   if(!document.hidden && (!paused || speedBoost>0)){
-    fed+=( (paused?0:17)+speedBoost )*dt;
+    const previous=fed, natural=!paused && speedBoost===0;
+    fed+=((paused?0:17)+speedBoost)*dt;
     speedBoost*=Math.exp(-dt*3.4);if(speedBoost<.1)speedBoost=0;
     render();
+    if(natural){
+      const boundary=blocks.find(b=>b.seq>0 && b.b>previous && b.b<=fed && b.a>tail);
+      if(boundary){const y=fed-boundary.a;if(y<=paper.clientHeight-7)cut(y);}
+    }
   }
   raf=requestAnimationFrame(tick);
 }
