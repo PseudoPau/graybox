@@ -3,12 +3,16 @@
 // replacement for the older worlds.
 
 export const scenes = [
+  {id: 'living-archive', title: 'Gray Books · Living Archive · RC1', entry: 'studies/living-archive/index.html',
+   group: 'current', contract: false, note: '当前 Living Archive 默认体验；D086–D088 为研究档案'},
   {id: 'd087-spatial-continuity', title: 'D087 · 连续空间与材料因果', entry: 'studies/d087/index.html',
-   group: 'current', contract: false, note: 'T03/T04 共享沉积场；一张航线尺度壳面；进行中'},
+   group: 'archive', contract: false, note: '研究档案 · T03/T04 共享沉积场；已由 Living Archive RC1 继承'},
   {id: 'd086-world-art', title: 'D086 · 空间与美术生产', entry: 'studies/d086/index.html',
-   group: 'current', contract: false, note: '连续膜面原型 + T01/A-001/T03 继承；进行中，不是集成验收'},
+   group: 'archive', contract: false, note: '研究档案 · 连续膜面原型与 T01/A-001/T03 继承'},
+  {id: 'd088-experience-finish', title: 'D088 · 整体体验收束', entry: 'studies/d088/index.html',
+   group: 'archive', contract: false, note: '研究档案 · D088 工程候选快照，不作为当前默认入口'},
   {id: 'unified-preview', title: 'D085 · 统一预览（临时集成）', entry: 'studies/integration-preview/index.html',
-   group: 'current', contract: false, note: 'Codex 9aa061e + DSH 4b3266c；临时集成，不是发布'},
+   group: 'archive', contract: false, note: '研究档案 · Codex 9aa061e + DSH 4b3266c；临时集成，不是发布'},
   {id: 'letter', title: '沿折边进入湿信', entry: 'studies/production-recollection/letter-entry.html',
    group: 'current', contract: true, note: '纸、折边、纸内；W/S 可停可退'},
   {id: 'hill', title: '山丘 · 洞口与浅水', entry: 'studies/production-recollection/hill-slice.html',
@@ -47,7 +51,8 @@ export const scenes = [
 ];
 
 const groups = {
-  current: '当前主线 · 运行中',
+  current: '当前作品与主线 · 运行中',
+  archive: '研究档案 · 非当前体验',
   kept: '保留版本 · 可打开',
   history: '历史原型 · 只读',
 };

@@ -3,8 +3,8 @@
 This directory is the RC1 integration and acceptance package. It is not a new D091 content round.
 
 - **Branch**: `release/living-archive-rc1` (created from frozen D090 `2f170948…`, product code `644ce408…`).
-- **Public entry candidate**: `graybox-mvp/public/final/studies/living-archive/index.html` — direct two-file experience `LivingArchive.html`; offline `LivingArchive.standalone.html`; sources and licences in `credits.html`.
-- **Release state**: candidate; no merge to `main`; `gh-pages` unchanged; author acceptance pending.
+- **Public entry**: [Gray Books / Living Archive](https://pseudopau.github.io/graybox/final/studies/living-archive/index.html) — direct two-file experience `LivingArchive.html`; offline `LivingArchive.standalone.html`; sources and licences in `credits.html`.
+- **Release state**: accepted by the author and published 2026-12-17; full source remains on this branch; `main` carries the project navigation; no wholesale source merge into `main`.
 
 ## Documents
 

@@ -1,6 +1,6 @@
 # Graybox — status
 
-2026-12-17 · project-level candidate. `main` currently has no root STATUS; this file proposes one for the organization described below. Continuous World's own implementation status remains the `STATUS.md` on `codex/world-building-system`.
+2026-12-17 · Living Archive RC1 is accepted and publicly released. Continuous World's implementation status remains the `STATUS.md` on `codex/world-building-system`.
 
 ## Current organization
 
@@ -8,26 +8,35 @@
 | --- | --- | --- |
 | **Graybox** | Long-running world-building experiment and personal Toolkit | ongoing |
 | **Continuous World** | Research into continuous scale, spatial relations and construction | ongoing research; `codex/world-building-system` |
-| **Gray Books** | Work line organized around voyage, observation, collection and memory | active |
-| **Living Archive** | Gray Books' current complete experience | **RC1 candidate, frozen on `release/living-archive-rc1`; author acceptance pending** |
+| **Gray Books** | Work line organized around voyage, observation, collection and memory | active; public work |
+| **Living Archive** | Gray Books' current complete experience | **author-accepted 2026-12-17; public release** |
 | **Making Archive** | Historical experiments, evidence, provenance and production decisions | maintained; D086–D088 remain research snapshots |
 
-## Living Archive RC1 candidate
+## Living Archive RC1 public release
 
-- **Base**: `dsh/d090-experience-refinement` at `2f170948414914ed821d2c5a29e465778d8a85ee`; product code `644ce408d929ad5e2b758e939959f206e27c5f93`.
-- **Branch**: `release/living-archive-rc1`; not merged to `main`; `gh-pages` untouched.
-- **Public entry candidate**: `graybox-mvp/public/final/studies/living-archive/index.html` (two-file runtime + standalone + credits).
-- **Build**: clean `npm ci` + `npm run build:rc1` reproduced D090 hash `2acfd4f2…` (original source) and RC1 hash `ec7484b7…`; see `release/living-archive-rc1/RC1-BUILD-REPRODUCTION.md`.
-- **Independent acceptance**: see `release/living-archive-rc1/RC1-ACCEPTANCE-REPORT.md`; includes 36/36 real-pointer collection, manuscript/seal/second-voyage/refresh/reset, T03 field, T02 bridge and T04 membrane/studio.
-- **Performance (headless Chrome, UHD 630)**: 1100×700 median16.7ms/p9533.4ms; 1440×900 median16.8ms/p9550ms. NOT stable60fps; 444 frames >50ms at1440. See `RC1-PERFORMANCE.md`.
-- **Compatibility**: Chrome headless full + Chrome headful start/input on MacBook; two-file/standalone HTTP+file; iframe entry; legacy/D088/RC1 save checks passed. Real Safari not validated (safaridriver session failed); physical trackpad not tested; software renderer not retested. See `RC1-COMPATIBILITY.md`.
-- **Rights**: 68 works in the public library: 64 CC0, 3 public domain, 1 CC BY 4.0 (Claude glass, Wellcome Collection); runtime source panel now exposes license links; public credits page lists all works and links.
-- **Known boundary**: single-route exploration; some accepted D090 visual limits; Safari/trackpad and software-rendering coverage as above. No new collection, scene, gameplay, free-roam or generative system was added.
+- **Author decision (2026-12-17)**: accepted the full experience, accepted the measured performance envelope, and authorized public release. The current experience was recorded as basically formed.
+- **Public entry**: [Gray Books / Living Archive](https://pseudopau.github.io/graybox/final/studies/living-archive/index.html).
+- **Source**: `release/living-archive-rc1`; product code from frozen D090 `2f170948…` with the RC1 licence-link fix. The complete `studies/d085` source, build scripts and handoff/evidence remain on that branch and are not merged wholesale into `main`.
+- **Build**: clean `npm ci` + `npm run build:rc1` reproduced D090 `2acfd4f2…` and RC1 `ec7484b7…`. `contracts/check.cjs` reports 68 works / 71 parts; smoke and D086 checks pass.
+- **Independent acceptance**: full forward 135.22 s/reverse 134.749 s; 36/36 real-pointer collection; H-001 draw/seal/second-voyage/refresh/reset; T03 field and T02/T04 walkthroughs. See the [RC1 acceptance report](https://github.com/PseudoPau/graybox/blob/release/living-archive-rc1/release/living-archive-rc1/RC1-ACCEPTANCE-REPORT.md).
+- **Performance (accepted envelope)**: Chrome headless, Intel UHD630: 1100×700 median 16.7 ms/p95 33.4 ms; 1440×900 median 16.8 ms/p95 50.0 ms. **Not stable 60fps**; the tail is accepted as the recorded current envelope.
+- **Compatibility**: Chrome headless full and headful start/input on MacBook; two-file/standalone HTTP+file; iframe entry; legacy/D088/RC1 save checks passed. Real Safari and physical trackpad were not validated; software rendering was not retested. The author authorized public release with this documented status.
+- **Rights**: 68 library works — 64 CC0, 3 public domain, 1 CC BY 4.0 (Claude glass, Wellcome Collection). Runtime source links and public credits are generated from `work.json`.
+- **Known boundary**: single-route exploration; accepted D090 visual limits (bridge fade/line skeleton, paper works on fibers, large F-005, later studio window line, 14.4–15.4 interior). No new collection, scene, gameplay, free-roam or generative system.
 
-## Public release gates
+## Follow-ups after this release
 
-1. Author acceptance of RC1.
-2. Codex/Dot integration of the release content into `main` without overwriting main's current project narrative.
-3. Deployment of the public entry and the `gh-pages` homepage candidate, after explicit authorization.
-4. Confirmation of target devices/performance expectations and a final Safari/real-trackpad session where required.
-5. Rollback points recorded before deployment: `main` `b108c8f…`, `gh-pages` `2276b74…`, D090 frozen `2f170948…`.
+1. A real Safari/physical-trackpad session if those environments become release requirements; this was not a gate for the authorized publication.
+2. Full source integration into `main` is optional and not done; the release branch is the source of record and the public site is live.
+3. Software renderer, very low-end devices and long-session memory/stability are not measured.
+
+## Rollback points
+
+| Surface | Point before public release | Rollback |
+| --- | --- | --- |
+| `main` | `b108c8f7938b21f1fc07c2aef3679953075e56c3` | revert the README/STATUS documentation commit |
+| `gh-pages` | `2276b74cf1f19f0ea20fe90159579aeb01ca3e4b` | restore the previous branch head/tree; this page can remain unreferenced |
+| RC1 source before acceptance | `69120b99a13f9a4087bce32e557c09742e538a9e` | source branch before the accepted release record |
+| D090 fallback | `2f170948414914ed821d2c5a29e465778d8a85ee` | frozen runtime/build fallback |
+
+`graybooks.archive.1` remains the only local save key; no migration or server data was introduced.

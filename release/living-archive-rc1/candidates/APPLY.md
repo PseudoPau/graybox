@@ -1,6 +1,6 @@
-# Applying the RC1 candidates
+# RC1 candidate application record
 
-These files are **candidates** for the current `main` and `gh-pages` branches. They do not change those branches by themselves. Preserve the current editorial design and do not replace the project's total entry with the older README on the D090 branch.
+**Applied for the 2026-12-17 authorized release.** The public entry and gh-pages homepage were deployed; main README/STATUS were updated; the scene catalogue candidate was applied to the RC1 source. The public site and project navigation preserve the existing editorial framing; the D090 branch README was not used as the project total entry. Full `studies/d085` source and handoff evidence remain on `release/living-archive-rc1`, not merged wholesale into `main`.
 
 | Candidate | Target | Notes |
 | --- | --- | --- |
@@ -10,4 +10,4 @@ These files are **candidates** for the current `main` and `gh-pages` branches. T
 | `gh-pages-index.html` | `gh-pages:index.html` | Keeps the existing editorial homepage and CSS; changes the Gray Books card to the Living Archive entry, I-88 recording to RC1, and the archive label to Making Archive. Requires the public entry directory to be deployed at the same time. |
 | Public entry directory | `gh-pages:final/studies/living-archive/` | Built/author files: `LivingArchive.html`, `plan-data.js`, `LivingArchive.standalone.html`, `index.html`, `credits.html`, `forward.webm`, `reverse.webm`, posters, `build-manifest.json`. |
 
-Deployment order after acceptance: publish the public entry directory, then apply the homepage candidate; update `main` README/STATUS/scenes through the normal integration process. Keep the previous `gh-pages` head as rollback.
+Deployment record: the public entry directory was published, then the homepage candidate; README/STATUS and the source scene catalogue were updated. Previous `gh-pages` head remains the rollback point; main README/STATUS integration is a documentation commit only. The scenes candidate targets the RC1 source catalogue, not main (main has no such catalogue).

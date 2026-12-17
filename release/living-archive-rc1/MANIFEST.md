@@ -9,4 +9,4 @@
 - **Compatibility**: Chrome headless full + headful start/input; two-file/standalone HTTP and file, iframe entry, old/new save checks. Safari/trackpad not validated (see reports).
 - **Performance**: 1100×700 median16.7/p9533.4ms; 1440×900 median16.8/p9550ms; not stable 60fps.
 - **Rights**: 68 library works, 64 CC0/3 PD/1 CC BY 4.0; public credits page; runtime license links.
-- **Candidates**: main README/STATUS/scene index and gh-pages homepage in `candidates/`; not applied to main or gh-pages.
+- **Release**: accepted by the author 2026-12-17; public entry and homepage published to `gh-pages`; main README/STATUS updated; source remains on this branch. Scene index applied to the source catalogue; full source is not merged wholesale into `main`.

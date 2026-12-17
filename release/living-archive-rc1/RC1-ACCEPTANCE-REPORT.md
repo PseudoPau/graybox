@@ -3,7 +3,7 @@
 **Date**: 2026-12-17  
 **Branch**: `release/living-archive-rc1`, created from frozen D090 `2f170948414914ed821d2c5a29e465778d8a85ee`  
 **Product baseline**: D090 `644ce408d929ad5e2b758e939959f206e27c5f93`  
-**State**: RC1 candidate; no main merge and no gh-pages publication without author acceptance.
+**State**: author-accepted 2026-12-17 for public release; the measurements and boundaries below are unchanged. Main carries the project navigation; the public experience is on gh-pages; full source remains on this branch.
 
 ## 1. Scope of this acceptance
 
